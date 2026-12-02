@@ -361,3 +361,9 @@ body:not(.battle-wide) .site-footer {margin:0 24px}
 
 /* Closing glow: fade out inside the box so its edges never show as a hard line (2026-12) */
 body:not(.battle-wide) .home-closing {background:radial-gradient(ellipse closest-side at 50% 50%,#35120f 0%,rgba(53,18,15,.55) 45%,rgba(53,18,15,0) 100%)}
+
+/* Hero art: show only the illustration, never the card's tag row or rules text,
+   at any width where the art is a background (the art ends ~62% down the card). */
+@media(min-width:801px) {
+ body:not(.battle-wide) .hero-art img {-webkit-mask-image:linear-gradient(180deg,#000 0,#000 50%,transparent 61%);mask-image:linear-gradient(180deg,#000 0,#000 50%,transparent 61%)}
+}
