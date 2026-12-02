@@ -358,3 +358,6 @@ body:not(.battle-wide) .site-footer {margin:0 24px}
  body:not(.battle-wide) .starter-feature-copy>strong {margin:14px 0 10px}
  body:not(.battle-wide) .starter-feature-copy>b {margin-top:20px}
 }
+
+/* Closing glow: fade out inside the box so its edges never show as a hard line (2026-12) */
+body:not(.battle-wide) .home-closing {background:radial-gradient(ellipse closest-side at 50% 50%,#35120f 0%,rgba(53,18,15,.55) 45%,rgba(53,18,15,0) 100%)}
