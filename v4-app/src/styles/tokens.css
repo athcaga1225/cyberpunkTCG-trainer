@@ -1,0 +1,20 @@
+/* V4 design tokens — see 「NIGHT CITY TRAINING V4 設計規範」 */
+:root{
+  color-scheme:dark;
+  --bg:#00000F;
+  --p1:#070B1E;
+  --p2:#0D1330;
+  --line:#1B2650;
+  --line2:#2A3A72;
+  --ink:#FFFFFF;
+  --muted:rgba(255,255,255,.74);
+  --dim:rgba(255,255,255,.5);
+  --y:#FCEE0A;
+  --c:#5CF0FF;
+  --cd:#0B3A44;
+  --r:#F8504A;
+  --g:#55B980;
+  --b:#42ACDA;
+  --yl:#E3BA52;
+  --cut:14px}
+:root{--s1:4px;--s2:8px;--s3:12px;--s4:20px;--s5:32px;--s6:56px;--s7:104px;--wrap:1280px;--gutter:max(4vw,20px);--tap:44px}
