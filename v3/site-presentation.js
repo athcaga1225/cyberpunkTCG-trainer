@@ -59,7 +59,7 @@
 (function(){
  'use strict';
  const header=document.querySelector('.site-header'),toggle=header&&header.querySelector('.nav-toggle');if(!toggle)return;
- function set(open){header.classList.toggle('nav-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'關閉選單':'開啟選單')}
+ function set(open){header.classList.toggle('nav-open',open);document.documentElement.classList.toggle('nav-locked',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'關閉選單':'開啟選單')}
  toggle.addEventListener('click',()=>set(!header.classList.contains('nav-open')));
  header.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>set(false)));
  document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});

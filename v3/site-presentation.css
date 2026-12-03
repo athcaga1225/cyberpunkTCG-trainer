@@ -459,11 +459,26 @@ body:not(.battle-wide) #home .home-route:nth-child(3) .route-pic img {object-pos
  body:not(.battle-wide) .site-header {position:relative;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;min-height:60px}
  body:not(.battle-wide) .site-header .site-wordmark {font-size:18px}
  body:not(.battle-wide) .site-header .nav-toggle {display:flex}
- body:not(.battle-wide) .site-header nav {display:none;position:absolute;top:100%;left:0;right:0;z-index:5;flex-direction:column;align-items:stretch;gap:0;padding:4px 20px 18px;background:rgb(11 11 13 / 97%);border-bottom:1px solid #252223}
- body:not(.battle-wide) .site-header.nav-open nav {display:flex}
- body:not(.battle-wide) .site-header nav button {min-height:54px;padding:0;text-align:left;font-size:18px;border-bottom:1px solid rgba(255,255,255,.08)}
- body:not(.battle-wide) .site-header nav button:last-child {border-bottom:0}
- body:not(.battle-wide) .site-header nav button.active::after {top:50%;bottom:auto;left:auto;right:0;width:8px;height:8px;translate:0 -50%}
+ body:not(.battle-wide) .site-header.nav-open,body:not(.battle-wide):has(#home:not(.hide)) .site-header.nav-open {background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:transparent}
+ body:not(.battle-wide) .site-header :is(.site-wordmark,.nav-toggle) {position:relative;z-index:2}
+ body:not(.battle-wide) .site-header nav {position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:4px;padding:84px 0 72px;counter-reset:navi;background:radial-gradient(110% 60% at 0% 100%,rgba(255,74,61,.32),transparent 62%),radial-gradient(80% 40% at 100% 0%,rgba(255,74,61,.12),transparent 70%),linear-gradient(180deg,#0b0b0d 0%,#140607 100%);visibility:hidden;opacity:0;transition:opacity .22s,visibility .22s}
+ body:not(.battle-wide) .site-header nav::before {content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px);pointer-events:none}
+ body:not(.battle-wide) .site-header nav::after {content:"CYBERPUNK TCG · 非官方繁中學習站";position:absolute;left:24px;right:24px;bottom:calc(28px + env(safe-area-inset-bottom));padding-top:16px;border-top:1px solid rgba(255,255,255,.1);font:600 11px/1 "Chakra Petch","Noto Sans TC",sans-serif;letter-spacing:.2em;color:rgba(245,243,240,.4)}
+ body:not(.battle-wide) .site-header.nav-open nav {visibility:visible;opacity:1}
+ body:not(.battle-wide) .site-header nav button {counter-increment:navi;position:relative;display:flex;align-items:center;gap:18px;width:100%;min-height:76px;padding:0 24px;border:0;background:none;color:var(--site-text);font:800 32px/1 "PingFang TC","Noto Sans TC",sans-serif;letter-spacing:.02em;text-align:left;opacity:0;transform:translateX(-18px);transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .35s,background .2s,color .2s}
+ body:not(.battle-wide) .site-header.nav-open nav button {opacity:1;transform:none}
+ body:not(.battle-wide) .site-header.nav-open nav button:nth-child(2) {transition-delay:.04s}
+ body:not(.battle-wide) .site-header.nav-open nav button:nth-child(3) {transition-delay:.08s}
+ body:not(.battle-wide) .site-header.nav-open nav button:nth-child(4) {transition-delay:.12s}
+ body:not(.battle-wide) .site-header nav button::before {content:counter(navi,decimal-leading-zero);width:26px;font:400 15px/1 Anton,sans-serif;letter-spacing:.04em;color:var(--site-accent)}
+ body:not(.battle-wide) .site-header nav button::after,body:not(.battle-wide) .site-header nav button.active::after {content:"";position:static;width:auto;height:auto;margin-left:auto;background:none;translate:none;font:600 12px/1 "Chakra Petch",sans-serif;letter-spacing:.22em;color:rgba(245,243,240,.38)}
+ body:not(.battle-wide) .site-header nav button[data-page="home"]::after {content:"HOME"}
+ body:not(.battle-wide) .site-header nav button[data-page="learn"]::after {content:"LEARN"}
+ body:not(.battle-wide) .site-header nav button[data-page="decks"]::after {content:"CARDS"}
+ body:not(.battle-wide) .site-header nav button[data-page="rules"]::after {content:"RULES"}
+ body:not(.battle-wide) .site-header nav button.active {background:var(--site-accent);color:#140302;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+ body:not(.battle-wide) .site-header nav button.active::before,body:not(.battle-wide) .site-header nav button.active::after {color:rgba(20,3,2,.75)}
+ body:not(.battle-wide) .site-header nav button:not(.active):active {background:rgba(255,74,61,.12)}
  body:not(.battle-wide) #home .hero-copy h1 {font-size:clamp(46px,12.5vw,76px)}
  body:not(.battle-wide) #home .hero-description br {display:none}
  body:not(.battle-wide) #home .hero-actions {display:grid;grid-template-columns:1fr 1fr;gap:10px;align-self:stretch;margin:0 20px}
@@ -488,3 +503,5 @@ body:not(.battle-wide) #home .home-route:nth-child(3) .route-pic img {object-pos
  body:not(.battle-wide) #home .home-route,body:not(.battle-wide) #home .route-pic img,body:not(.battle-wide) #home .starter-feature-art img {transition:none}
 }
 body.battle-wide .site-header .nav-toggle {display:none}
+html.nav-locked,html.nav-locked body {overflow:hidden}
+body:not(.battle-wide) :is(button,a,summary) {touch-action:manipulation}
