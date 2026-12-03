@@ -419,7 +419,7 @@ body:not(.battle-wide) #home .starter-feature-copy>b {align-self:flex-start;marg
 body:not(.battle-wide) #home .starter-feature:hover .starter-feature-copy>b {background:#fff;color:#140302}
 
 /* closing */
-body:not(.battle-wide) #home .home-closing {position:relative;margin:0 calc(50% - 50vw);padding:70px 20px 80px;background:radial-gradient(ellipse closest-side at 50% 100%,rgba(255,74,61,.45),transparent),linear-gradient(180deg,var(--site-bg),#120707)}
+body:not(.battle-wide) #home .home-closing {position:relative;margin:0 calc(50% - 50vw);padding:70px 20px 80px;background:radial-gradient(ellipse 70% 45% at 50% 62%,rgba(255,74,61,.28),transparent 72%),linear-gradient(180deg,var(--site-bg) 0%,#120707 45%,#120707 60%,var(--site-bg) 100%)}
 body:not(.battle-wide) #home .closing-rows {display:flex;gap:44px;justify-content:center;overflow:hidden;white-space:nowrap;font:600 12px/1 "Chakra Petch",system-ui,sans-serif;letter-spacing:.16em;color:var(--h-dim)}
 body:not(.battle-wide) #home .home-closing .site-eyebrow {margin-top:64px;color:var(--h-red)}
 body:not(.battle-wide) #home .home-closing h2 {font-size:clamp(44px,6.6vw,92px);line-height:1.08;margin:16px 0 34px}
@@ -512,3 +512,4 @@ body:not(.battle-wide) :is(button,a,summary) {touch-action:manipulation}
 body:not(.battle-wide)::before {content:"";position:fixed;inset:0;z-index:149;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(90% 50% at 0% 100%,rgba(255,74,61,.14),transparent 62%),radial-gradient(70% 35% at 100% 0%,rgba(255,74,61,.06),transparent 70%)}
 body:not(.battle-wide)::after {content:"";position:fixed;inset:0;z-index:150;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 4px)}
 body:not(.battle-wide) .site-header nav::before {display:none}
+html:has(body:not(.battle-wide)) {background:#0b0b0d}
