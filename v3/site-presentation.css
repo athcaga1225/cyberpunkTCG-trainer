@@ -341,28 +341,119 @@ body:not(.battle-wide) .site-footer {margin:0 24px}
 @media(prefers-reduced-motion:reduce){body:not(.battle-wide) .starter-feature-art img {transition:none}}
 }
 
-/* Mobile: card art as a clear, full-opacity object instead of a faded background (2026-12 mobile pass) */
-@media(max-width:800px) {
- body:not(.battle-wide) .site-hero {flex-direction:column;align-items:stretch;min-height:0;padding:28px 0 96px}
- body:not(.battle-wide) .hero-art {position:relative;order:-1;z-index:0;inset:auto;width:auto;height:auto;opacity:1;overflow:visible;-webkit-mask-image:none;mask-image:none;display:flex;justify-content:center;padding:8px 0 4px;margin-bottom:8px;background:radial-gradient(ellipse 60% 55% at 50% 55%,rgba(255,80,72,.22),transparent 72%)}
- body:not(.battle-wide) .hero-art::after {display:none}
- body:not(.battle-wide) .hero-art img {position:static;width:min(58vw,240px);height:auto;top:auto;opacity:1;border-radius:12px;box-shadow:0 24px 48px rgba(0,0,0,.6);transform:rotate(-3deg)}
- body:not(.battle-wide) .hero-copy {pointer-events:auto}
- body:not(.battle-wide) .hero-copy h1 {margin-top:12px}
- body:not(.battle-wide) .starter-feature {display:flex;flex-direction:column;min-height:0;padding:0}
- body:not(.battle-wide) .starter-feature::after {display:none}
- body:not(.battle-wide) .starter-feature-art {position:relative;inset:auto;z-index:0;height:clamp(200px,52vw,300px);overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
- body:not(.battle-wide) .starter-feature-art img {position:absolute;top:0;left:-8%;width:116%;height:100%;object-fit:cover;object-position:50% 24%}
- body:not(.battle-wide) .starter-feature-copy {max-width:none;padding:0 24px 28px;margin-top:-28px}
- body:not(.battle-wide) .starter-feature-copy>strong {margin:14px 0 10px}
- body:not(.battle-wide) .starter-feature-copy>b {margin-top:20px}
+/* ===== Home v2 (2026-12): esports-style home — full-bleed illustration hero, image route cards,
+   illustration deck panels. Images are illustration-only crops in v3/assets/home (no card frame/text). ===== */
+body:not(.battle-wide) {overflow-x:clip}
+body:not(.battle-wide) #home {--h-red:#ff4a3d;--h-ink:#f5f3f0;--h-muted:rgba(245,243,240,.72);--h-dim:rgba(245,243,240,.42);--h-line:rgba(255,255,255,.12)}
+body:not(.battle-wide) #home .site-eyebrow {font-family:"Chakra Petch",system-ui,sans-serif;font-weight:600;letter-spacing:.16em}
+
+/* hero */
+body:not(.battle-wide) #home .site-hero {min-height:800px;padding:150px 0 170px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+body:not(.battle-wide) #home .hero-art {position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);right:auto;width:100vw;height:auto;opacity:1;overflow:hidden;-webkit-mask-image:none;mask-image:none;background:#0a0a0c}
+body:not(.battle-wide) #home .hero-art img {position:absolute;inset:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 32%;opacity:1;filter:saturate(1.15) contrast(1.05);-webkit-mask-image:none;mask-image:none}
+body:not(.battle-wide) #home .hero-art::after {content:"";position:absolute;inset:0;background:
+ radial-gradient(ellipse 58% 50% at 50% 46%,rgba(10,10,12,.8),rgba(10,10,12,.4) 70%,transparent 95%),
+ linear-gradient(0deg,var(--site-bg) 0%,rgba(11,11,13,.25) 40%,transparent 60%),
+ linear-gradient(180deg,var(--site-bg) 0%,rgba(11,11,13,.5) 18%,transparent 34%),
+ linear-gradient(90deg,rgba(10,10,12,.55),transparent 28%,transparent 72%,rgba(10,10,12,.55))}
+body:not(.battle-wide) #home .hero-copy {width:100%;max-width:980px;margin:0 auto;display:flex;flex-direction:column;align-items:center;position:static}
+body:not(.battle-wide) #home .hero-copy h1 {font-size:clamp(56px,8.6vw,124px);line-height:1;letter-spacing:-.03em;margin:22px 0 0;text-shadow:0 10px 50px rgba(0,0,0,.6)}
+body:not(.battle-wide) #home .hero-copy h1 em {color:var(--h-red)}
+body:not(.battle-wide) #home .hero-description {margin:30px auto 32px;max-width:540px;color:rgba(245,243,240,.86);text-shadow:0 2px 12px rgba(0,0,0,.85)}
+body:not(.battle-wide) #home .hero-actions {justify-content:center}
+body:not(.battle-wide) #home .hero-actions .btn.primary {min-height:54px;padding:0 30px;background:var(--h-red);color:#140302;font-weight:900;border-radius:0}
+body:not(.battle-wide) #home .hero-actions .site-text-link {min-height:54px;padding:0 28px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6);color:var(--h-ink)}
+body:not(.battle-wide) #home .hero-actions .site-text-link:hover {background:rgba(255,255,255,.08)}
+body:not(.battle-wide) #home .hero-facts {position:absolute;left:0;right:0;bottom:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--h-line);text-align:left;pointer-events:auto}
+body:not(.battle-wide) #home .hero-facts>span {position:relative;padding:24px 0 24px 92px;flex-direction:column;gap:6px;font-size:14px;color:var(--h-muted)}
+body:not(.battle-wide) #home .hero-facts>span+span {border-left:1px solid var(--h-line)}
+body:not(.battle-wide) #home .hero-facts>span::before {content:"";position:absolute;left:28px;top:50%;width:44px;height:50px;translate:0 -50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 54'%3E%3Cpath d='M24 2 46 14v26L24 52 2 40V14z' fill='none' stroke='%23FF4A3D' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat}
+body:not(.battle-wide) #home .hero-facts strong {font:400 38px/1 Anton,"Noto Sans TC",sans-serif;letter-spacing:0;color:var(--h-ink)}
+body:not(.battle-wide) #home .hero-facts>span:last-child strong {font:900 30px/1.1 "PingFang TC","Noto Sans TC",sans-serif}
+body:not(.battle-wide) #home .hero-caption {display:none}
+
+/* section headings */
+body:not(.battle-wide) #home .site-section-heading h2 em {color:var(--h-red)}
+body:not(.battle-wide) #home .site-section-heading .site-eyebrow {color:var(--h-red);display:flex;align-items:center;gap:12px}
+body:not(.battle-wide) #home .site-section-heading .site-eyebrow::before,body:not(.battle-wide) #home .site-section-heading .site-eyebrow::after {content:"";width:26px;height:3px;background:var(--h-red);transform:skewX(-30deg)}
+
+/* routes */
+body:not(.battle-wide) #home .home-route-section {padding-top:120px}
+body:not(.battle-wide) #home .home-route-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:end;border:0}
+body:not(.battle-wide) #home .home-route {position:relative;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:34px 0 0;min-height:0;border:0;background:none;text-align:left;color:var(--h-ink);transition:transform .25s}
+body:not(.battle-wide) #home .home-route::before {content:"";position:absolute;inset:34px 0 0;z-index:-1;background:#111014;box-shadow:inset 0 0 0 1px rgba(255,74,61,.5);clip-path:polygon(0 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%);transition:box-shadow .25s}
+body:not(.battle-wide) #home .home-route-grid {position:relative;z-index:0;isolation:isolate}
+body:not(.battle-wide) #home .home-route:nth-child(2) {transform:translateY(-28px)}
+body:not(.battle-wide) #home .home-route:hover {transform:translateY(-8px)}
+body:not(.battle-wide) #home .home-route:nth-child(2):hover {transform:translateY(-36px)}
+body:not(.battle-wide) #home .home-route:hover::before {box-shadow:inset 0 0 0 1px var(--h-red),inset 0 0 60px rgba(255,74,61,.12)}
+body:not(.battle-wide) #home .route-number {position:absolute;top:0;left:0;height:34px;display:flex;align-items:center;padding:0 42px 0 16px;background:var(--h-red);color:#140302;font:600 12px/1 "Chakra Petch",system-ui,sans-serif;letter-spacing:.14em;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 100%,0 100%)}
+body:not(.battle-wide) #home .route-pic {position:relative;display:block;aspect-ratio:4/3;overflow:hidden;margin:1px 1px 0}
+body:not(.battle-wide) #home .route-pic img {width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block;transition:transform .5s}
+body:not(.battle-wide) #home .home-route:hover .route-pic img {transform:scale(1.05)}
+body:not(.battle-wide) #home .home-route:nth-child(2) .route-pic img {object-position:50% 0}
+body:not(.battle-wide) #home .route-pic::after {content:"";position:absolute;inset:0;background:linear-gradient(0deg,#111014,transparent 45%)}
+body:not(.battle-wide) #home .home-route h3 {margin:4px 26px 10px;font-size:26px;font-weight:900}
+body:not(.battle-wide) #home .home-route p {margin:0 26px;max-width:none;min-height:52px;color:var(--h-muted);font-size:15px;line-height:1.75}
+body:not(.battle-wide) #home .route-bottom {width:auto;margin:18px 26px 26px;padding-top:16px;border-top:1px solid var(--h-line);display:flex;justify-content:space-between;font-weight:900;color:var(--h-ink)}
+body:not(.battle-wide) #home .route-bottom span {color:var(--h-red)}
+
+/* starter decks */
+body:not(.battle-wide) #home .starter-features {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:0 calc(50% - 50vw);border:0}
+body:not(.battle-wide) #home .starter-feature {position:relative;isolation:isolate;overflow:hidden;min-height:480px;padding:48px max(48px,calc(50vw - 600px));display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;border:0;background:#0d0d10;-webkit-mask-image:none;mask-image:none}
+body:not(.battle-wide) #home .starter-feature+.starter-feature {padding-left:48px}
+body:not(.battle-wide) #home .starter-feature:first-child {padding-right:48px}
+body:not(.battle-wide) #home .starter-feature::after {display:none}
+body:not(.battle-wide) #home .starter-feature::before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,10,12,.92) 0%,rgba(10,10,12,.7) 45%,rgba(10,10,12,.12) 100%)}
+body:not(.battle-wide) #home .starter-feature-art {position:absolute;inset:0;z-index:-2;padding:0;background:none;-webkit-mask-image:none;mask-image:none;height:auto;display:block}
+body:not(.battle-wide) #home .starter-feature-art img {position:absolute;inset:0;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:0;box-shadow:none;transform:none;filter:saturate(.9) brightness(.85);transition:transform .6s}
+body:not(.battle-wide) #home .starter-feature:hover .starter-feature-art img {transform:scale(1.04)}
+body:not(.battle-wide) #home .starter-feature-copy {position:relative;max-width:380px;padding:0;margin:0;display:flex;flex-direction:column;gap:0}
+body:not(.battle-wide) #home .starter-feature-copy>small {display:flex;align-items:center;gap:8px;font:600 12px/1.4 "Chakra Petch",system-ui,sans-serif;letter-spacing:.14em;color:var(--h-muted)}
+body:not(.battle-wide) #home .starter-feature-copy>small::before {content:"";width:56px;height:4px;flex:none}
+body:not(.battle-wide) #home .starter-heist .starter-feature-copy>small::before {background:linear-gradient(90deg,#e3ba52 0 24px,transparent 24px 32px,#42acda 32px)}
+body:not(.battle-wide) #home .starter-power .starter-feature-copy>small::before {background:linear-gradient(90deg,#f8504a 0 24px,transparent 24px 32px,#55b980 32px)}
+body:not(.battle-wide) #home .starter-feature-copy>strong {margin:16px 0 12px;font-size:clamp(30px,3.2vw,40px);line-height:1.2;font-weight:900;color:var(--h-ink)}
+body:not(.battle-wide) #home .starter-feature-copy>span {color:var(--h-muted)}
+body:not(.battle-wide) #home .starter-feature-copy>b {align-self:flex-start;margin-top:28px;min-height:48px;padding:0 24px;display:inline-flex;align-items:center;gap:10px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.8);color:var(--h-ink);transition:background .2s,color .2s}
+body:not(.battle-wide) #home .starter-feature:hover .starter-feature-copy>b {background:#fff;color:#140302}
+
+/* closing */
+body:not(.battle-wide) #home .home-closing {position:relative;margin:0 calc(50% - 50vw);padding:70px 20px 80px;background:radial-gradient(ellipse closest-side at 50% 100%,rgba(255,74,61,.45),transparent),linear-gradient(180deg,var(--site-bg),#120707)}
+body:not(.battle-wide) #home .closing-rows {display:flex;gap:44px;justify-content:center;overflow:hidden;white-space:nowrap;font:600 12px/1 "Chakra Petch",system-ui,sans-serif;letter-spacing:.16em;color:var(--h-dim)}
+body:not(.battle-wide) #home .home-closing .site-eyebrow {margin-top:64px;color:var(--h-red)}
+body:not(.battle-wide) #home .home-closing h2 {font-size:clamp(44px,6.6vw,92px);line-height:1.08;margin:16px 0 34px}
+body:not(.battle-wide) #home .home-closing .btn.primary {min-height:54px;padding:0 30px;background:var(--h-red);color:#140302;font-weight:900;border-radius:0}
+body:not(.battle-wide) #home .home-closing>span {margin:18px 0 70px}
+
+@media(max-width:1100px) {
+ body:not(.battle-wide) #home .home-route-grid {grid-template-columns:minmax(0,1fr);gap:28px}
+ body:not(.battle-wide) #home .home-route:nth-child(2),body:not(.battle-wide) #home .home-route:nth-child(2):hover {transform:none}
+ body:not(.battle-wide) #home .route-pic {aspect-ratio:16/9}
+ body:not(.battle-wide) #home .starter-features {grid-template-columns:minmax(0,1fr)}
+ body:not(.battle-wide) #home .closing-rows span:nth-child(n+4) {display:none}
+ body:not(.battle-wide) #home .starter-feature,body:not(.battle-wide) #home .starter-feature+.starter-feature,body:not(.battle-wide) #home .starter-feature:first-child {padding:48px 40px}
 }
-
-/* Closing glow: fade out inside the box so its edges never show as a hard line (2026-12) */
-body:not(.battle-wide) .home-closing {background:radial-gradient(ellipse closest-side at 50% 50%,#35120f 0%,rgba(53,18,15,.55) 45%,rgba(53,18,15,0) 100%)}
-
-/* Hero art: show only the illustration, never the card's tag row or rules text,
-   at any width where the art is a background (the art ends ~62% down the card). */
-@media(min-width:801px) {
- body:not(.battle-wide) .hero-art img {-webkit-mask-image:linear-gradient(180deg,#000 0,#000 50%,transparent 61%);mask-image:linear-gradient(180deg,#000 0,#000 50%,transparent 61%)}
+@media(max-width:800px) {
+ body:not(.battle-wide) #home .site-hero {min-height:0;padding:110px 0 0}
+ body:not(.battle-wide) #home .hero-art::after {background:radial-gradient(ellipse 80% 42% at 50% 40%,rgba(10,10,12,.72),rgba(10,10,12,.3) 75%,transparent),linear-gradient(0deg,var(--site-bg) 0%,transparent 35%),linear-gradient(180deg,var(--site-bg) 0%,transparent 22%)}
+ body:not(.battle-wide) #home .hero-copy h1 {font-size:clamp(46px,12.5vw,76px)}
+ body:not(.battle-wide) #home .hero-description br {display:none}
+ body:not(.battle-wide) #home .hero-facts {position:relative;margin-top:64px}
+ body:not(.battle-wide) #home .hero-facts>span {padding:18px 0 18px 14px;font-size:12px}
+ body:not(.battle-wide) #home .hero-facts>span::before {display:none}
+ body:not(.battle-wide) #home .hero-facts strong {font-size:28px}
+ body:not(.battle-wide) #home .hero-facts>span:last-child strong {font-size:22px}
+ body:not(.battle-wide) #home .home-route-section {padding-top:72px}
+ body:not(.battle-wide) #home .route-pic {aspect-ratio:4/3}
+ body:not(.battle-wide) #home .home-route h3 {margin:4px 20px 8px;font-size:22px}
+ body:not(.battle-wide) #home .home-route p {margin:0 20px;min-height:0}
+ body:not(.battle-wide) #home .route-bottom {margin:16px 20px 22px}
+ body:not(.battle-wide) #home .starter-feature,body:not(.battle-wide) #home .starter-feature+.starter-feature,body:not(.battle-wide) #home .starter-feature:first-child {min-height:520px;padding:32px 24px;justify-content:flex-end}
+ body:not(.battle-wide) #home .starter-feature::before {background:linear-gradient(0deg,rgba(10,10,12,.95) 0%,rgba(10,10,12,.6) 50%,rgba(10,10,12,.08) 100%)}
+ body:not(.battle-wide) #home .closing-rows span:nth-child(n+3) {display:none}
+ body:not(.battle-wide) #home .home-closing h2 {font-size:clamp(40px,11vw,60px)}
+}
+@media(prefers-reduced-motion:reduce) {
+ body:not(.battle-wide) #home .home-route,body:not(.battle-wide) #home .route-pic img,body:not(.battle-wide) #home .starter-feature-art img {transition:none}
 }
