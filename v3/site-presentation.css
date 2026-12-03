@@ -427,7 +427,11 @@ body:not(.battle-wide) #home .home-closing .btn.primary {min-height:54px;padding
 body:not(.battle-wide) #home .home-closing>span {margin:18px 0 70px}
 
 /* One-line wordmark + mobile menu toggle */
-body:not(.battle-wide) .site-wordmark {flex-direction:row;align-items:baseline;gap:.3em;line-height:1;white-space:nowrap}
+body:not(.battle-wide) .site-wordmark {flex-direction:row;align-items:center;gap:12px;line-height:1;white-space:nowrap;font-size:24px}
+body:not(.battle-wide) .site-wordmark .wordmark-mark {flex:none;width:1.4em;height:auto;color:var(--site-accent)}
+body:not(.battle-wide) .site-wordmark .wordmark-text {display:flex;flex-direction:column;gap:.18em}
+body:not(.battle-wide) .site-wordmark .wordmark-text>span:first-child {font:900 1em/.9 Arial,sans-serif;letter-spacing:-.05em;color:var(--site-text)}
+body:not(.battle-wide) .site-wordmark .wordmark-text>span:last-child {font:700 .5em/1 "Chakra Petch",Arial,sans-serif;letter-spacing:.52em;color:var(--site-accent);margin-right:-.52em}
 body:not(.battle-wide) .site-header .nav-toggle {display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:44px;height:44px;margin-right:-10px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;cursor:pointer}
 body:not(.battle-wide) .site-header .nav-toggle span {display:block;width:22px;height:2px;background:var(--site-text);transition:transform .2s,opacity .2s}
 body:not(.battle-wide) .site-header.nav-open .nav-toggle span:nth-child(1) {transform:translateY(7px) rotate(45deg)}
@@ -457,7 +461,7 @@ body:not(.battle-wide) #home .home-route:nth-child(3) .route-pic img {object-pos
  body:not(.battle-wide) #home .hero-art img {object-position:50% 0}
  body:not(.battle-wide) #home .hero-art::after {background:linear-gradient(0deg,var(--site-bg) 0%,rgba(11,11,13,.82) 26%,rgba(11,11,13,.25) 52%,transparent 66%),linear-gradient(180deg,rgba(11,11,13,.45) 0%,transparent 18%)}
  body:not(.battle-wide) .site-header {position:relative;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;min-height:60px}
- body:not(.battle-wide) .site-header .site-wordmark {font-size:18px}
+ body:not(.battle-wide) .site-header .site-wordmark {font-size:19px;gap:10px}
  body:not(.battle-wide) .site-header .nav-toggle {display:flex}
  body:not(.battle-wide) .site-header.nav-open,body:not(.battle-wide):has(#home:not(.hide)) .site-header.nav-open {background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:transparent}
  body:not(.battle-wide) .site-header :is(.site-wordmark,.nav-toggle) {position:relative;z-index:2}
