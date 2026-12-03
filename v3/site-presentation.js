@@ -59,9 +59,25 @@
 (function(){
  'use strict';
  const header=document.querySelector('.site-header'),toggle=header&&header.querySelector('.nav-toggle');if(!toggle)return;
- function set(open){header.classList.toggle('nav-open',open);document.documentElement.classList.toggle('nav-locked',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'關閉選單':'開啟選單')}
+ let saved=0;
+ function set(open,restore=true){
+  if(open===header.classList.contains('nav-open'))return;
+  if(open)saved=scrollY;
+  header.classList.toggle('nav-open',open);document.documentElement.classList.toggle('nav-locked',open);
+  toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'關閉選單':'開啟選單');
+  if(!open&&restore)scrollTo(0,saved);
+ }
  toggle.addEventListener('click',()=>set(!header.classList.contains('nav-open')));
- header.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>set(false)));
+ header.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>set(false,false)));
  document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
  document.addEventListener('click',e=>{if(!header.contains(e.target))set(false)});
+})();
+
+(function(){
+ 'use strict';
+ const nav=document.getElementById('chapterNav');if(!nav)return;
+ function center(){const cur=nav.querySelector('[aria-current="step"]');if(!cur||nav.scrollWidth<=nav.clientWidth+4)return;
+  const left=cur.offsetLeft-(nav.clientWidth-cur.offsetWidth)/2;nav.scrollTo({left:Math.max(0,left),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
+ new MutationObserver(center).observe(nav,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-current']});
+ center();
 })();
