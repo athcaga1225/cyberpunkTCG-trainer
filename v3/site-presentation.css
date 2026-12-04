@@ -840,3 +840,17 @@ body:not(.battle-wide) #home .home-route:nth-child(2) {transform:none}
  body:not(.battle-wide):has(#learn:not(.hide)) main.wrap,body:not(.battle-wide):has(#rules:not(.hide)) main.wrap {padding-bottom:16px}
  body:not(.battle-wide) :is(#learn .learning-main,#rules .rules-reading) {padding-bottom:48px}
 }
+@media(min-width:801px) {
+ /* home title on one line */
+ body:not(.battle-wide) #home .hero-copy h1 {font-size:clamp(48px,6.4vw,96px);white-space:nowrap}
+ body:not(.battle-wide) #home .hero-copy h1 br {display:none}
+ /* chapter rail: same look as the rules quick index */
+ body:not(.battle-wide) #learn #chapterNav button,body:not(.battle-wide) #learn #chapterNav button.completed:not([aria-current="step"]) {position:relative;grid-template-columns:30px minmax(0,1fr) 18px;gap:10px;padding-right:0;color:var(--site-text);font-weight:400;border-bottom:1px solid var(--site-line);transition:color .15s,padding-left .15s}
+ body:not(.battle-wide) #learn #chapterNav button::after {content:"↗\FE0E";justify-self:end;color:#8d8583;font-size:15px}
+ body:not(.battle-wide) #learn #chapterNav .chapter-index {color:var(--site-accent);font:400 15px/1 Anton,sans-serif;letter-spacing:.04em}
+ body:not(.battle-wide) #learn #chapterNav button:hover {color:var(--site-accent);padding-left:6px}
+ body:not(.battle-wide) #learn #chapterNav button[aria-current="step"] {font-weight:700}
+ body:not(.battle-wide) #learn #chapterNav button[aria-current="step"]::after {color:var(--site-accent)}
+ body:not(.battle-wide) #learn #chapterNav button.completed:not([aria-current="step"])::after {content:"✓";color:#7fd19b}
+ body:not(.battle-wide) #rules .rules-index nav button b {color:#8d8583}
+}
