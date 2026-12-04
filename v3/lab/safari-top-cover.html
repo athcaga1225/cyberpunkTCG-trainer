@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d">
+<meta name="robots" content="noindex">
+<title>Safari top-bar test</title>
+<style>
+ html{background:#0b0b0d}
+ body{margin:0;background:#0b0b0d;color:#f5f3f0;font:16px/1.7 -apple-system,"PingFang TC",sans-serif}
+ header{position:fixed;top:0;left:0;right:0;z-index:100;min-height:60px;padding-top:env(safe-area-inset-top,0px)!important;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:#0b0b0d;border-bottom:1px solid #252223;font-weight:800}
+ main{padding:calc(80px + env(safe-area-inset-top,0px)) 20px 40px}
+ .row{margin:0 0 18px;padding:18px;border:1px solid #3a3436;background:#151316}
+ .big{font-size:40px;font-weight:900;color:#ff4a3d;line-height:1.1}
+ .variant{font:600 13px/1.4 ui-monospace,monospace;color:#ff4a3d}
+ /* variants switched by ?v= */
+ .v-clip body{overflow-x:clip}
+ .v-sticky header{position:sticky}
+ .v-sticky main{padding-top:20px}
+ .v-flowbody body{background:transparent}
+</style>
+<script>
+ const v=new URLSearchParams(location.search).get('v')||'cover';
+ document.documentElement.classList.add('v-'+v);
+</script>
+</head>
+<body>
+<header><span>NIGHT CITY TEST</span><span class="variant" id="vname"></span></header>
+<main>
+ <p class="variant">把頁面往下滑，看狀態列和頁首中間有沒有透出內容。</p>
+ <script>
+  document.getElementById('vname').textContent=v;
+  for(let i=1;i<=60;i++)document.write('<div class="row"><div class="big">第 '+i+' 段 BLOCK</div>往下捲動測試用的內容，紅字經過頁首上方時是否看得到。</div>');
+ </script>
+</main>
+</body>
+</html>
