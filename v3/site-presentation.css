@@ -1035,8 +1035,12 @@ body:not(.battle-wide) #learn #labStage .chapter-progress {border:0;background:n
  body:not(.battle-wide) #learn #labStage.is-swapping .chapter-progress .number {animation:nctTabIn .35s var(--ease-out) backwards}
  /* arrows nudge toward where they point */
  body:not(.battle-wide) :is(.btn,.site-text-link,.v3-search-go,.home-route .route-bottom) span[aria-hidden] {display:inline-block;transition:transform .2s var(--ease-out)}
- body:not(.battle-wide) :is(.btn,.site-text-link,.v3-search-go):hover span[aria-hidden],body:not(.battle-wide) .home-route:hover .route-bottom span[aria-hidden] {transform:translate(3px,-3px)}
- body:not(.battle-wide) :is(.btn,.site-text-link):hover span[aria-hidden]:is([data-dir="right"]) {transform:translateX(4px)}
+ body:not(.battle-wide) :is(.btn,.site-text-link,.v3-search-go,.home-route):hover span[aria-hidden][data-dir="right"] {transform:translateX(4px)}
+ body:not(.battle-wide) :is(.btn,.site-text-link,.v3-search-go,.home-route):hover span[aria-hidden][data-dir="up-right"] {transform:translate(3px,-3px)}
+ body:not(.battle-wide) :is(.btn,.site-text-link,.v3-search-go,.home-route):hover span[aria-hidden][data-dir="down-right"] {transform:translate(3px,3px)}
+ body:not(.battle-wide) :is(.btn,.site-text-link,.v3-search-go,.home-route):hover span[aria-hidden][data-dir="left"] {transform:translateX(-4px)}
+ body:not(.battle-wide) :is(.btn,.site-text-link):hover span[aria-hidden][data-dir="spin"] {transform:rotate(180deg);transition-duration:.4s}
+ body:not(.battle-wide) :is(.btn,.site-text-link,button):hover span[aria-hidden][data-dir="spin-back"] {transform:rotate(-180deg);transition-duration:.4s}
  body:not(.battle-wide) #rules .rules-index nav button b,body:not(.battle-wide) #learn #chapterNav button::after {display:inline-block;transition:transform .2s var(--ease-out),color .15s}
  body:not(.battle-wide) #rules .rules-index nav button:hover b,body:not(.battle-wide) #learn #chapterNav button:hover::after {transform:translate(3px,-3px);color:var(--site-accent)}
  /* feedback panel after answering */
@@ -1055,3 +1059,23 @@ body:not(.battle-wide) #learn #labStage .chapter-progress {border:0;background:n
 }
 @keyframes nctSettle {from{opacity:0;scale:1.06}to{opacity:1;scale:1}}
 @keyframes nctTabIn {from{opacity:0;translate:-12px 0}to{opacity:1;translate:0 0}}
+
+/* ===== round 3 ===== */
+/* accordion wrapper */
+body:not(.battle-wide) .acc-body {overflow:hidden}
+/* page headings: one layout for learn / decks / rules — intro sits under the title */
+body:not(.battle-wide) :is(#learn,#decks,#rules) .site-page-heading {display:block;margin-bottom:32px}
+body:not(.battle-wide) :is(#learn,#decks,#rules) .site-page-heading>p {max-width:none;margin:16px 0 0;text-align:left}
+@media(max-width:800px) {
+ body:not(.battle-wide) :is(#learn,#decks,#rules) .site-page-heading {margin-bottom:12px}
+ body:not(.battle-wide) :is(#learn,#decks,#rules) .site-page-heading>p br {display:none}
+}
+/* home hero facts: each block centred in its column */
+@media(min-width:801px) {
+ body:not(.battle-wide) #home .hero-facts>span {display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:22px;row-gap:6px;padding:24px 12px}
+ body:not(.battle-wide) #home .hero-facts>span::before {position:static;grid-column:1;grid-row:1/3;translate:none}
+ body:not(.battle-wide) #home .hero-facts strong {grid-column:2}
+}
+/* footer: official link + notice only */
+body:not(.battle-wide) .site-footer>div {justify-content:flex-start}
+body:not(.battle-wide) .site-footer .footer-links {margin:0}
