@@ -10,10 +10,19 @@
   picker.value=button.dataset.startDeck;picker.dispatchEvent(new Event('change',{bubbles:true}));
  });
  document.querySelector('[data-first-lesson]')?.addEventListener('click',()=>document.querySelector('#chapterNav button')?.click());
- document.querySelector('[data-learn-reference]')?.addEventListener('click',()=>{
+ // 事前準備 is a separate view: the rail link opens it, any lesson closes it.
+ const learnPage=document.getElementById('learn'),refLink=document.querySelector('[data-learn-reference]');
+ const setReference=on=>{learnPage?.classList.toggle('is-reference',on);refLink?.setAttribute('aria-pressed',String(on))};
+ refLink?.addEventListener('click',()=>{
   const reference=document.getElementById('referenceSetup');if(!reference)return;
-  reference.open=true;reference.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
+  setReference(true);reference.open=true;
+  const main=learnPage.querySelector('.learning-main'),hdr=document.querySelector('header')?.getBoundingClientRect().bottom||0;
+  const sticky=innerWidth<=800?(learnPage.querySelector('.learning-sidebar')?.offsetHeight||0):0;
+  const top=main.getBoundingClientRect().top+scrollY-hdr-sticky-16;
+  if(scrollY>top)scrollTo({top,behavior:'instant'});
  });
+ document.getElementById('chapterNav')?.addEventListener('click',e=>{if(e.target.closest('button'))setReference(false)},true);
+ document.querySelector('[data-first-lesson]')?.addEventListener('click',()=>setReference(false),true);
  const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
  for(const button of document.querySelectorAll('[data-rule-section]'))button.addEventListener('click',()=>{
   const section=document.getElementById(button.dataset.ruleSection);if(!section)return;
