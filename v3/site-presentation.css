@@ -740,3 +740,17 @@ body:not(.battle-wide) #decks #betaCardCollection .v3-chips-color .v3-chip[aria-
  html:has(body:not(.battle-wide)) {background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 4px),#0b0b0d}
  body:not(.battle-wide) {background:transparent}
 }
+/* iOS Safari: the strip above a top:0 fixed header (status bar / collapsing URL bar) is outside the
+   header unless the page is laid out edge-to-edge. viewport-fit=cover (static meta) + safe-area padding
+   lets the header's own background fill that strip. Desktop: env() is 0, nothing changes. */
+@media(max-width:800px) {
+ body:not(.battle-wide) .site-header {padding-top:calc(12px + env(safe-area-inset-top,0px))}
+ body:not(.battle-wide) .site-header nav {padding-top:calc(84px + env(safe-area-inset-top,0px))}
+ body:not(.battle-wide):not(:has(#home:not(.hide))) {padding-top:calc(68px + env(safe-area-inset-top,0px))}
+ body:not(.battle-wide) #learn .learning-sidebar {top:calc(68px + env(safe-area-inset-top,0px))}
+ body:not(.battle-wide) .site-header.nav-closing.nav-closing,body:not(.battle-wide):has(#home:not(.hide)) .site-header.nav-closing.nav-closing {background:linear-gradient(180deg,#0b0b0d 0,#0b0b0d calc(68px + env(safe-area-inset-top,0px)),transparent calc(68px + env(safe-area-inset-top,0px)))}
+ body:not(.battle-wide) #home .site-hero {padding-top:calc(min(128vw,640px) - 150px + env(safe-area-inset-top,0px))}
+ body:not(.battle-wide) #home .hero-art {height:calc(min(128vw,640px) + 40px + env(safe-area-inset-top,0px))}
+}
+/* battle keeps clear of the notch in landscape now that the page is edge-to-edge */
+body.battle-wide {padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
