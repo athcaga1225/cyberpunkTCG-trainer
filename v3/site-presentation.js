@@ -96,7 +96,7 @@
 (function(){
  'use strict';
  const box=document.querySelector('#betaCardCollection .beta-filters');if(!box)return;
- const groups=[['betaSeries','v3-chips-series'],['betaColor','v3-chips-color'],['betaRarity','v3-chips-rarity'],['betaType','v3-chips-type']];
+ const groups=[['betaColor','v3-chips-color'],['betaRarity','v3-chips-rarity'],['betaType','v3-chips-type']];
  const all=[];
  const slug=v=>String(v).toLowerCase().replace(/[^a-z]+/g,'-');
  groups.forEach(([id,cls])=>{

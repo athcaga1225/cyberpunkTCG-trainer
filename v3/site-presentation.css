@@ -595,7 +595,7 @@ body:not(.battle-wide) #decks #betaCardCollection .beta-filters label>* {font-si
 body:not(.battle-wide) #decks #betaCardCollection .beta-filters label::before {display:block;font:700 13px/1.2 "Chakra Petch","PingFang TC","Noto Sans TC",sans-serif;letter-spacing:.16em;color:#bdb5b2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-filter-search::before {content:"01 / SEARCH · 搜尋卡牌"}
 body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-filter-color::before {content:"03 / COLOR · 顏色"}
-body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-filter-series::before {content:"02 / EDITION · 版本系列"}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-filter-series::before {content:"02 / SERIES · 選擇系列"}
 body:not(.battle-wide) #decks #betaCardCollection .beta-filters label:has(#betaRarity)::before {content:"04 / RARITY · 稀有度"}
 body:not(.battle-wide) #decks #betaCardCollection .beta-filters label:has(#betaType)::before {content:"05 / TYPE · 卡牌類型"}
 body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-filter-sort::before {content:"06 / SORT · 排序"}
@@ -697,4 +697,13 @@ body:not(.battle-wide) #decks #betaCardCollection .v3-chip .sw-r-nova-rare,body:
  body:not(.battle-wide) #decks #betaCardCollection .v3-results-bar select {min-width:0;max-width:52vw;height:46px;font-size:14px}
  body:not(.battle-wide) #decks #betaCardCollection .v3-results-bar #betaCount {font-size:14px}
  body:not(.battle-wide) #decks #betaCardCollection .v3-results-bar #betaCount::after {content:""}
+}
+/* series stays a dropdown (list will grow); sits beside colour on wide screens */
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-filter-series {grid-column:1/-1}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-filter-color {grid-column:1/-1;gap:0}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-filter-series select {height:56px;min-height:56px}
+@media(min-width:801px) {
+ body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-filter-series {grid-column:1;grid-row:span 2}
+ body:not(.battle-wide) #decks #betaCardCollection .beta-filters label.has-chips.v3-filter-color {grid-column:2}
+ body:not(.battle-wide) #decks #betaCardCollection .v3-chips-color {grid-column:2}
 }
