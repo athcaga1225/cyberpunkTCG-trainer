@@ -754,3 +754,61 @@ body:not(.battle-wide) #decks #betaCardCollection .v3-chips-color .v3-chip[aria-
 }
 /* battle keeps clear of the notch in landscape now that the page is edge-to-edge */
 body.battle-wide {padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+/* ===== Rules page (2026-12) ===== */
+body:not(.battle-wide) #rules .site-page-heading {position:relative;isolation:isolate;padding:120px 0 44px;border-bottom:0}
+body:not(.battle-wide) #rules .rules-hero-art {position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;overflow:hidden;pointer-events:none}
+body:not(.battle-wide) #rules .rules-hero-art img {position:absolute;top:0;right:0;width:min(62%,900px);height:100%;object-fit:cover;object-position:50% 22%;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 45%);mask-image:linear-gradient(90deg,transparent 0%,#000 45%)}
+body:not(.battle-wide) #rules .rules-hero-art::after {content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--site-bg) 0%,rgba(11,11,13,0) 45%),linear-gradient(90deg,var(--site-bg) 30%,rgba(11,11,13,.2) 75%,rgba(11,11,13,.5) 100%)}
+body:not(.battle-wide) #rules .site-page-heading h1 {font-size:clamp(44px,5.4vw,76px)}
+body:not(.battle-wide) #rules .site-page-heading>p {position:relative;color:rgba(245,243,240,.78)}
+/* quick index */
+body:not(.battle-wide) #rules .rules-index nav button {transition:color .15s,padding-left .15s}
+body:not(.battle-wide) #rules .rules-index nav button span {font:400 15px/1 Anton,sans-serif;letter-spacing:.04em;color:var(--site-accent)}
+body:not(.battle-wide) #rules .rules-index nav button:hover {color:var(--site-accent);padding-left:6px}
+/* section headings: angled red tab like lessons */
+body:not(.battle-wide) #rules .rule-section-heading .number {display:inline-block;padding:9px 30px 9px 14px;background:var(--site-accent);color:#140302;font:700 12px/1 "Chakra Petch",sans-serif;letter-spacing:.2em;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 100%,0 100%)}
+body:not(.battle-wide) #rules .rule-section h2 {font-size:clamp(26px,2.8vw,38px)}
+/* key figures as framed stat cards */
+body:not(.battle-wide) #rules .rules-key-facts>div {position:relative;padding:22px 24px 24px;background:linear-gradient(180deg,#151316,#0f0e10);box-shadow:inset 0 0 0 1px rgba(255,74,61,.24);clip-path:polygon(0 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%);border-top:0}
+body:not(.battle-wide) #rules .rule-figure {font:400 clamp(46px,5vw,64px)/1 Anton,sans-serif;letter-spacing:.01em;color:var(--site-text)}
+body:not(.battle-wide) #rules .rule-figure span {display:block;margin-top:10px;font:700 14px/1.3 "PingFang TC","Noto Sans TC",sans-serif;letter-spacing:.04em;color:var(--site-accent)}
+/* notes */
+body:not(.battle-wide) #rules .rule-note {padding:16px 20px;border-left:0;background:rgba(255,74,61,.06);box-shadow:inset 3px 0 0 var(--site-accent)}
+/* turn flow */
+body:not(.battle-wide) #rules .rules-turn-flow li {position:relative;padding:18px 18px 20px;background:#111013;box-shadow:inset 0 0 0 1px #2c2729;border-top:0}
+body:not(.battle-wide) #rules .rules-turn-flow li>span {font:400 22px/1 Anton,sans-serif;color:var(--site-accent)}
+/* timing terms */
+body:not(.battle-wide) #rules .rules-timing dt {font:700 15px/1.3 "Chakra Petch",sans-serif;letter-spacing:.12em;color:var(--site-accent)}
+body:not(.battle-wide) #rules .rules-timing dt span {font:500 14px/1.4 "PingFang TC","Noto Sans TC",sans-serif;letter-spacing:0;color:var(--site-muted)}
+/* glossary search like the catalogue */
+body:not(.battle-wide) #rules .rules-search label {display:block;margin-bottom:12px;font:700 13px/1.2 "Chakra Petch","PingFang TC",sans-serif;letter-spacing:.16em;color:#bdb5b2}
+body:not(.battle-wide) #rules .rules-search label::before {content:"SEARCH · "}
+body:not(.battle-wide) #rules #ruleSearch {height:58px;padding:0 18px;border:1px solid #4b4546;border-radius:0;background:#0f0e10;color:var(--site-text);font-size:16px}
+body:not(.battle-wide) #rules #ruleSearch:focus {border-color:var(--site-accent);outline:0}
+@media(max-width:800px) {
+ body:not(.battle-wide) #rules .site-page-heading {padding:calc(min(70vw,340px) - 90px) 0 24px;margin-bottom:8px}
+ body:not(.battle-wide) #rules .rules-hero-art {bottom:auto;height:min(70vw,340px)}
+ body:not(.battle-wide) #rules .rules-hero-art img {width:100%;-webkit-mask-image:none;mask-image:none;object-position:50% 20%}
+ body:not(.battle-wide) #rules .rules-hero-art::after {background:linear-gradient(0deg,var(--site-bg) 0%,rgba(11,11,13,.55) 35%,transparent 70%)}
+ body:not(.battle-wide) #rules .site-page-heading h1 {font-size:clamp(36px,10vw,52px)}
+ body:not(.battle-wide) #rules .site-page-heading>p {font-size:15px;margin-top:12px}
+ body:not(.battle-wide) #rules .site-page-heading>p br {display:none}
+ /* index becomes a sticky chip rail */
+ body:not(.battle-wide) #rules .rules-index {position:sticky;top:calc(68px + env(safe-area-inset-top,0px));z-index:20;margin:0 -24px 28px;padding:10px 0;background:#0b0b0d;border-bottom:1px solid #252223}
+ body:not(.battle-wide) #rules .rules-index>:not(nav) {display:none}
+ body:not(.battle-wide) #rules .rules-index nav {display:flex;flex-direction:row;flex-wrap:nowrap;gap:8px;overflow-x:auto;padding:0 24px;margin:0;border:0;scrollbar-width:none}
+ body:not(.battle-wide) #rules .rules-index nav::-webkit-scrollbar {display:none}
+ body:not(.battle-wide) #rules .rules-index nav button {flex:none;display:flex;align-items:center;gap:8px;width:auto;min-height:40px;padding:0 14px;border:1px solid #3a3436;background:#121113;color:#bdb6b4;font-size:14px;white-space:nowrap}
+ body:not(.battle-wide) #rules .rules-index nav button:hover {padding-left:14px}
+ body:not(.battle-wide) #rules .rules-index nav button b {display:none}
+ body:not(.battle-wide) #rules .rules-index nav button span {font-size:13px}
+ body:not(.battle-wide) #rules .rules-index nav button.is-current {background:var(--site-accent);border-color:var(--site-accent);color:#140302;font-weight:700}
+ body:not(.battle-wide) #rules .rules-index nav button.is-current span {color:#140302}
+ body:not(.battle-wide) #rules .rule-section {scroll-margin-top:130px}
+ body:not(.battle-wide) #rules .rule-section h2 {font-size:26px}
+ body:not(.battle-wide) #rules .rules-key-facts {gap:14px}
+ body:not(.battle-wide) #rules .rules-key-facts>div {padding:18px 18px 20px}
+ body:not(.battle-wide) #rules .rules-turn-flow {gap:10px}
+ body:not(.battle-wide) #rules .rules-turn-flow li {padding:14px 14px 16px}
+ body:not(.battle-wide) #rules :is(.rules-setup,.rules-timing)>div {grid-template-columns:1fr;gap:8px}
+}

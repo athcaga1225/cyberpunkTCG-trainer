@@ -123,3 +123,12 @@
  if(grid){new MutationObserver(tag).observe(grid,{childList:true,subtree:true});tag()}
 })();
 
+
+(function(){
+ 'use strict';
+ // mobile rules index: highlight the section in view
+ const nav=document.querySelector('#rules .rules-index nav');if(!nav||!('IntersectionObserver' in window))return;
+ const btns=[...nav.querySelectorAll('[data-rule-section]')];
+ const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){btns.forEach(b=>b.classList.toggle('is-current',b.dataset.ruleSection===e.target.id))}})},{rootMargin:'-40% 0px -55% 0px'});
+ btns.forEach(b=>{const t=document.getElementById(b.dataset.ruleSection);if(t)io.observe(t)});
+})();
