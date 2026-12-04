@@ -855,13 +855,12 @@ body:not(.battle-wide) #home .home-route:nth-child(2) {transform:none}
  body:not(.battle-wide) #rules .rules-index nav button b {color:#8d8583}
 }
 @media(min-width:801px) {
- /* breathing room like the rules index; rows tighten only when the screen is short */
- body:not(.battle-wide) #learn #chapterNav button,body:not(.battle-wide) #learn #chapterNav button.completed:not([aria-current="step"]) {min-height:54px;padding-top:12px;padding-bottom:12px}
- body:not(.battle-wide) #learn #chapterNav .chapter-name {font-size:var(--site-type-body)}
-}
-@media(min-width:801px) and (max-height:980px) {
- body:not(.battle-wide) #learn #chapterNav button,body:not(.battle-wide) #learn #chapterNav button.completed:not([aria-current="step"]) {min-height:46px;padding-top:9px;padding-bottom:9px}
+ /* same row height as the rules quick index (61px), at every screen height */
+ body:not(.battle-wide) #learn #chapterNav button,body:not(.battle-wide) #learn #chapterNav button.completed:not([aria-current="step"]) {min-height:61px;padding-top:18px;padding-bottom:18px;line-height:normal}
+ body:not(.battle-wide) #learn #chapterNav .chapter-name {font-size:var(--site-type-body);line-height:normal}
+ body:not(.battle-wide) #learn #chapterNav {flex:1 1 auto;flex-wrap:nowrap;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+ body:not(.battle-wide) #learn #chapterNav>button {flex:none}
 }
 @media(min-width:801px) and (max-height:860px) {
- body:not(.battle-wide) #learn #chapterNav button,body:not(.battle-wide) #learn #chapterNav button.completed:not([aria-current="step"]) {min-height:40px;padding-top:7px;padding-bottom:7px}
+ body:not(.battle-wide) #learn #chapterNav button,body:not(.battle-wide) #learn #chapterNav button.completed:not([aria-current="step"]) {min-height:61px;padding-top:18px;padding-bottom:18px}
 }
