@@ -1560,3 +1560,15 @@ body:not(.battle-wide) #learn .rf-legends .rf-mark.is-muted {color:var(--c-muted
  body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-step .pregame-setup-flow {grid-template-rows:auto auto auto 1fr;row-gap:0}
  body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-step .pregame-setup-flow>div {display:grid;grid-row:span 4;grid-template-rows:subgrid;align-content:start}
 }
+/* glossary: no row gap, so each row is centred between its rules */
+@media(min-width:1100px) { body:not(.battle-wide) #rules .terminology-list {row-gap:0} }
+body:not(.battle-wide) #rules .terminology-list {row-gap:0}
+/* plus/minus: the vertical bar folds away while the icon turns */
+body:not(.battle-wide) #rules .term-entry>summary span::before,body:not(.battle-wide) #learn .lesson-ref>summary::after {background:linear-gradient(var(--site-accent),var(--site-accent)) center / 16px 2px no-repeat,linear-gradient(var(--site-accent),var(--site-accent)) center / 2px 16px no-repeat;transition:rotate .35s var(--ease-out),background-size .35s var(--ease-out)}
+body:not(.battle-wide) #rules .term-entry:has(>.acc-body.is-open)>summary span::before,body:not(.battle-wide) #learn .lesson-ref:has(>.acc-body.is-open)>summary::after {background:linear-gradient(var(--site-accent),var(--site-accent)) center / 16px 2px no-repeat,linear-gradient(var(--site-accent),var(--site-accent)) center / 2px 0 no-repeat;rotate:180deg}
+body:not(.battle-wide) #rules .term-entry:not(:has(>.acc-body.is-open))[open]>summary span::before,body:not(.battle-wide) #learn .lesson-ref:not(:has(>.acc-body.is-open))[open]>summary::after {background:linear-gradient(var(--site-accent),var(--site-accent)) center / 16px 2px no-repeat,linear-gradient(var(--site-accent),var(--site-accent)) center / 2px 16px no-repeat;rotate:0deg}
+@media(prefers-reduced-motion:reduce) { body:not(.battle-wide) #rules .term-entry>summary span::before,body:not(.battle-wide) #learn .lesson-ref>summary::after {transition:none} }
+/* home routes: artwork a little darker */
+body:not(.battle-wide) #home .home-route .route-pic img {filter:brightness(.72) saturate(.9)}
+body:not(.battle-wide) #home .home-route:hover .route-pic img {filter:brightness(.85) saturate(.95)}
+body:not(.battle-wide) #home .home-route .route-pic img {transition:transform .5s var(--ease-out),filter .4s ease}
