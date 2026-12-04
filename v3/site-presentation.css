@@ -1515,3 +1515,48 @@ body:not(.battle-wide) #learn .rf-types .rf-type {align-content:center}
  body:not(.battle-wide) #learn .rf-dice-mini {grid-template-columns:repeat(6,28px);gap:4px}
  body:not(.battle-wide) #learn .rf-dice-mini .vf-die {width:28px;height:28px}
 }
+/* 事前準備 v3: figure first, secondary note below; steps read label → title → picture → text */
+body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-step:not(.pregame-step-last) {display:block}
+body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-step:not(.pregame-step-last)>.rf-fig {margin:20px 0 0}
+body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-step:has(.rf-dice)>p {margin:0}
+body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-note {margin:18px 0 0;padding-top:14px;border-top:1px solid #2c2729;font-size:14px;line-height:1.75;color:var(--c-body)}
+body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-note strong {color:var(--c-text)}
+body:not(.battle-wide) #learn .rf-deck {border-top:0}
+body:not(.battle-wide) #learn .rf-metric {padding:4px 20px 18px}
+body:not(.battle-wide) #learn .rf-metric:first-child {padding-left:0}
+body:not(.battle-wide) #learn .rf-visual {height:56px;margin-bottom:16px}
+body:not(.battle-wide) #learn .rf-cards .vf-card {width:34px;height:50px}
+body:not(.battle-wide) #learn .rf-stack {width:50px;height:56px}
+body:not(.battle-wide) #learn .rf-stack .vf-card {width:34px;height:50px}
+body:not(.battle-wide) #learn .rf-value b {font-size:32px}
+body:not(.battle-wide) #learn .rf-dice {grid-template-columns:repeat(6,minmax(0,96px));justify-content:start;gap:12px 8px}
+body:not(.battle-wide) #learn .rf-die .vf-die {width:48px;height:48px}
+body:not(.battle-wide) #learn .rf-step-visual {height:auto;min-height:0;justify-content:flex-start;gap:10px;margin:0 0 16px}
+body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-step-title {margin:0 0 14px}
+body:not(.battle-wide) #learn .rf-step-visual .rf-cap {display:block;margin-top:2px;font:500 12px/1.4 var(--ff-text);font-style:normal;color:var(--c-muted)}
+body:not(.battle-wide) #learn .rf-zone {display:inline-flex;flex-direction:column;gap:8px;align-self:flex-start;padding:10px 12px 12px;border:1px dashed #4a4345}
+body:not(.battle-wide) #learn .rf-zone>em {font:600 11px/1 var(--ff-label);font-style:normal;letter-spacing:.12em;color:var(--c-muted)}
+body:not(.battle-wide) #learn .rf-legends {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+body:not(.battle-wide) #learn .rf-legends .rf-mark {font:600 12px/1.4 var(--ff-text);font-style:normal;color:var(--site-accent)}
+body:not(.battle-wide) #learn .rf-gain.is-pay {font-size:15px;color:#bdb6b2}
+@media(max-width:900px) {
+ body:not(.battle-wide) #learn .rf-step-visual {height:auto}
+}
+@media(max-width:700px) {
+ body:not(.battle-wide) #learn .rf-metric {padding:4px 8px 14px}
+ body:not(.battle-wide) #learn .rf-cards .vf-card {width:22px;height:32px}
+ body:not(.battle-wide) #learn .rf-stack {width:36px;height:40px}
+ body:not(.battle-wide) #learn .rf-stack .vf-card {width:22px;height:32px}
+ body:not(.battle-wide) #learn .rf-visual {height:44px;margin-bottom:10px}
+ body:not(.battle-wide) #learn .rf-value b {font-size:24px}
+ body:not(.battle-wide) #learn .rf-dice {grid-template-columns:repeat(3,minmax(0,1fr))}
+ body:not(.battle-wide) #learn .rf-die .vf-die {width:40px;height:40px}
+ body:not(.battle-wide) #learn .rf-pay-row {grid-template-columns:40px minmax(0,1fr);row-gap:6px}
+ body:not(.battle-wide) #learn .rf-pay-row .rf-gain {grid-column:2}
+}
+body:not(.battle-wide) #learn .rf-legends .rf-mark.is-muted {color:var(--c-muted)}
+/* setup steps: rows shared across the three columns (subgrid), so the picture band is as tall as the tallest step */
+@media(min-width:901px) {
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-step .pregame-setup-flow {grid-template-rows:auto auto auto 1fr;row-gap:0}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-step .pregame-setup-flow>div {display:grid;grid-row:span 4;grid-template-rows:subgrid;align-content:start}
+}
