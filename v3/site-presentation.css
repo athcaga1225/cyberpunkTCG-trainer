@@ -1123,3 +1123,20 @@ html:has(body:not(.battle-wide)) {overscroll-behavior-y:none}
  body:not(.battle-wide) #learn #chapterNav {padding-right:6px;margin-right:-6px}
 }
 body:not(.battle-wide) #home .home-closing .site-eyebrow {margin-top:24px}
+/* rules sidebar: official link lives in the note, styled as text not as an index row */
+@media(min-width:801px){body:not(.battle-wide) #rules .rules-index>p.rules-official-note {display:block;margin-top:28px;font-size:var(--t-caption);line-height:var(--lh-caption);color:var(--c-muted)}}
+body:not(.battle-wide) #rules .rules-official-link a {display:inline-block;margin-top:6px;color:var(--c-text);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(245,243,240,.35)}
+body:not(.battle-wide) #rules .rules-official-link a:hover {color:var(--site-accent);text-decoration-color:currentColor}
+@media(min-width:801px) and (max-height:860px) {body:not(.battle-wide) #rules .rules-index>p.rules-official-note.rules-official-note {display:block}}
+/* vertical centring for label/description rows and accordion headers */
+body:not(.battle-wide) #rules :is(.rules-setup,.rules-timing)>div {align-items:center}
+body:not(.battle-wide) #rules :is(.rules-setup,.rules-timing) :is(dt,dd) {margin:0}
+body:not(.battle-wide) :is(#rules .term-entry,#learn .lesson-ref)>summary {display:flex;align-items:center;gap:16px}
+body:not(.battle-wide) #rules .term-entry>summary>span {margin-left:auto}
+body:not(.battle-wide) #learn .lesson-ref>summary>span {flex:1 1 auto;min-width:0}
+body:not(.battle-wide) #learn .lesson-ref>summary::after {flex:none;position:static;transform:none;translate:none}
+body:not(.battle-wide) #rules .rules-index .rules-official-link .rules-source {display:inline-block;margin:6px 0 0;font-size:inherit;font-weight:400;color:var(--c-text)}
+body:not(.battle-wide) #rules .rules-index .rules-official-link .rules-source:hover {color:var(--site-accent)}
+@media(min-width:801px) {
+ body:not(.battle-wide) #rules .rules-index>.rules-official-link {display:block;margin:4px 0 0;text-align:left;font-size:var(--t-caption);line-height:var(--lh-caption)}
+}
