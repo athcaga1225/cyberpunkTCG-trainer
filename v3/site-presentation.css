@@ -1170,9 +1170,11 @@ body:not(.battle-wide) #learn #chapterNav.is-rebuilt button::after {transition:n
  body:not(.battle-wide) main>section:not(.hide) :is(.site-page-heading>div,.hero-copy)>h1.is-glitch {animation:nctGlitch .45s steps(1,end) both}
 }
 /* accordion body: animate the grid row, not a measured height */
-body:not(.battle-wide) .acc-body {display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .32s cubic-bezier(.2,.7,.2,1),opacity .26s ease}
+body:not(.battle-wide) .acc-body {display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows var(--acc-dur,.34s) cubic-bezier(.45,0,.2,1),opacity var(--acc-dur,.34s) ease}
 body:not(.battle-wide) .acc-body.is-open {grid-template-rows:1fr;opacity:1}
 body:not(.battle-wide) .acc-inner {min-height:0;overflow:hidden}
 @media(prefers-reduced-motion:reduce) {body:not(.battle-wide) .acc-body {transition:none}}
 body:not(.battle-wide) #rules .term-entry>.acc-body {padding:0}
 body:not(.battle-wide) #rules .term-entry .acc-inner>div {padding:0 0 24px}
+body:not(.battle-wide) .acc-inner>* {transition:translate var(--acc-dur,.34s) cubic-bezier(.2,.7,.2,1)}
+body:not(.battle-wide) .acc-body:not(.is-open) .acc-inner>* {translate:0 -10px}

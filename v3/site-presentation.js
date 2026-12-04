@@ -169,19 +169,20 @@
  const wrap=d=>{let w=d.querySelector(':scope>.acc-body');if(!w){w=document.createElement('div');w.className='acc-body';const inner=document.createElement('div');inner.className='acc-inner';w.append(inner);d.append(w)}
   const inner=w.firstElementChild;[...d.children].filter(k=>k.tagName!=='SUMMARY'&&k!==w).forEach(k=>inner.append(k));return w};
  document.querySelectorAll(SEL).forEach(d=>{const w=wrap(d);if(d.open)w.classList.add('is-open')});
- document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches(SEL)){const w=wrap(d);if(d.open&&!d.dataset.closing)w.classList.add('is-open')}},true);
+ document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches(SEL)){const w=wrap(d);if(d.open&&!d.dataset.closing&&!d.dataset.opening)w.classList.add('is-open')}},true);
  document.addEventListener('click',e=>{
   const summary=e.target.closest('summary');if(!summary)return;
   const d=summary.parentElement;if(!d||!d.matches(SEL)||reduced())return;
   e.preventDefault();const w=wrap(d);clearTimeout(d._accT);
   if(!d.open||d.dataset.closing){
-   delete d.dataset.closing;w.classList.remove('is-open');d.open=true;
-   void w.offsetHeight;requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add('is-open')));
+   delete d.dataset.closing;d.dataset.opening='1';w.classList.remove('is-open');d.open=true;
+   void w.offsetHeight;const h=w.firstElementChild.scrollHeight;w.style.setProperty('--acc-dur',Math.min(.75,Math.max(.32,h/1700)).toFixed(2)+'s');
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{w.classList.add('is-open');delete d.dataset.opening}));
   }else{
-   d.dataset.closing='1';w.classList.remove('is-open');
+   d.dataset.closing='1';w.style.setProperty('--acc-dur',Math.min(.6,Math.max(.28,w.offsetHeight/2200)).toFixed(2)+'s');w.classList.remove('is-open');
    const done=()=>{if(d.dataset.closing){delete d.dataset.closing;d.open=false}};
    w.addEventListener('transitionend',function h(ev){if(ev.target===w&&ev.propertyName==='grid-template-rows'){w.removeEventListener('transitionend',h);done()}});
-   d._accT=setTimeout(done,420);
+   d._accT=setTimeout(done,700);
   }
  },true);
 })();
