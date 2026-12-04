@@ -812,14 +812,7 @@ body:not(.battle-wide) #rules #ruleSearch:focus {border-color:var(--site-accent)
  body:not(.battle-wide) #rules .rules-turn-flow li {padding:14px 14px 16px}
  body:not(.battle-wide) #rules :is(.rules-setup,.rules-timing)>div {grid-template-columns:1fr;gap:8px}
 }
-/* Home desktop: readable facts, routes level */
-@media(min-width:801px) {
- body:not(.battle-wide) #home .hero-facts>span {padding:34px 0 34px 124px;font-size:17px;gap:10px}
- body:not(.battle-wide) #home .hero-facts>span::before {left:40px;width:60px;height:68px}
- body:not(.battle-wide) #home .hero-facts strong {font-size:64px;line-height:64px}
- body:not(.battle-wide) #home .hero-facts>span:last-child strong {font-size:52px;line-height:64px}
- body:not(.battle-wide) #home .site-hero {padding-bottom:230px}
-}
+/* Home: routes level */
 body:not(.battle-wide) #home .home-route:nth-child(2) {transform:none}
 /* Chapter rail: compact rows, hide extras on short screens so all 12 stay visible at page end */
 @media(min-width:801px) {
@@ -863,15 +856,6 @@ body:not(.battle-wide) #home .home-route:nth-child(2) {transform:none}
 }
 @media(min-width:801px) and (max-height:860px) {
  body:not(.battle-wide) #learn #chapterNav button,body:not(.battle-wide) #learn #chapterNav button.completed:not([aria-current="step"]) {min-height:61px;padding-top:18px;padding-bottom:18px}
-}
-@media(min-width:801px) {
- /* hero facts: centred icon + figure blocks, larger like the reference mock */
- body:not(.battle-wide) #home .hero-facts>span {display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:clamp(24px,2.6vw,40px);row-gap:8px;padding:clamp(30px,3.4vw,48px) 12px;font-size:clamp(18px,1.6vw,23px);font-weight:600;color:#ebe6e3;letter-spacing:.06em}
- body:not(.battle-wide) #home .hero-facts>span::before {position:static;grid-column:1;grid-row:1/3;translate:none;width:clamp(56px,5vw,74px);height:clamp(64px,5.7vw,84px);filter:drop-shadow(0 0 6px rgba(255,74,61,.75)) drop-shadow(0 0 16px rgba(255,74,61,.35))}
- body:not(.battle-wide) #home .hero-facts strong {grid-column:2;font-size:clamp(60px,5.6vw,84px);line-height:.95}
- body:not(.battle-wide) #home .hero-facts>span:last-child strong {font-size:clamp(50px,4.6vw,70px);line-height:clamp(57px,5.3vw,80px)}
- body:not(.battle-wide) #home .hero-facts>span+span {border-left:0;background:linear-gradient(rgba(255,255,255,.16),rgba(255,255,255,.16)) left center / 1px 66% no-repeat}
- body:not(.battle-wide) #home .site-hero {padding-bottom:clamp(250px,20vw,300px)}
 }
 /* Home routes: no lift on hover, image zoom only; keep the zoom layer from leaving a seam */
 body:not(.battle-wide) #home .home-route:hover {transform:none}
@@ -950,8 +934,8 @@ body:not(.battle-wide) :is(.btn.primary,.v3-search-go,#home .hero-actions .btn.p
 body:not(.battle-wide) :is(.btn.primary,.v3-search-go):hover {background:#ff6c62;color:#140302}
 body:not(.battle-wide) :is(.btn,.site-text-link,.v3-search-go):active:not(:disabled) {transform:translateY(1px)}
 body:not(.battle-wide) :is(.btn,.v3-search-go):disabled {opacity:.45;cursor:not-allowed}
-body:not(.battle-wide) .btn:not(.primary),body:not(.battle-wide) #home .hero-actions .site-text-link {display:inline-flex;align-items:center;justify-content:center;gap:var(--cta-gap);min-height:var(--cta-h);padding:0 var(--cta-pad-x);border:0;border-radius:0;background:transparent;box-shadow:inset 0 0 0 1px rgba(245,243,240,.55);color:var(--c-text);font-weight:var(--fw-cta)}
-body:not(.battle-wide) .btn:not(.primary):hover,body:not(.battle-wide) #home .hero-actions .site-text-link:hover {background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--site-accent);color:var(--c-text)}
+body:not(.battle-wide) .btn:not(.primary):not(#labStage>.actions .btn),body:not(.battle-wide) #home .hero-actions .site-text-link {display:inline-flex;align-items:center;justify-content:center;gap:var(--cta-gap);min-height:var(--cta-h);padding:0 var(--cta-pad-x);border:0;border-radius:0;background:transparent;box-shadow:inset 0 0 0 1px rgba(245,243,240,.55);color:var(--c-text);font-weight:var(--fw-cta)}
+body:not(.battle-wide) .btn:not(.primary):not(#labStage>.actions .btn):hover,body:not(.battle-wide) #home .hero-actions .site-text-link:hover {background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--site-accent);color:var(--c-text)}
 body:not(.battle-wide) .site-text-link:not(#home .hero-actions .site-text-link) {display:inline-flex;align-items:center;gap:var(--cta-gap);min-height:44px;padding:0;font-weight:var(--fw-strong);letter-spacing:.02em}
 body:not(.battle-wide) :is(.btn,.site-text-link,.v3-search-go) span[aria-hidden] {margin-left:0;font-size:16px;line-height:1}
 body:not(.battle-wide) #decks #betaCardCollection .v3-search-go {font-size:var(--t-cta);min-height:var(--cta-h);height:var(--cta-h);min-width:0;padding:0 var(--cta-pad-x);gap:var(--cta-gap)}
@@ -975,3 +959,48 @@ body:not(.battle-wide) :is(main h1,main h2,main h3) {text-wrap:balance}
 @media(max-width:800px) {
  body:not(.battle-wide) #decks #betaCardCollection .v3-search-go {padding:0 16px;gap:10px}
 }
+
+/* ===== fixes 2026-12-04 b ===== */
+/* home: middle route card must not lift either */
+body:not(.battle-wide) #home .home-route:nth-child(n):hover,body:not(.battle-wide) #home .home-route:nth-child(2):hover {transform:none}
+/* lesson answers: left-aligned option rows, comfortable height for 1–2 lines */
+body:not(.battle-wide) #learn #labStage>.actions .btn {display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;justify-items:start;gap:16px;width:100%;min-height:76px;padding:16px 22px;border:1px solid #3a3436;border-radius:0;background:#0c0b0d;box-shadow:none;clip-path:none;color:var(--c-text);font:400 var(--t-body)/1.65 var(--ff-text);letter-spacing:0;text-align:left;white-space:normal}
+body:not(.battle-wide) #learn #labStage>.actions .btn:hover {border-color:var(--site-accent);background:#120c0d;transform:none}
+body:not(.battle-wide) #learn #labStage>.actions .btn:active {transform:none}
+/* lesson card: drop the thin progress strip under the tab */
+body:not(.battle-wide) #learn #labStage .progress {display:none}
+body:not(.battle-wide) #learn #labStage .chapter-progress {border-bottom:1px solid rgba(255,74,61,.26)}
+/* chapter rail: no check marks, same arrow for every lesson */
+@media(min-width:801px) {
+ body:not(.battle-wide) #learn #chapterNav button.completed:not([aria-current="step"])::after {content:"↗\FE0E";color:#8d8583}
+}
+body:not(.battle-wide) #learn #chapterNav button.completed:not([aria-current="step"]) .chapter-index::after {content:none}
+/* rails: hover = colour only (the 6px nudge read as a rebound when the list re-renders) */
+body:not(.battle-wide) :is(#learn #chapterNav button,#rules .rules-index nav button),body:not(.battle-wide) :is(#learn #chapterNav button,#rules .rules-index nav button):hover {padding-left:0;transition:color .15s ease}
+@media(max-width:800px) {
+ body:not(.battle-wide) :is(#learn #chapterNav button,#rules .rules-index nav button),body:not(.battle-wide) :is(#learn #chapterNav button,#rules .rules-index nav button):hover {padding-left:14px}
+}
+/* rules turn flow: arrow sits in the gap between steps, vertically centred */
+body:not(.battle-wide) #rules .rules-turn-flow {gap:28px}
+body:not(.battle-wide) #rules .rules-turn-flow li:not(:last-child)::after {content:"";position:absolute;top:50%;right:-21px;width:14px;height:14px;translate:0 -50%;background:var(--site-accent);clip-path:polygon(0 0,100% 50%,0 100%,0 78%,62% 50%,0 22%)}
+@media(max-width:800px) {
+ body:not(.battle-wide) #rules .rules-turn-flow {gap:10px}
+ body:not(.battle-wide) #rules .rules-turn-flow li::after {display:none}
+}
+
+/* ===== motion =====
+   Short, ease-out, no overshoot. Content reveals once; nothing loops. */
+body:not(.battle-wide) {--ease-out:cubic-bezier(.2,.7,.2,1);--dur-fast:.15s;--dur:.28s;--dur-slow:.5s}
+@media(prefers-reduced-motion:no-preference) {
+ /* lesson content eases in when the lesson changes */
+ body:not(.battle-wide) #learn #labStage.is-swapping>*:not(.chapter-progress) {animation:nctFadeUp var(--dur) var(--ease-out) backwards}
+ /* blocks reveal as they scroll into view */
+ body:not(.battle-wide).js-reveal [data-reveal] {opacity:0;translate:0 14px;transition:opacity var(--dur-slow) var(--ease-out),translate var(--dur-slow) var(--ease-out)}
+ body:not(.battle-wide).js-reveal [data-reveal].is-in {opacity:1;translate:0 0}
+ /* accordions open softly */
+ body:not(.battle-wide) :is(#rules .term-entry,#learn .lesson-ref)[open]>:not(summary) {animation:nctFadeUp var(--dur) var(--ease-out) backwards}
+ /* page switch */
+ body:not(.battle-wide) main>section:not(.hide) {animation:nctFade .3s ease-out backwards}
+}
+@keyframes nctFadeUp {from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+@keyframes nctFade {from{opacity:0}to{opacity:1}}
