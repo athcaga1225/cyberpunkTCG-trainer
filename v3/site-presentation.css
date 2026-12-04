@@ -721,7 +721,7 @@ body:not(.battle-wide) #decks #betaCardCollection .v3-chips-color .v3-chip[aria-
  body:not(.battle-wide) #decks #betaCardCollection .v3-chips-color .v3-chip {height:42px}
  body:not(.battle-wide) #decks #betaCardCollection .v3-chips-color .v3-chip:not([data-value="all"]) {width:42px}
  /* Safari 26 tints its top bar from a fixed, opaque header: keep the header fixed + solid on every page */
- body:not(.battle-wide) .site-header {position:fixed;top:0;left:0;right:0;background-color:#0b0b0d;padding-top:calc(12px + env(safe-area-inset-top,0px))}
+ body:not(.battle-wide) .site-header {position:fixed;top:0;left:0;right:0;background-color:#0b0b0d}
  body:not(.battle-wide) .site-header nav {padding-top:calc(84px + env(safe-area-inset-top,0px))}
  body:not(.battle-wide):not(:has(#home:not(.hide))) {padding-top:calc(68px + env(safe-area-inset-top,0px))}
  body:not(.battle-wide):has(#home:not(.hide)) .site-header.is-scrolled {background:#0b0b0d}
@@ -734,17 +734,9 @@ body:not(.battle-wide) #decks #betaCardCollection .v3-chips-color .v3-chip[aria-
  body:not(.battle-wide) #home .hero-art {height:calc(min(128vw,640px) + 40px + env(safe-area-inset-top,0px))}
 }
 @media(max-width:800px) {
- /* Like CyberDEX: the mobile header scrolls away with the page instead of floating,
-    so nothing can show between Safari's status bar and a pinned header. */
- body:not(.battle-wide) .site-header {position:absolute;top:0;left:0;right:0;padding-top:12px}
- body:not(.battle-wide):not(:has(#home:not(.hide))) .site-header:not(.nav-open):not(.nav-closing) {position:relative}
- body:not(.battle-wide):not(:has(#home:not(.hide))) {padding-top:0}
- body:not(.battle-wide):has(#home:not(.hide)) .site-header:not(.nav-open):not(.nav-closing) {position:absolute}
- body:not(.battle-wide):not(:has(#home:not(.hide))):has(.site-header:is(.nav-open,.nav-closing)) {padding-top:68px}
- body:not(.battle-wide):has(#home:not(.hide)) .site-header.is-scrolled {background:linear-gradient(180deg,rgba(11,11,13,.55) 0%,rgba(11,11,13,0) 100%);border-bottom:0}
- body:not(.battle-wide) .site-header nav {padding-top:84px}
- body:not(.battle-wide)::before,body:not(.battle-wide)::after {top:0}
- body:not(.battle-wide) #learn .learning-sidebar {top:0}
- body:not(.battle-wide) #home .site-hero {padding-top:calc(min(128vw,640px) - 150px)}
- body:not(.battle-wide) #home .hero-art {height:calc(min(128vw,640px) + 40px)}
+ /* No full-screen fixed overlays on phones: Safari 26 treats a fixed layer touching the top edge
+    as the page's top bar and stops drawing its own edge effect. Scanlines move onto the canvas. */
+ body:not(.battle-wide)::before,body:not(.battle-wide)::after {content:none;display:none}
+ html:has(body:not(.battle-wide)) {background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 4px),#0b0b0d}
+ body:not(.battle-wide) {background:transparent}
 }
