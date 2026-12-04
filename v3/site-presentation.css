@@ -1044,7 +1044,6 @@ body:not(.battle-wide) #learn #labStage .chapter-progress {border:0;background:n
  body:not(.battle-wide) #rules .rules-index nav button b,body:not(.battle-wide) #learn #chapterNav button::after {display:inline-block;transition:transform .2s var(--ease-out),color .15s}
  body:not(.battle-wide) #rules .rules-index nav button:hover b,body:not(.battle-wide) #learn #chapterNav button:hover::after {transform:translate(3px,-3px);color:var(--site-accent)}
  /* feedback panel after answering */
- body:not(.battle-wide) #learn #labStage>:is(.notice,.ok,.error,.success,[class*="feedback"]) {animation:nctFadeUp .3s var(--ease-out) backwards}
  /* catalogue cards cascade in on each render */
  body:not(.battle-wide) #decks #betaResults .beta-tile {animation:nctFadeUp .4s var(--ease-out) backwards}
  body:not(.battle-wide) #decks #betaResults .beta-tile:nth-child(2) {animation-delay:.03s}
@@ -1104,9 +1103,9 @@ body:not(.battle-wide) .site-footer .footer-links a:hover {color:var(--c-text)}
 /* rules: the last section doesn't need its own bottom rule (the footer draws one) */
 body:not(.battle-wide) #rules .rule-section:last-of-type {border-bottom:0;margin-bottom:0}
 /* closing ticker: slow marquee, larger and quieter */
-body:not(.battle-wide) #home .closing-rows.is-marquee {display:block;overflow:hidden;font-size:clamp(18px,2vw,26px);letter-spacing:.22em;color:rgba(245,243,240,.16);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+body:not(.battle-wide) #home .closing-rows.is-marquee {display:block;overflow:hidden;font-size:clamp(18px,2vw,26px);letter-spacing:0;color:rgba(245,243,240,.16);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 body:not(.battle-wide) #home .closing-rows.is-marquee .marquee-track {display:flex;width:max-content;gap:0;animation:nctMarquee 140s linear infinite}
-body:not(.battle-wide) #home .closing-rows.is-marquee .marquee-track span.marquee-item {display:inline-block;padding-right:0}
+body:not(.battle-wide) #home .closing-rows.is-marquee .marquee-track span.marquee-item {display:inline-block;padding-right:clamp(48px,5vw,88px)}
 body:not(.battle-wide) #home .closing-rows.is-marquee:hover .marquee-track {animation-play-state:paused}
 @keyframes nctMarquee {from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce) {body:not(.battle-wide) #home .closing-rows.is-marquee .marquee-track {animation:none}}
@@ -1139,4 +1138,35 @@ body:not(.battle-wide) #rules .rules-index .rules-official-link .rules-source {d
 body:not(.battle-wide) #rules .rules-index .rules-official-link .rules-source:hover {color:var(--site-accent)}
 @media(min-width:801px) {
  body:not(.battle-wide) #rules .rules-index>.rules-official-link {display:block;margin:4px 0 0;text-align:left;font-size:var(--t-caption);line-height:var(--lh-caption)}
+}
+
+/* ===== interaction feedback ===== */
+@media(prefers-reduced-motion:no-preference) {
+ .is-glitch {position:relative;animation:nctGlitch .45s steps(1,end) both}
+ .is-glitch-soft {animation:nctGlitchSoft .35s steps(1,end) both}
+ /* answer press: accent flash, no movement */
+ body:not(.battle-wide) #learn #labStage>.actions .btn:active {border-color:var(--site-accent);background:#1c0f10}
+ /* result panel: coloured edge sweeps in once */
+ body:not(.battle-wide) #learn .lesson-feedback.is-new {animation:nctEdge .5s var(--ease-out) both}
+}
+@keyframes nctGlitch {
+ 0%  {clip-path:inset(0 0 0 0);text-shadow:none;translate:0 0}
+ 10% {clip-path:inset(12% 0 58% 0);text-shadow:-3px 0 #ff4a3d,3px 0 #29e6ff;translate:-4px 0}
+ 22% {clip-path:inset(62% 0 8% 0);text-shadow:3px 0 #ff4a3d,-3px 0 #29e6ff;translate:5px 0}
+ 34% {clip-path:inset(30% 0 36% 0);text-shadow:-2px 0 #ff4a3d,2px 0 #29e6ff;translate:-2px 0}
+ 46% {clip-path:inset(0 0 0 0);text-shadow:2px 0 rgba(255,74,61,.8),-2px 0 rgba(41,230,255,.8);translate:1px 0}
+ 60% {clip-path:inset(78% 0 2% 0);text-shadow:-1px 0 #ff4a3d,1px 0 #29e6ff;translate:-3px 0}
+ 72%,100% {clip-path:inset(0 0 0 0);text-shadow:none;translate:0 0}
+}
+@keyframes nctGlitchSoft {
+ 0%,100% {translate:0 0;filter:none}
+ 20% {translate:-3px 0;filter:drop-shadow(2px 0 #29e6ff) drop-shadow(-2px 0 #ff4a3d)}
+ 45% {translate:2px 0;filter:drop-shadow(-2px 0 #29e6ff) drop-shadow(2px 0 #ff4a3d)}
+ 70% {translate:0 0;filter:none}
+}
+@keyframes nctEdge {from{box-shadow:inset 0 0 0 0 transparent}40%{box-shadow:inset 6px 0 0 currentColor}to{box-shadow:inset 3px 0 0 currentColor}}
+body:not(.battle-wide) #learn #chapterNav.is-rebuilt :is(button,button::after) {transition:none}
+body:not(.battle-wide) #learn #chapterNav.is-rebuilt button::after {transition:none}
+@media(prefers-reduced-motion:no-preference) {
+ body:not(.battle-wide) main>section:not(.hide) :is(.site-page-heading>div,.hero-copy)>h1.is-glitch {animation:nctGlitch .45s steps(1,end) both}
 }

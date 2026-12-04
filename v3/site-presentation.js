@@ -141,7 +141,7 @@
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  // lesson swap fade
  const stage=document.getElementById('labStage');
- if(stage&&!reduced){let last='';new MutationObserver(()=>{const h=stage.querySelector('h2');const key=h?h.textContent:'';if(key===last)return;last=key;stage.classList.remove('is-swapping');void stage.offsetWidth;stage.classList.add('is-swapping')}).observe(stage,{childList:true})}
+ if(stage&&!reduced){let last='';new MutationObserver(()=>{const h=stage.querySelector('h2');const key=h?h.textContent:'';if(key===last)return;last=key;stage.classList.remove('is-swapping');void stage.offsetWidth;stage.classList.add('is-swapping');clearTimeout(stage._swapT);stage._swapT=setTimeout(()=>stage.classList.remove('is-swapping'),500)}).observe(stage,{childList:true})}
  // scroll reveal for big blocks (content stays visible if this never runs)
  if(reduced||!('IntersectionObserver' in window))return;
  const sel='#home .home-route,#home .home-closing,#rules .rule-section,#rules .rules-key-facts>div,#rules .rules-turn-flow li,#learn .lesson-references,#decks .v3-db-heading';
@@ -196,7 +196,40 @@
  'use strict';
  // closing ticker → seamless marquee (two identical halves)
  const rows=document.querySelectorAll('#home .closing-rows');const row=rows[rows.length-1];if(!row||row.classList.contains('is-marquee'))return;
- const words=[...row.querySelectorAll('span')].map(s=>s.textContent);const track=document.createElement('div');track.className='marquee-track';
- for(let k=0;k<2;k++)for(let r=0;r<3;r++)words.forEach(t=>{const s=document.createElement('span');s.className='marquee-item';s.textContent=t;if(k)s.setAttribute('aria-hidden','true');track.append(s)});
+ const words=['BUILD YOUR DECK','READ THE TABLE','TAKE THE GIG','OWN THE NIGHT'];const track=document.createElement('div');track.className='marquee-track';
+ for(let k=0;k<2;k++)for(let r=0;r<2;r++)words.forEach(t=>{const s=document.createElement('span');s.className='marquee-item';s.textContent=t;if(k)s.setAttribute('aria-hidden','true');track.append(s)});
  row.replaceChildren(track);row.classList.add('is-marquee');
+})();
+
+(function(){
+ 'use strict';
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const fire=(el,cls='is-glitch')=>{if(!el)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);setTimeout(()=>el.classList.remove(cls),520)};
+ // page titles glitch once when a page is shown
+ const titleFor=id=>document.querySelector('#'+id+' .site-page-heading h1, #'+id+' .hero-copy h1');
+ const onPage=()=>{const id=(location.hash||'#home').slice(1);setTimeout(()=>fire(titleFor(id)),760)};
+ window.addEventListener('hashchange',onPage);onPage();
+ // lesson tab glitches on lesson change; result title glitches when it appears
+ const stage=document.getElementById('labStage');if(!stage)return;let lastKey='',lastNotice='';
+ new MutationObserver(()=>{
+  const h=stage.querySelector('h2'),key=h?h.textContent:'';
+  if(key&&key!==lastKey){lastKey=key;lastNotice='';fire(stage.querySelector('.chapter-progress .number'),'is-glitch-soft')}
+  const fb=stage.querySelector('.lesson-feedback');const n=fb?fb.textContent:'';
+  if(fb&&n!==lastNotice){lastNotice=n;fb.classList.add('is-new');fire(fb.querySelector('.lesson-feedback-title'))}
+  if(!fb)lastNotice='';
+ }).observe(stage,{childList:true,subtree:true});
+})();
+(function(){
+ 'use strict';
+ // don't yank the page when the lesson is already on screen
+ const stage=document.getElementById('labStage');if(!stage)return;const orig=stage.scrollIntoView.bind(stage);
+ stage.scrollIntoView=function(opts){const r=stage.getBoundingClientRect(),hdr=document.querySelector('.site-header')?.getBoundingClientRect().bottom||0;
+  if(r.top>=hdr+8&&r.top<innerHeight-200)return;return orig(opts)};
+})();
+
+(function(){
+ 'use strict';
+ // the chapter list is rebuilt on every click; skip hover transitions for that frame so nothing re-animates
+ const nav=document.getElementById('chapterNav');if(!nav)return;
+ new MutationObserver(()=>{nav.classList.add('is-rebuilt');requestAnimationFrame(()=>requestAnimationFrame(()=>nav.classList.remove('is-rebuilt')))}).observe(nav,{childList:true});
 })();
