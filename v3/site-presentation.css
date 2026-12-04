@@ -1146,7 +1146,6 @@ body:not(.battle-wide) #rules .rules-index .rules-official-link .rules-source:ho
  /* answer press: accent flash, no movement */
  body:not(.battle-wide) #learn #labStage>.actions .btn:active {border-color:var(--site-accent);background:#1c0f10}
  /* result panel: coloured edge sweeps in once */
- body:not(.battle-wide) #learn .lesson-feedback.is-new {animation:nctEdge .5s var(--ease-out) both}
 }
 @keyframes nctGlitch {
  0%  {clip-path:inset(0 0 0 0);translate:0 0}
@@ -1320,10 +1319,10 @@ body:not(.battle-wide) #learn .lf-box b {font:700 15px/1.4 var(--ff-text);color:
 body:not(.battle-wide) #learn .lf-box small {font-size:13px;line-height:1.55;color:var(--c-muted)}
 body:not(.battle-wide) #learn .lf-dice {display:flex;flex-wrap:wrap;gap:4px;align-items:center}
 body:not(.battle-wide) #learn .lf-dice {gap:6px}
-body:not(.battle-wide) #learn .lf-dice .lf-die {width:36px;height:36px;stroke:var(--site-accent)}
-body:not(.battle-wide) #learn .lf-dice .lf-die text {fill:var(--c-text);font-size:10px}
+body:not(.battle-wide) #learn .lf-dice .lf-die {width:46px;height:46px;stroke:var(--site-accent)}
+body:not(.battle-wide) #learn .lf-dice .lf-die text {fill:var(--c-text);font-size:9px}
 body:not(.battle-wide) #learn .lf-dice.is-fixer .lf-die:last-child {opacity:.45}
-body:not(.battle-wide) #learn .lf-dice.is-single .lf-die {width:44px;height:44px}
+body:not(.battle-wide) #learn .lf-dice.is-single .lf-die {width:52px;height:52px}
 body:not(.battle-wide) #learn .lf-op {flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0 10px;color:#7a7072}
 body:not(.battle-wide) #learn .lf-op svg {width:22px;height:10px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
 body:not(.battle-wide) #learn .lf-op span {font:600 11px/1.2 var(--ff-label);letter-spacing:.04em;white-space:nowrap;color:var(--c-muted)}
@@ -1340,7 +1339,7 @@ body:not(.battle-wide) #learn .lesson-fig figcaption {margin-top:10px;font-size:
  body:not(.battle-wide) #learn .lf-box>:is(svg,.lf-dice,.lf-num) {grid-column:1;grid-row:1/span 3;margin:0}
  body:not(.battle-wide) #learn .lf-box>:is(em,b,small) {grid-column:2}
  body:not(.battle-wide) #learn .lf-box>.lf-dice {max-width:128px;gap:4px}
- body:not(.battle-wide) #learn .lf-dice .lf-die {width:30px;height:30px}
+ body:not(.battle-wide) #learn .lf-dice .lf-die {width:34px;height:34px}
  body:not(.battle-wide) #learn .lf-box>.lf-num {min-width:30px}
  body:not(.battle-wide) #learn .lf-op {padding:6px 0}
  body:not(.battle-wide) #learn .lf-box>svg,body:not(.battle-wide) #learn .lf-box>.lf-dice,body:not(.battle-wide) #learn .lf-num {margin-bottom:8px}
@@ -1360,3 +1359,31 @@ body:not(.battle-wide) #learn .lesson-fig figcaption {margin-top:10px;font-size:
  body:not(.battle-wide) #learn #tableOrientation .field-map-card-slots i {width:18px;height:26px}
  body:not(.battle-wide) #learn #tableOrientation :is(.zone-deck,.zone-trash) .field-map-symbol {padding:4px 2px;font-size:8.5px;letter-spacing:0}
 }
+/* diagrams read as illustrations, not as answer cards */
+body:not(.battle-wide) #learn .lesson-fig {position:relative;padding:34px 22px 20px;background:rgba(255,255,255,.015);border:1px dashed #34302f}
+body:not(.battle-wide) #learn .lesson-fig::before {content:"圖解 / DIAGRAM";position:absolute;top:12px;left:22px;font:600 11px/1 var(--ff-label);letter-spacing:.16em;color:#7a7072}
+body:not(.battle-wide) #learn .lesson-fig .lf-box,body:not(.battle-wide) #learn .lesson-fig .lf-box.is-accent,body:not(.battle-wide) #learn .lesson-fig .lf-box.is-gold {padding:6px 0;background:none;box-shadow:none}
+body:not(.battle-wide) #learn .lesson-fig .lf-box+.lf-box {margin-left:22px;padding-left:22px;border-left:1px solid #2c2729}
+body:not(.battle-wide) #learn .lesson-fig .lf-box.is-accent b {color:var(--site-accent)}
+body:not(.battle-wide) #learn .lesson-fig .lf-box.is-dim {opacity:.5}
+body:not(.battle-wide) #learn .lesson-fig .lf-op {padding:0 16px}
+body:not(.battle-wide) #learn .lesson-fig .lf-row+.lf-row {margin-top:14px;padding-top:14px;border-top:1px solid #2c2729}
+body:not(.battle-wide) #learn .lesson-fig figcaption {margin-top:14px;padding-top:12px;border-top:1px solid #2c2729}
+@media(max-width:700px) {
+ body:not(.battle-wide) #learn .lesson-fig {padding:32px 16px 14px}
+ body:not(.battle-wide) #learn .lesson-fig::before {left:16px}
+ body:not(.battle-wide) #learn .lesson-fig .lf-box+.lf-box {margin:10px 0 0;padding:10px 0 0;border-left:0;border-top:1px solid #2c2729}
+ body:not(.battle-wide) #learn .lesson-fig .lf-op {padding:4px 0}
+}
+/* lesson actions: primary also answers hover */
+body:not(.battle-wide) #learn #labStage .chapter-actions .btn.primary:hover {background:#ff7b74;border-color:#ff7b74}
+/* loading state: a thin indeterminate bar */
+body:not(.battle-wide) #learn .stage-loading {display:grid;gap:14px;padding:40px 0 8px;font:600 12px/1 var(--ff-label);letter-spacing:.16em;color:var(--c-muted)}
+body:not(.battle-wide) #learn .stage-loading i {position:relative;display:block;height:2px;overflow:hidden;background:#2c2729}
+body:not(.battle-wide) #learn .stage-loading i::after {content:"";position:absolute;inset:0 auto 0 0;width:35%;background:var(--site-accent);animation:nctLoad 1.1s var(--ease-out) infinite}
+@keyframes nctLoad {from{translate:-100% 0}to{translate:290% 0}}
+@media(prefers-reduced-motion:reduce) { body:not(.battle-wide) #learn .stage-loading i::after {animation:none;width:100%;opacity:.5} }
+/* big display numbers: label face instead of Anton */
+body:not(.battle-wide) #rules .rule-figure {font:600 clamp(44px,4.6vw,60px)/1 var(--ff-label);letter-spacing:0}
+body:not(.battle-wide) #home .hero-facts strong {font:600 36px/1 var(--ff-label);letter-spacing:0}
+body:not(.battle-wide) #home .hero-facts>span:last-child strong {font:900 30px/36px "PingFang TC","Noto Sans TC",sans-serif}
