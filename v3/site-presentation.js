@@ -80,7 +80,9 @@
 (function(){
  'use strict';
  const nav=document.getElementById('chapterNav');if(!nav)return;
- function center(){const cur=nav.querySelector('[aria-current="step"]');if(!cur||nav.scrollWidth<=nav.clientWidth+4)return;
+ function center(){const cur=nav.querySelector('[aria-current="step"]');if(!cur)return;
+  if(nav.scrollHeight>nav.clientHeight+4){const r=cur.offsetTop-nav.offsetTop,b=r+cur.offsetHeight;if(r<nav.scrollTop||b>nav.scrollTop+nav.clientHeight)nav.scrollTo({top:Math.max(0,r-nav.clientHeight/2+cur.offsetHeight/2),behavior:'smooth'})}
+  if(nav.scrollWidth<=nav.clientWidth+4)return;
   const left=cur.offsetLeft-(nav.clientWidth-cur.offsetWidth)/2;nav.scrollTo({left:Math.max(0,left),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
  new MutationObserver(center).observe(nav,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-current']});
  center();
