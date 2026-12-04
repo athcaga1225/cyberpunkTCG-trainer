@@ -969,7 +969,6 @@ body:not(.battle-wide) #learn #labStage>.actions .btn:hover {border-color:var(--
 body:not(.battle-wide) #learn #labStage>.actions .btn:active {transform:none}
 /* lesson card: drop the thin progress strip under the tab */
 body:not(.battle-wide) #learn #labStage .progress {display:none}
-body:not(.battle-wide) #learn #labStage .chapter-progress {border-bottom:1px solid rgba(255,74,61,.26)}
 /* chapter rail: no check marks, same arrow for every lesson */
 @media(min-width:801px) {
  body:not(.battle-wide) #learn #chapterNav button.completed:not([aria-current="step"])::after {content:"↗\FE0E";color:#8d8583}
@@ -998,7 +997,6 @@ body:not(.battle-wide) {--ease-out:cubic-bezier(.2,.7,.2,1);--dur-fast:.15s;--du
  body:not(.battle-wide).js-reveal [data-reveal] {opacity:0;translate:0 14px;transition:opacity var(--dur-slow) var(--ease-out),translate var(--dur-slow) var(--ease-out)}
  body:not(.battle-wide).js-reveal [data-reveal].is-in {opacity:1;translate:0 0}
  /* accordions open softly */
- body:not(.battle-wide) :is(#rules .term-entry,#learn .lesson-ref)[open]>:not(summary) {animation:nctFadeUp var(--dur) var(--ease-out) backwards}
  /* page switch */
  body:not(.battle-wide) main>section:not(.hide) {animation:nctFade .3s ease-out backwards}
 }
@@ -1017,3 +1015,43 @@ body:not(.battle-wide) #decks .site-page-heading>p {position:relative}
  body:not(.battle-wide) #decks .decks-hero-art::after {background:linear-gradient(0deg,var(--site-bg) 0%,rgba(11,11,13,.55) 35%,transparent 70%)}
  body:not(.battle-wide) #decks .site-page-heading>p br {display:none}
 }
+
+/* ===== lesson frame: tab sits on top, the box starts under the tab ===== */
+body:not(.battle-wide) #learn #labStage {--tab-h:33px;isolation:isolate;background:none;box-shadow:none}
+body:not(.battle-wide) #learn #labStage::before {content:"";position:absolute;z-index:-1;inset:var(--tab-h) 0 0 0;background:linear-gradient(180deg,#151316 0%,#0f0e10 100%);box-shadow:inset 0 1px 0 rgba(255,74,61,.6),inset 0 0 0 1px rgba(255,74,61,.26);pointer-events:none}
+body:not(.battle-wide) #learn #labStage .chapter-progress {border:0;background:none}
+
+/* ===== motion, round 2 =====
+   Entrances on page/section show, small affordance nudges, counters. All ease-out, no overshoot. */
+@media(prefers-reduced-motion:no-preference) {
+ /* page heading entrance: eyebrow → title → intro, staggered */
+ body:not(.battle-wide) main>section:not(.hide) :is(.site-page-heading,.hero-copy)>div>*,body:not(.battle-wide) main>section:not(.hide) .hero-copy>*,body:not(.battle-wide) main>section:not(.hide) .site-page-heading>p {animation:nctFadeUp .6s var(--ease-out) backwards}
+ body:not(.battle-wide) main>section:not(.hide) :is(.site-page-heading>div,.hero-copy)>:nth-child(2) {animation-delay:.08s}
+ body:not(.battle-wide) main>section:not(.hide) :is(.site-page-heading>div,.hero-copy)>:nth-child(3),body:not(.battle-wide) main>section:not(.hide) .site-page-heading>p {animation-delay:.16s}
+ body:not(.battle-wide) main>section:not(.hide) .hero-copy>:nth-child(4) {animation-delay:.24s}
+ /* hero art settles in */
+ body:not(.battle-wide) main>section:not(.hide) :is(.hero-art,.learn-hero-art,.rules-hero-art,.decks-hero-art) img {animation:nctSettle 1.4s var(--ease-out) backwards}
+ /* lesson tab slides in with the lesson */
+ body:not(.battle-wide) #learn #labStage.is-swapping .chapter-progress .number {animation:nctTabIn .35s var(--ease-out) backwards}
+ /* arrows nudge toward where they point */
+ body:not(.battle-wide) :is(.btn,.site-text-link,.v3-search-go,.home-route .route-bottom) span[aria-hidden] {display:inline-block;transition:transform .2s var(--ease-out)}
+ body:not(.battle-wide) :is(.btn,.site-text-link,.v3-search-go):hover span[aria-hidden],body:not(.battle-wide) .home-route:hover .route-bottom span[aria-hidden] {transform:translate(3px,-3px)}
+ body:not(.battle-wide) :is(.btn,.site-text-link):hover span[aria-hidden]:is([data-dir="right"]) {transform:translateX(4px)}
+ body:not(.battle-wide) #rules .rules-index nav button b,body:not(.battle-wide) #learn #chapterNav button::after {display:inline-block;transition:transform .2s var(--ease-out),color .15s}
+ body:not(.battle-wide) #rules .rules-index nav button:hover b,body:not(.battle-wide) #learn #chapterNav button:hover::after {transform:translate(3px,-3px);color:var(--site-accent)}
+ /* feedback panel after answering */
+ body:not(.battle-wide) #learn #labStage>:is(.notice,.ok,.error,.success,[class*="feedback"]) {animation:nctFadeUp .3s var(--ease-out) backwards}
+ /* catalogue cards cascade in on each render */
+ body:not(.battle-wide) #decks #betaResults .beta-tile {animation:nctFadeUp .4s var(--ease-out) backwards}
+ body:not(.battle-wide) #decks #betaResults .beta-tile:nth-child(2) {animation-delay:.03s}
+ body:not(.battle-wide) #decks #betaResults .beta-tile:nth-child(3) {animation-delay:.06s}
+ body:not(.battle-wide) #decks #betaResults .beta-tile:nth-child(4) {animation-delay:.09s}
+ body:not(.battle-wide) #decks #betaResults .beta-tile:nth-child(5) {animation-delay:.12s}
+ body:not(.battle-wide) #decks #betaResults .beta-tile:nth-child(n+6) {animation-delay:.15s}
+ /* chips: pressed state eases */
+ body:not(.battle-wide) #decks #betaCardCollection .v3-chip {transition:border-color .15s,color .15s,background-color .15s}
+ /* section labels draw their dash */
+ body:not(.battle-wide) .js-reveal [data-reveal].is-in .rule-section-heading .number {animation:nctTabIn .4s var(--ease-out) backwards}
+}
+@keyframes nctSettle {from{opacity:0;scale:1.06}to{opacity:1;scale:1}}
+@keyframes nctTabIn {from{opacity:0;translate:-12px 0}to{opacity:1;translate:0 0}}

@@ -150,3 +150,36 @@
  document.body.classList.add('js-reveal');arm();
  window.addEventListener('hashchange',()=>requestAnimationFrame(arm));
 })();
+
+(function(){
+ 'use strict';
+ // count the hero numbers up the first time the home page is shown
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const nums=[...document.querySelectorAll('#home .hero-facts strong')].filter(el=>/^\d+$/.test(el.textContent.trim()));
+ if(!nums.length)return;
+ const run=()=>{if(document.getElementById('home')?.classList.contains('hide'))return;nums.forEach(el=>{if(el.dataset.counted)return;el.dataset.counted='1';const end=+el.textContent.trim(),pad=el.textContent.trim().length,t0=performance.now(),d=900;const step=now=>{const k=Math.min(1,(now-t0)/d),v=Math.round(end*(1-Math.pow(1-k,3)));el.textContent=String(v).padStart(pad,'0');if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})};
+ setTimeout(run,350);window.addEventListener('hashchange',()=>setTimeout(run,350));
+})();
+
+(function(){
+ 'use strict';
+ // accordions: open and close with a height + fade transition
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||!Element.prototype.animate)return;
+ const SEL='#rules .term-entry,#learn .lesson-ref,#decks details.deck-collection';
+ document.addEventListener('click',e=>{
+  const summary=e.target.closest('summary');if(!summary)return;
+  const d=summary.parentElement;if(!d||!d.matches(SEL)||d.dataset.anim)return;
+  e.preventDefault();
+  const start=d.offsetHeight;d.dataset.anim='1';d.style.overflow='hidden';
+  const kids=[...d.children].filter(k=>k!==summary);
+  if(!d.open){
+   d.open=true;const end=d.offsetHeight;
+   d.animate({height:[start+'px',end+'px']},{duration:280,easing:'cubic-bezier(.2,.7,.2,1)'}).onfinish=()=>{d.style.overflow='';delete d.dataset.anim};
+   kids.forEach(k=>k.animate({opacity:[0,1],transform:['translateY(-6px)','none']},{duration:300,easing:'ease-out'}));
+  }else{
+   const end=summary.offsetHeight+parseFloat(getComputedStyle(d).borderTopWidth)+parseFloat(getComputedStyle(d).borderBottomWidth);
+   kids.forEach(k=>k.animate({opacity:[1,0]},{duration:160,easing:'ease-in',fill:'forwards'}));
+   d.animate({height:[start+'px',end+'px']},{duration:240,easing:'cubic-bezier(.4,0,.6,1)'}).onfinish=()=>{d.open=false;d.style.overflow='';kids.forEach(k=>k.getAnimations().forEach(a=>a.cancel()));delete d.dataset.anim};
+  }
+ },true);
+})();
