@@ -885,3 +885,93 @@ body:not(.battle-wide) #decks #betaCardCollection .beta-tile:hover .beta-card-ar
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
  body:not(.battle-wide) #decks #betaCardCollection .beta-tile:hover .beta-card-art {transform:translateY(-5px);filter:brightness(1.13)}
 }
+
+/* =====================================================================
+   SITE DESIGN SYSTEM (2026-12) — shared tokens + roles for every site page.
+   Battle screen is excluded (body.battle-wide never matches).
+   ===================================================================== */
+body:not(.battle-wide) {
+ /* type families */
+ --ff-text:"PingFang TC","Noto Sans TC",system-ui,sans-serif;
+ --ff-label:"Chakra Petch","PingFang TC","Noto Sans TC",sans-serif;
+ --ff-num:Anton,"Noto Sans TC",sans-serif;
+ /* type scale */
+ --t-h1:clamp(40px,5.4vw,76px);      /* page title */
+ --t-h2:clamp(26px,2.6vw,36px);      /* section title */
+ --t-h3:clamp(22px,1.9vw,26px);      /* card / route title */
+ --t-h4:16px;                        /* minor heading inside a section */
+ --t-lead:16px;                      /* page intro */
+ --t-body:16px;
+ --t-caption:13px;
+ --t-eyebrow:12px;
+ --t-cta:16px;
+ --t-chip:14px;
+ /* weights */
+ --fw-title:800;--fw-section:700;--fw-strong:700;--fw-cta:800;--fw-label:600;--fw-body:400;
+ /* line heights + tracking */
+ --lh-title:1.15;--lh-section:1.35;--lh-body:1.85;--lh-caption:1.7;
+ --ls-title:-.04em;--ls-section:-.02em;--ls-eyebrow:.16em;--ls-cta:.04em;
+ /* text colours */
+ --c-text:#f4f2ef;--c-lead:rgba(245,243,240,.78);--c-body:#bdb6b2;--c-muted:#a29e9e;
+ /* CTA */
+ --cta-h:54px;--cta-pad-x:28px;--cta-gap:14px;--cta-cut:12px;--chip-h:44px;
+ /* spacing */
+ --sp-eyebrow-title:14px;--sp-title-lead:16px;--sp-lead-cta:32px;--sp-block:64px;
+}
+body:not(.battle-wide) #home {--h-red:var(--site-accent)}
+@media(max-width:800px) {
+ body:not(.battle-wide) {--t-lead:15px;--t-body:15px;--chip-h:40px;--cta-pad-x:20px}
+}
+
+/* ---- typography roles ---- */
+body:not(.battle-wide) .site-eyebrow {font-family:var(--ff-label);font-size:var(--t-eyebrow);font-weight:var(--fw-label);letter-spacing:var(--ls-eyebrow);line-height:1.5}
+body:not(.battle-wide) :is(#learn,#rules,#decks) .site-page-heading h1 {font-size:var(--t-h1);font-weight:var(--fw-title);line-height:var(--lh-title);letter-spacing:var(--ls-title)}
+body:not(.battle-wide) :is(#learn,#rules,#decks) .site-page-heading .site-eyebrow+h1 {margin-top:var(--sp-eyebrow-title)}
+body:not(.battle-wide) :is(#learn,#rules,#decks) .site-page-heading>p,body:not(.battle-wide) #home .hero-description {font-size:var(--t-lead);line-height:1.8;letter-spacing:0;color:var(--c-lead)}
+body:not(.battle-wide) #decks .site-page-heading {letter-spacing:0}
+/* section titles */
+body:not(.battle-wide) :is(#rules .rule-section h2,#learn #labStage h2,#learn .lesson-references>h2,#home .home-route-section .site-section-heading h2) {font-size:var(--t-h2);font-weight:var(--fw-section);line-height:var(--lh-section);letter-spacing:var(--ls-section)}
+/* card titles */
+body:not(.battle-wide) #home .home-route h3 {font-size:var(--t-h3);font-weight:var(--fw-title)}
+/* minor headings */
+body:not(.battle-wide) :is(#rules,#learn) h3,body:not(.battle-wide) #learn .lesson-colors-label {font-size:var(--t-h4);font-weight:var(--fw-strong);line-height:1.5}
+body:not(.battle-wide) #learn .lesson-ref-body h2 {font-size:22px;font-weight:var(--fw-section);line-height:var(--lh-section)}
+/* body + captions */
+body:not(.battle-wide) :is(#rules .rule-section p,#rules dd,#learn #labStage .chapter-learning p,#learn .lesson-ref-body p,#rules .term-entry>div p) {font-size:var(--t-body);line-height:var(--lh-body);color:var(--c-body)}
+body:not(.battle-wide) :is(#learn #labStage>.muted,#learn .lesson-ref-body .muted,#rules .rules-index>p:not(.site-eyebrow),#rules #ruleSearchStatus,#betaCardDetail .beta-source-link) {font-size:var(--t-caption);line-height:var(--lh-caption);color:var(--c-muted)}
+body:not(.battle-wide) #decks {letter-spacing:0}
+
+/* ---- CTA system ----
+   Primary   : solid accent, dark text, cut corner
+   Secondary : outline
+   Tertiary  : text + arrow (in-flow links) */
+body:not(.battle-wide) :is(.btn,.site-text-link,.v3-search-go) {font-family:var(--ff-text);font-size:var(--t-cta);letter-spacing:var(--ls-cta);line-height:1;text-shadow:none;-webkit-tap-highlight-color:transparent}
+body:not(.battle-wide) :is(.btn.primary,.v3-search-go,#home .hero-actions .btn.primary,#home .home-closing .btn.primary) {display:inline-flex;align-items:center;justify-content:center;gap:var(--cta-gap);min-height:var(--cta-h);height:auto;padding:0 var(--cta-pad-x);border:0;border-radius:0;background:var(--site-accent);color:#140302;font-weight:var(--fw-cta);clip-path:polygon(0 0,calc(100% - var(--cta-cut)) 0,100% var(--cta-cut),100% 100%,0 100%);transition:background-color .15s ease,transform .1s ease}
+body:not(.battle-wide) :is(.btn.primary,.v3-search-go):hover {background:#ff6c62;color:#140302}
+body:not(.battle-wide) :is(.btn,.site-text-link,.v3-search-go):active:not(:disabled) {transform:translateY(1px)}
+body:not(.battle-wide) :is(.btn,.v3-search-go):disabled {opacity:.45;cursor:not-allowed}
+body:not(.battle-wide) .btn:not(.primary),body:not(.battle-wide) #home .hero-actions .site-text-link {display:inline-flex;align-items:center;justify-content:center;gap:var(--cta-gap);min-height:var(--cta-h);padding:0 var(--cta-pad-x);border:0;border-radius:0;background:transparent;box-shadow:inset 0 0 0 1px rgba(245,243,240,.55);color:var(--c-text);font-weight:var(--fw-cta)}
+body:not(.battle-wide) .btn:not(.primary):hover,body:not(.battle-wide) #home .hero-actions .site-text-link:hover {background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--site-accent);color:var(--c-text)}
+body:not(.battle-wide) .site-text-link:not(#home .hero-actions .site-text-link) {display:inline-flex;align-items:center;gap:var(--cta-gap);min-height:44px;padding:0;font-weight:var(--fw-strong);letter-spacing:.02em}
+body:not(.battle-wide) :is(.btn,.site-text-link,.v3-search-go) span[aria-hidden] {margin-left:0;font-size:16px;line-height:1}
+body:not(.battle-wide) #decks #betaCardCollection .v3-search-go {font-size:var(--t-cta);min-height:var(--cta-h);height:var(--cta-h);min-width:0;padding:0 var(--cta-pad-x);gap:var(--cta-gap)}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters :is(input,select),body:not(.battle-wide) #decks #betaCardCollection .beta-filters #betaSearch,body:not(.battle-wide) #rules #ruleSearch {height:var(--cta-h);min-height:var(--cta-h)}
+body:not(.battle-wide) #decks #betaCardCollection .v3-results-bar select {height:var(--cta-h)}
+/* lesson answer/next row aligns with the primary system */
+body:not(.battle-wide) #learn #labStage .lesson-actions .btn,body:not(.battle-wide) #learn #labStage .chapter-actions .btn {min-height:var(--cta-h)}
+
+/* ---- chips (filters + mobile rails) ---- */
+body:not(.battle-wide) :is(#decks #betaCardCollection .v3-chip,#learn #chapterNav button,#rules .rules-index nav button) {--chip:1}
+body:not(.battle-wide) #decks #betaCardCollection .v3-chip {height:var(--chip-h);font-size:var(--t-chip);font-family:var(--ff-label);font-weight:var(--fw-label)}
+body:not(.battle-wide) #decks #betaCardCollection .v3-chips-color .v3-chip {height:var(--chip-h)}
+body:not(.battle-wide) #decks #betaCardCollection .v3-chips-color .v3-chip:not([data-value="all"]) {width:var(--chip-h)}
+@media(max-width:800px) {
+ body:not(.battle-wide) :is(#learn #chapterNav button,#learn #chapterNav button.completed:not([aria-current="step"]),#rules .rules-index nav button) {min-height:var(--chip-h);font-size:var(--t-chip)}
+ body:not(.battle-wide) #home .hero-actions :is(.btn.primary,.site-text-link) {padding:0 12px}
+}
+body:not(.battle-wide) #home .home-route-section .site-section-heading>p {font-size:var(--t-lead);line-height:1.8;color:var(--c-lead)}
+/* avoid single-character orphans in CJK headings */
+body:not(.battle-wide) :is(main h1,main h2,main h3) {text-wrap:balance}
+@media(max-width:800px) {
+ body:not(.battle-wide) #decks #betaCardCollection .v3-search-go {padding:0 16px;gap:10px}
+}
