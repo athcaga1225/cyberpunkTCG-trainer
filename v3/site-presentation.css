@@ -1061,7 +1061,6 @@ body:not(.battle-wide) #learn #labStage .chapter-progress {border:0;background:n
 
 /* ===== round 3 ===== */
 /* accordion wrapper */
-body:not(.battle-wide) .acc-body {overflow:hidden}
 /* page headings: one layout for learn / decks / rules — intro sits under the title */
 body:not(.battle-wide) :is(#learn,#decks,#rules) .site-page-heading {display:block;margin-bottom:32px}
 body:not(.battle-wide) :is(#learn,#decks,#rules) .site-page-heading>p {max-width:none;margin:16px 0 0;text-align:left}
@@ -1170,3 +1169,10 @@ body:not(.battle-wide) #learn #chapterNav.is-rebuilt button::after {transition:n
 @media(prefers-reduced-motion:no-preference) {
  body:not(.battle-wide) main>section:not(.hide) :is(.site-page-heading>div,.hero-copy)>h1.is-glitch {animation:nctGlitch .45s steps(1,end) both}
 }
+/* accordion body: animate the grid row, not a measured height */
+body:not(.battle-wide) .acc-body {display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .32s cubic-bezier(.2,.7,.2,1),opacity .26s ease}
+body:not(.battle-wide) .acc-body.is-open {grid-template-rows:1fr;opacity:1}
+body:not(.battle-wide) .acc-inner {min-height:0;overflow:hidden}
+@media(prefers-reduced-motion:reduce) {body:not(.battle-wide) .acc-body {transition:none}}
+body:not(.battle-wide) #rules .term-entry>.acc-body {padding:0}
+body:not(.battle-wide) #rules .term-entry .acc-inner>div {padding:0 0 24px}
