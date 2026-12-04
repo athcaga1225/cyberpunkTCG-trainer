@@ -65,10 +65,10 @@
   if(open===isOpen)return;
   clearTimeout(closing);
   toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'關閉選單':'開啟選單');
-  if(open){saved=scrollY;header.classList.remove('nav-closing');header.classList.add('nav-open');document.documentElement.classList.add('nav-locked');return}
+  if(open){saved=scrollY;if(getComputedStyle(header).position==='sticky')document.body.style.paddingTop=header.offsetHeight+'px';header.classList.remove('nav-closing');header.classList.add('nav-open');document.documentElement.classList.add('nav-locked');return}
   header.classList.remove('nav-open');header.classList.add('nav-closing');
-  const done=()=>{header.classList.remove('nav-closing');document.documentElement.classList.remove('nav-locked');if(restore)scrollTo(0,saved)};
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)done();else closing=setTimeout(done,220);
+  const done=()=>{header.classList.remove('nav-closing');document.body.style.paddingTop='';document.documentElement.classList.remove('nav-locked');if(restore)scrollTo(0,saved)};
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)done();else closing=setTimeout(done,240);
  }
  toggle.addEventListener('click',()=>set(!header.classList.contains('nav-open')));
  header.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>set(false,false)));
@@ -91,4 +91,34 @@
  function run(){input.dispatchEvent(new Event('input',{bubbles:true}));input.blur();const y=results.getBoundingClientRect().top+scrollY-90;scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
  go.addEventListener('click',run);
  input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();run()}});
+})();
+
+(function(){
+ 'use strict';
+ const box=document.querySelector('#betaCardCollection .beta-filters');if(!box)return;
+ const groups=[['betaSeries','v3-chips-series'],['betaColor','v3-chips-color'],['betaRarity','v3-chips-rarity'],['betaType','v3-chips-type']];
+ const all=[];
+ const slug=v=>String(v).toLowerCase().replace(/[^a-z]+/g,'-');
+ groups.forEach(([id,cls])=>{
+  const sel=document.getElementById(id);if(!sel)return;const label=sel.closest('label');
+  const row=document.createElement('div');row.className='v3-chips '+cls;row.setAttribute('role','group');row.setAttribute('aria-label',sel.getAttribute('aria-label')||label.firstChild.textContent.trim());
+  const build=()=>{row.textContent='';[...sel.options].forEach(o=>{const b=document.createElement('button');b.type='button';b.className='v3-chip';b.dataset.value=o.value;
+   const t=o.value==='all'?'全部':o.textContent.replace(/\s*\/\s*[A-Z]+$/,'');const sw=o.value==='all'?'':id==='betaColor'?'sw-'+o.value:id==='betaRarity'?'sw-r-'+slug(o.value):'';b.innerHTML=(sw?'<i class="sw '+sw+'"></i>':'')+'<span></span>';b.querySelector('span').textContent=t;
+   b.addEventListener('click',()=>{if(sel.value===o.value)return;sel.value=o.value;sel.dispatchEvent(new Event('change',{bubbles:true}));sel.dispatchEvent(new Event('input',{bubbles:true}));sync()});row.append(b)});sync()};
+  new MutationObserver(build).observe(sel,{childList:true,subtree:true});
+  label.classList.add('has-chips');label.parentNode.insertBefore(row,label.nextSibling);
+  row._sel=sel;all.push(row);sel.addEventListener('change',sync);build();
+ });
+ function sync(){all.forEach(row=>row.querySelectorAll('.v3-chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===row._sel.value))))}
+ const reset=document.getElementById('v3FiltersReset');if(reset)reset.addEventListener('click',()=>setTimeout(sync,0));
+ sync();
+ // CARD DATABASE heading + results bar (count + sort), CyberDEX layout
+ const rar=document.getElementById('betaRarity');
+ if(rar){const h=document.createElement('h3');h.className='v3-db-heading';h.textContent='CARD DATABASE / 卡牌圖鑑';box.insertBefore(h,rar.closest('label'))}
+ const sortLabel=document.getElementById('betaSort')&&document.getElementById('betaSort').closest('label'),count=document.getElementById('betaCount');
+ if(sortLabel&&count){const bar=document.createElement('div');bar.className='v3-results-bar';box.parentNode.insertBefore(bar,box.nextSibling);bar.append(count,sortLabel)}
+ // rarity swatches on card tiles
+ const grid=document.getElementById('betaResults');
+ const tag=()=>grid.querySelectorAll('.beta-card-meta>span:not([data-r])').forEach(el=>el.dataset.r=slug(el.textContent.trim()));
+ if(grid){new MutationObserver(tag).observe(grid,{childList:true,subtree:true});tag()}
 })();

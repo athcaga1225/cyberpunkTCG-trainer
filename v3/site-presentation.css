@@ -468,11 +468,13 @@ body:not(.battle-wide) #home .home-route:nth-child(3) .route-pic img {object-pos
  body:not(.battle-wide) .site-header .nav-toggle {display:flex}
  body:not(.battle-wide) :is(.site-header.nav-open,.site-header.nav-closing),body:not(.battle-wide):has(#home:not(.hide)) :is(.site-header.nav-open,.site-header.nav-closing) {position:fixed;top:0;left:0;right:0;bottom:0;z-index:300;height:100vh;height:100dvh;align-items:flex-start;background:transparent;border-bottom:0;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:transparent;transition:none}
  body:not(.battle-wide) .site-header :is(.site-wordmark,.nav-toggle) {position:relative;z-index:2}
- body:not(.battle-wide) .site-header nav {position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;flex-wrap:nowrap;overflow:hidden;justify-content:center;align-items:stretch;gap:4px;padding:84px 0 72px;counter-reset:navi;background:radial-gradient(110% 60% at 0% 100%,rgba(255,74,61,.32),transparent 62%),radial-gradient(80% 40% at 100% 0%,rgba(255,74,61,.12),transparent 70%),linear-gradient(180deg,#0b0b0d 0%,#140607 100%);visibility:hidden;opacity:0;transform:translateY(-14px);transition:opacity .2s ease,transform .22s cubic-bezier(.2,.7,.2,1),visibility 0s linear .22s}
+ body:not(.battle-wide) .site-header nav {position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;flex-wrap:nowrap;overflow:hidden;justify-content:center;align-items:stretch;gap:4px;padding:84px 0 72px;counter-reset:navi;background:radial-gradient(110% 60% at 0% 100%,rgba(255,74,61,.32),transparent 62%),radial-gradient(80% 40% at 100% 0%,rgba(255,74,61,.12),transparent 70%),linear-gradient(180deg,#0b0b0d 0%,#140607 100%);visibility:hidden;opacity:0;transform:translateY(-14px);transition:none}
  body:not(.battle-wide) .site-header nav::before {content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px);pointer-events:none}
  body:not(.battle-wide) .site-header nav::after {content:"CYBERPUNK TCG · 非官方繁中學習站";position:absolute;left:24px;right:24px;bottom:calc(28px + env(safe-area-inset-bottom));padding-top:16px;border-top:1px solid rgba(255,255,255,.1);font:600 11px/1 "Chakra Petch","Noto Sans TC",sans-serif;letter-spacing:.2em;color:rgba(245,243,240,.4)}
  body:not(.battle-wide) .site-header.nav-open nav {visibility:visible;opacity:1;transform:none;transition:opacity .2s ease,transform .26s cubic-bezier(.2,.7,.2,1),visibility 0s}
  body:not(.battle-wide) .site-header.nav-closing nav button {transition:none}
+ body:not(.battle-wide) .site-header.nav-closing nav {visibility:visible;opacity:0;transform:translateY(-18px);transition:opacity .2s ease,transform .22s cubic-bezier(.4,0,.6,1)}
+ body:not(.battle-wide) .site-header.nav-closing nav button {opacity:1;transform:none}
  body:not(.battle-wide) .site-header.nav-closing.nav-closing,body:not(.battle-wide):has(#home:not(.hide)) .site-header.nav-closing.nav-closing {background:linear-gradient(180deg,#0b0b0d 0,#0b0b0d 68px,transparent 68px)}
  body:not(.battle-wide) .site-header nav button {counter-increment:navi;position:relative;display:flex;align-items:center;gap:16px;width:100%;min-height:58px;padding:0 24px;border:0;background:none;color:var(--site-text);font:800 22px/1 "PingFang TC","Noto Sans TC",sans-serif;letter-spacing:.02em;text-align:left;opacity:0;transform:translateX(-18px);transition:transform .28s cubic-bezier(.2,.7,.2,1),opacity .28s}
  body:not(.battle-wide) .site-header.nav-open nav button {opacity:1;transform:none}
@@ -572,7 +574,8 @@ body:not(.battle-wide) #learn .lesson-references>h2 {font-size:clamp(26px,2.6vw,
 /* ===== Card catalogue (CyberDEX-style) ===== */
 body:not(.battle-wide) #decks #betaCardCollection .v3-filter-heading {margin:0 0 22px}
 body:not(.battle-wide) #decks #betaCardCollection .v3-filter-title {font:800 clamp(24px,3vw,34px)/1.2 "PingFang TC","Noto Sans TC",sans-serif;color:var(--site-text);letter-spacing:.01em}
-body:not(.battle-wide) #decks #betaCardCollection .v3-filter-title::before {content:"COLLECTION / ";font-family:"Chakra Petch",sans-serif;color:var(--site-accent);letter-spacing:.06em}
+body:not(.battle-wide) #decks #betaCardCollection .v3-filter-title {color:var(--site-accent)}
+body:not(.battle-wide) #decks #betaCardCollection .v3-filter-title::before {content:"COLLECTION / ";font-family:"Chakra Petch",sans-serif;letter-spacing:.06em}
 body:not(.battle-wide) #decks #betaCardCollection .beta-filters {gap:26px 14px;padding:0;border:0;margin:0 0 34px}
 body:not(.battle-wide) #decks #betaCardCollection .beta-filters label {display:flex;flex-direction:column;gap:12px;font:700 14px/1.2 "PingFang TC","Noto Sans TC",sans-serif;color:#cfc8c5;letter-spacing:.06em}
 body:not(.battle-wide) #decks #betaCardCollection .beta-filters label {position:relative}
@@ -591,10 +594,10 @@ body:not(.battle-wide) #decks #betaCardCollection .beta-filters label {font-size
 body:not(.battle-wide) #decks #betaCardCollection .beta-filters label>* {font-size:16px}
 body:not(.battle-wide) #decks #betaCardCollection .beta-filters label::before {display:block;font:700 13px/1.2 "Chakra Petch","PingFang TC","Noto Sans TC",sans-serif;letter-spacing:.16em;color:#bdb5b2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-filter-search::before {content:"01 / SEARCH · 搜尋卡牌"}
-body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-filter-color::before {content:"02 / COLOR · 顏色"}
-body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-filter-series::before {content:"03 / SERIES · 系列"}
-body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-filter-series+label::before {content:"04 / RARITY · 稀有度"}
-body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-filter-series+label+label::before {content:"05 / TYPE · 卡牌類型"}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-filter-color::before {content:"03 / COLOR · 顏色"}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-filter-series::before {content:"02 / EDITION · 版本系列"}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters label:has(#betaRarity)::before {content:"04 / RARITY · 稀有度"}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters label:has(#betaType)::before {content:"05 / TYPE · 卡牌類型"}
 body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-filter-sort::before {content:"06 / SORT · 排序"}
 body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-filter-search .v3-search-field {width:100%}
 /* results grid */
@@ -630,4 +633,68 @@ body:not(.battle-wide) #decks #betaCardCollection .beta-tile .beta-card-meta spa
  body:not(.battle-wide) #decks #betaCardCollection .beta-tile .v3-card-series {font-size:10px;padding:4px 6px;letter-spacing:.1em}
  body:not(.battle-wide) #decks #betaCardCollection .beta-tile .beta-card-meta>* {font-size:13px}
  body:not(.battle-wide) #decks #betaCardCollection .beta-filters label::before {font-size:12px;letter-spacing:.1em}
+}
+/* filter chips (replace dropdowns visually; selects stay as the source of truth) */
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters label.has-chips {grid-column:1/-1;gap:0}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters label.has-chips select {position:absolute;width:1px;height:1px;min-height:0;padding:0;border:0;opacity:0;pointer-events:none}
+body:not(.battle-wide) #decks #betaCardCollection .v3-chips {grid-column:1/-1;display:flex;gap:8px;overflow-x:auto;margin-top:-14px;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+body:not(.battle-wide) #decks #betaCardCollection .v3-chips::-webkit-scrollbar {display:none}
+body:not(.battle-wide) #decks #betaCardCollection .v3-chip {flex:none;display:inline-flex;align-items:center;gap:9px;height:48px;padding:0 18px;border:1px solid #3d3739;border-radius:0;background:#0f0e10;color:#cfc8c5;font:600 15px/1 "Chakra Petch","PingFang TC","Noto Sans TC",sans-serif;letter-spacing:.04em;white-space:nowrap;cursor:pointer;transition:border-color .15s,color .15s}
+body:not(.battle-wide) #decks #betaCardCollection .v3-chip:hover {border-color:#7d7270;color:var(--site-text)}
+body:not(.battle-wide) #decks #betaCardCollection .v3-chip[aria-pressed="true"] {border-color:var(--site-accent);background:rgba(255,74,61,.1);color:var(--site-accent)}
+body:not(.battle-wide) #decks #betaCardCollection .v3-chips-series .v3-chip {flex:1 0 auto;justify-content:center;letter-spacing:.1em}
+body:not(.battle-wide) #decks #betaCardCollection .v3-chip .sw {display:block;width:11px;height:11px}
+body:not(.battle-wide) #decks #betaCardCollection .v3-chip .sw-red {background:#ff4a3d}
+body:not(.battle-wide) #decks #betaCardCollection .v3-chip .sw-green {background:#3fc37a}
+body:not(.battle-wide) #decks #betaCardCollection .v3-chip .sw-blue {background:#3aa6e8}
+body:not(.battle-wide) #decks #betaCardCollection .v3-chip .sw-yellow {background:#f2c84b}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-filter-sort {grid-column:1/-1}
+body:not(.battle-wide) #decks #betaCardCollection .v3-search-go svg {flex:none}
+@media(max-width:800px) {
+ body:not(.battle-wide) #decks #betaCardCollection .v3-chips {margin:-12px -24px 0;padding:0 24px 2px;scroll-padding:0 24px}
+ body:not(.battle-wide) #decks #betaCardCollection .v3-chip {height:44px;padding:0 15px;font-size:14px}
+}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-search-row {order:0}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-filter-series {order:1}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-chips-series {order:2}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-filter-color {order:3}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-chips-color {order:4}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters label:has(#betaRarity) {order:5}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-chips-rarity {order:6}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters label:has(#betaType) {order:7}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-chips-type {order:8}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-filter-sort {order:9}
+/* CyberDEX layout details */
+body:not(.battle-wide) #decks #betaCardCollection .v3-chips-series {gap:0}
+body:not(.battle-wide) #decks #betaCardCollection .v3-chips-series .v3-chip+.v3-chip {margin-left:-1px}
+body:not(.battle-wide) #decks #betaCardCollection .v3-chips-series .v3-chip[aria-pressed="true"] {position:relative;z-index:1}
+body:not(.battle-wide) #decks #betaCardCollection .v3-db-heading {order:5;grid-column:1/-1;margin:22px 0 -4px;padding-top:30px;border-top:1px solid var(--site-line);font:800 clamp(24px,3vw,34px)/1.2 "Chakra Petch","PingFang TC","Noto Sans TC",sans-serif;letter-spacing:.03em;color:var(--site-accent)}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters label:has(#betaRarity) {order:6}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-chips-rarity {order:7}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters label:has(#betaType) {order:8}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-chips-type {order:9}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters label:has(#betaRarity)::before {content:"04 / RARITY · 稀有度"}
+body:not(.battle-wide) #decks #betaCardCollection .v3-results-bar {display:flex;align-items:center;justify-content:space-between;gap:16px;margin:-10px 0 8px;padding-top:22px;border-top:1px solid var(--site-line)}
+body:not(.battle-wide) #decks #betaCardCollection .v3-results-bar #betaCount {font:500 16px/1.4 "PingFang TC","Noto Sans TC",sans-serif;letter-spacing:.02em;color:#cfc8c5}
+body:not(.battle-wide) #decks #betaCardCollection .v3-results-bar #betaCount::after {content:" · 點擊查看";color:var(--site-muted)}
+body:not(.battle-wide) #decks #betaCardCollection .v3-results-bar label {display:flex;align-items:center;gap:12px;font:500 15px/1 "PingFang TC","Noto Sans TC",sans-serif;color:var(--site-muted);white-space:nowrap}
+body:not(.battle-wide) #decks #betaCardCollection .v3-results-bar select {height:52px;min-width:220px;padding:0 44px 0 16px;border:1px solid #4b4546;border-radius:0;background-color:#0f0e10;color:var(--site-text);font:600 15px/1 "PingFang TC","Noto Sans TC",sans-serif;background-position:right 14px center;background-size:16px 16px;background-repeat:no-repeat;-webkit-appearance:none;appearance:none}
+body:not(.battle-wide) #decks #betaCardCollection .beta-browser-intro:not(:has(#betaLoadStatus:not([hidden]))) {display:none}
+body:not(.battle-wide) #decks #betaCardCollection .v3-chip .sw-r-iconic-secret,body:not(.battle-wide) #decks #betaCardCollection .beta-tile .beta-card-meta span[data-r="iconic-secret"]::before {background:#e5484d}
+body:not(.battle-wide) #decks #betaCardCollection .v3-chip .sw-r-iconic-legend,body:not(.battle-wide) #decks #betaCardCollection .beta-tile .beta-card-meta span[data-r="iconic-legend"]::before {background:#f2d22e}
+body:not(.battle-wide) #decks #betaCardCollection .v3-chip .sw-r-iconic-other,body:not(.battle-wide) #decks #betaCardCollection .beta-tile .beta-card-meta span[data-r="iconic-other"]::before {background:#4fd1c5}
+body:not(.battle-wide) #decks #betaCardCollection .v3-chip .sw-r-secret,body:not(.battle-wide) #decks #betaCardCollection .beta-tile .beta-card-meta span[data-r="secret"]::before {background:#f08a3c}
+body:not(.battle-wide) #decks #betaCardCollection .v3-chip .sw-r-epic,body:not(.battle-wide) #decks #betaCardCollection .beta-tile .beta-card-meta span[data-r="epic"]::before {background:#a979f2}
+body:not(.battle-wide) #decks #betaCardCollection .v3-chip .sw-r-rare,body:not(.battle-wide) #decks #betaCardCollection .beta-tile .beta-card-meta span[data-r="rare"]::before {background:#4c8ff2}
+body:not(.battle-wide) #decks #betaCardCollection .v3-chip .sw-r-uncommon,body:not(.battle-wide) #decks #betaCardCollection .beta-tile .beta-card-meta span[data-r="uncommon"]::before {background:#b9c2cc}
+body:not(.battle-wide) #decks #betaCardCollection .v3-chip .sw-r-common,body:not(.battle-wide) #decks #betaCardCollection .beta-tile .beta-card-meta span[data-r="common"]::before {background:#7d8288}
+body:not(.battle-wide) #decks #betaCardCollection .v3-chip .sw-r-nova-rare,body:not(.battle-wide) #decks #betaCardCollection .beta-tile .beta-card-meta span[data-r="nova-rare"]::before {background:#f07fd3}
+@media(max-width:800px) {
+ body:not(.battle-wide) #decks #betaCardCollection .v3-chips-series .v3-chip {flex:1 0 auto}
+ body:not(.battle-wide) #decks #betaCardCollection .v3-results-bar label {font-size:0;gap:0}
+ body:not(.battle-wide) #decks #betaCardCollection .v3-results-bar #betaCount {white-space:nowrap}
+ body:not(.battle-wide) #decks #betaCardCollection .v3-results-bar select {min-width:0;max-width:52vw;height:46px;font-size:14px}
+ body:not(.battle-wide) #decks #betaCardCollection .v3-results-bar #betaCount {font-size:14px}
+ body:not(.battle-wide) #decks #betaCardCollection .v3-results-bar #betaCount::after {content:""}
 }
