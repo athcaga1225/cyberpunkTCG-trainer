@@ -1004,3 +1004,16 @@ body:not(.battle-wide) {--ease-out:cubic-bezier(.2,.7,.2,1);--dur-fast:.15s;--du
 }
 @keyframes nctFadeUp {from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
 @keyframes nctFade {from{opacity:0}to{opacity:1}}
+/* ===== Card guide page hero (same treatment as learn / rules) ===== */
+body:not(.battle-wide) #decks .site-page-heading {position:relative;isolation:isolate;padding:120px 0 44px;border-bottom:0}
+body:not(.battle-wide) #decks .decks-hero-art {position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;overflow:hidden;pointer-events:none}
+body:not(.battle-wide) #decks .decks-hero-art img {position:absolute;top:0;right:0;width:min(62%,900px);height:100%;object-fit:cover;object-position:50% 30%;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 45%);mask-image:linear-gradient(90deg,transparent 0%,#000 45%)}
+body:not(.battle-wide) #decks .decks-hero-art::after {content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--site-bg) 0%,rgba(11,11,13,0) 45%),linear-gradient(90deg,var(--site-bg) 30%,rgba(11,11,13,.2) 75%,rgba(11,11,13,.5) 100%)}
+body:not(.battle-wide) #decks .site-page-heading>p {position:relative}
+@media(max-width:800px) {
+ body:not(.battle-wide) #decks .site-page-heading {padding:calc(min(70vw,340px) - 90px) 0 24px;margin-bottom:8px}
+ body:not(.battle-wide) #decks .decks-hero-art {bottom:auto;height:min(70vw,340px)}
+ body:not(.battle-wide) #decks .decks-hero-art img {width:100%;-webkit-mask-image:none;mask-image:none;object-position:50% 30%}
+ body:not(.battle-wide) #decks .decks-hero-art::after {background:linear-gradient(0deg,var(--site-bg) 0%,rgba(11,11,13,.55) 35%,transparent 70%)}
+ body:not(.battle-wide) #decks .site-page-heading>p br {display:none}
+}
