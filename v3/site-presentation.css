@@ -1104,7 +1104,7 @@ body:not(.battle-wide) #rules .rule-section:last-of-type {border-bottom:0;margin
 /* closing ticker: slow marquee, larger and quieter */
 body:not(.battle-wide) #home .closing-rows.is-marquee {display:block;overflow:hidden;font-size:clamp(18px,2vw,26px);letter-spacing:0;color:rgba(245,243,240,.16);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 body:not(.battle-wide) #home .closing-rows.is-marquee .marquee-track {display:flex;width:max-content;gap:0;animation:nctMarquee 140s linear infinite}
-body:not(.battle-wide) #home .closing-rows.is-marquee .marquee-track span.marquee-item {display:inline-block;padding-right:clamp(48px,5vw,88px)}
+body:not(.battle-wide) #home .closing-rows.is-marquee .marquee-track span.marquee-item {display:inline-block;padding-right:clamp(22px,2vw,34px)}
 body:not(.battle-wide) #home .closing-rows.is-marquee:hover .marquee-track {animation-play-state:paused}
 @keyframes nctMarquee {from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce) {body:not(.battle-wide) #home .closing-rows.is-marquee .marquee-track {animation:none}}
@@ -1178,3 +1178,54 @@ body:not(.battle-wide) #rules .term-entry>.acc-body {padding:0}
 body:not(.battle-wide) #rules .term-entry .acc-inner>div {padding:0 0 24px}
 body:not(.battle-wide) .acc-inner>* {transition:translate var(--acc-dur,.34s) cubic-bezier(.2,.7,.2,1)}
 body:not(.battle-wide) .acc-body:not(.is-open) .acc-inner>* {translate:0 -10px}
+
+/* ===== learn references: clearer columns, diagrams ===== */
+body:not(.battle-wide) #learn .lesson-ref-body :is(.pregame-steps,.learning-overview) {gap:16px}
+body:not(.battle-wide) #learn .lesson-ref-body :is(.pregame-step,.learning-overview>.panel) {padding:24px 24px 26px;border:0;background:#111013;box-shadow:inset 0 0 0 1px #2c2729;border-left:0}
+body:not(.battle-wide) #learn .lesson-ref-body .pregame-step:nth-child(2) {border-left:0;padding-left:24px}
+body:not(.battle-wide) #learn .lesson-ref-body .pregame-step-last {margin-top:0;padding-top:24px;border-top:0}
+body:not(.battle-wide) #learn .lesson-ref-body .learning-overview>.panel>.number {margin:0 0 10px}
+body:not(.battle-wide) #learn .lesson-ref-body .learning-overview>.panel>h2 {margin:0 0 12px}
+/* note: link on its own line */
+body:not(.battle-wide) #learn #preGameChecklist>p.muted>a {display:block;width:max-content;margin-top:6px}
+/* RAM example: no left rule */
+body:not(.battle-wide) #learn #referenceSetup .pregame-ram-example {border:0;box-shadow:none;padding:16px 0}
+body:not(.battle-wide) #learn #referenceSetup .pregame-ram-example::before {content:none}
+/* diagrams */
+body:not(.battle-wide) .ref-fig {margin:18px 0 4px;color:var(--c-text)}
+body:not(.battle-wide) .ref-fig svg {display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+body:not(.battle-wide) .ref-fig svg .is-accent,body:not(.battle-wide) .ref-fig svg.is-accent {stroke:var(--site-accent);fill:rgba(255,74,61,.1)}
+body:not(.battle-wide) .ref-fig svg .is-dim {opacity:.4}
+body:not(.battle-wide) .ref-fig svg text {fill:currentColor;stroke:none;font:400 15px/1 Anton,sans-serif;text-anchor:middle}
+body:not(.battle-wide) .ref-fig svg .ref-fig-letter text {fill:var(--site-accent)}
+body:not(.battle-wide) .ref-fig :is(span,b,small) {display:block}
+body:not(.battle-wide) .ref-fig b {font:400 22px/1.1 Anton,"Noto Sans TC",sans-serif;color:var(--c-text)}
+body:not(.battle-wide) .ref-fig small {margin-top:3px;font-size:12px;color:var(--c-muted)}
+body:not(.battle-wide) .ref-fig-deck {display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 18px;padding:16px;background:#0c0b0d;box-shadow:inset 0 0 0 1px #2c2729}
+body:not(.battle-wide) .ref-fig-deck :is(.ref-fig-group,.ref-fig-rule) {display:flex;align-items:flex-end;gap:10px;font-size:13px;color:#cfc8c5}
+body:not(.battle-wide) .ref-fig-deck .ref-fig-group svg {height:58px;width:auto}
+body:not(.battle-wide) .ref-fig-deck .ref-fig-rule {margin-left:auto;padding-left:18px;box-shadow:inset 1px 0 0 #2c2729}
+body:not(.battle-wide) .ref-fig-deck .ref-fig-rule svg {height:46px;width:auto;opacity:.75}
+body:not(.battle-wide) .ref-fig-plus {align-self:center;font-size:20px;color:var(--c-muted)}
+body:not(.battle-wide) .ref-fig-dice {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+body:not(.battle-wide) .ref-die {display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px 8px;background:#0c0b0d;box-shadow:inset 0 0 0 1px #2c2729}
+body:not(.battle-wide) .ref-die svg {width:38px;height:38px;stroke:var(--site-accent)}
+body:not(.battle-wide) .ref-die svg text {font-size:14px;fill:var(--c-text)}
+body:not(.battle-wide) .ref-die span {font:600 12px/1 "Chakra Petch",sans-serif;letter-spacing:.08em;color:#cfc8c5}
+body:not(.battle-wide) .ref-fig-types {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+body:not(.battle-wide) .ref-fig-types>div {padding:12px 10px;background:#0c0b0d;box-shadow:inset 0 0 0 1px #2c2729}
+body:not(.battle-wide) .ref-fig-types svg {width:30px;height:30px;margin-bottom:8px;stroke:var(--site-accent)}
+body:not(.battle-wide) .ref-fig-types b {font:700 15px/1.3 var(--ff-text)}
+body:not(.battle-wide) .ref-fig-types small {font-family:var(--ff-label);font-size:11px;letter-spacing:.04em}
+body:not(.battle-wide) .ref-fig-pay {display:grid;gap:8px}
+body:not(.battle-wide) .ref-pay-row {display:grid;grid-template-columns:44px auto auto 1fr;align-items:center;gap:12px;padding:10px 14px;background:#0c0b0d;box-shadow:inset 0 0 0 1px #2c2729}
+body:not(.battle-wide) .ref-pay-row svg {width:36px;height:36px}
+body:not(.battle-wide) .ref-pay-arrow {font:600 13px/1 var(--ff-label);letter-spacing:.06em;color:#cfc8c5}
+body:not(.battle-wide) .ref-eddie {color:#f2c84b}
+body:not(.battle-wide) .ref-pay-row small {justify-self:end;margin:0}
+@media(max-width:800px) {
+ body:not(.battle-wide) .ref-fig-dice {grid-template-columns:repeat(3,minmax(0,1fr))}
+ body:not(.battle-wide) .ref-fig-types {grid-template-columns:repeat(2,minmax(0,1fr))}
+ body:not(.battle-wide) .ref-fig-deck .ref-fig-rule {margin-left:0;padding-left:0;box-shadow:none}
+ body:not(.battle-wide) #learn .lesson-ref-body :is(.pregame-step,.learning-overview>.panel) {padding:18px 16px 20px}
+}
