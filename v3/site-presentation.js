@@ -117,7 +117,7 @@
  sync();
  // CARD DATABASE heading + results bar (count + sort), CyberDEX layout
  const rar=document.getElementById('betaRarity');
- if(rar){const h=document.createElement('h3');h.className='v3-db-heading';h.textContent='CARD DATABASE / 卡牌圖鑑';box.insertBefore(h,rar.closest('label'))}
+ 
  const sortLabel=document.getElementById('betaSort')&&document.getElementById('betaSort').closest('label'),count=document.getElementById('betaCount');
  if(sortLabel&&count){const bar=document.createElement('div');bar.className='v3-results-bar';box.parentNode.insertBefore(bar,box.nextSibling);bar.append(count,sortLabel)}
  // rarity swatches on card tiles
@@ -144,7 +144,7 @@
  if(stage&&!reduced){let last='';new MutationObserver(()=>{const h=stage.querySelector('h2');const key=h?h.textContent:'';if(key===last)return;last=key;stage.classList.remove('is-swapping');void stage.offsetWidth;stage.classList.add('is-swapping');clearTimeout(stage._swapT);stage._swapT=setTimeout(()=>stage.classList.remove('is-swapping'),500)}).observe(stage,{childList:true})}
  // scroll reveal for big blocks (content stays visible if this never runs)
  if(reduced||!('IntersectionObserver' in window))return;
- const sel='#home .home-route,#home .home-closing,#rules .rule-section,#rules .rules-key-facts>div,#rules .rules-turn-flow li,#learn .lesson-references,#decks .v3-db-heading';
+ const sel='#home .home-route,#home .home-closing,#rules .rule-section,#rules .rules-key-facts>div,#rules .rules-turn-flow li,#learn .lesson-references';
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
  const arm=()=>document.querySelectorAll(sel).forEach((el,i)=>{if(el.dataset.reveal!==undefined||el.closest('.hide'))return;const r=el.getBoundingClientRect();el.dataset.reveal='';if(r.top<innerHeight){el.classList.add('is-in');return}const sib=[...el.parentElement.children].indexOf(el);el.style.transitionDelay=Math.min(sib,3)*60+'ms';io.observe(el)});
  document.body.classList.add('js-reveal');arm();
@@ -259,4 +259,66 @@
  new MutationObserver(sync).observe(stage,{childList:true,subtree:true,characterData:false});
  new MutationObserver(sync).observe(nav,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
  sync();
+})();
+// Lesson diagrams: one small original figure per lesson, placed under the lesson text (presentation only).
+(()=>{'use strict';
+ const stage=document.getElementById('labStage');if(!stage)return;
+ const DIE={4:'M16 4l13 23H3z',6:'M5 5h22v22H5z',8:'M16 2l14 14-14 14L2 16z',10:'M16 2l13 11-13 17L3 13z',12:'M16 2l14 10-5 17H7L2 12z',20:'M16 2l13 7.5v13L16 30 3 22.5v-13z'};
+ const die=(n,label=n,cls='')=>`<svg class="lf-die ${cls}" viewBox="0 0 32 32" aria-hidden="true"><path d="${DIE[n]||DIE[20]}"/>${label===''?'':`<text x="16" y="${n===4?20:16.5}">${label}</text>`}</svg>`;
+ const I={
+  card:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="4" width="14" height="24" rx="2"/></svg>',
+  cardAccent:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="4" width="14" height="24" rx="2" class="is-accent"/></svg>',
+  side:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="9" width="24" height="14" rx="2"/></svg>',
+  sideAccent:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="9" width="24" height="14" rx="2" class="is-accent"/></svg>',
+  down:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="4" width="14" height="24" rx="2"/><path d="M9 12l14-8M9 20l14-8M9 28l14-8" class="is-thin"/></svg>',
+  call:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="4" width="14" height="24" rx="2" class="is-accent"/><path d="M13 12h6M13 16h6M13 20h4" class="is-thin"/></svg>',
+  eddie:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" class="is-gold"/><text x="16" y="16.5" class="is-gold-text">€$</text></svg>',
+  eddieSpent:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" class="is-dimline"/><text x="16" y="16.5">€$</text></svg>',
+  gear:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5"/><path d="M16 3v5M16 24v5M3 16h5M24 16h5M7 7l3.5 3.5M21.5 21.5L25 25M25 7l-3.5 3.5M10.5 21.5L7 25"/></svg>',
+  shield:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l11 5v8c0 6.5-5 10.5-11 13-6-2.5-11-6.5-11-13V8z" class="is-accent"/></svg>',
+  clash:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 6l20 20M26 6L6 26M6 11V6h5M26 21v5h-5"/></svg>',
+  check:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 17l6 6 12-14" class="is-ok"/></svg>'
+ };
+ const box=(icon,title,note='',cls='',num='')=>`<div class="lf-box ${cls}">${icon||''}${num?`<em>${num}</em>`:''}<b>${title}</b>${note?`<small>${note}</small>`:''}</div>`;
+ const arrow=(label='')=>`<div class="lf-op is-arrow"><svg viewBox="0 0 24 10" aria-hidden="true"><path d="M0 5h22M18 1l4 4-4 4"/></svg>${label?`<span>${label}</span>`:''}</div>`;
+ const op=t=>`<div class="lf-op"><span class="lf-sym">${t}</span></div>`;
+ const dice=(list,cls='')=>`<span class="lf-dice ${cls}">${list.map(([n,l])=>die(n,l)).join('')}</span>`;
+ const num=t=>`<span class="lf-num">${t}</span>`;
+ const fig=(label,row,cap='')=>`<figure class="lesson-fig" aria-label="${label}">${(Array.isArray(row)?row:[row]).map(r=>`<div class="lf-row">${r}</div>`).join('')}${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`;
+ const FIGS={
+  '先準備，再行動':fig('回合流程：重置、抽牌、擲骰、主要階段',
+   box('', '重置','已使用的卡牌轉回就緒','','01')+arrow()+box('','抽牌','從主牌組抽 1 張','','02')+arrow()+box('','擲骰','從合事佬區擲 1 顆','','03')+arrow()+box('','主要階段','變賣、出牌、呼叫、攻擊','is-accent','04'),
+   '前三步是準備階段；做完才進入主要階段。'),
+  '歐元與傳奇卡都能支付':fig('兩種付款來源',
+   [box(I.card,'變賣 1 張手牌','有變賣標籤・每回合 1 張・面朝下放到歐元區')+arrow('成為')+box(I.eddie,'1 €$','真正的歐元','is-gold'),
+    box(I.sideAccent,'橫置傳奇卡','傳奇區內，翻開或蓋著都可以')+arrow('支付')+box(I.eddieSpent,'1 €$','可以付款，但不算歐元')]),
+  '呼叫傳奇，就是翻開蓋牌':fig('呼叫傳奇：支付 1 歐元翻開一張蓋著的傳奇卡',
+   box(I.down,'蓋著的傳奇卡','傳奇區・隨機一張')+arrow('支付 1 €$')+box(I.call,'翻開','有 CALL 能力就在此時觸發','is-accent'),
+   '每回合最多呼叫 1 次；對手攻擊時也能用來反應。'),
+  '委託骰從哪裡來？':fig('委託骰從合事佬區擲出後進入委託區',
+   box(dice([[4,4],[6,6],[8,8],[10,10],[12,12],[20,20]],'is-fixer'),'合事佬區','任選 1 顆；d20 必須留到最後')+arrow('擲出')+box(dice([[8,5]],'is-single'),'委託區','擲出的骰子放這裡','is-accent')),
+  '就緒與已使用':fig('就緒與已使用的差別',
+   box(I.card,'就緒 Ready','直立；一般攻擊不能選它')+box(I.sideAccent,'已使用 Spent','橫置；一般攻擊只能選這種','is-accent')),
+  '怎麼搶委託骰？':fig('戰力決定能搶幾顆委託骰',
+   box(dice([[20,'']]),'戰力 1–9','搶 1 顆','is-accent')+box(dice([[20,''],[20,'']]),'戰力 10 以上','搶 2 顆','is-dim')+box(dice([[20,''],[20,''],[20,'']]),'更高','可能搶更多','is-dim')),
+  '裝備讓戰力變高':fig('裝備加上戰力，達到 10 就能搶 2 顆',
+   box(I.card,'單位','戰力 7')+op('+')+box(I.gear,'裝備','戰力 +3')+op('=')+box(dice([[20,''],[20,'']]),'戰力 10','一次搶 2 顆','is-accent'),
+   '數字為示意；實際數值看卡面。'),
+  '對手可以攔截':fig('攔截：就緒的攔截者橫置自己，攻擊改為交戰',
+   box(I.card,'攻擊者','要去搶委託骰')+arrow('攻擊')+box(I.shield,'攔截者','就緒 → 橫置自己','is-accent')+arrow()+box(I.clash,'改為交戰','這次攻擊搶不到骰子')),
+  '什麼時候才算贏？':fig('勝利看委託骰數量，不看點數',
+   box(dice([[20,''],[20,''],[20,''],[20,''],[20,''],[20,''],[20,'']],'is-seven'),'7 顆','回合開始時持有 → 獲勝','is-accent')+box(dice([[20,20],[12,12],[10,10]]),'3 顆・共 42 點','點數再高也還沒贏','is-dim')),
+  '街頭聲望能觸發卡牌能力':fig('街頭聲望是點數總和',
+   box(dice([[6,2],[8,4],[10,6]]),'3 顆委託骰','點數 2、4、6')+op('=')+box(num('12'),'街頭聲望','點數加總：卡牌能力看這個','is-accent')+box(num('3'),'骰子數量','勝利看的是這個','is-dim')),
+  '真實費用與出牌狀態':fig('變賣、付款到出牌',
+   box(I.card,'手牌','有變賣標記')+arrow('變賣')+box(I.eddie,'就緒 Eddie','可以拿來付款','is-gold')+arrow('付款')+box(I.eddieSpent,'已使用 Eddie','付過就轉為已使用')+arrow('出牌')+box(I.cardAccent,'單位進入戰場','帶有 Lag','is-accent'))
+ };
+ const sync=()=>{
+  const h=stage.querySelector(':scope>h2'),learn=stage.querySelector(':scope>.chapter-learning');if(!h||!learn)return;
+  const key=h.textContent.trim(),html=FIGS[key],cur=stage.querySelector(':scope>.lesson-fig');
+  if(cur&&cur.dataset.key===key)return;
+  cur?.remove();if(!html)return;
+  const t=document.createElement('template');t.innerHTML=html;const f=t.content.firstElementChild;f.dataset.key=key;learn.after(f);
+ };
+ new MutationObserver(sync).observe(stage,{childList:true});sync();
 })();

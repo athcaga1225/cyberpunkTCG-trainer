@@ -1277,3 +1277,83 @@ body:not(.battle-wide) #rules .rules-turn-flow li {display:grid;grid-template-co
 body:not(.battle-wide) #rules .rules-turn-flow li>small {grid-column:1/-1}
 body:not(.battle-wide) #rules .rules-turn-flow li>strong {font-size:var(--t-h4,16px)}
 body:not(.battle-wide) #rules .rules-turn-flow li:not(:last-child)::after {right:-22px;width:16px;height:10px;clip-path:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M0 5h14.5M10.5 1l4 4-4 4' fill='none' stroke='%237a7072' stroke-width='1.3'/%3E%3C/svg%3E") no-repeat center/16px 10px}
+/* catalogue: one section heading like other pages, plain filter labels, chips wrap on desktop */
+body:not(.battle-wide) #decks #betaCardCollection .v3-filter-heading {display:block;margin:0 0 28px}
+body:not(.battle-wide) #decks #betaCardCollection .v3-filter-heading .site-eyebrow {margin:0 0 12px}
+body:not(.battle-wide) #decks #betaCardCollection .v3-filter-heading .v3-filter-title {display:block;margin:0;font-size:var(--t-h2);font-weight:var(--fw-section,800);line-height:var(--lh-section,1.25);letter-spacing:var(--ls-section,0);color:var(--c-text)}
+body:not(.battle-wide) #decks #betaCardCollection .v3-filter-heading .v3-filter-title::before {content:none}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters label::before {font:600 12px/1.2 var(--ff-label);letter-spacing:.14em;color:var(--c-muted)}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-filter-search::before {content:"SEARCH · 搜尋"}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-filter-series::before {content:"SERIES · 系列"}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-filter-color::before {content:"COLOR · 顏色"}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters label:has(#betaRarity)::before {content:"RARITY · 稀有度"}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters label:has(#betaType)::before {content:"TYPE · 卡牌類型"}
+@media(min-width:801px) {
+ body:not(.battle-wide) #decks #betaCardCollection .v3-chips {flex-wrap:wrap;overflow:visible}
+ body:not(.battle-wide) #decks #betaCardCollection .v3-chips-rarity {gap:6px}
+ body:not(.battle-wide) #decks #betaCardCollection .v3-chips-rarity .v3-chip {gap:7px;padding:0 12px;font-size:14px;letter-spacing:.02em}
+}
+@media(max-width:800px) {
+ body:not(.battle-wide) #decks #betaCardCollection .v3-chips:is(.v3-chips-rarity,.v3-chips-type) {-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent)}
+}
+/* lesson diagrams */
+body:not(.battle-wide) #learn .lesson-fig {margin:24px 0 8px}
+body:not(.battle-wide) #learn .lf-row {display:flex;align-items:stretch}
+body:not(.battle-wide) #learn .lf-box {flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:4px;padding:16px 16px 14px;background:#0c0b0d;box-shadow:inset 0 0 0 1px #2c2729}
+body:not(.battle-wide) #learn .lf-box+.lf-box {margin-left:8px}
+body:not(.battle-wide) #learn .lf-box.is-accent {background:rgba(255,74,61,.06);box-shadow:inset 0 0 0 1px rgba(255,80,72,.5)}
+body:not(.battle-wide) #learn .lf-box.is-gold {box-shadow:inset 0 0 0 1px rgba(242,200,75,.4)}
+body:not(.battle-wide) #learn .lf-box.is-dim {opacity:.55}
+body:not(.battle-wide) #learn .lf-box>svg,body:not(.battle-wide) #learn .lf-box>.lf-dice {margin-bottom:12px}
+body:not(.battle-wide) #learn .lf-box svg {display:block;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;overflow:visible}
+body:not(.battle-wide) #learn .lf-box>svg {width:30px;height:30px;color:var(--c-text)}
+body:not(.battle-wide) #learn .lf-box svg .is-accent {stroke:var(--site-accent);fill:rgba(255,74,61,.12)}
+body:not(.battle-wide) #learn .lf-box svg .is-thin {stroke-width:1;opacity:.5}
+body:not(.battle-wide) #learn .lf-box svg .is-gold {stroke:#f2c84b}
+body:not(.battle-wide) #learn .lf-box svg .is-dimline {opacity:.5}
+body:not(.battle-wide) #learn .lf-box svg .is-ok {stroke:#a7c783;stroke-width:2}
+body:not(.battle-wide) #learn .lf-box svg text {fill:currentColor;stroke:none;font:600 9px/1 var(--ff-label);text-anchor:middle;dominant-baseline:central}
+body:not(.battle-wide) #learn .lf-box svg text.is-gold-text {fill:#f2c84b}
+body:not(.battle-wide) #learn .lf-box em {font:600 12px/1 var(--ff-label);font-style:normal;letter-spacing:.14em;color:var(--site-accent);margin-bottom:6px}
+body:not(.battle-wide) #learn .lf-box b {font:700 15px/1.4 var(--ff-text);color:var(--c-text)}
+body:not(.battle-wide) #learn .lf-box small {font-size:13px;line-height:1.55;color:var(--c-muted)}
+body:not(.battle-wide) #learn .lf-dice {display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+body:not(.battle-wide) #learn .lf-dice .lf-die {width:24px;height:24px;stroke:var(--site-accent)}
+body:not(.battle-wide) #learn .lf-dice .lf-die text {fill:var(--c-text);font-size:9.5px}
+body:not(.battle-wide) #learn .lf-dice.is-fixer .lf-die:last-child {opacity:.45}
+body:not(.battle-wide) #learn .lf-dice.is-single .lf-die {width:30px;height:30px}
+body:not(.battle-wide) #learn .lf-op {flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0 10px;color:#7a7072}
+body:not(.battle-wide) #learn .lf-op svg {width:22px;height:10px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+body:not(.battle-wide) #learn .lf-op span {font:600 11px/1.2 var(--ff-label);letter-spacing:.04em;white-space:nowrap;color:var(--c-muted)}
+body:not(.battle-wide) #learn .lf-op .lf-sym {font:400 20px/1 var(--ff-label);color:#7a7072}
+body:not(.battle-wide) #learn .lf-op+.lf-box,body:not(.battle-wide) #learn .lf-box+.lf-op {margin-left:0}
+body:not(.battle-wide) #learn .lf-row+.lf-row {margin-top:8px}
+body:not(.battle-wide) #learn .lf-num {display:block;height:30px;margin-bottom:12px;font:600 28px/30px var(--ff-label);color:var(--c-text)}
+body:not(.battle-wide) #learn .lf-box.is-accent .lf-num {color:var(--site-accent)}
+body:not(.battle-wide) #learn .lesson-fig figcaption {margin-top:10px;font-size:13px;line-height:1.6;color:var(--c-muted)}
+@media(max-width:700px) {
+ body:not(.battle-wide) #learn .lf-row {flex-direction:column}
+ body:not(.battle-wide) #learn .lf-box+.lf-box {margin:8px 0 0}
+ body:not(.battle-wide) #learn .lf-box {flex:none;display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:2px;align-items:center;padding:12px 14px}
+ body:not(.battle-wide) #learn .lf-box>:is(svg,.lf-dice,.lf-num) {grid-column:1;grid-row:1/span 3;margin:0}
+ body:not(.battle-wide) #learn .lf-box>:is(em,b,small) {grid-column:2}
+ body:not(.battle-wide) #learn .lf-box>.lf-dice {max-width:112px}
+ body:not(.battle-wide) #learn .lf-box>.lf-num {min-width:30px}
+ body:not(.battle-wide) #learn .lf-op {padding:6px 0}
+ body:not(.battle-wide) #learn .lf-box>svg,body:not(.battle-wide) #learn .lf-box>.lf-dice,body:not(.battle-wide) #learn .lf-num {margin-bottom:8px}
+ body:not(.battle-wide) #learn .lf-op {flex-direction:row;padding:8px 0}
+ body:not(.battle-wide) #learn .lf-op svg {rotate:90deg}
+}
+/* field map fits a phone: same layout, narrower edge columns, no horizontal scroll */
+@media(max-width:700px) {
+ body:not(.battle-wide) #learn #tableOrientation .field-map-board {min-width:0;grid-template:". rival gigs ." 84px "fixer field field deck" 150px "fixer legends eddies trash" 132px / 62px minmax(0,1fr) minmax(0,1fr) 62px;gap:6px;padding:0}
+ body:not(.battle-wide) #learn #tableOrientation .field-map-zone {padding:8px 4px;gap:4px}
+ body:not(.battle-wide) #learn #tableOrientation .field-map-en {font-size:9px;letter-spacing:.1em}
+ body:not(.battle-wide) #learn #tableOrientation .field-map-zone strong {font-size:13px;line-height:1.3}
+ body:not(.battle-wide) #learn #tableOrientation .field-map-symbol {font-size:10px;letter-spacing:.02em}
+ body:not(.battle-wide) #learn #tableOrientation .field-map-dice {gap:2px}
+ body:not(.battle-wide) #learn #tableOrientation .field-map-die {font-size:10px}
+ body:not(.battle-wide) #learn #tableOrientation .field-map-die svg {width:14px;height:14px}
+ body:not(.battle-wide) #learn #tableOrientation .field-map-card-slots i {width:18px;height:26px}
+ body:not(.battle-wide) #learn #tableOrientation :is(.zone-deck,.zone-trash) .field-map-symbol {padding:4px 2px;font-size:8.5px;letter-spacing:0}
+}
