@@ -37,7 +37,7 @@
   if(learning.classList.contains('hide')||innerWidth<=800){rail.style.removeProperty('--learning-rail-space');return;}
   const top=parseFloat(getComputedStyle(rail).top)||0;
   const available=Math.max(0,Math.floor(Math.min(innerHeight-top-20,layout.getBoundingClientRect().bottom-top)));
-  rail.style.setProperty('--learning-rail-space',available+'px');
+  rail.style.removeProperty('--learning-rail-space');void available;
   const list=document.getElementById('chapterNav');if(list)requestAnimationFrame(()=>list.classList.toggle('is-overflowing',list.scrollHeight>list.clientHeight+2));
  }
  function queueChapterRail(){if(!railFrame)railFrame=requestAnimationFrame(sizeChapterRail)}
@@ -174,8 +174,9 @@
   e.preventDefault();const w=body(d);
   w.getAnimations().forEach(a=>a.cancel());
   if(!d.open||d.dataset.closing){
-   delete d.dataset.closing;d.open=true;const h=w.scrollHeight;
-   w.animate({height:['0px',h+'px'],opacity:[0,1]},{duration:300,easing:'cubic-bezier(.2,.7,.2,1)'});
+   delete d.dataset.closing;w.style.height='0px';w.style.opacity='0';d.open=true;
+   requestAnimationFrame(()=>{w.style.height='auto';const h=w.scrollHeight;w.style.height='';w.style.opacity='';
+    if(h)w.animate({height:['0px',h+'px'],opacity:[0,1]},{duration:320,easing:'cubic-bezier(.2,.7,.2,1)'});});
   }else{
    d.dataset.closing='1';const h=w.offsetHeight;
    const a=w.animate({height:[h+'px','0px'],opacity:[1,0]},{duration:260,easing:'cubic-bezier(.4,0,.6,1)',fill:'forwards'});
@@ -189,4 +190,13 @@
  const dir={'→':'right','↗':'up-right','↘':'down-right','←':'left','↻':'spin','↺':'spin-back'};
  const tag=()=>document.querySelectorAll('span[aria-hidden]:not([data-dir])').forEach(el=>{const g=el.textContent.trim();if(dir[g])el.dataset.dir=dir[g]});
  tag();new MutationObserver(tag).observe(document.body,{childList:true,subtree:true});
+})();
+
+(function(){
+ 'use strict';
+ // closing ticker → seamless marquee (two identical halves)
+ const rows=document.querySelectorAll('#home .closing-rows');const row=rows[rows.length-1];if(!row||row.classList.contains('is-marquee'))return;
+ const words=[...row.querySelectorAll('span')].map(s=>s.textContent);const track=document.createElement('div');track.className='marquee-track';
+ for(let k=0;k<2;k++)for(let r=0;r<3;r++)words.forEach(t=>{const s=document.createElement('span');s.className='marquee-item';s.textContent=t;if(k)s.setAttribute('aria-hidden','true');track.append(s)});
+ row.replaceChildren(track);row.classList.add('is-marquee');
 })();
