@@ -38,6 +38,7 @@
   const top=parseFloat(getComputedStyle(rail).top)||0;
   const available=Math.max(0,Math.floor(Math.min(innerHeight-top-20,layout.getBoundingClientRect().bottom-top)));
   rail.style.setProperty('--learning-rail-space',available+'px');
+  const list=document.getElementById('chapterNav');if(list)requestAnimationFrame(()=>list.classList.toggle('is-overflowing',list.scrollHeight>list.clientHeight+2));
  }
  function queueChapterRail(){if(!railFrame)railFrame=requestAnimationFrame(sizeChapterRail)}
  window.addEventListener('scroll',queueChapterRail,{passive:true});
