@@ -475,7 +475,7 @@ body:not(.battle-wide) #home .home-route:nth-child(3) .route-pic img {object-pos
  body:not(.battle-wide) .site-header.nav-closing nav button {transition:none}
  body:not(.battle-wide) .site-header.nav-closing nav {visibility:visible;opacity:0;transform:translateY(-18px);transition:opacity .2s ease,transform .22s cubic-bezier(.4,0,.6,1)}
  body:not(.battle-wide) .site-header.nav-closing nav button {opacity:1;transform:none}
- body:not(.battle-wide) .site-header.nav-closing.nav-closing,body:not(.battle-wide):has(#home:not(.hide)) .site-header.nav-closing.nav-closing {background:linear-gradient(180deg,#0b0b0d 0,#0b0b0d 68px,transparent 68px)}
+ body:not(.battle-wide) .site-header.nav-closing.nav-closing,body:not(.battle-wide):has(#home:not(.hide)) .site-header.nav-closing.nav-closing {background:linear-gradient(180deg,#0b0b0d 0,#0b0b0d calc(68px + env(safe-area-inset-top,0px)),transparent calc(68px + env(safe-area-inset-top,0px)))}
  body:not(.battle-wide) .site-header nav button {counter-increment:navi;position:relative;display:flex;align-items:center;gap:16px;width:100%;min-height:58px;padding:0 24px;border:0;background:none;color:var(--site-text);font:800 22px/1 "PingFang TC","Noto Sans TC",sans-serif;letter-spacing:.02em;text-align:left;opacity:0;transform:translateX(-18px);transition:transform .28s cubic-bezier(.2,.7,.2,1),opacity .28s}
  body:not(.battle-wide) .site-header.nav-open nav button {opacity:1;transform:none}
  body:not(.battle-wide) .site-header.nav-open nav button:nth-child(2) {transition-delay:.04s}
@@ -552,7 +552,7 @@ body:not(.battle-wide) #learn .lesson-references>h2 {font-size:clamp(26px,2.6vw,
  body:not(.battle-wide) #learn .site-page-heading h1 {font-size:clamp(36px,10vw,52px)}
  body:not(.battle-wide) #learn .site-page-heading>p {font-size:15px;margin-top:12px}
  body:not(.battle-wide) .learning-layout {gap:20px}
- body:not(.battle-wide) #learn .learning-sidebar {position:sticky;top:68px;z-index:20;margin:0 -24px;padding:10px 0;background:rgb(11 11 13 / 96%);border-bottom:1px solid #252223}
+ body:not(.battle-wide) #learn .learning-sidebar {position:sticky;top:calc(68px + env(safe-area-inset-top,0px));z-index:20;margin:0 -24px;padding:10px 0;background:rgb(11 11 13 / 96%);border-bottom:1px solid #252223}
  body:not(.battle-wide) #learn .learning-sidebar>.site-eyebrow,body:not(.battle-wide) #learn .learning-reference-link {display:none}
  body:not(.battle-wide) #learn #chapterNav {display:flex;flex-direction:row;flex-wrap:nowrap;gap:8px;overflow-x:auto;overflow-y:hidden;padding:0 24px;scroll-padding:0 24px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
  body:not(.battle-wide) #learn #chapterNav::-webkit-scrollbar {display:none}
@@ -721,9 +721,15 @@ body:not(.battle-wide) #decks #betaCardCollection .v3-chips-color .v3-chip[aria-
  body:not(.battle-wide) #decks #betaCardCollection .v3-chips-color .v3-chip {height:42px}
  body:not(.battle-wide) #decks #betaCardCollection .v3-chips-color .v3-chip:not([data-value="all"]) {width:42px}
  /* Safari 26 tints its top bar from a fixed, opaque header: keep the header fixed + solid on every page */
- body:not(.battle-wide) .site-header {position:fixed;top:0;left:0;right:0;background-color:#0b0b0d}
- body:not(.battle-wide):not(:has(#home:not(.hide))) {padding-top:68px}
+ body:not(.battle-wide) .site-header {position:fixed;top:0;left:0;right:0;background-color:#0b0b0d;padding-top:calc(12px + env(safe-area-inset-top,0px))}
+ body:not(.battle-wide) .site-header nav {padding-top:calc(84px + env(safe-area-inset-top,0px))}
+ body:not(.battle-wide):not(:has(#home:not(.hide))) {padding-top:calc(68px + env(safe-area-inset-top,0px))}
  body:not(.battle-wide):has(#home:not(.hide)) .site-header.is-scrolled {background:#0b0b0d}
  /* keep full-screen ambience layers off the top edge so Safari samples the header, not them */
- body:not(.battle-wide)::before,body:not(.battle-wide)::after {top:68px}
+ body:not(.battle-wide)::before,body:not(.battle-wide)::after {top:calc(68px + env(safe-area-inset-top,0px))}
+}
+@media(max-width:800px) {
+ /* home hero sits under the status bar too; push its content down by the inset */
+ body:not(.battle-wide) #home .site-hero {padding-top:calc(min(128vw,640px) - 150px + env(safe-area-inset-top,0px))}
+ body:not(.battle-wide) #home .hero-art {height:calc(min(128vw,640px) + 40px + env(safe-area-inset-top,0px))}
 }
