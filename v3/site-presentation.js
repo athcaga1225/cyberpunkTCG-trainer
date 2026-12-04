@@ -217,7 +217,7 @@
   const h=stage.querySelector('h2'),key=h?h.textContent:'';
   if(key&&key!==lastKey){lastKey=key;lastNotice='';fire(stage.querySelector('.chapter-progress .number'),'is-glitch-soft')}
   const fb=stage.querySelector('.lesson-feedback');const n=fb?fb.textContent:'';
-  if(fb&&n!==lastNotice){lastNotice=n;fb.classList.add('is-new');fire(fb.querySelector('.lesson-feedback-title'))}
+  if(fb&&n!==lastNotice){lastNotice=n;fb.classList.add('is-new')}
   if(!fb)lastNotice='';
  }).observe(stage,{childList:true,subtree:true});
 })();
