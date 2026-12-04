@@ -1079,3 +1079,13 @@ body:not(.battle-wide) :is(#learn,#decks,#rules) .site-page-heading>p {max-width
 /* footer: official link + notice only */
 body:not(.battle-wide) .site-footer>div {justify-content:flex-start}
 body:not(.battle-wide) .site-footer .footer-links {margin:0}
+/* closing CTA keeps clear of the ticker rows now that the note under it is gone */
+body:not(.battle-wide) #home .home-closing .btn.primary {margin-bottom:72px}
+@media(max-width:800px) {body:not(.battle-wide) #home .home-closing .btn.primary {margin-bottom:48px}}
+/* intro paragraphs: no single-character last lines */
+body:not(.battle-wide) :is(.site-page-heading>p,.hero-description,.home-route p,.rule-section p) {text-wrap:pretty}
+@media(max-width:800px) {
+ /* closing tickers: only whole words on phones */
+ body:not(.battle-wide) #home .closing-rows {gap:28px;font-size:11px}
+ body:not(.battle-wide) #home .closing-rows:first-child span:nth-child(n+2) {display:none}
+}
