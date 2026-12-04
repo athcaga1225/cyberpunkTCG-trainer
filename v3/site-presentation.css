@@ -873,3 +873,15 @@ body:not(.battle-wide) #home .home-route:nth-child(2) {transform:none}
  body:not(.battle-wide) #home .hero-facts>span+span {border-left:0;background:linear-gradient(rgba(255,255,255,.16),rgba(255,255,255,.16)) left center / 1px 66% no-repeat}
  body:not(.battle-wide) #home .site-hero {padding-bottom:clamp(250px,20vw,300px)}
 }
+/* Home routes: no lift on hover, image zoom only; keep the zoom layer from leaving a seam */
+body:not(.battle-wide) #home .home-route:hover {transform:none}
+body:not(.battle-wide) #home .route-pic {isolation:isolate;background:#111014;-webkit-mask-image:-webkit-radial-gradient(white,black)}
+body:not(.battle-wide) #home .route-pic img {backface-visibility:hidden;transform:translateZ(0) scale(1.001);will-change:transform}
+body:not(.battle-wide) #home .home-route:hover .route-pic img {transform:translateZ(0) scale(1.05)}
+body:not(.battle-wide) #home .route-pic::after {inset:-2px;z-index:1}
+/* Card catalogue hover, CyberDEX style: lift 5px + brighten, nothing else */
+body:not(.battle-wide) #decks #betaCardCollection .beta-tile .beta-card-art {transition:transform .22s ease,filter .22s ease}
+body:not(.battle-wide) #decks #betaCardCollection .beta-tile:hover .beta-card-art {transform:none;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+ body:not(.battle-wide) #decks #betaCardCollection .beta-tile:hover .beta-card-art {transform:translateY(-5px);filter:brightness(1.13)}
+}
