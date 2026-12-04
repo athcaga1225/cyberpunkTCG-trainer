@@ -10,19 +10,10 @@
   picker.value=button.dataset.startDeck;picker.dispatchEvent(new Event('change',{bubbles:true}));
  });
  document.querySelector('[data-first-lesson]')?.addEventListener('click',()=>document.querySelector('#chapterNav button')?.click());
- // 事前準備 is a separate view: the rail link opens it, any lesson closes it.
- const learnPage=document.getElementById('learn'),refLink=document.querySelector('[data-learn-reference]');
- const setReference=on=>{learnPage?.classList.toggle('is-reference',on);refLink?.setAttribute('aria-pressed',String(on))};
- refLink?.addEventListener('click',()=>{
-  const reference=document.getElementById('referenceSetup');if(!reference)return;
-  setReference(true);reference.open=true;
-  const main=learnPage.querySelector('.learning-main'),hdr=document.querySelector('header')?.getBoundingClientRect().bottom||0;
-  const sticky=innerWidth<=800?(learnPage.querySelector('.learning-sidebar')?.offsetHeight||0):0;
-  const top=main.getBoundingClientRect().top+scrollY-hdr-sticky-16;
-  if(scrollY>top)scrollTo({top,behavior:'instant'});
- });
- document.getElementById('chapterNav')?.addEventListener('click',e=>{if(e.target.closest('button'))setReference(false)},true);
- document.querySelector('[data-first-lesson]')?.addEventListener('click',()=>setReference(false),true);
+ // 事前準備與場地說明 belongs to lesson 01: shown only while that lesson is open.
+ const learnPage=document.getElementById('learn'),lessonNav=document.getElementById('chapterNav');
+ const markFirst=()=>{const cur=lessonNav?.querySelector('[aria-current="step"]');learnPage?.classList.toggle('is-lesson-1',!!cur&&cur===lessonNav.querySelector('button'))};
+ if(lessonNav){new MutationObserver(markFirst).observe(lessonNav,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-current']});markFirst()}
  const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
  for(const button of document.querySelectorAll('[data-rule-section]'))button.addEventListener('click',()=>{
   const section=document.getElementById(button.dataset.ruleSection);if(!section)return;
@@ -256,10 +247,12 @@
    if(p.querySelector('.ref-inline'))continue;
    for(const node of p.childNodes){
     if(node.nodeType!==3||!node.data.includes('「組牌與開局細節」'))continue;
-    const [before,after]=node.data.split(/詳細配置可在本課下方的「組牌與開局細節」展開查看/);if(after===undefined)continue;
-    const link=document.createElement('button');link.type='button';link.className='ref-inline';link.textContent='事前準備';
-    link.addEventListener('click',()=>document.querySelector('[data-learn-reference]')?.click());
-    node.replaceWith(before+'詳細配置可在「',link,'」查看'+after);break;
+    const [before,after]=node.data.split('「組牌與開局細節」');if(after===undefined)continue;
+    const link=document.createElement('button');link.type='button';link.className='ref-inline';link.textContent='組牌與開局細節';
+    link.addEventListener('click',()=>{const ref=document.getElementById('referenceSetup');if(!ref)return;ref.querySelector('summary')&&!ref.open&&ref.querySelector('summary').click();
+     const hdr=document.querySelector('header')?.getBoundingClientRect().bottom||0,sticky=innerWidth<=800?(document.querySelector('#learn .learning-sidebar')?.offsetHeight||0):0;
+     scrollTo({top:ref.getBoundingClientRect().top+scrollY-hdr-sticky-16,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})});
+    node.replaceWith(before+'「',link,'」'+after);break;
    }
   }
  };
