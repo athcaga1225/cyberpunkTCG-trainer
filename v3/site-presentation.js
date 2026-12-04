@@ -51,7 +51,7 @@
  'use strict';
  const header=document.querySelector('.site-header');if(!header)return;
  let frame=0;
- function update(){frame=0;header.classList.toggle('is-scrolled',scrollY>24)}
+ function update(){frame=0;header.classList.toggle('is-scrolled',scrollY>4)}
  window.addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(update)},{passive:true});
  update();
 })();
