@@ -1149,19 +1149,19 @@ body:not(.battle-wide) #rules .rules-index .rules-official-link .rules-source:ho
  body:not(.battle-wide) #learn .lesson-feedback.is-new {animation:nctEdge .5s var(--ease-out) both}
 }
 @keyframes nctGlitch {
- 0%  {clip-path:inset(0 0 0 0);text-shadow:none;translate:0 0}
- 10% {clip-path:inset(12% 0 58% 0);text-shadow:-3px 0 #ff4a3d,3px 0 #29e6ff;translate:-4px 0}
- 22% {clip-path:inset(62% 0 8% 0);text-shadow:3px 0 #ff4a3d,-3px 0 #29e6ff;translate:5px 0}
- 34% {clip-path:inset(30% 0 36% 0);text-shadow:-2px 0 #ff4a3d,2px 0 #29e6ff;translate:-2px 0}
- 46% {clip-path:inset(0 0 0 0);text-shadow:2px 0 rgba(255,74,61,.8),-2px 0 rgba(41,230,255,.8);translate:1px 0}
- 60% {clip-path:inset(78% 0 2% 0);text-shadow:-1px 0 #ff4a3d,1px 0 #29e6ff;translate:-3px 0}
- 72%,100% {clip-path:inset(0 0 0 0);text-shadow:none;translate:0 0}
+ 0%  {clip-path:inset(0 0 0 0);translate:0 0}
+ 10% {clip-path:inset(12% 0 58% 0);translate:-5px 0}
+ 22% {clip-path:inset(62% 0 8% 0);translate:6px 0}
+ 34% {clip-path:inset(30% 0 36% 0);translate:-3px 0}
+ 46% {clip-path:inset(0 0 0 0);translate:2px 0}
+ 60% {clip-path:inset(78% 0 2% 0);translate:-4px 0}
+ 72%,100% {clip-path:inset(0 0 0 0);translate:0 0}
 }
 @keyframes nctGlitchSoft {
- 0%,100% {translate:0 0;filter:none}
- 20% {translate:-3px 0;filter:drop-shadow(2px 0 #29e6ff) drop-shadow(-2px 0 #ff4a3d)}
- 45% {translate:2px 0;filter:drop-shadow(-2px 0 #29e6ff) drop-shadow(2px 0 #ff4a3d)}
- 70% {translate:0 0;filter:none}
+ 0%,100% {translate:0 0;clip-path:inset(0 0 0 0)}
+ 20% {translate:-3px 0;clip-path:inset(0 0 50% 0)}
+ 45% {translate:3px 0;clip-path:inset(45% 0 0 0)}
+ 70% {translate:0 0;clip-path:inset(0 0 0 0)}
 }
 @keyframes nctEdge {from{box-shadow:inset 0 0 0 0 transparent}40%{box-shadow:inset 6px 0 0 currentColor}to{box-shadow:inset 3px 0 0 currentColor}}
 body:not(.battle-wide) #learn #chapterNav.is-rebuilt :is(button,button::after) {transition:none}
@@ -1271,7 +1271,8 @@ body:not(.battle-wide) #learn .learning-official-rail a:hover {color:var(--site-
 }
 /* "現在試著操作" and the result title share one label style */
 body:not(.battle-wide) #learn .lesson-feedback-title {display:block;margin-bottom:6px;font:700 12px/1.4 var(--ff-label);letter-spacing:.2em;color:var(--site-accent)}
-body:not(.battle-wide) #learn .lesson-feedback.is-success .lesson-feedback-title {color:#a7c783}
+body:not(.battle-wide) #learn .lesson-feedback.is-success .lesson-feedback-title {color:#4ee08a}
+body:not(.battle-wide) #learn .lesson-feedback.is-success {border-color:#4ee08a}
 /* rules turn flow: number + title on one line, quiet line arrows */
 body:not(.battle-wide) #rules .rules-turn-flow li {display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:12px;row-gap:10px}
 body:not(.battle-wide) #rules .rules-turn-flow li>small {grid-column:1/-1}
@@ -1318,10 +1319,11 @@ body:not(.battle-wide) #learn .lf-box em {font:600 12px/1 var(--ff-label);font-s
 body:not(.battle-wide) #learn .lf-box b {font:700 15px/1.4 var(--ff-text);color:var(--c-text)}
 body:not(.battle-wide) #learn .lf-box small {font-size:13px;line-height:1.55;color:var(--c-muted)}
 body:not(.battle-wide) #learn .lf-dice {display:flex;flex-wrap:wrap;gap:4px;align-items:center}
-body:not(.battle-wide) #learn .lf-dice .lf-die {width:24px;height:24px;stroke:var(--site-accent)}
-body:not(.battle-wide) #learn .lf-dice .lf-die text {fill:var(--c-text);font-size:9.5px}
+body:not(.battle-wide) #learn .lf-dice {gap:6px}
+body:not(.battle-wide) #learn .lf-dice .lf-die {width:36px;height:36px;stroke:var(--site-accent)}
+body:not(.battle-wide) #learn .lf-dice .lf-die text {fill:var(--c-text);font-size:10px}
 body:not(.battle-wide) #learn .lf-dice.is-fixer .lf-die:last-child {opacity:.45}
-body:not(.battle-wide) #learn .lf-dice.is-single .lf-die {width:30px;height:30px}
+body:not(.battle-wide) #learn .lf-dice.is-single .lf-die {width:44px;height:44px}
 body:not(.battle-wide) #learn .lf-op {flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0 10px;color:#7a7072}
 body:not(.battle-wide) #learn .lf-op svg {width:22px;height:10px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
 body:not(.battle-wide) #learn .lf-op span {font:600 11px/1.2 var(--ff-label);letter-spacing:.04em;white-space:nowrap;color:var(--c-muted)}
@@ -1337,7 +1339,8 @@ body:not(.battle-wide) #learn .lesson-fig figcaption {margin-top:10px;font-size:
  body:not(.battle-wide) #learn .lf-box {flex:none;display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:2px;align-items:center;padding:12px 14px}
  body:not(.battle-wide) #learn .lf-box>:is(svg,.lf-dice,.lf-num) {grid-column:1;grid-row:1/span 3;margin:0}
  body:not(.battle-wide) #learn .lf-box>:is(em,b,small) {grid-column:2}
- body:not(.battle-wide) #learn .lf-box>.lf-dice {max-width:112px}
+ body:not(.battle-wide) #learn .lf-box>.lf-dice {max-width:128px;gap:4px}
+ body:not(.battle-wide) #learn .lf-dice .lf-die {width:30px;height:30px}
  body:not(.battle-wide) #learn .lf-box>.lf-num {min-width:30px}
  body:not(.battle-wide) #learn .lf-op {padding:6px 0}
  body:not(.battle-wide) #learn .lf-box>svg,body:not(.battle-wide) #learn .lf-box>.lf-dice,body:not(.battle-wide) #learn .lf-num {margin-bottom:8px}
