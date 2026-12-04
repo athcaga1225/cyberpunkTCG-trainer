@@ -1249,8 +1249,13 @@ body:not(.battle-wide) #learn #labStage .ref-inline:hover {color:var(--c-text)}
 /* chapter rail: every row recolours on hover; current row = accent, no bold */
 body:not(.battle-wide) #learn #chapterNav button:hover,body:not(.battle-wide) #learn #chapterNav button.completed:not([aria-current="step"]):hover {color:var(--site-accent)}
 body:not(.battle-wide) #learn #chapterNav button[aria-current="step"],body:not(.battle-wide) #learn #chapterNav button[aria-current="step"]:hover {font-weight:400;color:var(--site-accent)}
-body:not(.battle-wide) #learn #chapterNav {scrollbar-width:none}
-body:not(.battle-wide) #learn #chapterNav::-webkit-scrollbar {display:none}
+@media(min-width:801px) {
+ body:not(.battle-wide) #learn #chapterNav {scrollbar-width:thin;scrollbar-color:rgba(245,243,240,.16) transparent;padding-right:14px;margin-right:-14px}
+ body:not(.battle-wide) #learn #chapterNav:hover {scrollbar-color:rgba(245,243,240,.32) transparent}
+ body:not(.battle-wide) #learn #chapterNav::-webkit-scrollbar {width:4px}
+ body:not(.battle-wide) #learn #chapterNav::-webkit-scrollbar-thumb {background:rgba(245,243,240,.16);border-radius:2px}
+ body:not(.battle-wide) #learn #chapterNav::-webkit-scrollbar-track {background:transparent}
+}
 /* learn rail: official guide pinned under the list, like the rules index */
 body:not(.battle-wide) #learn .learning-official-note {flex:none;margin:24px 0 0;font-size:var(--t-caption);line-height:var(--lh-caption,1.6);color:var(--c-muted)}
 body:not(.battle-wide) #learn .learning-official-rail {flex:none;margin:6px 0 0;font-size:var(--t-caption)}

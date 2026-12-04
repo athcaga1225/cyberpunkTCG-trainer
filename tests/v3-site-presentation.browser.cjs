@@ -16,7 +16,7 @@ const{chromium}=require('playwright'),assert=require('node:assert/strict');
  assert(Math.abs((await page.locator('.learning-sidebar').boundingBox()).y-railBefore.y)<1,'chapter rail stays fixed');
  await page.locator('#chapterNav button').nth(5).click();assert(await page.locator('#labStage').evaluate(e=>{const y=e.getBoundingClientRect().top;return y>=90&&y<150}),'selecting a chapter aligns content below header');
  await page.locator('#chapterNav button').first().click();
- assert.equal(await page.locator('#chapterNav').evaluate(e=>getComputedStyle(e).scrollbarWidth),'none','chapter list hides its scrollbar (fade mask shows overflow)');
+ assert.equal(await page.locator('#chapterNav').evaluate(e=>getComputedStyle(e).scrollbarWidth),'thin','chapter scrollbar remains slim in short viewports');
  assert(await page.locator('#learn .site-page-heading h1').evaluate(e=>e.getBoundingClientRect().height<parseFloat(getComputedStyle(e).fontSize)*1.3),'learning heading stays on one line');
  assert(await page.locator('#chapterNav button').evaluateAll(es=>es.every(e=>getComputedStyle(e).borderBottomWidth==='1px')),'chapter rows have separators');
  const color=page.locator('.lesson-colors-row button').last();assert.equal(await color.evaluate(e=>getComputedStyle(e).borderLeftWidth),'1px');await color.click();assert.equal(await color.getAttribute('aria-pressed'),'true');assert.equal(await color.evaluate(e=>getComputedStyle(e,'::after').content),'none','color selection has no checkmark');
