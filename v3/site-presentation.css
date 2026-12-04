@@ -733,3 +733,18 @@ body:not(.battle-wide) #decks #betaCardCollection .v3-chips-color .v3-chip[aria-
  body:not(.battle-wide) #home .site-hero {padding-top:calc(min(128vw,640px) - 150px + env(safe-area-inset-top,0px))}
  body:not(.battle-wide) #home .hero-art {height:calc(min(128vw,640px) + 40px + env(safe-area-inset-top,0px))}
 }
+@media(max-width:800px) {
+ /* Like CyberDEX: the mobile header scrolls away with the page instead of floating,
+    so nothing can show between Safari's status bar and a pinned header. */
+ body:not(.battle-wide) .site-header {position:absolute;top:0;left:0;right:0;padding-top:12px}
+ body:not(.battle-wide):not(:has(#home:not(.hide))) .site-header:not(.nav-open):not(.nav-closing) {position:relative}
+ body:not(.battle-wide):not(:has(#home:not(.hide))) {padding-top:0}
+ body:not(.battle-wide):has(#home:not(.hide)) .site-header:not(.nav-open):not(.nav-closing) {position:absolute}
+ body:not(.battle-wide):not(:has(#home:not(.hide))):has(.site-header:is(.nav-open,.nav-closing)) {padding-top:68px}
+ body:not(.battle-wide):has(#home:not(.hide)) .site-header.is-scrolled {background:linear-gradient(180deg,rgba(11,11,13,.55) 0%,rgba(11,11,13,0) 100%);border-bottom:0}
+ body:not(.battle-wide) .site-header nav {padding-top:84px}
+ body:not(.battle-wide)::before,body:not(.battle-wide)::after {top:0}
+ body:not(.battle-wide) #learn .learning-sidebar {top:0}
+ body:not(.battle-wide) #home .site-hero {padding-top:calc(min(128vw,640px) - 150px)}
+ body:not(.battle-wide) #home .hero-art {height:calc(min(128vw,640px) + 40px)}
+}

@@ -123,12 +123,3 @@
  if(grid){new MutationObserver(tag).observe(grid,{childList:true,subtree:true});tag()}
 })();
 
-(function(){
- 'use strict';
- // Draw under Safari's status bar on site pages only, so the fixed header can cover that strip.
- const meta=document.querySelector('meta[name="viewport"]');if(!meta)return;
- const base='width=device-width,initial-scale=1';
- const apply=()=>{const want=document.body.classList.contains('battle-wide')?base:base+',viewport-fit=cover';if(meta.content!==want)meta.content=want};
- new MutationObserver(apply).observe(document.body,{attributes:true,attributeFilter:['class']});
- apply();
-})();
