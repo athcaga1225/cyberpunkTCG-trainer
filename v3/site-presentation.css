@@ -1157,10 +1157,11 @@ body:not(.battle-wide) #rules .rules-index .rules-official-link .rules-source:ho
  72%,100% {clip-path:inset(0 0 0 0);translate:0 0}
 }
 @keyframes nctGlitchSoft {
- 0%,100% {translate:0 0;clip-path:inset(0 0 0 0)}
- 20% {translate:-3px 0;clip-path:inset(0 0 50% 0)}
- 45% {translate:3px 0;clip-path:inset(45% 0 0 0)}
- 70% {translate:0 0;clip-path:inset(0 0 0 0)}
+ 0%,100% {translate:0 0;opacity:1}
+ 20% {translate:-3px 0;opacity:.7}
+ 45% {translate:3px 0;opacity:1}
+ 60% {translate:-1px 0;opacity:.85}
+ 75% {translate:0 0;opacity:1}
 }
 @keyframes nctEdge {from{box-shadow:inset 0 0 0 0 transparent}40%{box-shadow:inset 6px 0 0 currentColor}to{box-shadow:inset 3px 0 0 currentColor}}
 body:not(.battle-wide) #learn #chapterNav.is-rebuilt :is(button,button::after) {transition:none}
@@ -1393,4 +1394,13 @@ body:not(.battle-wide) #learn .vf-phase.is-main {grid-column:7;border-color:var(
  body:not(.battle-wide) #learn .vf-sep {width:auto;height:1px;margin:12px 0}
  body:not(.battle-wide) #learn .vf-phase {display:inline;border:0;padding:0;margin-top:12px;text-align:left}
  body:not(.battle-wide) #learn .vf-phase.is-main {margin-top:2px}
+}
+/* diagrams: arrows and operators centred on the whole row */
+body:not(.battle-wide) #learn .vf-row {align-items:center}
+body:not(.battle-wide) #learn .vf-arrow,body:not(.battle-wide) #learn .vf-arrow.is-op {align-self:center;padding-top:0}
+body:not(.battle-wide) #learn .lesson-fig.is-turn .vf-row>.vf-arrow {align-self:center}
+body:not(.battle-wide) #learn .vf-sep {align-self:stretch}
+@media(max-width:700px) {
+ body:not(.battle-wide) #learn .vf-row {align-items:stretch}
+ body:not(.battle-wide) #learn .vf-arrow,body:not(.battle-wide) #learn .vf-arrow.is-op {align-self:flex-start;padding:8px 0 8px 22px}
 }
