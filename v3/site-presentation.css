@@ -1404,3 +1404,79 @@ body:not(.battle-wide) #learn .vf-sep {align-self:stretch}
  body:not(.battle-wide) #learn .vf-row {align-items:stretch}
  body:not(.battle-wide) #learn .vf-arrow,body:not(.battle-wide) #learn .vf-arrow.is-op {align-self:flex-start;padding:8px 0 8px 22px}
 }
+/* 事前準備 figures: one type scale (value 30 / title 15 bold / note 13 / label 11–12 caps) */
+body:not(.battle-wide) #learn .vf-die text,body:not(.battle-wide) #learn .vf-coin text {stroke:none}
+body:not(.battle-wide) #learn .rf-fig {margin:22px 0 4px;color:var(--c-text)}
+body:not(.battle-wide) #learn .rf-fig strong {display:block;font:700 15px/1.4 var(--ff-text);color:var(--c-text)}
+body:not(.battle-wide) #learn .rf-fig small {display:block;font-size:13px;line-height:1.55;color:var(--c-muted)}
+body:not(.battle-wide) #learn .rf-cards {display:flex;gap:6px;align-items:center}
+body:not(.battle-wide) #learn .rf-cards .vf-card {width:30px;height:44px}
+body:not(.battle-wide) #learn .rf-cards .vf-card.is-spent {width:44px;height:30px}
+body:not(.battle-wide) #learn .rf-cards.is-small .vf-card {width:26px;height:38px}
+body:not(.battle-wide) #learn .rf-cards.is-small .vf-card.is-spent {width:38px;height:26px}
+body:not(.battle-wide) #learn .rf-cards.is-tiny {gap:4px}
+body:not(.battle-wide) #learn .rf-cards.is-tiny .vf-card {width:20px;height:29px}
+body:not(.battle-wide) #learn .rf-stack {position:relative;display:block;width:44px;height:50px}
+body:not(.battle-wide) #learn .rf-stack .vf-card {position:absolute;width:30px;height:44px}
+body:not(.battle-wide) #learn .rf-stack .vf-card:nth-child(1) {left:12px;top:0;opacity:.45}
+body:not(.battle-wide) #learn .rf-stack .vf-card:nth-child(2) {left:6px;top:3px;opacity:.7}
+body:not(.battle-wide) #learn .rf-stack .vf-card:nth-child(3) {left:0;top:6px}
+/* deck makeup: three metrics */
+body:not(.battle-wide) #learn .rf-deck {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #2c2729;border-bottom:1px solid #2c2729}
+body:not(.battle-wide) #learn .rf-metric {min-width:0;padding:18px 14px 16px}
+body:not(.battle-wide) #learn .rf-metric:first-child {padding-left:0}
+body:not(.battle-wide) #learn .rf-metric+.rf-metric {border-left:1px solid #2c2729}
+body:not(.battle-wide) #learn .rf-visual {height:52px;display:flex;align-items:center;margin-bottom:14px}
+body:not(.battle-wide) #learn .rf-value {display:flex;align-items:baseline;gap:4px;margin-bottom:8px}
+body:not(.battle-wide) #learn .rf-value b {font:600 30px/1 var(--ff-label);color:var(--c-text);white-space:nowrap}
+body:not(.battle-wide) #learn .rf-value b span {margin:0 .1em;font-weight:400;color:var(--c-muted)}
+body:not(.battle-wide) #learn .rf-value i {font-style:normal;font-size:14px;color:var(--c-muted)}
+body:not(.battle-wide) #learn .rf-metric.is-accent .rf-value b {color:var(--site-accent)}
+/* six dice */
+body:not(.battle-wide) #learn .rf-dice {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 4px}
+body:not(.battle-wide) #learn .rf-die {display:flex;flex-direction:column;align-items:center;text-align:center}
+body:not(.battle-wide) #learn .rf-die .vf-die {width:44px;height:44px;margin-bottom:10px}
+body:not(.battle-wide) #learn .rf-die strong {font:600 14px/1.2 var(--ff-label);letter-spacing:.04em}
+body:not(.battle-wide) #learn .rf-die small {font-size:12px}
+/* setup steps */
+body:not(.battle-wide) #learn .rf-step-visual {display:flex;flex-direction:column;gap:12px;justify-content:center;min-height:64px;margin:14px 0 16px}
+body:not(.battle-wide) #learn .rf-dice-mini {display:grid;grid-template-columns:repeat(6,30px);gap:6px}
+body:not(.battle-wide) #learn .rf-dice-mini .vf-die {width:30px;height:30px}
+body:not(.battle-wide) #learn .rf-group em {display:block;margin-bottom:6px;font:600 11px/1.3 var(--ff-label);font-style:normal;letter-spacing:.08em;color:var(--c-muted)}
+body:not(.battle-wide) #learn #preGameChecklist .pregame-step-title {margin:0 0 6px;font:700 16px/1.4 var(--ff-text);color:var(--c-text)}
+/* card types: 2 x 2, ruled, no boxes */
+body:not(.battle-wide) #learn .rf-types {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #2c2729}
+body:not(.battle-wide) #learn .rf-type {display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:12px;row-gap:2px;align-items:center;min-width:0;padding:14px 12px 14px 14px;border-bottom:1px solid #2c2729}
+body:not(.battle-wide) #learn .rf-type:nth-child(odd) {padding-left:0;border-right:1px solid #2c2729}
+body:not(.battle-wide) #learn .rf-type .vf-sym {grid-row:1/3;width:30px;height:30px;color:var(--site-accent)}
+body:not(.battle-wide) #learn .rf-type strong {white-space:nowrap}
+body:not(.battle-wide) #learn .rf-type strong em {margin-left:6px;font:600 11px/1 var(--ff-label);font-style:normal;letter-spacing:.08em;color:var(--site-accent)}
+body:not(.battle-wide) #learn .rf-type small {grid-column:2}
+/* payment rows */
+body:not(.battle-wide) #learn .rf-pay {border-top:1px solid #2c2729}
+body:not(.battle-wide) #learn .rf-pay-row {display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #2c2729}
+body:not(.battle-wide) #learn .rf-icon {display:flex;justify-content:center}
+body:not(.battle-wide) #learn .rf-icon .vf-card {width:28px;height:41px}
+body:not(.battle-wide) #learn .rf-icon .vf-card.is-spent {width:41px;height:28px}
+body:not(.battle-wide) #learn .rf-gain {font:600 18px/1 var(--ff-label);color:#f2c84b;white-space:nowrap}
+/* dice shapes under the field map */
+body:not(.battle-wide) #learn #tableOrientation .field-die-label .vf-die {width:40px;height:40px;flex:none;color:#bdb6b2}
+body:not(.battle-wide) #learn #tableOrientation .field-die-label {border:0;background:none}
+@media(max-width:700px) {
+ body:not(.battle-wide) #learn .rf-metric {padding:14px 8px 12px}
+ body:not(.battle-wide) #learn .rf-cards .vf-card {width:22px;height:32px}
+ body:not(.battle-wide) #learn .rf-cards {gap:4px}
+ body:not(.battle-wide) #learn .rf-stack {width:36px;height:40px}
+ body:not(.battle-wide) #learn .rf-stack .vf-card {width:22px;height:32px}
+ body:not(.battle-wide) #learn .rf-visual {height:42px;margin-bottom:10px}
+ body:not(.battle-wide) #learn .rf-value b {font-size:22px}
+ body:not(.battle-wide) #learn .rf-value i {font-size:12px}
+ body:not(.battle-wide) #learn .rf-fig strong {font-size:14px}
+ body:not(.battle-wide) #learn .rf-fig small {font-size:12px}
+ body:not(.battle-wide) #learn .rf-dice {grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}
+ body:not(.battle-wide) #learn .rf-dice-mini {grid-template-columns:repeat(6,28px);gap:4px}
+ body:not(.battle-wide) #learn .rf-dice-mini .vf-die {width:28px;height:28px}
+ body:not(.battle-wide) #learn .rf-type {grid-template-columns:24px minmax(0,1fr);column-gap:8px;padding:12px 6px 12px 10px}
+ body:not(.battle-wide) #learn .rf-type .vf-sym {width:24px;height:24px}
+ body:not(.battle-wide) #learn .rf-type strong em {display:block;margin:2px 0 0}
+}

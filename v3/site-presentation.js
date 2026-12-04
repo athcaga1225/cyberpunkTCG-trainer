@@ -283,6 +283,7 @@
  const sym=d=>`<svg class="vf-sym" viewBox="0 0 48 48" aria-hidden="true"><path d="${d}"/></svg>`;
  const S={reset:'M9 20A16 16 0 1 1 12 35 M9 9V20H20',draw:'M17 7h18a2 2 0 0 1 2 2v28a2 2 0 0 1-2 2H17a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z M10 14V43H30 M26 14V31 M20 25L26 31 32 25',
   main:'M27 4L11 27h12l-3 17 17-24H25z',shield:'M24 5L41 12V24Q41 36 24 44Q7 36 7 24V12Z',clash:'M8 8L39 39 M30 39H39V30 M40 8L9 39 M9 30V39H18'};
+ window.NCTFig={die,card,cardDown,cardSpent,coin,sym,S};
  const visual=v=>`<div class="vf-visual">${v}</div>`;
  const node=(v,title,note='',cls='')=>`<div class="vf-node ${cls}">${visual(v)}<div class="vf-text"><b>${title}</b>${note?`<small>${note}</small>`:''}</div></div>`;
  const arrow=(label='')=>`<div class="vf-arrow"><svg viewBox="0 0 28 12" aria-hidden="true"><path d="M1 6h25M21 1l5 5-5 5"/></svg>${label?`<span>${label}</span>`:''}</div>`;
@@ -329,4 +330,30 @@
   const t=document.createElement('template');t.innerHTML=make();const f=t.content.firstElementChild;f.dataset.key=key;learn.after(f);
  };
  new MutationObserver(sync).observe(stage,{childList:true});sync();
+})();
+// 事前準備 figures (v10 study): metrics, dice set, setup steps, card types, payment, dice shapes.
+(()=>{'use strict';
+ const F=window.NCTFig;if(!F)return;
+ const {die,card,cardDown,cardSpent,coin,sym}=F;
+ const rep=(n,f)=>Array.from({length:n},f).join('');
+ const mount=(sel,cls,html)=>{const el=document.querySelector(sel);if(!el)return;el.className='rf-fig '+cls;el.innerHTML=html};
+ const metric=(v,value,unit,title,note,cls='')=>`<div class="rf-metric ${cls}"><div class="rf-visual">${v}</div><div class="rf-value"><b>${value}</b><i>${unit}</i></div><strong>${title}</strong><small>${note}</small></div>`;
+ mount('#preGameChecklist .ref-fig-deck','rf-deck',
+  metric(`<span class="rf-cards">${rep(3,()=>card('is-red'))}</span>`,'3','張','傳奇卡','不同名，另外放','is-accent')+
+  metric(`<span class="rf-stack">${rep(3,()=>cardDown())}</span>`,'40<span>–</span>50','張','主牌組','不含傳奇卡')+
+  metric(`<span class="rf-cards">${rep(3,()=>card())}</span>`,'≤ 3','張','同名同副標題','每種最多 3 張'));
+ const DN=[[4,'四面骰'],[6,'六面骰'],[8,'八面骰'],[10,'十面骰'],[12,'十二面骰'],[20,'二十面骰']];
+ mount('#preGameChecklist .ref-fig-dice','rf-dice',DN.map(([n,zh])=>`<div class="rf-die">${die(n,n)}<strong>d${n}</strong><small>${zh}</small></div>`).join(''));
+ const steps=document.querySelectorAll('#preGameChecklist .pregame-setup-flow>div');
+ const stepFigs=[
+  `<span class="rf-cards is-small">${rep(3,()=>cardDown())}</span>`,
+  `<span class="rf-dice-mini">${DN.map(([n])=>die(n,n)).join('')}</span>`,
+  `<span class="rf-group"><em>先手：最左 2 張已使用</em><span class="rf-cards is-small">${cardSpent('is-red')+cardSpent('is-red')}</span></span><span class="rf-group"><em>起始手牌 6 張</em><span class="rf-cards is-tiny">${rep(6,()=>cardDown())}</span></span>`];
+ steps.forEach((st,i)=>{if(st.querySelector('.rf-step-visual')||!stepFigs[i])return;const v=document.createElement('div');v.className='rf-step-visual';v.setAttribute('aria-hidden','true');v.innerHTML=stepFigs[i];st.querySelector('.pregame-mini-label')?.after(v)});
+ const T=[['M24 5L41 12V24Q41 36 24 44Q7 36 7 24V12Z','傳奇卡','LEGEND','決定 RAM'],['M24 9a6 6 0 1 1 0 12a6 6 0 1 1 0-12 M12 39c0-7 5-12 12-12s12 5 12 12','單位卡','UNIT','負責戰鬥'],['M24 16a8 8 0 1 1 0 16a8 8 0 1 1 0-16 M24 5V11M24 37V43M5 24H11M37 24H43M10 10L14 14M34 34L38 38M38 10L34 14M14 34L10 38','裝備卡','GEAR','強化角色'],['M18 16L10 24L18 32M30 16L38 24L30 32M26 13L22 35','程式卡','PROGRAM','一次性效果']];
+ mount('#referenceCards .ref-fig-types','rf-types',T.map(([d,zh,en,note])=>`<div class="rf-type">${sym(d)}<strong>${zh}<em>${en}</em></strong><small>${note}</small></div>`).join(''));
+ mount('#referenceCards .ref-fig-pay','rf-pay',
+  `<div class="rf-pay-row"><span class="rf-icon">${card()}</span><span class="rf-body"><strong>變賣手牌</strong><small>具變賣標籤・每回合限 1 張</small></span><b class="rf-gain">+1 €$</b></div>`+
+  `<div class="rf-pay-row"><span class="rf-icon">${cardSpent('is-red')}</span><span class="rf-body"><strong>橫置傳奇卡</strong><small>傳奇區內的傳奇卡皆可；不算歐元</small></span><b class="rf-gain">+1 €$</b></div>`);
+ document.querySelectorAll('#referenceMap .field-die-label').forEach((el,i)=>{const n=DN[i]?.[0];const old=el.querySelector(':scope>svg');if(n&&old&&!el.dataset.rf){const t=document.createElement('template');t.innerHTML=die(n,'');old.replaceWith(t.content.firstElementChild);el.dataset.rf='1'}});
 })();
