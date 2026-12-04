@@ -1259,3 +1259,11 @@ body:not(.battle-wide) #learn .learning-reference-link[aria-pressed="true"] {col
  body:not(.battle-wide) #learn.is-reference #chapterNav button[aria-current="step"] {background:none;border-color:#3a3436;color:var(--site-text)}
  body:not(.battle-wide) #learn.is-reference #chapterNav button[aria-current="step"] .chapter-index {color:var(--site-accent)}
 }
+/* from v2: lesson progress count, two-column glossary */
+body:not(.battle-wide) #learn #labStage>.lesson-done {position:absolute;top:0;right:0;height:var(--tab-h);display:flex;align-items:center;margin:0;font:500 12px/1 var(--ff-label);letter-spacing:.06em;color:var(--c-muted)}
+body:not(.battle-wide) #learn #labStage .ref-inline {display:inline;padding:0;font:inherit;color:var(--site-accent);background:none;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+body:not(.battle-wide) #learn #labStage .ref-inline:hover {color:var(--c-text)}
+@media(min-width:1100px) {
+ body:not(.battle-wide) #rules .terminology-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;align-items:start}
+ body:not(.battle-wide) #rules .terminology-list>.term-entry:nth-last-of-type(2):nth-of-type(odd) {border-bottom:0}
+}

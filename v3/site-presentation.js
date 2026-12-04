@@ -92,7 +92,7 @@
  function center(){const cur=nav.querySelector('[aria-current="step"]');if(!cur)return;
   if(nav.scrollHeight>nav.clientHeight+4){const r=cur.offsetTop-nav.offsetTop,b=r+cur.offsetHeight;if(r<nav.scrollTop||b>nav.scrollTop+nav.clientHeight)nav.scrollTo({top:Math.max(0,r-nav.clientHeight/2+cur.offsetHeight/2),behavior:'smooth'})}
   if(nav.scrollWidth<=nav.clientWidth+4)return;
-  const left=cur.offsetLeft-(nav.clientWidth-cur.offsetWidth)/2;nav.scrollTo({left:Math.max(0,left),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
+  const left=cur.getBoundingClientRect().left-nav.getBoundingClientRect().left+nav.scrollLeft-(nav.clientWidth-cur.offsetWidth)/2;nav.scrollTo({left:Math.max(0,left),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
  new MutationObserver(center).observe(nav,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-current']});
  center();
 })();
@@ -243,4 +243,27 @@
  // the chapter list is rebuilt on every click; skip hover transitions for that frame so nothing re-animates
  const nav=document.getElementById('chapterNav');if(!nav)return;
  new MutationObserver(()=>{nav.classList.add('is-rebuilt');requestAnimationFrame(()=>requestAnimationFrame(()=>nav.classList.remove('is-rebuilt')))}).observe(nav,{childList:true});
+})();
+// Lesson header shows how many lessons are done; lesson text that points at 事前準備 becomes a link to that view.
+(()=>{'use strict';
+ const stage=document.getElementById('labStage'),nav=document.getElementById('chapterNav');if(!stage||!nav)return;
+ const sync=()=>{
+  const tab=stage.querySelector(':scope>.chapter-progress');
+  if(tab){let done=stage.querySelector(':scope>.lesson-done');if(!done){done=document.createElement('p');done.className='lesson-done';tab.after(done)}
+   const total=nav.querySelectorAll('button').length,n=nav.querySelectorAll('button.completed').length,text=total?'已完成 '+n+' / '+total+' 課':'';
+   if(done.textContent!==text)done.textContent=text}
+  for(const p of stage.querySelectorAll('.chapter-learning p')){
+   if(p.querySelector('.ref-inline'))continue;
+   for(const node of p.childNodes){
+    if(node.nodeType!==3||!node.data.includes('「組牌與開局細節」'))continue;
+    const [before,after]=node.data.split(/詳細配置可在本課下方的「組牌與開局細節」展開查看/);if(after===undefined)continue;
+    const link=document.createElement('button');link.type='button';link.className='ref-inline';link.textContent='事前準備';
+    link.addEventListener('click',()=>document.querySelector('[data-learn-reference]')?.click());
+    node.replaceWith(before+'詳細配置可在「',link,'」查看'+after);break;
+   }
+  }
+ };
+ new MutationObserver(sync).observe(stage,{childList:true,subtree:true,characterData:false});
+ new MutationObserver(sync).observe(nav,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+ sync();
 })();
