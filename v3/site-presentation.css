@@ -707,3 +707,21 @@ body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-filter-serie
  body:not(.battle-wide) #decks #betaCardCollection .beta-filters label.has-chips.v3-filter-color {grid-column:2}
  body:not(.battle-wide) #decks #betaCardCollection .v3-chips-color {grid-column:2}
 }
+/* colour chips: swatch only */
+body:not(.battle-wide) #decks #betaCardCollection .v3-chips-color .v3-chip:not([data-value="all"]) {width:56px;padding:0;justify-content:center}
+body:not(.battle-wide) #decks #betaCardCollection .v3-chips-color .v3-chip:not([data-value="all"]) span {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body:not(.battle-wide) #decks #betaCardCollection .v3-chips-color .v3-chip {position:relative;height:56px}
+body:not(.battle-wide) #decks #betaCardCollection .v3-chips-color .v3-chip .sw {width:20px;height:20px}
+body:not(.battle-wide) #decks #betaCardCollection .v3-chips-color .v3-chip[aria-pressed="true"]:not([data-value="all"]) {box-shadow:inset 0 0 0 2px var(--site-accent)}
+@media(min-width:801px) {
+ body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-filter-series {display:grid;grid-template-rows:auto 1fr;align-items:end}
+ body:not(.battle-wide) #decks #betaCardCollection .v3-chips-color {align-self:end;margin-top:0}
+}
+@media(max-width:800px) {
+ body:not(.battle-wide) #decks #betaCardCollection .v3-chips-color .v3-chip {height:48px}
+ body:not(.battle-wide) #decks #betaCardCollection .v3-chips-color .v3-chip:not([data-value="all"]) {width:54px}
+ /* Safari 26 tints its top bar from a fixed, opaque header: keep the header fixed + solid on every page */
+ body:not(.battle-wide) .site-header {position:fixed;top:0;left:0;right:0;background-color:#0b0b0d}
+ body:not(.battle-wide):not(:has(#home:not(.hide))) {padding-top:68px}
+ body:not(.battle-wide):has(#home:not(.hide)) .site-header.is-scrolled {background:#0b0b0d}
+}

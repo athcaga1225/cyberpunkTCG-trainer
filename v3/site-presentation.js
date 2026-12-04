@@ -65,9 +65,9 @@
   if(open===isOpen)return;
   clearTimeout(closing);
   toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'關閉選單':'開啟選單');
-  if(open){saved=scrollY;if(getComputedStyle(header).position==='sticky')document.body.style.paddingTop=header.offsetHeight+'px';header.classList.remove('nav-closing');header.classList.add('nav-open');document.documentElement.classList.add('nav-locked');return}
+  if(open){saved=scrollY;header.classList.remove('nav-closing');header.classList.add('nav-open');document.documentElement.classList.add('nav-locked');return}
   header.classList.remove('nav-open');header.classList.add('nav-closing');
-  const done=()=>{header.classList.remove('nav-closing');document.body.style.paddingTop='';document.documentElement.classList.remove('nav-locked');if(restore)scrollTo(0,saved)};
+  const done=()=>{header.classList.remove('nav-closing');document.documentElement.classList.remove('nav-locked');if(restore)scrollTo(0,saved)};
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)done();else closing=setTimeout(done,240);
  }
  toggle.addEventListener('click',()=>set(!header.classList.contains('nav-open')));
@@ -103,7 +103,7 @@
   const sel=document.getElementById(id);if(!sel)return;const label=sel.closest('label');
   const row=document.createElement('div');row.className='v3-chips '+cls;row.setAttribute('role','group');row.setAttribute('aria-label',sel.getAttribute('aria-label')||label.firstChild.textContent.trim());
   const build=()=>{row.textContent='';[...sel.options].forEach(o=>{const b=document.createElement('button');b.type='button';b.className='v3-chip';b.dataset.value=o.value;
-   const t=o.value==='all'?'全部':o.textContent.replace(/\s*\/\s*[A-Z]+$/,'');const sw=o.value==='all'?'':id==='betaColor'?'sw-'+o.value:id==='betaRarity'?'sw-r-'+slug(o.value):'';b.innerHTML=(sw?'<i class="sw '+sw+'"></i>':'')+'<span></span>';b.querySelector('span').textContent=t;
+   const t=o.value==='all'?'全部':o.textContent.replace(/\s*\/\s*[A-Z]+$/,'');const sw=o.value==='all'?'':id==='betaColor'?'sw-'+o.value:id==='betaRarity'?'sw-r-'+slug(o.value):'';b.innerHTML=(sw?'<i class="sw '+sw+'"></i>':'')+'<span></span>';b.querySelector('span').textContent=t;if(id==='betaColor'&&o.value!=='all'){b.setAttribute('aria-label',t);b.title=t}
    b.addEventListener('click',()=>{if(sel.value===o.value)return;sel.value=o.value;sel.dispatchEvent(new Event('change',{bubbles:true}));sel.dispatchEvent(new Event('input',{bubbles:true}));sync()});row.append(b)});sync()};
   new MutationObserver(build).observe(sel,{childList:true,subtree:true});
   label.classList.add('has-chips');label.parentNode.insertBefore(row,label.nextSibling);
