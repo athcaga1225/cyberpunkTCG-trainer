@@ -1813,7 +1813,7 @@ body:not(.battle-wide) #decks #betaCardCollection .beta-pages :is(#betaPrevious,
 body:not(.battle-wide) .rules-layout {grid-template-columns:250px minmax(0,1fr)}
 @media (max-width:800px){body:not(.battle-wide) .rules-layout {grid-template-columns:1fr}}
 /* v99: catalogue hero art sits further right */
-@media (min-width:801px){body:not(.battle-wide) #decks .decks-hero-art img {right:-10%}}
+@media (min-width:801px){body:not(.battle-wide) #decks .decks-hero-art img {right:-14%}}
 /* v99: learn hero art (Judy) */
 body:not(.battle-wide) #learn .learn-hero-art img {object-position:50% 0}
 
@@ -1855,7 +1855,7 @@ body:not(.battle-wide) #rules .rr-step-icon>svg {width:100%;height:100%;color:va
 
 /* v101: mobile header is transparent on every page */
 @media(max-width:800px) {
- body:not(.battle-wide) .site-header,body:not(.battle-wide) .site-header.is-scrolled,body:not(.battle-wide):has(#home:not(.hide)) .site-header,body:not(.battle-wide):has(#home:not(.hide)) .site-header.is-scrolled {background:transparent;border-bottom:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+ body:not(.battle-wide) .site-header,body:not(.battle-wide) .site-header.is-scrolled,body:not(.battle-wide):has(#home:not(.hide)) .site-header,body:not(.battle-wide):has(#home:not(.hide)) .site-header.is-scrolled {background:linear-gradient(180deg,rgba(11,11,13,.5) 0%,rgba(11,11,13,0) 100%);border-bottom:0;-webkit-backdrop-filter:none;backdrop-filter:none}
  /* rules chapter chips match the learn chips */
  body:not(.battle-wide) #rules .rules-index nav button b {display:none}
  body:not(.battle-wide) #rules .rules-index nav button span {font:500 12px/18px system-ui,sans-serif;letter-spacing:normal;color:#908886}
@@ -1874,3 +1874,7 @@ body:not(.battle-wide) #rules .rr-step-icon>svg {width:100%;height:100%;color:va
  body:not(.battle-wide) :is(#learn,#decks,#rules) .site-page-heading {overflow:visible}
  body:not(.battle-wide) :is(#learn,#decks,#rules) .site-page-heading>:is(.learn-hero-art,.decks-hero-art,.rules-hero-art) {top:-68px;height:calc(min(70vw,340px) + 68px)}
 }
+
+/* v105: new hero art framing */
+@media(min-width:801px){body:not(.battle-wide) #home .hero-art img {object-position:50% 46%}}
+@media(max-width:800px){body:not(.battle-wide) #decks .decks-hero-art img {object-position:32% 30%}}
