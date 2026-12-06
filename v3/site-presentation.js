@@ -358,3 +358,12 @@
   `<div class="rf-pay-row"><span class="rf-icon">${cardSpent('is-red')}</span><span class="rf-body"><strong>橫置傳奇卡</strong><small>尚未使用的傳奇卡皆可・不產生歐元</small></span><b class="rf-gain is-pay">支付 1 €$</b></div><p class="rf-footnote">完整支付操作仍待正式對戰引擎加入。</p>`);
  document.querySelectorAll('#learn :is(.field-die-label,.field-map-die)').forEach(el=>{const m=(el.textContent.match(/d(4|6|8|10|12|20)/)||[])[1];const old=el.querySelector(':scope>svg:not(.vf-die)');if(!m||!old||el.dataset.rf)return;const t=document.createElement('template');t.innerHTML=die(+m,'');old.replaceWith(t.content.firstElementChild);el.dataset.rf='1'});
 })();
+// Catalogue filters: row 1 search | series | go, row 2 type | colour, row 3 rarity.
+(()=>{'use strict';
+ const box=document.querySelector('#decks .beta-filters');if(!box)return;
+ const row=box.querySelector('.v3-search-row'),series=box.querySelector('.v3-filter-series'),go=row?.querySelector('.v3-search-go');
+ if(row&&series&&go&&series.parentElement!==row)row.insertBefore(series,go);
+ const group=(selId,cls)=>{const sel=document.getElementById(selId),label=sel?.closest('label'),chips=box.querySelector('.'+cls);if(!label||!chips||label.parentElement.classList.contains('v3-fgroup'))return;const g=document.createElement('div');g.className='v3-fgroup v3-fgroup-'+selId.slice(4).toLowerCase();label.before(g);g.append(label,chips)};
+ const run=()=>{group('betaType','v3-chips-type');group('betaColor','v3-chips-color');group('betaRarity','v3-chips-rarity')};
+ run();setTimeout(run,0);
+})();
