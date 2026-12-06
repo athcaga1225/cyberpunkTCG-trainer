@@ -347,14 +347,14 @@
  const steps=document.querySelectorAll('#preGameChecklist .pregame-setup-flow>div');
  const downSpent=()=>`<svg class="vf-card is-spent is-red" viewBox="0 0 64 44" aria-hidden="true"><g transform="translate(64 0) rotate(90)"><rect x="1.5" y="1.5" width="41" height="61" rx="2" class="vf-card-body"/><path d="M7 8H37V56H7Z M7 36L29 8 M7 51L37 13 M15 56L37 29" class="vf-card-lines"/></g></svg>`;
  const stepFigs=[
-  `<span class="rf-cards is-small">${rep(3,()=>cardDown())}</span>`,
-  `<span class="rf-zone"><em>合事佬區</em><span class="rf-dice-mini">${DN.map(([n])=>die(n,n)).join('')}</span></span>`,
-  `<span class="rf-legends"><span class="rf-cards is-small">${downSpent()+downSpent()+cardDown()}</span><em class="rf-mark">先手：最左 2 張已使用</em></span><span class="rf-legends"><span class="rf-cards is-tiny">${rep(6,()=>cardDown())}</span><em class="rf-mark is-muted">起始手牌 6 張</em></span>`];
+  `<span class="rf-cards is-step">${downSpent()+downSpent()+cardDown()}</span><em class="rf-mark">先手：最左 2 張已使用</em><em class="rf-sub">第一回合不能重置</em>`,
+  `<span class="rf-zone"><em>合事佬區</em><span class="rf-dice-big">${DN.map(([n])=>`<span>${die(n,n)}<b>d${n}</b></span>`).join('')}</span></span>`,
+  `<span class="rf-cards is-step is-hand">${rep(6,()=>cardDown())}</span><em class="rf-mark is-muted">起始手牌 6 張</em>`];
  steps.forEach((st,i)=>{if(st.querySelector('.rf-step-visual')||!stepFigs[i])return;const v=document.createElement('div');v.className='rf-step-visual';v.setAttribute('aria-hidden','true');v.innerHTML=stepFigs[i];(st.querySelector('.pregame-step-title')||st.querySelector('.pregame-mini-label'))?.after(v)});
  const T=[['M24 5L41 12V24Q41 36 24 44Q7 36 7 24V12Z','傳奇卡','LEGEND','決定 RAM'],['M24 9a6 6 0 1 1 0 12a6 6 0 1 1 0-12 M12 39c0-7 5-12 12-12s12 5 12 12','單位卡','UNIT','負責戰鬥'],['M24 16a8 8 0 1 1 0 16a8 8 0 1 1 0-16 M24 5V11M24 37V43M5 24H11M37 24H43M10 10L14 14M34 34L38 38M38 10L34 14M14 34L10 38','裝備卡','GEAR','強化角色'],['M18 16L10 24L18 32M30 16L38 24L30 32M26 13L22 35','程式卡','PROGRAM','一次性效果']];
  mount('#referenceCards .ref-fig-types','rf-types',T.map(([d,zh,en,note])=>`<div class="rf-type">${sym(d)}<strong>${zh}<em>${en}</em></strong><small>${note}</small></div>`).join(''));
  mount('#referenceCards .ref-fig-pay','rf-pay',
   `<div class="rf-pay-row"><span class="rf-icon">${card()}</span><span class="rf-body"><strong>變賣手牌</strong><small>具變賣標籤・每回合限 1 張・成為歐元</small></span><b class="rf-gain">+1 €$</b></div>`+
-  `<div class="rf-pay-row"><span class="rf-icon">${cardSpent('is-red')}</span><span class="rf-body"><strong>橫置傳奇卡</strong><small>傳奇區內的傳奇卡皆可・用來支付費用，不產生歐元</small></span><b class="rf-gain is-pay">支付 1 €$</b></div>`);
+  `<div class="rf-pay-row"><span class="rf-icon">${cardSpent('is-red')}</span><span class="rf-body"><strong>橫置傳奇卡</strong><small>尚未使用的傳奇卡皆可・不產生歐元</small></span><b class="rf-gain is-pay">支付 1 €$</b></div><p class="rf-footnote">完整支付操作仍待正式對戰引擎加入。</p>`);
  document.querySelectorAll('#referenceMap .field-die-label').forEach((el,i)=>{const n=DN[i]?.[0];const old=el.querySelector(':scope>svg');if(n&&old&&!el.dataset.rf){const t=document.createElement('template');t.innerHTML=die(n,'');old.replaceWith(t.content.firstElementChild);el.dataset.rf='1'}});
 })();
