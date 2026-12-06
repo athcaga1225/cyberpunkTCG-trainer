@@ -305,7 +305,7 @@
    node(cardDown(),'蓋著的傳奇卡','傳奇區・隨機一張')+arrow('支付 1 €$')+node(card('is-red'),'翻開','有 CALL 能力就在此時觸發','is-accent'),
    '每回合最多呼叫 1 次；對手攻擊時也能用來反應。'),
   '委託骰從哪裡來？':()=>fig('委託骰從合事佬區擲出後進入委託區',
-   node(dice([[4,4],[6,6],[8,8],[10,10],[12,12],[20,20]],'is-fixer'),'合事佬區','任選 1 顆；d20 必須留到最後','is-wide')+arrow('擲出')+node(die(8,5),'委託區','擲出的骰子放這裡','is-accent')),
+   node(dice([[4,''],[6,''],[8,''],[10,''],[12,''],[20,'']],'is-fixer'),'合事佬區','任選 1 顆；d20 必須留到最後','is-wide')+arrow('擲出')+node(die(8,5),'委託區','擲出的骰子放這裡','is-accent')),
   '就緒與已使用':()=>fig('就緒與已使用的差別',
    node(card(),'就緒 Ready','直立；一般攻擊不能選它')+sep+node(cardSpent('is-red'),'已使用 Spent','橫置；一般攻擊只能選這種','is-accent')),
   '怎麼搶委託骰？':()=>fig('戰力決定能搶幾顆委託骰',
@@ -343,12 +343,12 @@
   metric(`<span class="rf-stack">${rep(3,()=>cardDown())}</span>`,'40<span>–</span>50','張','主牌組','不含傳奇卡')+
   metric(`<span class="rf-cards">${rep(3,()=>card())}</span>`,'≤ 3','張','同名、同副標題','最多 3 張'));
  const DN=[[4,'四面骰'],[6,'六面骰'],[8,'八面骰'],[10,'十面骰'],[12,'十二面骰'],[20,'二十面骰']];
- mount('#preGameChecklist .ref-fig-dice','rf-dice',DN.map(([n,zh])=>`<div class="rf-die">${die(n,n)}<strong>d${n}</strong><small>${zh}</small></div>`).join(''));
+ mount('#preGameChecklist .ref-fig-dice','rf-dice',DN.map(([n,zh])=>`<div class="rf-die">${die(n,'')}<strong>d${n}</strong><small>${zh}</small></div>`).join(''));
  const steps=document.querySelectorAll('#preGameChecklist .pregame-setup-flow>div');
  const downSpent=()=>`<svg class="vf-card is-spent is-red" viewBox="0 0 64 44" aria-hidden="true"><g transform="translate(64 0) rotate(90)"><rect x="1.5" y="1.5" width="41" height="61" rx="2" class="vf-card-body"/><path d="M7 8H37V56H7Z M7 36L29 8 M7 51L37 13 M15 56L37 29" class="vf-card-lines"/></g></svg>`;
  const stepFigs=[
   `<span class="rf-cards is-step">${downSpent()+downSpent()+cardDown()}</span><em class="rf-mark">先手：最左 2 張已使用</em><em class="rf-sub">第一回合不能重置</em>`,
-  `<span class="rf-zone"><em>合事佬區</em><span class="rf-dice-big">${DN.map(([n])=>`<span>${die(n,n)}<b>d${n}</b></span>`).join('')}</span></span>`,
+  `<span class="rf-zone"><em>合事佬區</em><span class="rf-dice-big">${DN.map(([n])=>`<span>${die(n,'')}<b>d${n}</b></span>`).join('')}</span></span>`,
   `<span class="rf-cards is-step is-hand">${rep(6,()=>cardDown())}</span><em class="rf-mark is-muted">起始手牌 6 張</em>`];
  steps.forEach((st,i)=>{if(st.querySelector('.rf-step-visual')||!stepFigs[i])return;const v=document.createElement('div');v.className='rf-step-visual';v.setAttribute('aria-hidden','true');v.innerHTML=stepFigs[i];(st.querySelector('.pregame-step-title')||st.querySelector('.pregame-mini-label'))?.after(v)});
  const T=[['M24 5L41 12V24Q41 36 24 44Q7 36 7 24V12Z','傳奇卡','LEGEND','決定 RAM'],['M24 9a6 6 0 1 1 0 12a6 6 0 1 1 0-12 M12 39c0-7 5-12 12-12s12 5 12 12','單位卡','UNIT','負責戰鬥'],['M24 16a8 8 0 1 1 0 16a8 8 0 1 1 0-16 M24 5V11M24 37V43M5 24H11M37 24H43M10 10L14 14M34 34L38 38M38 10L34 14M14 34L10 38','裝備卡','GEAR','強化角色'],['M18 16L10 24L18 32M30 16L38 24L30 32M26 13L22 35','程式卡','PROGRAM','一次性效果']];
@@ -356,5 +356,5 @@
  mount('#referenceCards .ref-fig-pay','rf-pay',
   `<div class="rf-pay-row"><span class="rf-icon">${card()}</span><span class="rf-body"><strong>變賣手牌</strong><small>具變賣標籤・每回合限 1 張・成為歐元</small></span><b class="rf-gain">+1 €$</b></div>`+
   `<div class="rf-pay-row"><span class="rf-icon">${cardSpent('is-red')}</span><span class="rf-body"><strong>橫置傳奇卡</strong><small>尚未使用的傳奇卡皆可・不產生歐元</small></span><b class="rf-gain is-pay">支付 1 €$</b></div><p class="rf-footnote">完整支付操作仍待正式對戰引擎加入。</p>`);
- document.querySelectorAll('#referenceMap .field-die-label').forEach((el,i)=>{const n=DN[i]?.[0];const old=el.querySelector(':scope>svg');if(n&&old&&!el.dataset.rf){const t=document.createElement('template');t.innerHTML=die(n,'');old.replaceWith(t.content.firstElementChild);el.dataset.rf='1'}});
+ document.querySelectorAll('#learn :is(.field-die-label,.field-map-die)').forEach(el=>{const m=(el.textContent.match(/d(4|6|8|10|12|20)/)||[])[1];const old=el.querySelector(':scope>svg:not(.vf-die)');if(!m||!old||el.dataset.rf)return;const t=document.createElement('template');t.innerHTML=die(+m,'');old.replaceWith(t.content.firstElementChild);el.dataset.rf='1'});
 })();

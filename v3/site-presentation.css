@@ -1624,3 +1624,9 @@ body:not(.battle-wide) #learn .rf-dice-big b {font-size:13px}
  body:not(.battle-wide) #learn .rf-dice-big .vf-die {width:40px;height:40px}
 }
 body:not(.battle-wide) #learn .rf-step-visual .rf-mark.is-muted {color:var(--c-muted)}
+/* dice unified on the faceted set; secondary places stay grey */
+body:not(.battle-wide) #learn :is(.field-die-label,.field-map-die)>.vf-die {flex:none;color:#bdb6b2}
+body:not(.battle-wide) #learn :is(.field-die-label,.field-map-die)>.vf-die .vf-die-body {fill:rgba(255,255,255,.04)}
+body:not(.battle-wide) #learn .field-die-label>.vf-die {width:44px;height:44px;background:none;border:0}
+body:not(.battle-wide) #learn .field-map-die>.vf-die {width:26px;height:26px}
+body:not(.battle-wide) #learn .field-map-die>.vf-die text {font-size:15px}
