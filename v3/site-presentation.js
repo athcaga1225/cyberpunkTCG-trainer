@@ -385,12 +385,11 @@
 })();
 // Series picker: a styled list instead of the native menu; the hidden select stays the source of truth.
 (()=>{'use strict';
- const sel=document.getElementById('betaSeries');if(!sel||sel.dataset.picker)return;sel.dataset.picker='1';
- const NAMES={all:['所有系列',''],beta:['Welcome to Night City','Beta Booster'],topper:['Box Topper','Beta'],heist:['The Heist','Starter Deck'],power:['Embracing Power','Starter Deck'],retail:['Welcome to Night City','Retail']};
- const wrap=document.createElement('div');wrap.className='v3-picker';
+ const makePicker=(sel,NAMES={},extra='')=>{if(!sel||sel.dataset.picker)return;sel.dataset.picker='1';
+ const wrap=document.createElement('div');wrap.className='v3-picker '+extra;
  const btn=document.createElement('button');btn.type='button';btn.className='v3-picker-btn';btn.setAttribute('aria-haspopup','listbox');btn.setAttribute('aria-expanded','false');
  const list=document.createElement('ul');list.className='v3-picker-list';list.setAttribute('role','listbox');list.tabIndex=-1;list.hidden=true;
- const lid='v3SeriesList';list.id=lid;btn.setAttribute('aria-controls',lid);
+ const lid=sel.id+'List';list.id=lid;btn.setAttribute('aria-controls',lid);
  const text=o=>{const [a,b]=NAMES[o.value]||[o.textContent,''];return '<b>'+a+'</b>'+(b?'<i>'+b+'</i>':'')};
  const render=()=>{const o=sel.options[sel.selectedIndex];btn.innerHTML='<span class="v3-picker-val">'+text(o)+'</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
   list.innerHTML='';[...sel.options].forEach((op,i)=>{if(op.hidden)return;const li=document.createElement('li');li.setAttribute('role','option');li.dataset.value=op.value;li.id=lid+'-'+i;li.setAttribute('aria-selected',String(op.value===sel.value));li.innerHTML=text(op);li.addEventListener('click',()=>pick(op.value));list.append(li)})};
@@ -409,4 +408,13 @@
  sel.classList.add('v3-picker-native');sel.tabIndex=-1;sel.setAttribute('aria-hidden','true');
  wrap.append(btn,list);sel.after(wrap);render();
  document.getElementById('v3FiltersReset')?.addEventListener('click',()=>setTimeout(render,0));
+ };
+ makePicker(document.getElementById('betaSeries'),{all:['所有系列',''],beta:['Welcome to Night City','Beta Booster'],topper:['Box Topper','Beta'],heist:['The Heist','Starter Deck'],power:['Embracing Power','Starter Deck'],retail:['Welcome to Night City','Retail']},'is-series');
+ makePicker(document.getElementById('betaSort'),{},'is-sort');
+ makePicker(document.getElementById('betaPageSelect'),{},'is-page');
+})();
+// Pagination: words in their own span so phones can show arrows only.
+(()=>{'use strict';
+ [['betaPrevious','←','上一頁',true],['betaNext','→','下一頁',false]].forEach(([id,arrow,word,lead])=>{const b=document.getElementById(id);if(!b||b.querySelector('.pg-word'))return;
+  b.setAttribute('aria-label',word);b.innerHTML=lead?'<span class="pg-arrow" aria-hidden="true">'+arrow+'</span><span class="pg-word">'+word+'</span>':'<span class="pg-word">'+word+'</span><span class="pg-arrow" aria-hidden="true">'+arrow+'</span>'});
 })();

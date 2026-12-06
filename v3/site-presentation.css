@@ -1734,3 +1734,29 @@ body:not(.battle-wide) #decks #betaCardCollection .v3-picker-list li:hover,body:
 body:not(.battle-wide) #decks #betaCardCollection .v3-picker-list li[aria-selected="true"] {background:rgba(255,74,61,.12);color:var(--site-accent)}
 body:not(.battle-wide) #decks #betaCardCollection .v3-picker-list li[aria-selected="true"] i {color:rgba(255,120,110,.8)}
 @media(prefers-reduced-motion:reduce) { body:not(.battle-wide) #decks #betaCardCollection .v3-picker-list {animation:none} }
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters label.v3-filter-series select#betaSeries.v3-picker-native,body:not(.battle-wide) #decks #betaCardCollection select#betaSeries.v3-picker-native {display:none}
+/* sort and page use the same picker */
+body:not(.battle-wide) #decks #betaCardCollection select:is(#betaSort,#betaPageSelect).v3-picker-native,body:not(.battle-wide) #decks select:is(#betaSort,#betaPageSelect).v3-picker-native {display:none}
+body:not(.battle-wide) #decks .v3-picker.is-sort {min-width:240px}
+body:not(.battle-wide) #decks .v3-picker.is-sort .v3-picker-btn {height:52px}
+body:not(.battle-wide) #decks .v3-picker.is-page {min-width:120px}
+body:not(.battle-wide) #decks .v3-picker.is-page .v3-picker-list {top:auto;bottom:calc(100% + 6px);max-height:280px}
+body:not(.battle-wide) #decks .v3-picker:is(.is-sort,.is-page) {position:relative}
+body:not(.battle-wide) #decks #betaCardCollection .v3-picker.is-page .v3-picker-list {top:auto;bottom:calc(100% + 6px);max-height:280px}
+body:not(.battle-wide) #decks #betaCardCollection .v3-picker.is-page .v3-picker-btn {height:46px}
+@media(max-width:700px) {
+ body:not(.battle-wide) #decks .v3-picker.is-page {min-width:0;width:100%}
+ body:not(.battle-wide) #decks #betaCardCollection .v3-picker.is-page .v3-picker-btn {padding:0 10px;gap:6px}
+ body:not(.battle-wide) #decks .v3-picker.is-sort {min-width:0;width:100%}
+}
+@media(max-width:700px) {
+ body:not(.battle-wide) #decks .beta-pages {grid-template-columns:auto minmax(0,1fr) auto;column-gap:8px}
+ body:not(.battle-wide) #decks .beta-pages>button {min-width:0;padding:0 12px;gap:6px;white-space:nowrap}
+ body:not(.battle-wide) #decks .beta-pages .beta-page-center {min-width:0;justify-content:center;gap:6px}
+ body:not(.battle-wide) #decks #betaCardCollection .v3-picker.is-page .v3-picker-btn {padding:0 8px;gap:4px}
+}
+body:not(.battle-wide) #decks .beta-pages>button {display:inline-flex;align-items:center;justify-content:center;gap:8px}
+@media(max-width:700px) {
+ body:not(.battle-wide) #decks .beta-pages>button .pg-word {display:none}
+ body:not(.battle-wide) #decks .beta-pages>button {width:46px;padding:0}
+}
