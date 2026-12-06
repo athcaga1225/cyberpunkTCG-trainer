@@ -1807,3 +1807,8 @@ body:not(.battle-wide) #home .hero-facts>span:last-child strong {font-size:32px;
  body:not(.battle-wide) #home .hero-facts>span {column-gap:8px}
  body:not(.battle-wide) #home .hero-facts>span:last-child strong {font-size:24px;line-height:29px}
 }
+/* phones: icon above value and caption */
+@media(max-width:700px) {
+ body:not(.battle-wide) #home .hero-facts>span {display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+ body:not(.battle-wide) #home .hero-facts .hf-icon {width:28px;height:28px;margin-bottom:2px}
+}
