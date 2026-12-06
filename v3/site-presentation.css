@@ -1675,3 +1675,20 @@ body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-search-row>.
  body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-search-row>.v3-search-go {grid-column:2;min-width:0}
  body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-search-row>.v3-filter-series {grid-column:1/-1;grid-row:2}
 }
+/* card setup metrics use the same card size as the setup steps */
+body:not(.battle-wide) #learn .rf-deck .rf-visual {height:64px}
+body:not(.battle-wide) #learn .rf-stack.is-step {width:60px;height:70px}
+body:not(.battle-wide) #learn .rf-stack.is-step .vf-card {width:44px;height:64px}
+body:not(.battle-wide) #learn .rf-deck .rf-visual {height:72px}
+body:not(.battle-wide) #learn .rf-value b span {color:var(--c-text);font-weight:inherit}
+@media(max-width:700px) {
+ body:not(.battle-wide) #learn .rf-deck .rf-cards.is-step {gap:4px}
+ body:not(.battle-wide) #learn .rf-deck .rf-cards.is-step .vf-card {width:26px;height:38px}
+ body:not(.battle-wide) #learn .rf-stack.is-step {width:40px;height:46px}
+ body:not(.battle-wide) #learn .rf-stack.is-step .vf-card {width:26px;height:38px}
+ body:not(.battle-wide) #learn .rf-deck .rf-visual {height:48px}
+}
+/* home routes: slower artwork zoom, CTA line turns accent with the title */
+body:not(.battle-wide) #home .home-route .route-pic img {transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .6s ease}
+body:not(.battle-wide) #home .home-route .route-bottom {transition:color .25s ease}
+body:not(.battle-wide) #home .home-route:hover .route-bottom {color:var(--site-accent)}
