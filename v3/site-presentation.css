@@ -1798,3 +1798,12 @@ body:not(.battle-wide) #home .hero-facts strong {grid-column:2;grid-row:1}
  body:not(.battle-wide) #home .hero-facts>span {column-gap:8px;row-gap:4px}
  body:not(.battle-wide) #home .hero-facts .hf-icon {width:20px;height:20px}
 }
+/* hero facts: 48px icons; 繁中 one notch smaller so it reads the same size as the numerals */
+body:not(.battle-wide) #home .hero-facts .hf-icon {width:48px;height:48px;stroke-width:1.2}
+body:not(.battle-wide) #home .hero-facts>span {column-gap:20px}
+body:not(.battle-wide) #home .hero-facts>span:last-child strong {font-size:32px;line-height:40px}
+@media(max-width:700px) {
+ body:not(.battle-wide) #home .hero-facts .hf-icon {width:26px;height:26px;stroke-width:1.4}
+ body:not(.battle-wide) #home .hero-facts>span {column-gap:8px}
+ body:not(.battle-wide) #home .hero-facts>span:last-child strong {font-size:24px;line-height:29px}
+}
