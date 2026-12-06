@@ -1816,7 +1816,7 @@ body:not(.battle-wide) .rules-layout {grid-template-columns:250px minmax(0,1fr)}
 /* v99: catalogue hero art sits further right */
 @media (min-width:801px){body:not(.battle-wide) #decks .decks-hero-art img {right:-10%}}
 /* v99: learn hero art (Judy) */
-body:not(.battle-wide) #learn .learn-hero-art img {object-position:50% 12%}
+body:not(.battle-wide) #learn .learn-hero-art img {object-position:50% 0}
 
 /* v99: rules page figures */
 body:not(.battle-wide) #rules .vf-die {width:46px;height:46px;color:var(--site-accent)}
@@ -1854,9 +1854,9 @@ body:not(.battle-wide) #rules .rules-turn-flow>li {position:relative}
 body:not(.battle-wide) #rules .rules-turn-flow li>.rr-step-icon {grid-column:1/-1;display:block;width:34px;height:34px;margin-bottom:4px;color:var(--site-accent)}
 body:not(.battle-wide) #rules .rr-step-icon>svg {width:100%;height:100%;color:var(--site-accent)}
 
-/* v100: mobile header has no solid bar on any page; same soft fade everywhere */
+/* v101: mobile header is transparent on every page */
 @media(max-width:800px) {
- body:not(.battle-wide) .site-header,body:not(.battle-wide) .site-header.is-scrolled,body:not(.battle-wide):has(#home:not(.hide)) .site-header,body:not(.battle-wide):has(#home:not(.hide)) .site-header.is-scrolled {background:linear-gradient(180deg,rgba(11,11,13,.97) 0%,rgba(11,11,13,.9) 70%,rgba(11,11,13,0) 100%);border-bottom:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+ body:not(.battle-wide) .site-header,body:not(.battle-wide) .site-header.is-scrolled,body:not(.battle-wide):has(#home:not(.hide)) .site-header,body:not(.battle-wide):has(#home:not(.hide)) .site-header.is-scrolled {background:transparent;border-bottom:0;-webkit-backdrop-filter:none;backdrop-filter:none}
  /* rules chapter chips match the learn chips */
  body:not(.battle-wide) #rules .rules-index nav button b {display:none}
  body:not(.battle-wide) #rules .rules-index nav button span {font:500 12px/18px system-ui,sans-serif;letter-spacing:normal;color:#908886}
@@ -1869,3 +1869,4 @@ body:not(.battle-wide) #rules .rr-step-icon>svg {width:100%;height:100%;color:va
  /* field map: small card frames carry no English label */
  body:not(.battle-wide) #learn #tableOrientation .zone-trash .field-map-card-back {font-size:0}
 }
+@media(min-width:801px){body:not(.battle-wide) #learn .learn-hero-art img {object-position:50% 10%}}
