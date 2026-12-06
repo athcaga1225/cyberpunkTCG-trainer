@@ -367,3 +367,19 @@
  const run=()=>{group('betaType','v3-chips-type');group('betaColor','v3-chips-color');group('betaRarity','v3-chips-rarity')};
  run();setTimeout(run,0);
 })();
+// Edition switch (as on CyberDEX): ALL / BETA / RETAIL narrows the series list.
+(()=>{'use strict';
+ const box=document.querySelector('#decks .beta-filters'),sel=document.getElementById('betaSeries');if(!box||!sel||box.querySelector('.v3-fgroup-edition'))return;
+ const ED={all:{label:'ALL',sets:null,first:'all'},beta:{label:'BETA',sets:['beta','topper','heist','power'],first:'beta'},retail:{label:'RETAIL',sets:['retail'],first:'retail'}};
+ const editionOf=v=>v==='all'?'all':v==='retail'?'retail':'beta';
+ const g=document.createElement('div');g.className='v3-fgroup v3-fgroup-edition';
+ g.innerHTML='<span class="v3-flabel">EDITION · 版本</span><div class="v3-chips v3-chips-edition" role="group" aria-label="卡牌版本"></div>';
+ const row=g.querySelector('.v3-chips');
+ Object.entries(ED).forEach(([k,e])=>{const b=document.createElement('button');b.type='button';b.className='v3-chip';b.dataset.edition=k;b.innerHTML='<span></span>';b.firstChild.textContent=e.label;b.addEventListener('click',()=>choose(k));row.append(b)});
+ const apply=k=>{const sets=ED[k].sets;[...sel.options].forEach(o=>{o.hidden=!!sets&&!sets.includes(o.value)});row.querySelectorAll('.v3-chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.edition===k)))};
+ const choose=k=>{apply(k);const want=ED[k].first;if(editionOf(sel.value)!==k||(k==='all'&&sel.value!=='all')){sel.value=want;sel.dispatchEvent(new Event('change',{bubbles:true}));sel.dispatchEvent(new Event('input',{bubbles:true}))}};
+ sel.addEventListener('change',()=>apply(editionOf(sel.value)));
+ const series=box.querySelector('.v3-filter-series');(series||box.querySelector('.v3-search-row')).before(g);
+ apply(editionOf(sel.value));
+ document.getElementById('v3FiltersReset')?.addEventListener('click',()=>setTimeout(()=>apply(editionOf(sel.value)),0));
+})();

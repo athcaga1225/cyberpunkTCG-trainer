@@ -1710,3 +1710,10 @@ body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-filter-serie
 body:not(.battle-wide) #decks #betaCardCollection .beta-filters label.v3-filter-series.is-moved {gap:0;row-gap:0}
 body:not(.battle-wide) #decks #betaCardCollection .beta-filters label.v3-filter-series.is-moved::before {margin:0 0 12px;line-height:14px;height:14px}
 body:not(.battle-wide) #decks #betaCardCollection .beta-filters label.v3-filter-series.is-moved select#betaSeries {margin:0}
+/* edition | series row, then type | colour */
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters {grid-template-areas:"search search" "edition series" "type color" "rarity rarity"}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-fgroup-edition {grid-area:edition}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-flabel {display:block;height:14px;font:600 12px/14px var(--ff-label);letter-spacing:.14em;color:var(--c-muted)}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-chips-edition {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;overflow:visible}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-chips-edition .v3-chip {justify-content:center;letter-spacing:.08em}
+@media(max-width:800px) { body:not(.battle-wide) #decks #betaCardCollection .beta-filters {grid-template-areas:"search" "edition" "series" "type" "color" "rarity"} }
