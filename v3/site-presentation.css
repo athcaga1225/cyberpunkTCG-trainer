@@ -1692,3 +1692,21 @@ body:not(.battle-wide) #learn .rf-value b span {color:var(--c-text);font-weight:
 body:not(.battle-wide) #home .home-route .route-pic img {transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .6s ease}
 body:not(.battle-wide) #home .home-route .route-bottom {transition:color .25s ease}
 body:not(.battle-wide) #home .home-route:hover .route-bottom {color:var(--site-accent)}
+/* focus: one frame only — bordered controls draw the ring on their own edge */
+body:not(.battle-wide) :is(button,select,input,summary,textarea):focus-visible,body:not(.battle-wide) :is(#learn,#rules,#decks,#home) :is(button,select,input,summary,textarea):focus-visible {outline:2px solid var(--site-accent);outline-offset:-2px}
+body:not(.battle-wide) :is(button,select,input,summary,textarea):focus:not(:focus-visible) {outline:none}
+body:not(.battle-wide) #decks #betaCardCollection .v3-results-bar #betaCount::after {content:none}
+/* catalogue filters v3 (mirrors the CyberDEX search block): search | go, then type | series, colour, rarity */
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters {grid-template-areas:"search search" "type series" "color color" "rarity rarity"}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-search-row {grid-template-columns:minmax(0,1fr) auto}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-search-row>.v3-search-go {grid-column:2}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-filter-series.is-moved {grid-area:series;display:flex;flex-direction:column;gap:12px;margin:0}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-filter-series.is-moved select#betaSeries {height:44px;min-height:44px}
+@media(max-width:800px) {
+ body:not(.battle-wide) #decks #betaCardCollection .beta-filters {grid-template-areas:"search" "type" "series" "color" "rarity"}
+}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-filter-series.is-moved {align-items:stretch;justify-content:flex-start;text-align:left;align-self:start;grid-column:auto;grid-row:auto;padding:0}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-filter-series.is-moved::before {text-align:left;align-self:flex-start;margin:0}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters label.v3-filter-series.is-moved {gap:0;row-gap:0}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters label.v3-filter-series.is-moved::before {margin:0 0 12px;line-height:14px;height:14px}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters label.v3-filter-series.is-moved select#betaSeries {margin:0}

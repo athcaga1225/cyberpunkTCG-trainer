@@ -362,7 +362,7 @@
 (()=>{'use strict';
  const box=document.querySelector('#decks .beta-filters');if(!box)return;
  const row=box.querySelector('.v3-search-row'),series=box.querySelector('.v3-filter-series'),go=row?.querySelector('.v3-search-go');
- if(row&&series&&go&&series.parentElement!==row)row.insertBefore(series,go);
+ if(row&&series){series.classList.add('is-moved');row.after(series)}
  const group=(selId,cls)=>{const sel=document.getElementById(selId),label=sel?.closest('label'),chips=box.querySelector('.'+cls);if(!label||!chips||label.parentElement.classList.contains('v3-fgroup'))return;const g=document.createElement('div');g.className='v3-fgroup v3-fgroup-'+selId.slice(4).toLowerCase();label.before(g);g.append(label,chips)};
  const run=()=>{group('betaType','v3-chips-type');group('betaColor','v3-chips-color');group('betaRarity','v3-chips-rarity')};
  run();setTimeout(run,0);
