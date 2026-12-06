@@ -1876,8 +1876,13 @@ body:not(.battle-wide) #rules .rr-step-icon>svg {width:100%;height:100%;color:va
 }
 
 /* v105: new hero art framing */
-@media(max-width:800px){body:not(.battle-wide) #decks .decks-hero-art img {object-position:32% 30%}}
 /* v107: mobile header fade is painted in every state (open/closing too) so it never arrives late */
 @media(max-width:800px) {
- body:not(.battle-wide) .site-header,body:not(.battle-wide) .site-header.is-scrolled,body:not(.battle-wide):has(#home:not(.hide)) .site-header,body:not(.battle-wide):has(#home:not(.hide)) .site-header.is-scrolled,body:not(.battle-wide) :is(.site-header.nav-open,.site-header.nav-closing),body:not(.battle-wide):has(#home:not(.hide)) .site-header.nav-open,body:not(.battle-wide):has(#home:not(.hide)) .site-header.nav-closing {background:linear-gradient(180deg,rgba(11,11,13,.5) 0%,rgba(11,11,13,0) 100%) top/100% calc(68px + env(safe-area-inset-top,0px)) no-repeat;transition:none}
+ body:not(.battle-wide) .site-header,body:not(.battle-wide) .site-header.is-scrolled,body:not(.battle-wide):has(#home:not(.hide)) .site-header,body:not(.battle-wide):has(#home:not(.hide)) .site-header.is-scrolled,body:not(.battle-wide) :is(.site-header.nav-open,.site-header.nav-closing),body:not(.battle-wide):has(#home:not(.hide)) .site-header.nav-open,body:not(.battle-wide):has(#home:not(.hide)) .site-header.nav-closing {background:linear-gradient(180deg,rgba(11,11,13,.78) 0%,rgba(11,11,13,0) 100%) top/100% calc(68px + env(safe-area-inset-top,0px)) no-repeat;transition:none}
+}
+/* v108: phone hero art keeps each subject centred */
+@media(max-width:800px) {
+ body:not(.battle-wide) #home .hero-art img {object-position:50% 0}
+ body:not(.battle-wide) #decks .decks-hero-art img {object-position:0 20%}
+ body:not(.battle-wide) #rules .rules-hero-art img {object-position:50% 0}
 }
