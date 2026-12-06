@@ -1630,3 +1630,12 @@ body:not(.battle-wide) #learn :is(.field-die-label,.field-map-die)>.vf-die .vf-d
 body:not(.battle-wide) #learn .field-die-label>.vf-die {width:44px;height:44px;background:none;border:0}
 body:not(.battle-wide) #learn .field-map-die>.vf-die {width:26px;height:26px}
 body:not(.battle-wide) #learn .field-map-die>.vf-die text {font-size:15px}
+/* selects: one chevron size; series select as tall as the colour chips */
+body:not(.battle-wide) #decks :is(select#betaSeries,select#betaPageSelect,select#betaSort) {background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23d8d2ce' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-size:16px 16px;background-repeat:no-repeat;background-position:calc(100% - 14px) 50%}
+body:not(.battle-wide) #decks #betaCardCollection select#betaSeries {height:44px;min-height:44px;padding-top:0;padding-bottom:0}
+/* chips: keyboard focus ring sits on the chip's own edge, never a second frame */
+body:not(.battle-wide) #decks .v3-chip:focus-visible {outline:2px solid var(--site-accent);outline-offset:-2px}
+body:not(.battle-wide) #decks .v3-chip:focus:not(:focus-visible) {outline:none}
+/* secondary CTA hover: neutral brighter edge and the arrow nudge, not a red alarm frame */
+body:not(.battle-wide) .btn:not(.primary):not(#labStage>.actions .btn):hover,body:not(.battle-wide) #home .hero-actions .site-text-link:hover {background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(245,243,240,.85);color:var(--c-text)}
+body:not(.battle-wide) #home .hero-actions .site-text-link {transition:background-color .2s ease,box-shadow .2s ease}

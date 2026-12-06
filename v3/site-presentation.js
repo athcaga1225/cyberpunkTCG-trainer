@@ -107,7 +107,7 @@
   const row=document.createElement('div');row.className='v3-chips '+cls;row.setAttribute('role','group');row.setAttribute('aria-label',sel.getAttribute('aria-label')||label.firstChild.textContent.trim());
   const build=()=>{row.textContent='';[...sel.options].forEach(o=>{const b=document.createElement('button');b.type='button';b.className='v3-chip';b.dataset.value=o.value;
    const t=o.value==='all'?'全部':o.textContent.replace(/\s*\/\s*[A-Z]+$/,'');const sw=o.value==='all'?'':id==='betaColor'?'sw-'+o.value:id==='betaRarity'?'sw-r-'+slug(o.value):'';b.innerHTML=(sw?'<i class="sw '+sw+'"></i>':'')+'<span></span>';b.querySelector('span').textContent=t;if(id==='betaColor'&&o.value!=='all'){b.setAttribute('aria-label',t);b.title=t}
-   b.addEventListener('click',()=>{if(sel.value===o.value)return;sel.value=o.value;sel.dispatchEvent(new Event('change',{bubbles:true}));sel.dispatchEvent(new Event('input',{bubbles:true}));sync()});row.append(b)});sync()};
+   b.addEventListener('click',()=>{const next=sel.value===o.value&&o.value!=='all'?'all':o.value;if(sel.value===next)return;sel.value=next;sel.dispatchEvent(new Event('change',{bubbles:true}));sel.dispatchEvent(new Event('input',{bubbles:true}));sync()});row.append(b)});sync()};
   new MutationObserver(build).observe(sel,{childList:true,subtree:true});
   label.classList.add('has-chips');label.parentNode.insertBefore(row,label.nextSibling);
   row._sel=sel;all.push(row);sel.addEventListener('change',sync);build();
