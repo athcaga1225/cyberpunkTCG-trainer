@@ -235,14 +235,11 @@
  const nav=document.getElementById('chapterNav');if(!nav)return;
  new MutationObserver(()=>{nav.classList.add('is-rebuilt');requestAnimationFrame(()=>requestAnimationFrame(()=>nav.classList.remove('is-rebuilt')))}).observe(nav,{childList:true});
 })();
-// Lesson header shows how many lessons are done; lesson text that points at 事前準備 becomes a link to that view.
+// Lesson text that points at 事前準備 becomes a link to that view.
 (()=>{'use strict';
  const stage=document.getElementById('labStage'),nav=document.getElementById('chapterNav');if(!stage||!nav)return;
  const sync=()=>{
   const tab=stage.querySelector(':scope>.chapter-progress');
-  if(tab){let done=stage.querySelector(':scope>.lesson-done');if(!done){done=document.createElement('p');done.className='lesson-done';tab.after(done)}
-   const total=nav.querySelectorAll('button').length,n=nav.querySelectorAll('button.completed').length,text=total?'已完成 '+n+' / '+total+' 課':'';
-   if(done.textContent!==text)done.textContent=text}
   for(const p of stage.querySelectorAll('.chapter-learning p')){
    if(p.querySelector('.ref-inline'))continue;
    for(const node of p.childNodes){
