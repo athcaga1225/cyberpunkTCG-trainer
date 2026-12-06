@@ -418,3 +418,11 @@
  [['betaPrevious','←','上一頁',true],['betaNext','→','下一頁',false]].forEach(([id,arrow,word,lead])=>{const b=document.getElementById(id);if(!b||b.querySelector('.pg-word'))return;
   b.setAttribute('aria-label',word);b.innerHTML=lead?'<span class="pg-arrow" aria-hidden="true">'+arrow+'</span><span class="pg-word">'+word+'</span>':'<span class="pg-word">'+word+'</span><span class="pg-arrow" aria-hidden="true">'+arrow+'</span>'});
 })();
+// Hero facts: one meaningful line icon per fact (lessons, starter decks, Traditional Chinese).
+(()=>{'use strict';
+ const spans=document.querySelectorAll('#home .hero-facts>span');if(spans.length!==3||spans[0].querySelector('.hf-icon'))return;
+ const P=['<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',
+  '<rect x="8" y="3" width="11" height="15" rx="1.5"/><path d="M5 6.5V19a1.5 1.5 0 0 0 1.5 1.5H15"/>',
+  '<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M7 14h4M13 14h4M7 10.5h10"/>'];
+ spans.forEach((s,i)=>{const t=document.createElement('template');t.innerHTML='<svg class="hf-icon" viewBox="0 0 24 24" aria-hidden="true">'+P[i]+'</svg>';s.prepend(t.content.firstElementChild)});
+})();
