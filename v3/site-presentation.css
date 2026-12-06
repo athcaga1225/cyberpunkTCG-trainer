@@ -1823,3 +1823,4 @@ body:not(.battle-wide) #decks #betaCardCollection .beta-tile .beta-card-art img[
  body:not(.battle-wide) #decks #betaResults.is-batch {animation:none}
  body:not(.battle-wide) #decks #betaCardCollection .beta-tile .beta-card-art img[data-fx] {transition:none}
 }
+@media(max-width:700px) { body:not(.battle-wide) #home .home-closing h2 {font-size:clamp(26px,7.6vw,60px)} }
