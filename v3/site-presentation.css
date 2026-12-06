@@ -1812,3 +1812,14 @@ body:not(.battle-wide) #home .hero-facts>span:last-child strong {font-size:32px;
  body:not(.battle-wide) #home .hero-facts>span {display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
  body:not(.battle-wide) #home .hero-facts .hf-icon {width:28px;height:28px;margin-bottom:2px}
 }
+/* catalogue swap: one batch fade, artwork fades in over a card-shaped placeholder */
+body:not(.battle-wide) #decks #betaResults .beta-tile:nth-child(n) {animation:none}
+body:not(.battle-wide) #decks #betaResults.is-batch {animation:nctBatch .25s ease both}
+@keyframes nctBatch {from{opacity:0}to{opacity:1}}
+body:not(.battle-wide) #decks #betaCardCollection .beta-tile .beta-card-art {background:#141215;aspect-ratio:63/88}
+body:not(.battle-wide) #decks #betaCardCollection .beta-tile .beta-card-art img[data-fx] {opacity:0;transition:opacity .3s ease}
+body:not(.battle-wide) #decks #betaCardCollection .beta-tile .beta-card-art img[data-fx].is-loaded {opacity:1}
+@media(prefers-reduced-motion:reduce) {
+ body:not(.battle-wide) #decks #betaResults.is-batch {animation:none}
+ body:not(.battle-wide) #decks #betaCardCollection .beta-tile .beta-card-art img[data-fx] {transition:none}
+}
