@@ -439,3 +439,24 @@
  }).observe(grid,{childList:true});
  grid.querySelectorAll('.beta-card-art img').forEach(prep);
 })();
+
+/* v49: keyboard-only focus ring */
+(function(){var r=document.documentElement;
+ document.addEventListener('keydown',function(e){if(e.key==='Tab')r.classList.add('kbd-nav')},true);
+ ['pointerdown','mousedown','touchstart'].forEach(function(t){document.addEventListener(t,function(){r.classList.remove('kbd-nav')},{capture:true,passive:true})});
+})();
+
+// Rules page figures: same drawings as the lessons (dice, cards, step icons).
+(()=>{'use strict';
+ const F=window.NCTFig,page=document.getElementById('rules');if(!F||!page)return;
+ const {die,card,cardDown,cardSpent,sym,S}=F;const spentDown=()=>'<svg class="vf-card is-spent" viewBox="0 0 64 44" aria-hidden="true"><g transform="translate(64 0) rotate(90)">'+cardDown().replace(/^<svg[^>]*>|<\/svg>$/g,'')+'</g></svg>';const rep=(n,f)=>Array.from({length:n},f).join('');
+ const add=(el,html,cls,where='beforeend')=>{if(!el||el.querySelector(':scope>.'+cls.split(' ')[0]))return;el.insertAdjacentHTML(where,'<div class="'+cls+'" aria-hidden="true">'+html+'</div>')};
+ const facts=page.querySelectorAll('.rules-key-facts>div');
+ if(facts[0])facts[0].querySelector('.rule-figure')?.insertAdjacentHTML('afterend','<div class="rr-dice" aria-hidden="true">'+rep(7,()=>die(20,''))+'</div>');
+ if(facts[1])facts[1].querySelector('.rule-figure')?.insertAdjacentHTML('afterend','<div class="rr-dice" aria-hidden="true">'+die(6,2)+die(8,4)+die(10,6)+'</div>');
+ const dd=page.querySelectorAll('.rules-setup dd');
+ add(dd[0],'<span class="rr-group"><span class="rr-cards">'+rep(3,()=>card('is-red'))+'</span><em>傳奇卡</em></span><span class="rr-group"><span class="rr-cards">'+cardDown()+'</span><em>40–50 主牌組</em></span><span class="rr-group"><span class="rr-dice is-small">'+[4,6,8,10,12,20].map(n=>die(n,'')).join('')+'</span><em>六顆委託骰</em></span>','rr-strip');
+ add(dd[1],'<span class="rr-group"><span class="rr-cards">'+spentDown()+spentDown()+cardDown()+'</span><em>傳奇卡蓋放，先手最左 2 張已使用</em></span><span class="rr-group"><span class="rr-cards">'+rep(6,()=>cardDown())+'</span><em>起始手牌 6 張</em></span>','rr-strip');
+ const icons=[sym(S.reset),sym(S.draw),die(20,''),sym(S.main)];
+ page.querySelectorAll('.rules-turn-flow>li').forEach((li,i)=>{if(!li.querySelector('.rr-step-icon')&&icons[i])li.insertAdjacentHTML('afterbegin','<span class="rr-step-icon" aria-hidden="true">'+icons[i]+'</span>')});
+})();
