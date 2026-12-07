@@ -1891,3 +1891,10 @@ body:not(.battle-wide) #rules .rr-step-icon>svg {width:100%;height:100%;color:va
  body:not(.battle-wide) #decks .site-page-heading h1 {white-space:nowrap;font-size:min(40px,calc((100vw - 48px) / 10.3))}
  body:not(.battle-wide) #decks .site-page-heading h1 em {display:inline}
 }
+/* v114: desktop hero art smaller; rules rail numbers spaced like the learn rail */
+@media(min-width:801px) {
+ body:not(.battle-wide) #home .hero-art img {left:50%;right:auto;width:min(1120px,78vw);translate:-50% 0;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 82%,transparent 100%)}
+ body:not(.battle-wide) #learn .learn-hero-art img {width:min(50%,720px)}
+ body:not(.battle-wide) #rules .rules-index nav button {gap:10px}
+ body:not(.battle-wide) #rules .rules-index nav button span {flex:none;width:30px}
+}
