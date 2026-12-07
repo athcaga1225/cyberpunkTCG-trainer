@@ -150,7 +150,7 @@
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  // lesson swap fade
  const stage=document.getElementById('labStage');
- if(stage&&!reduced){let last='';new MutationObserver(()=>{const h=stage.querySelector('h2');const key=h?h.textContent:'';if(key===last)return;last=key;stage.classList.remove('is-swapping');void stage.offsetWidth;stage.classList.add('is-swapping');clearTimeout(stage._swapT);stage._swapT=setTimeout(()=>stage.classList.remove('is-swapping'),500);if(typeof rearm==='function')requestAnimationFrame(rearm)}).observe(stage,{childList:true})}
+ if(stage&&!reduced){let last=(stage.querySelector('h2')||{}).textContent||'';new MutationObserver(()=>{const h=stage.querySelector('h2');const key=h?h.textContent:'';if(!key||key===last)return;last=key; /* empty = mid re-render, not a new lesson */stage.classList.remove('is-swapping');void stage.offsetWidth;stage.classList.add('is-swapping');clearTimeout(stage._swapT);stage._swapT=setTimeout(()=>stage.classList.remove('is-swapping'),500);if(typeof rearm==='function')requestAnimationFrame(rearm)}).observe(stage,{childList:true})}
  let rearm=null;
  // scroll reveal for big blocks (content stays visible if this never runs)
  if(reduced||!('IntersectionObserver' in window))return;
@@ -523,5 +523,5 @@
  new MutationObserver(()=>{if(busy)return;const row=stage.querySelector('.lesson-colors-row');if(!row)return;
   if(lessonKey()!==saved.key){saved={key:lessonKey(),idx:0};return}
   const want=row.children[saved.idx];if(!want||want.getAttribute('aria-pressed')==='true')return;
-  busy=true;want.click();busy=false}).observe(stage,{childList:true,subtree:true});
+  busy=true;row.classList.add('no-anim');want.click();void row.offsetWidth;busy=false;requestAnimationFrame(()=>requestAnimationFrame(()=>row.classList.remove('no-anim')))}).observe(stage,{childList:true,subtree:true});
 })();

@@ -1951,3 +1951,4 @@ body:not(.battle-wide) #learn .lesson-colors-details>.lesson-color-detail:nth-ch
 body:not(.battle-wide) #learn .lesson-colors-details>.lesson-color-detail:nth-child(2) .lesson-color-title {color:#55b980}
 body:not(.battle-wide) #learn .lesson-colors-details>.lesson-color-detail:nth-child(3) .lesson-color-title {color:#42acda}
 body:not(.battle-wide) #learn .lesson-colors-details>.lesson-color-detail:nth-child(4) .lesson-color-title {color:#e3ba52}
+body:not(.battle-wide) #learn .lesson-colors-row.no-anim button {transition:none}
