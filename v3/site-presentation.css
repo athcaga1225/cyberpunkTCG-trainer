@@ -1934,3 +1934,10 @@ body:not(.battle-wide) .site-header.nav-instant nav,body:not(.battle-wide) .site
    catalogue filters always sit above the results bar so open menus are never covered */
 body:not(.battle-wide).js-reveal [data-reveal].is-in {translate:none}
 body:not(.battle-wide) #decks #betaCardCollection .beta-filters {position:relative;z-index:20}
+/* v128: card detail popup: one light sweep across the card on hover (as CyberDEX) */
+@media (hover:hover) and (pointer:fine) and (min-width:761px) and (prefers-reduced-motion:no-preference) {
+ body:not(.battle-wide) #decks #betaCardDetail .beta-detail-image-frame {position:relative}
+ body:not(.battle-wide) #decks #betaCardDetail .beta-detail-image-frame:has(img)::after {content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(135deg,transparent 36%,rgba(255,255,255,.12) 50%,transparent 64%);background-size:250% 250%;background-position:100% 100%;opacity:0}
+ body:not(.battle-wide) #decks #betaCardDetail .beta-detail-image-frame:has(img):hover::after {animation:nctDetailSweep 1s ease-out both}
+}
+@keyframes nctDetailSweep {0%{background-position:100% 100%;opacity:0}15%{opacity:1}85%{opacity:1}100%{background-position:0 0;opacity:0}}
