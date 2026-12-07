@@ -466,3 +466,41 @@
  const icons=[sym(S.reset),sym(S.draw),die(20,''),sym(S.main)];
  page.querySelectorAll('.rules-turn-flow>li').forEach((li,i)=>{if(!li.querySelector('.rr-step-icon')&&icons[i])li.insertAdjacentHTML('afterbegin','<span class="rr-step-icon" aria-hidden="true">'+icons[i]+'</span>')});
 })();
+
+// Smooth scroll (desktop, fine pointer): wheel input eases toward its target (inertia), and
+// programmatic smooth scrolls (anchors, chapter jumps, pagination) use the same easing.
+// Off on touch devices, with reduced motion, in battle mode, while a dialog is open or the menu is locked.
+(()=>{'use strict';
+ const fine=matchMedia('(pointer:fine) and (min-width:801px)'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const root=document.scrollingElement||document.documentElement;
+ const enabled=()=>fine.matches&&!reduced.matches&&!document.body.classList.contains('battle-wide')&&!document.documentElement.classList.contains('nav-locked')&&!document.querySelector('dialog[open]');
+ const maxY=()=>root.scrollHeight-innerHeight;
+ let cur=scrollY,target=scrollY,raf=0,own=0;
+ const stop=()=>{if(raf)cancelAnimationFrame(raf);raf=0;cur=target=scrollY};
+ const step=()=>{cur+=(target-cur)*.11;if(Math.abs(target-cur)<.6)cur=target;own++;root.scrollTop=cur;raf=cur===target?0:requestAnimationFrame(step)};
+ const go=y=>{if(!raf){cur=scrollY}target=Math.max(0,Math.min(maxY(),y));if(!raf)raf=requestAnimationFrame(step)};
+ addEventListener('scroll',()=>{if(own){own--;return}if(raf&&Math.abs(scrollY-cur)>2)stop();else if(!raf)cur=target=scrollY},{passive:true});
+ const canScrollInside=(el,dy)=>{for(;el&&el!==document.body&&el!==document.documentElement;el=el.parentElement){
+  const oy=getComputedStyle(el).overflowY;if(!/(auto|scroll|overlay)/.test(oy)||el.scrollHeight<=el.clientHeight+1)continue;
+  if(dy<0?el.scrollTop>0:el.scrollTop+el.clientHeight<el.scrollHeight-1)return true}return false};
+ addEventListener('wheel',e=>{
+  if(!enabled()||e.ctrlKey||e.defaultPrevented||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+  if(canScrollInside(e.target,e.deltaY))return;
+  e.preventDefault();
+  const d=e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?innerHeight:1);
+  go((raf?target:scrollY)+d);
+ },{passive:false});
+ const nativeTo=window.scrollTo.bind(window);
+ window.scrollTo=function(a,b){
+  if(a&&typeof a==='object'&&a.behavior==='smooth'&&a.left==null&&typeof a.top==='number'&&enabled()){go(a.top);return}
+  stop();return nativeTo.apply(window,arguments)};
+ const nativeInto=Element.prototype.scrollIntoView;
+ Element.prototype.scrollIntoView=function(o){
+  if(o&&typeof o==='object'&&o.behavior==='smooth'&&(!o.block||o.block==='start')&&enabled()){
+   const m=parseFloat(getComputedStyle(this).scrollMarginTop)||0;go(this.getBoundingClientRect().top+scrollY-m);return}
+  return nativeInto.apply(this,arguments)};
+ // in-page anchor links get the same glide
+ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||!enabled())return;
+  const id=a.getAttribute('href').slice(1);const t=id&&document.getElementById(id);if(!t||t.matches('main>section'))return;
+  e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})});
+})();
