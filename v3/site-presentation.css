@@ -1808,7 +1808,7 @@ body:not(.battle-wide) #decks #betaCardCollection .beta-tile .beta-card-art img[
 /* v99: focus ring only for keyboard Tab navigation */
 :root:is(:not(.kbd-nav),#nct-a#nct-b) body:not(.battle-wide) :is(button,a,summary,select,input,textarea,[tabindex]):focus-visible {outline:none}
 /* v99: catalogue pager hides the unavailable direction */
-body:not(.battle-wide) #decks #betaCardCollection .beta-pages :is(#betaPrevious,#betaNext):disabled {visibility:hidden}
+body:not(.battle-wide) #decks #betaCardCollection .beta-pages :is(#betaPrevious,#betaNext):disabled {opacity:.32;cursor:default;pointer-events:none}
 /* v99: rules rail matches the learn rail */
 body:not(.battle-wide) .rules-layout {grid-template-columns:250px minmax(0,1fr)}
 @media (max-width:800px){body:not(.battle-wide) .rules-layout {grid-template-columns:1fr}}
@@ -1940,3 +1940,10 @@ body:not(.battle-wide) #rules .rr-step-icon>svg {width:100%;height:100%;color:va
 body:not(.battle-wide) #learn .learn-hero-art img {filter:brightness(.72) saturate(.95)}
 /* v121: picking a page in the phone menu closes it at once (no fade-out of the list) */
 body:not(.battle-wide) .site-header.nav-instant nav,body:not(.battle-wide) .site-header.nav-instant nav * {transition:none}
+/* v122: phone page titles share one size and stay on one line; desktop Goro further right */
+@media(max-width:800px) {
+ body:not(.battle-wide) :is(#learn,#decks,#rules) .site-page-heading h1 {white-space:nowrap;font-size:min(40px,calc((100vw - 48px) / 10.3))}
+ body:not(.battle-wide) :is(#learn,#decks,#rules) .site-page-heading h1 em {display:inline}
+ body:not(.battle-wide) :is(#learn,#decks,#rules) .site-page-heading h1 br {display:none}
+}
+@media(min-width:801px){body:not(.battle-wide) #rules .rules-hero-art img {right:-12%}}
