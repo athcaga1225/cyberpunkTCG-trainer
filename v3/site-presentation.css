@@ -1920,3 +1920,4 @@ body:not(.battle-wide) .nct-pic-wait img {scale:1.16}
  body:not(.battle-wide) :is(#home .site-section-heading h2,#rules .rule-section h2,#learn #labStage h2,#learn .lesson-references>h2,#decks .v3-filter-title) br {display:none}
 }
 body:not(.battle-wide) #decks #betaCardCollection .v3-reload {margin-left:12px;padding:6px 12px;border:1px solid var(--site-accent);background:none;color:var(--site-accent);font:600 13px/1.2 inherit;cursor:pointer}
+body:not(.battle-wide) #home .hero-copy .site-eyebrow {text-transform:none}
