@@ -470,7 +470,7 @@
  add(dd[0],'<span class="rr-group"><span class="rr-cards">'+rep(3,()=>card('is-red'))+'</span><em>傳奇卡</em></span><span class="rr-group"><span class="rr-cards">'+cardDown()+'</span><em>40–50 主牌組</em></span><span class="rr-group"><span class="rr-dice is-small">'+[4,6,8,10,12,20].map(n=>die(n,'')).join('')+'</span><em>六顆委託骰</em></span>','rr-strip');
  add(dd[1],'<span class="rr-group"><span class="rr-cards">'+spentDown()+spentDown()+cardDown()+'</span><em>傳奇卡蓋放，先手最左 2 張已使用</em></span><span class="rr-group"><span class="rr-cards">'+rep(6,()=>cardDown())+'</span><em>起始手牌 6 張</em></span>','rr-strip');
  const icons=[sym(S.reset),sym(S.draw),die(20,''),sym(S.main)];
- page.querySelectorAll('.rules-turn-flow>li').forEach((li,i)=>{if(!li.querySelector('.rr-step-icon')&&icons[i])li.insertAdjacentHTML('afterbegin','<span class="rr-step-icon" aria-hidden="true">'+icons[i]+'</span>')});
+ page.querySelectorAll('.rules-turn-flow>li:not(.rr-phase)').forEach((li,i)=>{if(!li.querySelector('.rr-step-icon')&&icons[i])li.insertAdjacentHTML('afterbegin','<span class="rr-step-icon" aria-hidden="true">'+icons[i]+'</span>')});
 })();
 
 // Smooth scroll (desktop, fine pointer): optional wheel inertia (WHEEL_INERTIA), and
@@ -570,4 +570,27 @@
   if(img.complete&&img.naturalWidth)requestAnimationFrame(go);else img.addEventListener('load',()=>requestAnimationFrame(go),{once:true});
  };
  new MutationObserver(()=>{const f=dlg.querySelector('.beta-detail-image-frame:not([data-glitched])');if(f)run(f)}).observe(dlg,{childList:true,subtree:true});
+})();
+
+// v142: rules turn flow phase title cards + learn field map boot-up
+(()=>{
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const flow=document.querySelector('#rules .rules-turn-flow');
+ if(flow&&!flow.querySelector('.rr-phase')){
+  const steps=flow.querySelectorAll(':scope>li');
+  const mk=(cls,n,en,zh)=>{const li=document.createElement('li');li.className='rr-phase '+cls;li.innerHTML='<span class="rr-phase-tag">PHASE '+n+'</span><b>'+en+'</b><small>'+zh+'</small>';return li};
+  if(steps.length===4){
+   const a=mk('rr-phase-start','01','START PHASE','開始階段'),b=mk('rr-phase-main','02','MAIN PHASE','主要階段');
+   flow.insertBefore(a,steps[0]);flow.insertBefore(b,steps[3]);
+   if(!reduce&&'IntersectionObserver' in window){
+    [a,b].forEach(e=>e.classList.add('rr-wait'));
+    const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){[a,b].forEach(e=>{e.classList.remove('rr-wait');e.classList.add('rr-in')});io.disconnect()}},{threshold:.3});io.observe(flow);
+   }
+  }
+ }
+ const board=document.querySelector('#learn #tableOrientation .field-map-board');
+ if(board&&!reduce&&'IntersectionObserver' in window){
+  board.querySelectorAll('.field-map-zone').forEach((z,i)=>z.style.setProperty('--z',i));
+  const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){board.classList.add('nct-boot');setTimeout(()=>board.classList.remove('nct-boot'),1800);io.disconnect()}},{threshold:.35});io.observe(board);
+ }
 })();
