@@ -1938,3 +1938,5 @@ body:not(.battle-wide) #rules .rr-step-icon>svg {width:100%;height:100%;color:va
  body:not(.battle-wide) main>section:not(.hide) {animation:none}
 }
 body:not(.battle-wide) #learn .learn-hero-art img {filter:brightness(.72) saturate(.95)}
+/* v121: picking a page in the phone menu closes it at once (no fade-out of the list) */
+body:not(.battle-wide) .site-header.nav-instant nav,body:not(.battle-wide) .site-header.nav-instant nav * {transition:none}

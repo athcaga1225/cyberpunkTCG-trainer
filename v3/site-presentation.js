@@ -70,7 +70,7 @@
  'use strict';
  const header=document.querySelector('.site-header'),toggle=header&&header.querySelector('.nav-toggle');if(!toggle)return;
  let saved=0,closing=0;
- function set(open,restore=true){
+ function set(open,restore=true,instant){
   const isOpen=header.classList.contains('nav-open');
   if(open===isOpen)return;
   clearTimeout(closing);
@@ -78,10 +78,10 @@
   if(open){saved=scrollY;header.classList.remove('nav-closing');header.classList.add('nav-open');document.documentElement.classList.add('nav-locked');return}
   header.classList.remove('nav-open');header.classList.add('nav-closing');
   const done=()=>{header.classList.remove('nav-closing');document.documentElement.classList.remove('nav-locked');if(restore)scrollTo(0,saved)};
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)done();else closing=setTimeout(done,240);
+  if(instant||matchMedia('(prefers-reduced-motion: reduce)').matches){header.classList.add('nav-instant');done();requestAnimationFrame(()=>requestAnimationFrame(()=>header.classList.remove('nav-instant')))}else closing=setTimeout(done,240);
  }
  toggle.addEventListener('click',()=>set(!header.classList.contains('nav-open')));
- header.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>set(false,false)));
+ header.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>set(false,false,true)));
  document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
  document.addEventListener('click',e=>{if(!header.contains(e.target))set(false)});
 })();
