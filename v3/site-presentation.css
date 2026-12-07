@@ -1979,3 +1979,4 @@ body:not(.battle-wide) #decks #betaCardDetail .beta-printing-strip {-webkit-mask
 @media(max-width:800px) {
  body:not(.battle-wide) #decks #betaCardDetail.beta-card-dialog {max-height:calc(100dvh - 24px);height:calc(100dvh - 24px)}
 }
+body:not(.battle-wide) #rules .rules-hero-art picture {display:contents}
