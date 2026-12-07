@@ -117,7 +117,7 @@ Object.assign(window.NCTV3CardReference, {
     "cost": 2,
     "power": 2,
     "abilityEnglish": "This Unit can't attack. {Blocker} (You may spend this Unit to redirect a rival Unit's attack to it instead.)",
-    "abilityZh": "此單位不能攻擊。【阻擋（Blocker）】你可以橫置此單位，改由其承受對手單位的攻擊。",
+    "abilityZh": "此單位不能攻擊。【攔截（Blocker）】你可以橫置此單位，改由其承受對手單位的攻擊。",
     "source": "https://cyberpunktcg.com/cards/corpo-security"
   },
   "Sandevistan": {
@@ -141,7 +141,7 @@ Object.assign(window.NCTV3CardReference, {
     "cost": 5,
     "power": 7,
     "abilityEnglish": "{Go Solo} (Pay this Legend's cost to play it as a ready Unit. It can attack this turn. If it leaves the field, remove it from the game.) {Blocker} (You may spend this Unit to redirect a rival Unit's attack to it instead.)",
-    "abilityZh": "【獨武俠（Go Solo）】支付此傳奇角色的費用，將其作為已重置的單位打出。此回合即可攻擊；離場時將其移出遊戲。【阻擋（Blocker）】你可以橫置此單位，將對手單位的攻擊改為攻擊此單位。",
+    "abilityZh": "【獨武俠（Go Solo）】支付此傳奇角色的費用，將其作為就緒的單位打出。此回合即可攻擊；離場時將其移出遊戲。【攔截（Blocker）】你可以橫置此單位，將對手單位的攻擊改為攻擊此單位。",
     "source": "https://cyberpunktcg.com/cards/goro-takemura-hands-unclean"
   },
   "Yorinobu Arasaka: Embracing Destruction": {

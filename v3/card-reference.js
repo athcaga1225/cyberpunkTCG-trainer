@@ -15,7 +15,7 @@ window.NCTV3CardReference={
     "power": 5
   },
   "Secondhand Bombus": {
-    "abilityZh": "【阻擋（Blocker）】你可以橫置此單位，改由其承受對手單位的攻擊。（戰力為 0 的單位無法奪取委託骰。）",
+    "abilityZh": "【攔截（Blocker）】你可以橫置此單位，改由其承受對手單位的攻擊。（戰力為 0 的單位無法奪取委託骰。）",
     "abilityEnglish": "{Blocker} (You may spend this Unit to redirect a rival Unit's attack to it instead.) (Units with power 0 don't steal Gigs.)",
     "type": "Unit",
     "cost": 2,
@@ -36,7 +36,7 @@ window.NCTV3CardReference={
     "power": 1
   },
   "Mandibular Upgrade": {
-    "abilityZh": "（裝備給友方單位或正面朝上的傳奇角色。）【阻擋（Blocker）】你可以橫置此單位，改由其承受對手單位的攻擊。",
+    "abilityZh": "（裝備給友方單位或正面朝上的傳奇角色。）【攔截（Blocker）】你可以橫置此單位，改由其承受對手單位的攻擊。",
     "abilityEnglish": "(Equip to a friendly Unit or face-up Legend.) {Blocker} (You may spend this Unit to redirect a rival Unit's attack to it instead.)",
     "type": "Gear",
     "cost": 1,
@@ -92,14 +92,14 @@ window.NCTV3CardReference={
     "power": 1
   },
   "Floor It": {
-    "abilityZh": "【快速（Quick）】本回合使一個對手單位戰力 -1。抽一張牌。",
+    "abilityZh": "【快速反應（Quick）】本回合使一個對手單位戰力 -1。抽一張牌。",
     "abilityEnglish": "{Quick} Give a rival Unit -1 power this turn. Draw 1.",
     "type": "Program",
     "cost": 1,
     "power": null
   },
   "Reboot Optics": {
-    "abilityZh": "【快速（Quick）】本回合下一次對手單位戰鬥時，不會擊敗與其交戰的友方單位。",
+    "abilityZh": "【快速反應（Quick）】本回合下一次對手單位戰鬥時，不會擊敗與其交戰的友方單位。",
     "abilityEnglish": "{Quick} The next time a rival Unit fights this turn, it doesn't defeat the opposing friendly Unit.",
     "type": "Program",
     "cost": 2,
@@ -120,7 +120,7 @@ window.NCTV3CardReference={
     "power": null
   },
   "V: Corporate Exile": {
-    "abilityZh": "【獨武俠（Go Solo）】支付此傳奇角色的費用，將其作為已重置的單位打出。此回合即可攻擊；離場時將其移出遊戲。",
+    "abilityZh": "【獨武俠（Go Solo）】支付此傳奇角色的費用，將其作為就緒的單位打出。此回合即可攻擊；離場時將其移出遊戲。",
     "abilityEnglish": "{Go Solo} (Pay this Legend's cost to play it as a ready Unit. It can attack this turn. When it leaves the field, remove it from the game.)",
     "type": "Legend",
     "cost": 5,

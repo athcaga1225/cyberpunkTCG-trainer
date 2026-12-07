@@ -600,9 +600,13 @@
  const SEL='#rules .rule-note,#learn #tableOrientation .field-map-key,#learn .chapter-quiz,#learn .lesson-ref>summary,#learn #labStage>h2';
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const io='IntersectionObserver' in window&&!reduce?new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;const e=x.target;io.unobserve(e);e.classList.remove('nct-hud-wait');e.classList.remove('nct-hud-in');void e.offsetWidth;e.classList.add('nct-hud-in');setTimeout(()=>e.classList.remove('nct-hud-in'),1300)}),{threshold:.2}):null;
+ let titleShown=false;
  const tag=()=>document.querySelectorAll(SEL).forEach(e=>{
   if(e.classList.contains('nct-hud'))return;
-  e.classList.add('nct-hud');if(io){e.classList.add('nct-hud-wait');io.observe(e)}
+  e.classList.add('nct-hud');
+  // lesson titles scan in only the first time; switching lessons shows them directly
+  if(e.matches('#labStage>h2')){if(titleShown)return;titleShown=true}
+  if(io){e.classList.add('nct-hud-wait');io.observe(e)}
  });
  tag();
  const stage=document.getElementById('labStage');

@@ -442,7 +442,7 @@ const starterOnlyCurrentRules={
  'MT0D12 Flathead':{
   type:'Unit',color:'Blue',rarity:'Uncommon',cost:5,ram:3,power:7,tags:['DRONE','MILITECH'],
   abilityEnglish:"If you have less ☆ (Street Cred) than a Rival, this Unit can't be blocked.",
-  abilityZh:'如果你的街頭聲望低於一名對手，此單位無法被阻擋。'
+  abilityZh:'如果你的街頭聲望低於一名對手，此單位無法被攔截。'
  },
  'Minotaur':{
   type:'Unit',color:'Red',rarity:'Uncommon',cost:7,ram:2,power:9,tags:['ARASAKA','DRONE','MILITECH'],

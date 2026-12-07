@@ -2039,3 +2039,7 @@ body:not(.battle-wide) #learn #labStage>h2.nct-hud {padding:14px 22px 16px 18px}
 }
 /* v143: rules turn steps: STEP label before the number */
 body:not(.battle-wide) #rules .rules-turn-flow>li:not(.rr-phase)>span:not(.rr-step-icon)::before {content:"STEP";margin-right:8px;font:700 11px/1 "Chakra Petch",sans-serif;letter-spacing:.16em;color:var(--site-muted);vertical-align:.45em}
+/* v145: light HUD for reference rows and notes: corner brackets + left bar, no red fade */
+body:not(.battle-wide) :is(#rules .rule-note,#learn #tableOrientation .field-map-key,#learn .lesson-references .lesson-ref>summary).nct-hud {background:
+ linear-gradient(var(--hc),var(--hc)) right top/12px 1px no-repeat,linear-gradient(var(--hc),var(--hc)) right top/1px 12px no-repeat,
+ linear-gradient(var(--hc),var(--hc)) right bottom/12px 1px no-repeat,linear-gradient(var(--hc),var(--hc)) right bottom/1px 12px no-repeat}
