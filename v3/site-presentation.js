@@ -382,8 +382,8 @@
 // Edition switch (as on CyberDEX): ALL / BETA / RETAIL narrows the series list.
 (()=>{'use strict';
  const box=document.querySelector('#decks .beta-filters'),sel=document.getElementById('betaSeries');if(!box||!sel||box.querySelector('.v3-fgroup-edition'))return;
- const ED={all:{label:'ALL',sets:null,first:'all'},beta:{label:'BETA',sets:['beta-all','beta','topper','heist','power'],first:'beta-all'},retail:{label:'RETAIL',sets:['retail'],first:'retail'}};
- const editionOf=v=>v==='all'?'all':v==='retail'?'retail':'beta';
+ const ED={all:{label:'ALL',sets:null,first:'all'},beta:{label:'BETA',sets:['beta-all','beta','topper','heist','power'],first:'beta-all'},retail:{label:'RETAIL',sets:['retail-all','retail','retail-heist','retail-power'],first:'retail-all'}};
+ const editionOf=v=>v==='all'?'all':/^retail/.test(v)?'retail':'beta';
  const g=document.createElement('div');g.className='v3-fgroup v3-fgroup-edition';
  g.innerHTML='<span class="v3-flabel">EDITION · 版本</span><div class="v3-chips v3-chips-edition" role="group" aria-label="卡牌版本"></div>';
  const row=g.querySelector('.v3-chips');
@@ -421,7 +421,7 @@
  wrap.append(btn,list);sel.after(wrap);render();
  document.getElementById('v3FiltersReset')?.addEventListener('click',()=>setTimeout(render,0));
  };
- makePicker(document.getElementById('betaSeries'),{all:['所有系列',''],'beta-all':['Beta 全部','All'],beta:['Welcome to Night City','Beta Booster'],topper:['Box Topper','Beta'],heist:['The Heist','Starter Deck'],power:['Embracing Power','Starter Deck'],retail:['Welcome to Night City','Retail']},'is-series');
+ makePicker(document.getElementById('betaSeries'),{all:['所有系列',''],'beta-all':['Beta 全部','All'],beta:['Welcome to Night City','Beta Booster'],topper:['Box Topper','Beta'],heist:['The Heist','Starter Deck'],power:['Embracing Power','Starter Deck'],retail:['Welcome to Night City','Retail Booster'],'retail-all':['Retail 全部','All'],'retail-heist':['The Heist','Retail Starter'],'retail-power':['Embracing Power','Retail Starter']},'is-series');
  makePicker(document.getElementById('betaSort'),{},'is-sort');
  makePicker(document.getElementById('betaPageSelect'),{},'is-page');
 })();

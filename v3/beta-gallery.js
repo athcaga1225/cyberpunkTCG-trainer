@@ -137,9 +137,9 @@ const localizedCardName=c=>{
 };
 const zhName=c=>localizedCardName(c);
 // T001–T006 are internal identifiers; the actual Box Topper Beta printings read β001–β006.
-const printedNumber=c=>c.set==='topper'?'β'+c.id.slice(1):c.set==='retail'?(c.retailNumber||c.id.replace(/^R/,'')):c.id;
-const printingLabel=c=>c.set==='topper'?'BOX TOPPER '+printedNumber(c):c.set==='starter'?((c.deck==='heist'?'HEIST ':'POWER ')+c.id):c.set==='retail'?printedNumber(c):c.id;
-const collectionLabel=c=>c.set==='retail'?'RETAIL':c.set==='topper'?'BOX TOPPER':c.set==='starter'?(c.deck==='heist'?'THE HEIST':'EMBRACING POWER'):'BETA BOOSTER';
+const printedNumber=c=>c.set==='topper'?'β'+c.id.slice(1):c.set==='retail-starter'?c.id:c.set==='retail'?(c.retailNumber||c.id.replace(/^R/,'')):c.id;
+const printingLabel=c=>c.set==='topper'?'BOX TOPPER '+printedNumber(c):c.set==='retail-starter'?((c.deck==='heist'?'RETAIL HEIST ':'RETAIL POWER ')+c.id):c.set==='starter'?((c.deck==='heist'?'HEIST ':'POWER ')+c.id):c.set==='retail'?printedNumber(c):c.id;
+const collectionLabel=c=>c.set==='retail-starter'?(c.deck==='heist'?'HEIST · RETAIL':'POWER · RETAIL'):c.set==='retail'?'RETAIL':c.set==='topper'?'BOX TOPPER':c.set==='starter'?(c.deck==='heist'?'THE HEIST':'EMBRACING POWER'):'BETA BOOSTER';
 const create=(tag,className,text)=>{const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=text;return el};
 const betaArtChoices=new Map();
 function alternativeBetaImage(c){
@@ -278,6 +278,9 @@ function filter(){
   if(selectedSet==='heist'&&!(c.set==='starter'&&c.deck==='heist'))return false;
   if(selectedSet==='power'&&!(c.set==='starter'&&c.deck==='power'))return false;
   if(['beta','topper','retail'].includes(selectedSet)&&c.set!==selectedSet)return false;
+  if(selectedSet==='retail-heist'&&!(c.set==='retail-starter'&&c.deck==='heist'))return false;
+  if(selectedSet==='retail-power'&&!(c.set==='retail-starter'&&c.deck==='power'))return false;
+  if(selectedSet==='retail-all'&&!['retail','retail-starter'].includes(c.set))return false;
   if(selectedSet==='beta-all'&&!['beta','topper','starter'].includes(c.set))return false;
   if(choice!=='all'&&c.rarity!==choice)return false;
   if(type!=='all'&&c.type!==type)return false;
@@ -320,12 +323,12 @@ function openCard(c){
  if(kind)names.append(kind);
  identity.append(accent,names);
  const meta=create('div','beta-detail-meta-line');
- meta.append(create('strong','',printedNumber(c)||'STARTER'),create('span','',c.set==='beta'?'BETA':c.set==='topper'?'BOX TOPPER':c.set==='starter'?'STARTER':String(c.set||'').toUpperCase()));
+ meta.append(create('strong','',printedNumber(c)||'STARTER'),create('span','',c.set==='beta'?'BETA':c.set==='topper'?'BOX TOPPER':c.set==='starter'?'STARTER':c.set==='retail-starter'?'RETAIL STARTER':String(c.set||'').toUpperCase()));
  if(c.rarity)meta.append(create('span','',c.rarity));
  info.append(meta,identity);
  // Show the same three-cell COST / RAM / POW layout for every Beta card.
  // Null means the value is not printed on that card and is shown as an em dash.
- if(['beta','topper','starter','retail'].includes(c.set) && Object.prototype.hasOwnProperty.call(c,'ram')){
+ if(['beta','topper','starter','retail','retail-starter'].includes(c.set) && Object.prototype.hasOwnProperty.call(c,'ram')){
   const stats=create('div','beta-detail-stats');
   for(const [label,value] of [['COST',c.cost],['RAM',c.ram],['POW',c.power]]){
    const stat=create('div','beta-detail-stat');
@@ -366,7 +369,7 @@ function openCard(c){
  // it may silently show the Retail or base printing instead of this Beta card.
  // Use an independently verified official printing URL when known; otherwise
  // point to the unique, card-number-specific source for this exact printing.
- if(c.set==='beta'||c.set==='topper'||c.set==='starter'){
+ if(c.set==='beta'||c.set==='topper'||c.set==='starter'||c.set==='retail-starter'){
   // Only one link, bound to the currently selected printing.
   addSourceLink(c.printingUrl||c.imageSource||c.imageUrl,
    c.printingUrl?'官方說明':'卡牌來源');
@@ -656,6 +659,25 @@ fetch('./beta-cards.json?v=32',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error
   throw Error('Starter 牌組卡牌數量或共用資料關聯異常');
  if(starterCards.some(c=>!c.printingUrl||!c.printingUrl.includes('?printing=')||!c.imageUrl||!c.name||!c.abilityEnglish||!c.abilityZh||c.ram===undefined||c.rarity==null))
   throw Error('Starter 卡牌資料欄位不完整');
+
+ // Retail starter decks: separate physical printings (v3/retail-starters.json, identity = set+deck+id).
+ // Shared Chinese rules come from the matching Beta starter face; image, number and rarity are Retail's own.
+ fetch('v3/retail-starters.json?v=1',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Retail starters HTTP '+r.status);return r.json()}).then(manifest=>{
+  const added=(manifest.cards||[]).map(entry=>{
+   const base=starterCards.find(c=>c.set==='starter'&&c.deck===entry.deck&&c.id===entry.betaStarterId);
+   if(!base||!entry.retailImageUrl)return null;
+   return {...base,set:'retail-starter',id:entry.id,deck:entry.deck,qty:entry.qty,
+    starterKey:'retail-starter:'+entry.deck+':'+entry.id,
+    imageUrl:entry.retailImageUrl,imageSource:entry.retailImageUrl,imageBackupUrl:null,
+    printingUrl:entry.officialUrl||null,officialUrl:entry.officialUrl||null,
+    rarity:entry.retailRarity||base.rarity,
+    abilityEnglish:base.abilityEnglish||entry.officialRulesEnglish||''};
+  }).filter(Boolean);
+  if(added.length!==40)console.warn('Retail starters: expected 40 printings, got',added.length);
+  if(!added.length)return;
+  starterCards.push(...added);
+  filter();
+ }).catch(error=>console.warn('Retail starters not ready:',error));
  const rarityNames=[...new Set([...cards,...all,...starterCards].map(c=>c.rarity).filter(Boolean))];
  const order=[...rarityHighToLow,'Nova Rare'];
  rarityNames.sort((a,b)=>order.indexOf(a)-order.indexOf(b));
