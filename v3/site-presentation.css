@@ -78,13 +78,13 @@ body:not(.battle-wide) #learn .site-page-heading>p {max-width:none;margin:16px 0
 body:not(.battle-wide) .learning-layout {display:grid;grid-template-columns:250px minmax(0,1fr);gap:64px;align-items:start;min-height:0;scroll-margin-top:112px}
 body:not(.battle-wide) .learning-sidebar {position:sticky;top:112px;display:flex;flex-direction:column;min-width:0;min-height:0;max-height:min(calc(100dvh - 132px),var(--learning-rail-space,100dvh))}
 body:not(.battle-wide) .learning-sidebar>.site-eyebrow {font-size:var(--site-type-caption);color:#9d9390;margin-bottom:12px}
-body:not(.battle-wide) #learn #chapterNav {display:flex;flex-direction:column;gap:0;margin:0;min-height:0;overflow-y:auto;overscroll-behavior:contain}
-body:not(.battle-wide) #learn #chapterNav button {display:grid;grid-template-columns:26px minmax(0,1fr);align-items:center;gap:10px;width:100%;min-height:44px;padding:10px 10px 10px 0;border:0;border-bottom:1px solid #393536;border-radius:0;background:none;color:#a9a2a0;text-align:left;font-size:var(--site-type-body);line-height:1.35;font-weight:400}
-body:not(.battle-wide) #learn #chapterNav .chapter-index {color:#908886;font:500 var(--site-type-caption)/1.5 system-ui,sans-serif}
-body:not(.battle-wide) #learn #chapterNav .chapter-name {font-size:var(--site-type-body);line-height:1.4}
-body:not(.battle-wide) #learn #chapterNav button:is([aria-current="step"],:hover) {background:none;color:var(--site-text);font-weight:600}
-body:not(.battle-wide) #learn #chapterNav button[aria-current="step"] .chapter-index {color:var(--site-accent)}
-body:not(.battle-wide) #learn #chapterNav button.completed:not([aria-current="step"]) {background:none;border:0;border-bottom:1px solid #393536;color:#bcb8b0}
+body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) {display:flex;flex-direction:column;gap:0;margin:0;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) button {display:grid;grid-template-columns:26px minmax(0,1fr);align-items:center;gap:10px;width:100%;min-height:44px;padding:10px 10px 10px 0;border:0;border-bottom:1px solid #393536;border-radius:0;background:none;color:#a9a2a0;text-align:left;font-size:var(--site-type-body);line-height:1.35;font-weight:400}
+body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) .chapter-index {color:#908886;font:500 var(--site-type-caption)/1.5 system-ui,sans-serif}
+body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) .chapter-name {font-size:var(--site-type-body);line-height:1.4}
+body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) button:is([aria-current="step"],:hover) {background:none;color:var(--site-text);font-weight:600}
+body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) button[aria-current="step"] .chapter-index {color:var(--site-accent)}
+body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) button.completed:not([aria-current="step"]) {background:none;border:0;border-bottom:1px solid #393536;color:#bcb8b0}
 body:not(.battle-wide) .learning-reference-link {display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;font-size:var(--site-type-body);text-align:left;color:var(--site-muted);background:none;border:0;border-top:1px solid var(--site-line);margin-top:16px;padding:18px 0;min-height:48px}
 body:not(.battle-wide) .learning-reference-link:hover {color:var(--site-accent)}
 body:not(.battle-wide) .learning-main {min-width:0;min-height:0;padding:0 0 24px;overflow:visible}
@@ -171,22 +171,22 @@ body:not(.battle-wide) .site-footer>p {font-size:var(--site-type-caption);margin
 body:not(.battle-wide) #learn .lesson-colors-row button:hover {background:#141313;border-right-color:#6b6260;border-bottom-color:#6b6260;border-left-color:#6b6260;color:#fff}
 body:not(.battle-wide) #learn #labStage>.actions .btn::before {content:counter(lesson-answer,upper-alpha);display:grid;place-items:center;width:24px;height:24px;border:1px solid #696261;border-radius:50%;font-size:var(--site-type-caption);line-height:1;color:#bcb5b1;background:transparent}
 body:not(.battle-wide) #learn #labStage>.actions .btn:hover::before {border-color:var(--site-accent);color:var(--site-accent)}
-body:not(.battle-wide) #learn #chapterNav {scrollbar-width:thin;scrollbar-color:#515157 transparent}
-body:not(.battle-wide) #learn #chapterNav:hover {scrollbar-color:#727279 transparent}
-body:not(.battle-wide) #learn #chapterNav::-webkit-scrollbar {width:6px;height:6px}
-body:not(.battle-wide) #learn #chapterNav::-webkit-scrollbar-track {background:transparent}
-body:not(.battle-wide) #learn #chapterNav::-webkit-scrollbar-thumb {background:#515157;border-radius:6px}
-body:not(.battle-wide) #learn #chapterNav::-webkit-scrollbar-thumb:hover {background:#727279}
-body:not(.battle-wide) #learn #chapterNav::-webkit-scrollbar-button {display:none;width:0;height:0}
+body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) {scrollbar-width:thin;scrollbar-color:#515157 transparent}
+body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav):hover {scrollbar-color:#727279 transparent}
+body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav)::-webkit-scrollbar {width:6px;height:6px}
+body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav)::-webkit-scrollbar-track {background:transparent}
+body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav)::-webkit-scrollbar-thumb {background:#515157;border-radius:6px}
+body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav)::-webkit-scrollbar-thumb:hover {background:#727279}
+body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav)::-webkit-scrollbar-button {display:none;width:0;height:0}
 body:not(.battle-wide) #rules {padding-top:0}
 body:not(.battle-wide) .rules-layout {display:grid;grid-template-columns:220px minmax(0,1fr);gap:64px;align-items:start}
 body:not(.battle-wide) .rules-index {position:sticky;top:112px;min-width:0}
 body:not(.battle-wide) .rules-index>.site-eyebrow {color:var(--site-muted)}
-body:not(.battle-wide) .rules-index nav {display:flex;flex-direction:column;gap:0}
-body:not(.battle-wide) .rules-index nav button {display:flex;align-items:center;gap:12px;width:100%;padding:18px 0;border:0;border-bottom:1px solid var(--site-line);background:none;color:var(--site-text);text-align:left;font-size:var(--site-type-body);cursor:pointer}
-body:not(.battle-wide) .rules-index nav button span {color:var(--site-accent);font-size:var(--site-type-caption)}
-body:not(.battle-wide) .rules-index nav button b {margin-left:auto;color:var(--site-muted);font-weight:400}
-body:not(.battle-wide) .rules-index nav button:hover {color:var(--site-accent)}
+
+
+
+
+
 body:not(.battle-wide) #rules .rules-official-link {margin:0;text-align:left}
 body:not(.battle-wide) #rules .rules-official-link .rules-source {display:inline-block;margin:28px 0 12px;color:var(--site-text);font-size:var(--site-type-body);text-underline-offset:6px}
 body:not(.battle-wide) .rules-index>p {font-size:var(--site-type-caption);color:var(--site-muted);line-height:1.8}
@@ -322,10 +322,10 @@ body:not(.battle-wide) .wrap {padding:0 24px 48px}
  body:not(.battle-wide) .rules-turn-flow {grid-template-columns:repeat(2,minmax(0,1fr))}
  body:not(.battle-wide) #rules :is(.rules-setup,.rules-timing)>div {grid-template-columns:1fr;gap:12px}
  body:not(.battle-wide) .learning-sidebar {display:block;position:static;max-height:none}
- body:not(.battle-wide) #learn #chapterNav {overflow:visible}
+ body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) {overflow:visible}
  body:not(.battle-wide) .learning-main {overflow:visible;padding:0;scrollbar-gutter:auto}
- body:not(.battle-wide) #learn #chapterNav {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
- body:not(.battle-wide) #learn #chapterNav .chapter-name {font-size:var(--site-type-body)}
+ body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+ body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) .chapter-name {font-size:var(--site-type-body)}
  body:not(.battle-wide) .learning-reference-link {margin-top:12px}
  body:not(.battle-wide) :is(#betaCardDetail,#deckImageDialog) {background:var(--site-bg);color:var(--site-text);border:1px solid var(--site-line);border-radius:0}
 body:not(.battle-wide) :is(#betaDetailClose,#closeDeckDialog) {border:1px solid var(--site-line);background:var(--site-raised);color:var(--site-text);border-radius:0;box-shadow:none}
@@ -551,13 +551,13 @@ body:not(.battle-wide) #learn .lesson-references>h2 {font-size:clamp(26px,2.6vw,
  body:not(.battle-wide) .learning-layout {gap:20px}
  body:not(.battle-wide) #learn .learning-sidebar {position:sticky;z-index:20;margin:0 -24px;padding:10px 0;background:rgb(11 11 13 / 96%);border-bottom:1px solid #252223}
  body:not(.battle-wide) #learn .learning-sidebar>.site-eyebrow,body:not(.battle-wide) #learn .learning-reference-link {display:none}
- body:not(.battle-wide) #learn #chapterNav {display:flex;flex-direction:row;flex-wrap:nowrap;gap:8px;overflow-x:auto;overflow-y:hidden;padding:0 24px;scroll-padding:0 24px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
- body:not(.battle-wide) #learn #chapterNav::-webkit-scrollbar {display:none}
- body:not(.battle-wide) #learn #chapterNav button,body:not(.battle-wide) #learn #chapterNav button.completed:not([aria-current="step"]) {flex:none;display:flex;align-items:center;gap:8px;width:auto;min-height:40px;padding:0 14px;border:1px solid #3a3436;background:#121113;color:#bdb6b4;font-size:14px;white-space:nowrap}
- body:not(.battle-wide) #learn #chapterNav button.completed:not([aria-current="step"]) .chapter-index::after {content:" ✓";color:#7fd19b}
- body:not(.battle-wide) #learn #chapterNav button[aria-current="step"] {background:var(--site-accent);border-color:var(--site-accent);color:#140302;font-weight:700}
- body:not(.battle-wide) #learn #chapterNav button[aria-current="step"] .chapter-index {color:#140302}
- body:not(.battle-wide) #learn #chapterNav .chapter-name {font-size:14px}
+ body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) {display:flex;flex-direction:row;flex-wrap:nowrap;gap:8px;overflow-x:auto;overflow-y:hidden;padding:0 24px;scroll-padding:0 24px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav)::-webkit-scrollbar {display:none}
+ body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) button,body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) button.completed:not([aria-current="step"]) {flex:none;display:flex;align-items:center;gap:8px;width:auto;min-height:40px;padding:0 14px;border:1px solid #3a3436;background:#121113;color:#bdb6b4;font-size:14px;white-space:nowrap}
+ body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) button.completed:not([aria-current="step"]) .chapter-index::after {content:" ✓";color:#7fd19b}
+ body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) button[aria-current="step"] {background:var(--site-accent);border-color:var(--site-accent);color:#140302;font-weight:700}
+ body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) button[aria-current="step"] .chapter-index {color:#140302}
+ body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) .chapter-name {font-size:14px}
  body:not(.battle-wide) #learn #labStage {padding:0 20px 26px;scroll-margin-top:130px}
  body:not(.battle-wide) #learn #labStage .chapter-progress {margin:0 -20px}
  body:not(.battle-wide) #learn #labStage .progress {margin:0 -20px 4px}
@@ -751,9 +751,9 @@ body:not(.battle-wide) #rules .rules-hero-art::after {content:"";position:absolu
 body:not(.battle-wide) #rules .site-page-heading h1 {font-size:clamp(44px,5.4vw,76px)}
 body:not(.battle-wide) #rules .site-page-heading>p {position:relative;color:rgba(245,243,240,.78)}
 /* quick index */
-body:not(.battle-wide) #rules .rules-index nav button {transition:color .15s,padding-left .15s}
-body:not(.battle-wide) #rules .rules-index nav button span {font:400 15px/1 Anton,sans-serif;letter-spacing:.04em;color:var(--site-accent)}
-body:not(.battle-wide) #rules .rules-index nav button:hover {color:var(--site-accent);padding-left:6px}
+
+
+
 /* section headings: angled red tab like lessons */
 body:not(.battle-wide) #rules .rule-section-heading .number {display:inline-block;padding:9px 30px 9px 14px;background:var(--site-accent);color:#140302;font:700 12px/1 "Chakra Petch",sans-serif;letter-spacing:.2em;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 100%,0 100%)}
 body:not(.battle-wide) #rules .rule-section h2 {font-size:clamp(26px,2.8vw,38px)}
@@ -785,14 +785,14 @@ body:not(.battle-wide) #rules #ruleSearch:focus {border-color:var(--site-accent)
  /* index becomes a sticky chip rail */
  body:not(.battle-wide) #rules .rules-index {position:sticky;top:calc(68px + env(safe-area-inset-top,0px));z-index:20;margin:0 -24px 28px;padding:10px 0;background:#0b0b0d;border-bottom:1px solid #252223}
  body:not(.battle-wide) #rules .rules-index>:not(nav) {display:none}
- body:not(.battle-wide) #rules .rules-index nav {display:flex;flex-direction:row;flex-wrap:nowrap;gap:8px;overflow-x:auto;padding:0 24px;margin:0;border:0;scrollbar-width:none}
- body:not(.battle-wide) #rules .rules-index nav::-webkit-scrollbar {display:none}
- body:not(.battle-wide) #rules .rules-index nav button {flex:none;display:flex;align-items:center;gap:8px;width:auto;min-height:40px;padding:0 14px;border:1px solid #3a3436;background:#121113;color:#bdb6b4;font-size:14px;white-space:nowrap}
- body:not(.battle-wide) #rules .rules-index nav button:hover {padding-left:14px}
- body:not(.battle-wide) #rules .rules-index nav button b {display:none}
- body:not(.battle-wide) #rules .rules-index nav button span {font-size:13px}
- body:not(.battle-wide) #rules .rules-index nav button.is-current {background:var(--site-accent);border-color:var(--site-accent);color:#140302}
- body:not(.battle-wide) #rules .rules-index nav button.is-current span {color:#140302}
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
  body:not(.battle-wide) #rules .rule-section {scroll-margin-top:130px}
  body:not(.battle-wide) #rules .rule-section h2 {font-size:26px}
  body:not(.battle-wide) #rules .rules-key-facts {gap:14px}
@@ -805,13 +805,13 @@ body:not(.battle-wide) #rules #ruleSearch:focus {border-color:var(--site-accent)
 body:not(.battle-wide) #home .home-route:nth-child(2) {transform:none}
 /* Chapter rail: compact rows, hide extras on short screens so all 12 stay visible at page end */
 @media(min-width:801px) {
- body:not(.battle-wide) #learn #chapterNav button {min-height:38px;padding-top:8px;padding-bottom:8px}
- body:not(.battle-wide) #learn #chapterNav {-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 28px),transparent)}
- body:not(.battle-wide) #learn #chapterNav:not(.is-overflowing) {-webkit-mask-image:none;mask-image:none}
+ body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) button {min-height:38px;padding-top:8px;padding-bottom:8px}
+ body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) {-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 28px),transparent)}
+ body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav):not(.is-overflowing) {-webkit-mask-image:none;mask-image:none}
 }
 @media(min-width:801px) and (max-height:860px) {
  body:not(.battle-wide) #learn .learning-sidebar>.site-eyebrow,body:not(.battle-wide) #learn .learning-reference-link {display:none}
- body:not(.battle-wide) #learn #chapterNav button {min-height:31px;padding-top:5px;padding-bottom:5px}
+ body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) button {min-height:31px;padding-top:5px;padding-bottom:5px}
  body:not(.battle-wide) #rules .rules-index>p:not(.site-eyebrow) {display:none}
 }
 @media(min-width:801px) {
@@ -827,24 +827,24 @@ body:not(.battle-wide) #home .home-route:nth-child(2) {transform:none}
  body:not(.battle-wide) #home .hero-copy h1 {font-size:clamp(48px,6.4vw,96px);white-space:nowrap}
  body:not(.battle-wide) #home .hero-copy h1 br {display:none}
  /* chapter rail: same look as the rules quick index */
- body:not(.battle-wide) #learn #chapterNav button,body:not(.battle-wide) #learn #chapterNav button.completed:not([aria-current="step"]) {position:relative;grid-template-columns:30px minmax(0,1fr) 18px;gap:10px;padding-right:0;color:var(--site-text);font-weight:400;border-bottom:1px solid var(--site-line);transition:color .15s,padding-left .15s}
- body:not(.battle-wide) #learn #chapterNav button::after {content:"↗\FE0E";justify-self:end;color:#8d8583;font-size:15px}
- body:not(.battle-wide) #learn #chapterNav .chapter-index {color:var(--site-accent);font:400 15px/1 Anton,sans-serif;letter-spacing:.04em}
- body:not(.battle-wide) #learn #chapterNav button:hover {color:var(--site-accent);padding-left:6px}
- body:not(.battle-wide) #learn #chapterNav button[aria-current="step"] {font-weight:700}
- body:not(.battle-wide) #learn #chapterNav button[aria-current="step"]::after {color:var(--site-accent)}
+ body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) button,body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) button.completed:not([aria-current="step"]) {position:relative;grid-template-columns:30px minmax(0,1fr) 18px;gap:10px;padding-right:0;color:var(--site-text);font-weight:400;border-bottom:1px solid var(--site-line);transition:color .15s,padding-left .15s}
+ body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) button::after {content:"↗\FE0E";justify-self:end;color:#8d8583;font-size:15px}
+ body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) .chapter-index {color:var(--site-accent);font:400 15px/1 Anton,sans-serif;letter-spacing:.04em}
+ body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) button:hover {color:var(--site-accent);padding-left:6px}
+ body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) button[aria-current="step"] {font-weight:700}
+ body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) button[aria-current="step"]::after {color:var(--site-accent)}
  
- body:not(.battle-wide) #rules .rules-index nav button b {color:#8d8583}
+ 
 }
 @media(min-width:801px) {
  /* same row height as the rules quick index (61px), at every screen height */
- body:not(.battle-wide) #learn #chapterNav button,body:not(.battle-wide) #learn #chapterNav button.completed:not([aria-current="step"]) {min-height:61px;padding-top:18px;padding-bottom:18px;line-height:normal}
- body:not(.battle-wide) #learn #chapterNav .chapter-name {font-size:var(--site-type-body);line-height:normal}
- body:not(.battle-wide) #learn #chapterNav {flex:1 1 auto;flex-wrap:nowrap;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
- body:not(.battle-wide) #learn #chapterNav>button {flex:none}
+ body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) button,body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) button.completed:not([aria-current="step"]) {min-height:61px;padding-top:18px;padding-bottom:18px;line-height:normal}
+ body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) .chapter-name {font-size:var(--site-type-body);line-height:normal}
+ body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) {flex:1 1 auto;flex-wrap:nowrap;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+ body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav)>button {flex:none}
 }
 @media(min-width:801px) and (max-height:860px) {
- body:not(.battle-wide) #learn #chapterNav button,body:not(.battle-wide) #learn #chapterNav button.completed:not([aria-current="step"]) {min-height:61px;padding-top:18px;padding-bottom:18px}
+ body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) button,body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) button.completed:not([aria-current="step"]) {min-height:61px;padding-top:18px;padding-bottom:18px}
 }
 /* Home routes: no lift on hover, image zoom only; keep the zoom layer from leaving a seam */
 body:not(.battle-wide) #home .home-route:hover {transform:none}
@@ -934,12 +934,12 @@ body:not(.battle-wide) #decks #betaCardCollection .v3-results-bar select {height
 body:not(.battle-wide) #learn #labStage .lesson-actions .btn,body:not(.battle-wide) #learn #labStage .chapter-actions .btn {min-height:var(--cta-h)}
 
 /* ---- chips (filters + mobile rails) ---- */
-body:not(.battle-wide) :is(#decks #betaCardCollection .v3-chip,#learn #chapterNav button,#rules .rules-index nav button) {--chip:1}
+body:not(.battle-wide) :is(#decks #betaCardCollection .v3-chip,:is(#learn #chapterNav,#rules #rulesNav) button) {--chip:1}
 body:not(.battle-wide) #decks #betaCardCollection .v3-chip {height:var(--chip-h);font-size:var(--t-chip);font-family:var(--ff-label);font-weight:var(--fw-label)}
 body:not(.battle-wide) #decks #betaCardCollection .v3-chips-color .v3-chip {height:var(--chip-h)}
 body:not(.battle-wide) #decks #betaCardCollection .v3-chips-color .v3-chip:not([data-value="all"]) {width:var(--chip-h)}
 @media(max-width:800px) {
- body:not(.battle-wide) :is(#learn #chapterNav button,#learn #chapterNav button.completed:not([aria-current="step"]),#rules .rules-index nav button) {min-height:var(--chip-h);font-size:var(--t-chip)}
+ body:not(.battle-wide) :is(:is(#learn #chapterNav,#rules #rulesNav) button,:is(#learn #chapterNav,#rules #rulesNav) button.completed:not([aria-current="step"])) {min-height:var(--chip-h);font-size:var(--t-chip)}
  body:not(.battle-wide) #home .hero-actions :is(.btn.primary,.site-text-link) {padding:0 12px}
 }
 body:not(.battle-wide) #home .home-route-section .site-section-heading>p {font-size:var(--t-lead);line-height:1.8;color:var(--c-lead)}
@@ -960,13 +960,13 @@ body:not(.battle-wide) #learn #labStage>.actions .btn:active {transform:none}
 body:not(.battle-wide) #learn #labStage .progress {display:none}
 /* chapter rail: no check marks, same arrow for every lesson */
 @media(min-width:801px) {
- body:not(.battle-wide) #learn #chapterNav button.completed:not([aria-current="step"])::after {content:"↗\FE0E";color:#8d8583}
+ body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) button.completed:not([aria-current="step"])::after {content:"↗\FE0E";color:#8d8583}
 }
-body:not(.battle-wide) #learn #chapterNav button.completed:not([aria-current="step"]) .chapter-index::after {content:none}
+body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) button.completed:not([aria-current="step"]) .chapter-index::after {content:none}
 /* rails: hover = colour only (the 6px nudge read as a rebound when the list re-renders) */
-body:not(.battle-wide) :is(#learn #chapterNav button,#rules .rules-index nav button),body:not(.battle-wide) :is(#learn #chapterNav button,#rules .rules-index nav button):hover {padding-left:0;transition:color .15s ease}
+body:not(.battle-wide) :is(:is(#learn #chapterNav,#rules #rulesNav) button),body:not(.battle-wide) :is(:is(#learn #chapterNav,#rules #rulesNav) button):hover {padding-left:0;transition:color .15s ease}
 @media(max-width:800px) {
- body:not(.battle-wide) :is(#learn #chapterNav button,#rules .rules-index nav button),body:not(.battle-wide) :is(#learn #chapterNav button,#rules .rules-index nav button):hover {padding-left:14px}
+ body:not(.battle-wide) :is(:is(#learn #chapterNav,#rules #rulesNav) button),body:not(.battle-wide) :is(:is(#learn #chapterNav,#rules #rulesNav) button):hover {padding-left:14px}
 }
 /* rules turn flow: arrow sits in the gap between steps, vertically centred */
 body:not(.battle-wide) #rules .rules-turn-flow {gap:28px}
@@ -1030,8 +1030,8 @@ body:not(.battle-wide) #learn #labStage .chapter-progress {border:0;background:n
  body:not(.battle-wide) :is(.btn,.site-text-link,.v3-search-go,.home-route):hover span[aria-hidden][data-dir="left"] {transform:translateX(-4px)}
  body:not(.battle-wide) :is(.btn,.site-text-link):hover span[aria-hidden][data-dir="spin"] {transform:rotate(180deg);transition-duration:.4s}
  body:not(.battle-wide) :is(.btn,.site-text-link,button):hover span[aria-hidden][data-dir="spin-back"] {transform:rotate(-180deg);transition-duration:.4s}
- body:not(.battle-wide) #rules .rules-index nav button b,body:not(.battle-wide) #learn #chapterNav button::after {display:inline-block;transition:transform .2s var(--ease-out),color .15s}
- body:not(.battle-wide) #rules .rules-index nav button:hover b,body:not(.battle-wide) #learn #chapterNav button:hover::after {transform:translate(3px,-3px);color:var(--site-accent)}
+ body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) button::after {display:inline-block;transition:transform .2s var(--ease-out),color .15s}
+ body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) button:hover::after {transform:translate(3px,-3px);color:var(--site-accent)}
  /* feedback panel after answering */
  /* catalogue cards cascade in on each render */
  body:not(.battle-wide) #decks #betaResults .beta-tile {animation:nctFadeUp .4s var(--ease-out) backwards}
@@ -1151,8 +1151,8 @@ body:not(.battle-wide) #rules .rules-index .rules-official-link .rules-source:ho
  75% {translate:0 0;opacity:1}
 }
 @keyframes nctEdge {from{box-shadow:inset 0 0 0 0 transparent}40%{box-shadow:inset 6px 0 0 currentColor}to{box-shadow:inset 3px 0 0 currentColor}}
-body:not(.battle-wide) #learn #chapterNav.is-rebuilt :is(button,button::after) {transition:none}
-body:not(.battle-wide) #learn #chapterNav.is-rebuilt button::after {transition:none}
+body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav).is-rebuilt :is(button,button::after) {transition:none}
+body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav).is-rebuilt button::after {transition:none}
 @media(prefers-reduced-motion:no-preference) {
  body:not(.battle-wide) main>section:not(.hide) :is(.site-page-heading>div,.hero-copy)>h1.is-glitch {animation:nctGlitch .45s steps(1,end) both}
 }
@@ -1234,14 +1234,14 @@ body:not(.battle-wide) #learn #labStage .ref-inline:hover {color:var(--c-text)}
  body:not(.battle-wide) #rules .terminology-list>.term-entry:nth-last-of-type(2):nth-of-type(odd) {border-bottom:0}
 }
 /* chapter rail: every row recolours on hover; current row = accent, no bold */
-body:not(.battle-wide) #learn #chapterNav button:hover,body:not(.battle-wide) #learn #chapterNav button.completed:not([aria-current="step"]):hover {color:var(--site-accent)}
-body:not(.battle-wide) #learn #chapterNav button[aria-current="step"],body:not(.battle-wide) #learn #chapterNav button[aria-current="step"]:hover {font-weight:400;color:var(--site-accent)}
+body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) button:hover,body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) button.completed:not([aria-current="step"]):hover {color:var(--site-accent)}
+body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) button[aria-current="step"],body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) button[aria-current="step"]:hover {font-weight:400;color:var(--site-accent)}
 @media(min-width:801px) {
- body:not(.battle-wide) #learn #chapterNav {scrollbar-width:thin;scrollbar-color:rgba(245,243,240,.16) transparent;padding-right:14px;margin-right:-14px}
- body:not(.battle-wide) #learn #chapterNav:hover {scrollbar-color:rgba(245,243,240,.32) transparent}
- body:not(.battle-wide) #learn #chapterNav::-webkit-scrollbar {width:4px}
- body:not(.battle-wide) #learn #chapterNav::-webkit-scrollbar-thumb {background:rgba(245,243,240,.16);border-radius:2px}
- body:not(.battle-wide) #learn #chapterNav::-webkit-scrollbar-track {background:transparent}
+ body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) {scrollbar-width:thin;scrollbar-color:rgba(245,243,240,.16) transparent;padding-right:14px;margin-right:-14px}
+ body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav):hover {scrollbar-color:rgba(245,243,240,.32) transparent}
+ body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav)::-webkit-scrollbar {width:4px}
+ body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav)::-webkit-scrollbar-thumb {background:rgba(245,243,240,.16);border-radius:2px}
+ body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav)::-webkit-scrollbar-track {background:transparent}
 }
 /* learn rail: official guide pinned under the list, like the rules index */
 body:not(.battle-wide) #learn .learning-official-note {flex:none;margin:24px 0 0;font-size:var(--t-caption);line-height:var(--lh-caption,1.6);color:var(--c-muted)}
@@ -1253,8 +1253,8 @@ body:not(.battle-wide) #learn .learning-official-rail a:hover {color:var(--site-
 }
 @media(max-width:800px) {
  body:not(.battle-wide) #learn :is(.learning-official-note,.learning-official-rail) {display:none}
- body:not(.battle-wide) #learn #chapterNav button[aria-current="step"],body:not(.battle-wide) #learn #chapterNav button[aria-current="step"]:hover {color:#140302}
- body:not(.battle-wide) #rules .rules-index nav button.is-current {font-weight:400}
+ body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) button[aria-current="step"],body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) button[aria-current="step"]:hover {color:#140302}
+ 
 }
 /* "現在試著操作" and the result title share one label style */
 body:not(.battle-wide) #learn .lesson-feedback-title {display:block;margin-bottom:6px;font:700 12px/1.4 var(--ff-label);letter-spacing:.2em;color:var(--site-accent)}
@@ -1857,9 +1857,9 @@ body:not(.battle-wide) #rules .rr-step-icon>svg {width:100%;height:100%;color:va
 @media(max-width:800px) {
  body:not(.battle-wide) .site-header,body:not(.battle-wide) .site-header.is-scrolled,body:not(.battle-wide):has(#home:not(.hide)) .site-header,body:not(.battle-wide):has(#home:not(.hide)) .site-header.is-scrolled {background:linear-gradient(180deg,rgba(11,11,13,.5) 0%,rgba(11,11,13,0) 100%);border-bottom:0;-webkit-backdrop-filter:none;backdrop-filter:none}
  /* rules chapter chips match the learn chips */
- body:not(.battle-wide) #rules .rules-index nav button b {display:none}
- body:not(.battle-wide) #rules .rules-index nav button span {font:500 12px/18px system-ui,sans-serif;letter-spacing:normal;color:#908886}
- body:not(.battle-wide) #rules .rules-index nav button.is-current span {color:#140302}
+ 
+ 
+ 
  body:not(.battle-wide) :is(#learn .learning-sidebar,#rules .rules-index) {background:transparent;border-bottom:0}
 }
 @media(max-width:700px) {
@@ -1895,8 +1895,8 @@ body:not(.battle-wide) #rules .rr-step-icon>svg {width:100%;height:100%;color:va
 @media(min-width:801px) {
  body:not(.battle-wide) #home .hero-art img {left:50%;right:auto;width:min(1120px,78vw);translate:-50% 0;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 82%,transparent 100%)}
  body:not(.battle-wide) #learn .learn-hero-art img {width:min(50%,720px)}
- body:not(.battle-wide) #rules .rules-index nav button {gap:10px}
- body:not(.battle-wide) #rules .rules-index nav button span {flex:none;width:30px}
+ 
+ 
 }
 /* v116: phone catalogue filters (CyberDEX-style): numbered steps, segmented edition, one FILTER block */
 @media(max-width:800px) {

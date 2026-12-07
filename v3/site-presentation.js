@@ -129,10 +129,10 @@
 
 (function(){
  'use strict';
- // mobile rules index: highlight the section in view
+ // rules index: highlight the section in view (same state as the learn rail)
  const nav=document.querySelector('#rules .rules-index nav');if(!nav||!('IntersectionObserver' in window))return;
  const btns=[...nav.querySelectorAll('[data-rule-section]')];
- const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){btns.forEach(b=>b.classList.toggle('is-current',b.dataset.ruleSection===e.target.id))}})},{rootMargin:'-40% 0px -55% 0px'});
+ const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){btns.forEach(b=>{if(b.dataset.ruleSection===e.target.id)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')})}})},{rootMargin:'-40% 0px -55% 0px'});
  btns.forEach(b=>{const t=document.getElementById(b.dataset.ruleSection);if(t)io.observe(t)});
 })();
 
