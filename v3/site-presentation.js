@@ -552,3 +552,22 @@
  }),{rootMargin:'0px 0px -6% 0px'});
  pics.forEach(p=>pio.observe(p));
 })();
+
+// v141: card detail popup: glitch the card image in once each time a card (or printing) is shown.
+(()=>{
+ const dlg=document.getElementById('betaCardDetail');
+ if(!dlg||!window.MutationObserver||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const run=frame=>{
+  const img=frame.querySelector('img:not(.nct-g)');if(!img||frame.classList.contains('nct-glitch'))return;
+  const go=()=>{
+   if(!img.naturalWidth||!dlg.open)return;
+   frame.querySelectorAll('.nct-g').forEach(e=>e.remove());
+   const box={left:img.offsetLeft+'px',top:img.offsetTop+'px',width:img.offsetWidth+'px',height:img.offsetHeight+'px'};
+   const layers=['nct-g nct-g1','nct-g nct-g2'].map(cls=>{const c=img.cloneNode();c.removeAttribute('id');c.alt='';c.setAttribute('aria-hidden','true');c.className=cls;Object.assign(c.style,box);frame.append(c);return c});
+   frame.classList.add('nct-glitch');
+   setTimeout(()=>{layers.forEach(e=>e.remove());frame.classList.remove('nct-glitch');frame.dataset.glitched='1'},600);
+  };
+  if(img.complete&&img.naturalWidth)requestAnimationFrame(go);else img.addEventListener('load',()=>requestAnimationFrame(go),{once:true});
+ };
+ new MutationObserver(()=>{const f=dlg.querySelector('.beta-detail-image-frame:not([data-glitched])');if(f)run(f)}).observe(dlg,{childList:true,subtree:true});
+})();

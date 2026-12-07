@@ -1790,13 +1790,6 @@ body:not(.battle-wide) #learn .learn-hero-art img {filter:brightness(.72) satura
    catalogue filters always sit above the results bar so open menus are never covered */
 body:not(.battle-wide).js-reveal [data-reveal].is-in {translate:none}
 body:not(.battle-wide) #decks #betaCardCollection .beta-filters {position:relative;z-index:20}
-/* v128: card detail popup: one light sweep across the card on hover (as CyberDEX) */
-@media (hover:hover) and (pointer:fine) and (min-width:761px) and (prefers-reduced-motion:no-preference) {
- body:not(.battle-wide) #decks #betaCardDetail .beta-detail-image-frame {position:relative}
- body:not(.battle-wide) #decks #betaCardDetail .beta-detail-image-frame:has(img)::after {content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(135deg,transparent 36%,rgba(255,255,255,.12) 50%,transparent 64%);background-size:250% 250%;background-position:100% 100%;opacity:0}
- body:not(.battle-wide) #decks #betaCardDetail .beta-detail-image-frame:has(img):hover::after {animation:nctDetailSweep 1s ease-out both}
-}
-@keyframes nctDetailSweep {0%{background-position:100% 100%;opacity:0}15%{opacity:1}85%{opacity:1}100%{background-position:0 0;opacity:0}}
 /* v129: answer feedback fades in; colour tabs fill with their own colour; colour detail title takes it too */
 body:not(.battle-wide) #learn .lesson-colors-row button {--c:#f8504a;transition:background-color .18s,border-color .18s,color .18s}
 body:not(.battle-wide) #learn .lesson-colors-row button:nth-child(2) {--c:#3f9a68}
@@ -1921,3 +1914,13 @@ body:not(.battle-wide) .nct-pic-wait img {scale:1.16}
 }
 body:not(.battle-wide) #decks #betaCardCollection .v3-reload {margin-left:12px;padding:6px 12px;border:1px solid var(--site-accent);background:none;color:var(--site-accent);font:600 13px/1.2 inherit;cursor:pointer}
 body:not(.battle-wide) #home .hero-copy .site-eyebrow {text-transform:none}
+/* v141: card detail popup: a short glitch (RGB split + slice jitter) when the card image appears; no hover sweep */
+body:not(.battle-wide) #decks #betaCardDetail .beta-detail-image-frame.nct-glitch {position:relative}
+body:not(.battle-wide) #decks #betaCardDetail .nct-glitch>img:not(.nct-g) {animation:nctGlitchMain .52s steps(1,end) both}
+body:not(.battle-wide) #decks #betaCardDetail .nct-glitch>.nct-g {position:absolute;z-index:2;pointer-events:none;mix-blend-mode:screen;margin:0;max-width:none}
+body:not(.battle-wide) #decks #betaCardDetail .nct-glitch>.nct-g1 {filter:sepia(1) saturate(9) hue-rotate(-45deg) brightness(.85);animation:nctGlitchA .52s steps(1,end) both}
+body:not(.battle-wide) #decks #betaCardDetail .nct-glitch>.nct-g2 {filter:sepia(1) saturate(9) hue-rotate(150deg) brightness(.85);animation:nctGlitchB .52s steps(1,end) both}
+@keyframes nctGlitchMain {0%{opacity:0;translate:0 0}8%{opacity:1;translate:-5px 0}20%{translate:4px 0}34%{translate:-2px 0;opacity:.75}48%{translate:3px 0;opacity:1}62%{translate:-1px 0}78%,100%{translate:0 0;opacity:1}}
+@keyframes nctGlitchA {0%{clip-path:inset(8% 0 74% 0);translate:-14px 0;opacity:1}14%{clip-path:inset(52% 0 30% 0);translate:10px 0}28%{clip-path:inset(28% 0 56% 0);translate:-8px 0}42%{clip-path:inset(78% 0 6% 0);translate:12px 0}56%{clip-path:inset(4% 0 88% 0);translate:-6px 0}70%{clip-path:inset(40% 0 44% 0);translate:4px 0}84%,100%{clip-path:inset(50% 0 50% 0);translate:0 0;opacity:0}}
+@keyframes nctGlitchB {0%{clip-path:inset(60% 0 22% 0);translate:12px 0;opacity:1}14%{clip-path:inset(14% 0 70% 0);translate:-10px 0}28%{clip-path:inset(70% 0 12% 0);translate:7px 0}42%{clip-path:inset(22% 0 60% 0);translate:-12px 0}56%{clip-path:inset(86% 0 2% 0);translate:5px 0}70%{clip-path:inset(34% 0 52% 0);translate:-3px 0}84%,100%{clip-path:inset(50% 0 50% 0);translate:0 0;opacity:0}}
+@media (prefers-reduced-motion:reduce) {body:not(.battle-wide) #decks #betaCardDetail .nct-glitch>img:not(.nct-g) {animation:none} body:not(.battle-wide) #decks #betaCardDetail .nct-glitch>.nct-g {display:none}}
