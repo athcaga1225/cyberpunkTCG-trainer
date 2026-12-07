@@ -1941,3 +1941,7 @@ body:not(.battle-wide) :is(#home .hero-art,.site-page-heading>[class*="hero-art"
 @media(prefers-reduced-motion:reduce) {
  body:not(.battle-wide) :is(#home .hero-art,.site-page-heading>[class*="hero-art"]) img {transform:none}
 }
+/* v126: revealed blocks drop their transform (no stacking context left behind), and the
+   catalogue filters always sit above the results bar so open menus are never covered */
+body:not(.battle-wide).js-reveal [data-reveal].is-in {translate:none}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters {position:relative;z-index:20}
