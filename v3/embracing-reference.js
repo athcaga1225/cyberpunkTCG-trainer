@@ -5,7 +5,7 @@ Object.assign(window.NCTV3CardReference, {
     "cost": 5,
     "power": 6,
     "abilityEnglish": "{Play} Until your next turn, rival Units can't steal friendly Gigs with value higher than their power.",
-    "abilityZh": "【打出（Play）】直到你的下一回合開始之前，對手單位無法奪取點數高於其戰力的友方任務骰。",
+    "abilityZh": "【打出（Play）】直到你的下一回合開始之前，對手單位無法奪取點數高於其戰力的友方委託骰。",
     "source": "https://cyberpunktcg.com/cards/chrome-fang"
   },
   "Minotaur": {
@@ -21,7 +21,7 @@ Object.assign(window.NCTV3CardReference, {
     "cost": 2,
     "power": 4,
     "abilityEnglish": "This Unit can only attack rival Units. (It can't attack Gig areas.)",
-    "abilityZh": "此單位只能攻擊對手單位。（無法攻擊任務骰區。）",
+    "abilityZh": "此單位只能攻擊對手單位。（無法攻擊委託區。）",
     "source": "https://cyberpunktcg.com/cards/ruthless-lowlife"
   },
   "Swordwise Huscle": {
@@ -61,7 +61,7 @@ Object.assign(window.NCTV3CardReference, {
     "cost": 5,
     "power": 8,
     "abilityEnglish": "{Play} You may swap a friendly Gig with a rival Gig.",
-    "abilityZh": "【打出（Play）】你可以交換一顆友方任務骰與一顆對手任務骰。",
+    "abilityZh": "【打出（Play）】你可以交換一顆友方委託骰與一顆對手委託骰。",
     "source": "https://cyberpunktcg.com/cards/maxtac-av"
   },
   "Arasaka Emergency Radioport": {
@@ -69,7 +69,7 @@ Object.assign(window.NCTV3CardReference, {
     "cost": 2,
     "power": 2,
     "abilityEnglish": "(Equip to a friendly Unit or face-up Legend.) When this Unit or Legend is spent, you may look at a friendly face-down Legend. If that Legend is ARASAKA or has {Go Solo}, you may Call it for free. (You may only Call a Legend once per turn.)",
-    "abilityZh": "（裝備給友方單位或正面朝上的傳奇角色。）每當裝備此卡的單位或傳奇角色橫置時，你可以查看自己一張背面朝上的傳奇角色。如果該角色具有「荒坂（ARASAKA）」類別或【獨闖（Go Solo）】能力，你可以免費呼叫該角色。（每回合只能呼叫一名傳奇角色。）",
+    "abilityZh": "（裝備給友方單位或正面朝上的傳奇角色。）每當裝備此卡的單位或傳奇角色橫置時，你可以查看自己一張背面朝上的傳奇角色。如果該角色具有「荒坂（ARASAKA）」類別或【獨武俠（Go Solo）】能力，你可以免費呼叫該角色。（每回合只能呼叫一名傳奇角色。）",
     "source": "https://cyberpunktcg.com/cards/arasaka-emergency-radioport"
   },
   "Mantis Blades": {
@@ -93,7 +93,7 @@ Object.assign(window.NCTV3CardReference, {
     "cost": 1,
     "power": null,
     "abilityEnglish": "Increase a Gig by up to 4. If you control a Gig with 8+ value, draw 1.",
-    "abilityZh": "使一顆任務骰的點數最多提高 4。如果你控制一顆點數為 8 以上的任務骰，抽 1 張牌。",
+    "abilityZh": "使一顆委託骰的點數最多提高 4。如果你控制一顆點數為 8 以上的委託骰，抽 1 張牌。",
     "source": "https://cyberpunktcg.com/cards/industrial-assembly"
   },
   "Over the Edge": {
@@ -101,7 +101,7 @@ Object.assign(window.NCTV3CardReference, {
     "cost": 3,
     "power": null,
     "abilityEnglish": "Defeat a Unit with power equal to or less than the value of a friendly d20.",
-    "abilityZh": "擊敗一個戰力不高於你控制的一顆友方二十面任務骰（d20）點數的單位。",
+    "abilityZh": "擊敗一個戰力不高於你控制的一顆友方二十面委託骰（d20）點數的單位。",
     "source": "https://cyberpunktcg.com/cards/over-the-edge"
   },
   "Shattered Memories": {
@@ -109,7 +109,7 @@ Object.assign(window.NCTV3CardReference, {
     "cost": 4,
     "power": null,
     "abilityEnglish": "Each player discards their hand and may draw 5. If the total number of discarded cards equals the value of a friendly Gig, draw 2.",
-    "abilityZh": "雙方玩家各自棄掉所有手牌，然後可以各抽 5 張牌。如果這次棄掉的牌張數總和，等於你控制的一顆友方任務骰的點數，你再抽 2 張牌。",
+    "abilityZh": "雙方玩家各自棄掉所有手牌，然後可以各抽 5 張牌。如果這次棄掉的牌張數總和，等於你控制的一顆友方委託骰的點數，你再抽 2 張牌。",
     "source": "https://cyberpunktcg.com/cards/shattered-memories"
   },
   "Corpo Security": {
@@ -141,7 +141,7 @@ Object.assign(window.NCTV3CardReference, {
     "cost": 5,
     "power": 7,
     "abilityEnglish": "{Go Solo} (Pay this Legend's cost to play it as a ready Unit. It can attack this turn. If it leaves the field, remove it from the game.) {Blocker} (You may spend this Unit to redirect a rival Unit's attack to it instead.)",
-    "abilityZh": "【獨闖（Go Solo）】支付此傳奇角色的費用，將其作為已重置的單位打出。此回合即可攻擊；離場時將其移出遊戲。【阻擋（Blocker）】你可以橫置此單位，將對手單位的攻擊改為攻擊此單位。",
+    "abilityZh": "【獨武俠（Go Solo）】支付此傳奇角色的費用，將其作為已重置的單位打出。此回合即可攻擊；離場時將其移出遊戲。【阻擋（Blocker）】你可以橫置此單位，將對手單位的攻擊改為攻擊此單位。",
     "source": "https://cyberpunktcg.com/cards/goro-takemura-hands-unclean"
   },
   "Yorinobu Arasaka: Embracing Destruction": {
@@ -157,7 +157,7 @@ Object.assign(window.NCTV3CardReference, {
     "cost": null,
     "power": null,
     "abilityEnglish": "Friendly ARASAKA Units have +1 power while attacking. (Units steal an extra Gig for every 10 power.)",
-    "abilityZh": "友方「荒坂」單位攻擊時，戰力 +1。（單位每有 10 點戰力，就能額外奪取 1 個任務骰。）",
+    "abilityZh": "友方「荒坂」單位攻擊時，戰力 +1。（單位每有 10 點戰力，就能額外奪取 1 個委託骰。）",
     "source": "https://cyberpunktcg.com/cards/saburo-arasaka-stubborn-patriarch"
   }
 });

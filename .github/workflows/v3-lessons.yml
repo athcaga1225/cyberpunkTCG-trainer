@@ -34,6 +34,10 @@ on:
       - 'official-cards.js'
       - 'starter-decks.js'
       - 'beta-cards.json'
+      - 'v3/retail-starters.json'
+      - 'v3/retail-art/starter-*.webp'
+      - 'scripts/sync-retail-starters.py'
+      - 'tests/v3-retail-starters.test.js'
       - 'tests/v3-lessons.test.js'
       - 'tests/v3-turn-practice.test.js'
       - 'tests/v3-heist-practice.test.js'
@@ -51,6 +55,8 @@ on:
       - 'tests/v3-ai-opening.test.js'
       - 'tests/v3-ai-programs.test.js'
       - '.github/workflows/v3-lessons.yml'
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 jobs:
   verify:
@@ -64,6 +70,8 @@ jobs:
         run: node tests/rules-core.test.js
       - name: Verify V3 twelve lessons and card names
         run: node tests/v3-lessons.test.js
+      - name: Verify Retail starter identities, composition and artwork
+        run: node tests/v3-retail-starters.test.js
       - name: Verify V3 basic turn practice
         run: node tests/v3-turn-practice.test.js
       - name: Check V3 browser scripts parse
