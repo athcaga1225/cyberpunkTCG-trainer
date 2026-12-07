@@ -1941,3 +1941,16 @@ body:not(.battle-wide) #decks #betaCardCollection .beta-filters {position:relati
  body:not(.battle-wide) #decks #betaCardDetail .beta-detail-image-frame:has(img):hover::after {animation:nctDetailSweep 1s ease-out both}
 }
 @keyframes nctDetailSweep {0%{background-position:100% 100%;opacity:0}15%{opacity:1}85%{opacity:1}100%{background-position:0 0;opacity:0}}
+/* v129: answer feedback fades in; colour tabs fill with their own colour; colour detail title takes it too */
+body:not(.battle-wide) #learn .lesson-feedback {animation:nctFeedbackIn .32s var(--ease-out,ease-out) both}
+@keyframes nctFeedbackIn {from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){body:not(.battle-wide) #learn .lesson-feedback {animation:none}}
+body:not(.battle-wide) #learn .lesson-colors-row button {--c:#f8504a;transition:background-color .18s,border-color .18s,color .18s}
+body:not(.battle-wide) #learn .lesson-colors-row button:nth-child(2) {--c:#3f9a68}
+body:not(.battle-wide) #learn .lesson-colors-row button:nth-child(3) {--c:#2f8fc0}
+body:not(.battle-wide) #learn .lesson-colors-row button:nth-child(4) {--c:#b48a24}
+body:not(.battle-wide) #learn .lesson-colors-row button:is(:hover,[aria-pressed="true"]) {background:var(--c);border-color:var(--c);color:#fff}
+body:not(.battle-wide) #learn .lesson-colors-details>.lesson-color-detail:nth-child(1) .lesson-color-title {color:#f8504a}
+body:not(.battle-wide) #learn .lesson-colors-details>.lesson-color-detail:nth-child(2) .lesson-color-title {color:#55b980}
+body:not(.battle-wide) #learn .lesson-colors-details>.lesson-color-detail:nth-child(3) .lesson-color-title {color:#42acda}
+body:not(.battle-wide) #learn .lesson-colors-details>.lesson-color-detail:nth-child(4) .lesson-color-title {color:#e3ba52}
