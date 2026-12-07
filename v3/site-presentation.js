@@ -467,7 +467,7 @@
  page.querySelectorAll('.rules-turn-flow>li').forEach((li,i)=>{if(!li.querySelector('.rr-step-icon')&&icons[i])li.insertAdjacentHTML('afterbegin','<span class="rr-step-icon" aria-hidden="true">'+icons[i]+'</span>')});
 })();
 
-// Smooth scroll (desktop, fine pointer): wheel input eases toward its target (inertia), and
+// Smooth scroll (desktop, fine pointer): optional wheel inertia (WHEEL_INERTIA), and
 // programmatic smooth scrolls (anchors, chapter jumps, pagination) use the same easing.
 // Off on touch devices, with reduced motion, in battle mode, while a dialog is open or the menu is locked.
 (()=>{'use strict';
@@ -483,8 +483,9 @@
  const canScrollInside=(el,dy)=>{for(;el&&el!==document.body&&el!==document.documentElement;el=el.parentElement){
   const oy=getComputedStyle(el).overflowY;if(!/(auto|scroll|overlay)/.test(oy)||el.scrollHeight<=el.clientHeight+1)continue;
   if(dy<0?el.scrollTop>0:el.scrollTop+el.clientHeight<el.scrollHeight-1)return true}return false};
+ const WHEEL_INERTIA=false; // B: eased wheel scrolling, off for now (A only); set true to turn it back on
  addEventListener('wheel',e=>{
-  if(!enabled()||e.ctrlKey||e.defaultPrevented||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+  if(!WHEEL_INERTIA||!enabled()||e.ctrlKey||e.defaultPrevented||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
   if(canScrollInside(e.target,e.deltaY))return;
   e.preventDefault();
   const d=e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?innerHeight:1);
