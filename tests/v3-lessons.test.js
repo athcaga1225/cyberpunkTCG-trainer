@@ -97,7 +97,7 @@ assert(gallerySource.includes('可變賣（Sell）標記為誤印'),'Official er
 assert(betaById.get('B159').name==='Johnny Silverhand: Never Stop Fighting','B159 official erratum must match card');
 assert(betaById.get('B061').abilityEnglish.includes('Equip to a friendly Unit or face-up Legend'),'Kiroshi Optics source already reflects official reminder erratum');
 // Catalogue pagination and complete 178-printing bilingual audit regression.
-assert(gallerySource.includes('const PAGE_SIZE=25;'),'Catalogue must display 25 cards on each full page');
+assert(gallerySource.includes('const PAGE_SIZE=20;'),'Catalogue must display 20 cards on each full page (fills 5/4/2 column grids)');
 assert.equal(Math.ceil(beta.length/25),8,'178 Beta printings must span 8 pages with 25 per full page');
 assert.equal(beta.length-25*7,3,'Last Beta-only page contains 3 cards');
 const reviewedRows=read('v3/ability-audit-2026-11-03.md').split('## 逐張核對清單')[1].split('## 下一個驗證門檻')[0].split('\n').filter(line=>/^\| (?:B\d{3}[AB]?|T\d{3}) \|/.test(line));

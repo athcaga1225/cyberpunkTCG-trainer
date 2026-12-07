@@ -10,7 +10,7 @@ const search=document.getElementById('betaSearch'),rarity=document.getElementByI
 const grid=document.getElementById('betaResults'),count=document.getElementById('betaCount');
 const pages=document.getElementById('betaPages'),pageSelect=document.getElementById('betaPageSelect'),prev=document.getElementById('betaPrevious'),next=document.getElementById('betaNext');
 const status=document.getElementById('betaLoadStatus'),detail=document.getElementById('betaCardDetail'),detailBody=document.getElementById('betaCardDetailBody');
-const PAGE_SIZE=25;
+const PAGE_SIZE=20; // fills 5-, 4- and 2-column grids with no gap in the last row
 let all=[],starterCards=[],filtered=[],page=0;
 // Match printings by normalized official English name and verified gameplay
 // identity. English accents vary across catalog sources (Álvarez / Alvarez),
@@ -278,6 +278,7 @@ function filter(){
   if(selectedSet==='heist'&&!(c.set==='starter'&&c.deck==='heist'))return false;
   if(selectedSet==='power'&&!(c.set==='starter'&&c.deck==='power'))return false;
   if(['beta','topper','retail'].includes(selectedSet)&&c.set!==selectedSet)return false;
+  if(selectedSet==='beta-all'&&!['beta','topper','starter'].includes(c.set))return false;
   if(choice!=='all'&&c.rarity!==choice)return false;
   if(type!=='all'&&c.type!==type)return false;
   if(color!=='all'&&String(c.color||'').toLowerCase()!==color)return false;
