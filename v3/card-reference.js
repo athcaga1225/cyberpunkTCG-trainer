@@ -120,7 +120,7 @@ window.NCTV3CardReference={
     "power": null
   },
   "V: Corporate Exile": {
-    "abilityZh": "【獨闖（Go Solo）】支付此傳奇角色的費用，將其作為已重置的單位打出。此回合即可攻擊；離場時將其移出遊戲。",
+    "abilityZh": "【獨武俠（Go Solo）】支付此傳奇角色的費用，將其作為已重置的單位打出。此回合即可攻擊；離場時將其移出遊戲。",
     "abilityEnglish": "{Go Solo} (Pay this Legend's cost to play it as a ready Unit. It can attack this turn. When it leaves the field, remove it from the game.)",
     "type": "Legend",
     "cost": 5,

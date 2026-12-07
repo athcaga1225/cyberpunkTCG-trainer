@@ -35,7 +35,8 @@ for(const card of beta){
  }
 }
 
-// V3-only card ability vocabulary: the shared Beta source and V2 are never rewritten.
+// Canonical Gig / Go Solo vocabulary lives in the shared sources; legacy inputs
+// below deliberately exercise the backward-compatible display formatter.
 const gallerySource=read('v3/beta-gallery.js');
 assert(gallerySource.includes("'Japantown Jonin':'日本城精銳'"),'V3 name for Japantown Jonin must match requested terminology');
 
@@ -44,16 +45,18 @@ assert(abilityMatch,'V3 ability terminology formatter must be present');
 const formatAbility=vm.runInNewContext('(()=>{const localizedAbilityText=value=>'+abilityMatch[1]+';return localizedAbilityText})()');
 const example='【獨闖（Go Solo）】【阻擋（Blocker）】【快速（Quick）】將一顆任務骰重置。攻擊已橫置的單位。以重置狀態打出。【橫置（Spend）】';
 assert.equal(formatAbility(example),'【獨武俠（Go Solo）】【攔截（Blocker）】【快速反應（Quick）】將一顆委託骰重置。攻擊已使用的單位。以就緒狀態打出。【橫置（Spend）】','Standardize only equivalent card ability terminology while retaining action verbs');
-let impacted=0;
+
 for(const card of beta){
  const translated=formatAbility(card.abilityZh);
- if(translated!==card.abilityZh)impacted++;
+ assert(!/任務骰|任務區|獨闖/.test(card.abilityZh),'Canonical source vocabulary: '+card.id);
  for(const old of ['任務骰','獨闖（Go Solo）','阻擋（Blocker）','快速（Quick）','重置狀態','已橫置的']){
   assert(!translated.includes(old),'Old terminology leaked into V3 card detail: '+card.id+' / '+old);
  }
  assert.equal(formatAbility(translated),translated,'Terminology formatter must be idempotent: '+card.id);
 }
-assert(impacted>=79,'At least the 79 historical Gig Die translations must be standardized');
+for(const file of ['beta-cards.json','v3/embracing-reference.js','v3/card-reference.js','official-cards.js','index.html','README.md']){
+ assert(!/任務骰|任務區|獨闖/.test(read(file)),'Legacy vocabulary in source: '+file);
+}
 assert(gallerySource.includes('localizedAbilityText(c.abilityZh'),'Card detail must display the standardized wording');
 assert(gallerySource.includes('abilityZh:localizedAbilityText(source.abilityZh'),'Starter cards must use the standardized wording');
 // Bilingual gameplay audit: compare all 178 cards' printed effect labels and
@@ -62,7 +65,7 @@ const triggerLabels=[
  [/\{Call\}/,'【呼叫（Call）】'],[/\{Play\}/,'【打出（Play）】'],
  [/\{Attack\}/,'【攻擊（Attack）】'],[/\{Spend\}/,'【橫置（Spend）】'],
  [/\{Quick\}/,'【快速（Quick）】'],[/\{Blocker\}/,'【阻擋（Blocker）】'],
- [/\{Defeated\}/,'【被擊敗（Defeated）】'],[/\{Go Solo\}/,'【獨闖（Go Solo）】']
+ [/\{Defeated\}/,'【被擊敗（Defeated）】'],[/\{Go Solo\}/,'【獨武俠（Go Solo）】']
 ];
 const sameRuleChinese=new Map();
 for(const card of beta){
@@ -98,8 +101,8 @@ assert(betaById.get('B159').name==='Johnny Silverhand: Never Stop Fighting','B15
 assert(betaById.get('B061').abilityEnglish.includes('Equip to a friendly Unit or face-up Legend'),'Kiroshi Optics source already reflects official reminder erratum');
 // Catalogue pagination and complete 178-printing bilingual audit regression.
 assert(gallerySource.includes('const PAGE_SIZE=20;'),'Catalogue must display 20 cards on each full page (fills 5/4/2 column grids)');
-assert.equal(Math.ceil(beta.length/25),8,'178 Beta printings must span 8 pages with 25 per full page');
-assert.equal(beta.length-25*7,3,'Last Beta-only page contains 3 cards');
+assert.equal(Math.ceil(beta.length/20),9,'178 Beta printings must span 9 pages with 20 per full page');
+assert.equal(beta.length-20*8,18,'Last Beta-only page contains 18 cards');
 const reviewedRows=read('v3/ability-audit-2026-11-03.md').split('## 逐張核對清單')[1].split('## 下一個驗證門檻')[0].split('\n').filter(line=>/^\| (?:B\d{3}[AB]?|T\d{3}) \|/.test(line));
 assert.equal(reviewedRows.length,178,'Audit document must include each of 178 printings');
 const reviewIds=reviewedRows.map(line=>line.split('|')[1].trim());
