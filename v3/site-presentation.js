@@ -648,10 +648,3 @@
   const a=b.animate([{transform:'translateX(-105%) skewX(-12deg)'},{transform:'translateX(105vw) skewX(-12deg)'}],{duration:480,easing:'cubic-bezier(.7,0,.25,1)'});a.onfinish=()=>b.remove()};
  pages.forEach(s=>new MutationObserver(m=>{if(!ready||!ok())return;if(m.some(x=>x.oldValue&&/\bhide\b/.test(x.oldValue))&&!s.classList.contains('hide')&&s.id!=='battle')sweep()}).observe(s,{attributes:true,attributeFilter:['class'],attributeOldValue:true}));
 })();
-
-// v147: phone swipe dots for the home entry cards
-(()=>{
- const g=document.querySelector('#home .home-route-grid');if(!g||g.nextElementSibling?.classList.contains('home-route-dots'))return;
- const n=g.children.length,d=document.createElement('div');d.className='home-route-dots';d.setAttribute('aria-hidden','true');d.innerHTML='<i class="on"></i>'+'<i></i>'.repeat(n-1);g.after(d);
- const dots=[...d.children];g.addEventListener('scroll',()=>{const w=g.children[0].getBoundingClientRect().width+12;const i=Math.max(0,Math.min(n-1,Math.round(g.scrollLeft/w)));dots.forEach((x,k)=>x.classList.toggle('on',k===i))},{passive:true});
-})();
