@@ -1926,3 +1926,10 @@ body:not(.battle-wide) #rules .rr-step-icon>svg {width:100%;height:100%;color:va
  body:not(.battle-wide) .site-header::after {content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(11,11,13,.97) 0%,rgba(11,11,13,.9) 62%,rgba(11,11,13,0) 100%);opacity:0;transition:opacity .25s}
  body:not(.battle-wide) .site-header.is-over-content::after {opacity:1}
 }
+/* v119: phone chapter bar (learn/rules) gets the same dark backing once content runs under it */
+@media(max-width:800px) {
+ body:not(.battle-wide) :is(#learn .learning-sidebar,#rules .rules-index) {transition:background-color .25s}
+ body:not(.battle-wide):has(.site-header.is-over-content) :is(#learn .learning-sidebar,#rules .rules-index) {background:#0b0b0d}
+ body:not(.battle-wide):has(.site-header.is-over-content) :is(#learn .learning-sidebar,#rules .rules-index)::after {content:"";position:absolute;left:0;right:0;top:100%;height:12px;pointer-events:none;background:linear-gradient(180deg,#0b0b0d,rgba(11,11,13,0))}
+ body:not(.battle-wide):has(.site-header.is-over-content) .site-header::after {background:#0b0b0d}
+}
