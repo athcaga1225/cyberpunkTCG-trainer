@@ -153,7 +153,7 @@
  if(stage&&!reduced){let last='';new MutationObserver(()=>{const h=stage.querySelector('h2');const key=h?h.textContent:'';if(key===last)return;last=key;stage.classList.remove('is-swapping');void stage.offsetWidth;stage.classList.add('is-swapping');clearTimeout(stage._swapT);stage._swapT=setTimeout(()=>stage.classList.remove('is-swapping'),500)}).observe(stage,{childList:true})}
  // scroll reveal for big blocks (content stays visible if this never runs)
  if(reduced||!('IntersectionObserver' in window))return;
- const sel='#home .home-route,#home .home-closing,#rules .rule-section,#rules .rules-key-facts>div,#rules .rules-turn-flow li,#learn .lesson-references';
+ const sel='#home .site-section-heading,#home .home-route,#home .home-closing,#rules .rule-section,#rules .rules-key-facts>div,#rules :is(.rules-setup,.rules-timing)>div,#rules .rules-turn-flow li,#rules .rule-note,#learn .lesson-references,#decks .v3-filter-heading,#decks .beta-filters';
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
  const arm=()=>document.querySelectorAll(sel).forEach((el,i)=>{if(el.dataset.reveal!==undefined||el.closest('.hide'))return;const r=el.getBoundingClientRect();el.dataset.reveal='';if(r.top<innerHeight){el.classList.add('is-in');return}const sib=[...el.parentElement.children].indexOf(el);el.style.transitionDelay=Math.min(sib,3)*60+'ms';io.observe(el)});
  document.body.classList.add('js-reveal');arm();
@@ -504,4 +504,29 @@
  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||!enabled())return;
   const id=a.getAttribute('href').slice(1);const t=id&&document.getElementById(id);if(!t||t.matches('main>section'))return;
   e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})});
+})();
+
+// Hero parallax: page hero art drifts slower than the page while it is on screen.
+(()=>{'use strict';
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ let raf=0;
+ const run=()=>{raf=0;if(document.body.classList.contains('battle-wide'))return;
+  const art=[...document.querySelectorAll('#home .hero-art,.site-page-heading>[class*="hero-art"]')].find(e=>e.offsetParent!==null);if(!art)return;
+  const r=art.getBoundingClientRect();if(r.bottom<0)return;
+  art.style.setProperty('--hero-shift',Math.round(Math.max(0,-r.top+(art.closest('#home')?0:0))*.32)+'px')};
+ const q=()=>{if(!raf)raf=requestAnimationFrame(run)};
+ addEventListener('scroll',q,{passive:true});addEventListener('hashchange',()=>setTimeout(run,60));run();
+})();
+// Card hover tilt (desktop): catalogue cards lean toward the pointer with a soft sheen.
+(()=>{'use strict';
+ const fine=matchMedia('(hover:hover) and (pointer:fine)'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const grid=document.getElementById('betaResults');if(!grid)return;
+ let raf=0,cur=null,ev=null;
+ const apply=()=>{raf=0;if(!cur||!ev)return;const art=cur.querySelector('.beta-card-art');if(!art)return;const r=art.getBoundingClientRect();
+  const x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height;
+  art.style.setProperty('--tilt-x',((.5-y)*10).toFixed(2)+'deg');art.style.setProperty('--tilt-y',((x-.5)*12).toFixed(2)+'deg');
+  art.style.setProperty('--glare-x',(x*100).toFixed(1)+'%');art.style.setProperty('--glare-y',(y*100).toFixed(1)+'%');art.classList.add('is-tilting')};
+ const reset=t=>{const art=t&&t.querySelector('.beta-card-art');if(!art)return;art.classList.remove('is-tilting');['--tilt-x','--tilt-y'].forEach(k=>art.style.removeProperty(k))};
+ grid.addEventListener('pointermove',e=>{if(!fine.matches||reduced.matches||e.pointerType!=='mouse')return;const t=e.target.closest('.beta-tile');if(t!==cur){reset(cur);cur=t}ev=e;if(!raf)raf=requestAnimationFrame(apply)});
+ grid.addEventListener('pointerleave',()=>{reset(cur);cur=null});
 })();
