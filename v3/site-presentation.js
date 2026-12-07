@@ -227,7 +227,12 @@
   const h=stage.querySelector('h2'),key=h?h.textContent:'';
   if(key&&key!==lastKey){lastKey=key;lastNotice='';fire(stage.querySelector('.chapter-progress .number'),'is-glitch-soft')}
   const fb=stage.querySelector('.lesson-feedback');const n=fb?fb.textContent:'';
-  if(fb&&n!==lastNotice){lastNotice=n;fb.classList.add('is-new')}
+  if(fb&&n!==lastNotice){lastNotice=n;fb.classList.add('is-new');
+   // grow open instead of popping in: height, padding and opacity ease together, nothing below jumps
+   if(fb.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const cs=getComputedStyle(fb),h=fb.offsetHeight;
+    fb.animate([{height:'0px',paddingTop:'0px',paddingBottom:'0px',marginTop:'0px',marginBottom:'0px',opacity:0,overflow:'hidden'},
+     {height:h+'px',paddingTop:cs.paddingTop,paddingBottom:cs.paddingBottom,marginTop:cs.marginTop,marginBottom:cs.marginBottom,opacity:1,overflow:'hidden'}],
+     {duration:380,easing:'cubic-bezier(.2,.7,.2,1)'})}}
   if(!fb)lastNotice='';
  }).observe(stage,{childList:true,subtree:true});
 })();
