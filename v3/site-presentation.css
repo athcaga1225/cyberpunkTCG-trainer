@@ -1878,7 +1878,7 @@ body:not(.battle-wide) #rules .rr-step-icon>svg {width:100%;height:100%;color:va
 /* v105: new hero art framing */
 /* v107: mobile header fade is painted in every state (open/closing too) so it never arrives late */
 @media(max-width:800px) {
- body:not(.battle-wide) .site-header,body:not(.battle-wide) .site-header.is-scrolled,body:not(.battle-wide):has(#home:not(.hide)) .site-header,body:not(.battle-wide):has(#home:not(.hide)) .site-header.is-scrolled,body:not(.battle-wide) :is(.site-header.nav-open,.site-header.nav-closing),body:not(.battle-wide):has(#home:not(.hide)) .site-header.nav-open,body:not(.battle-wide):has(#home:not(.hide)) .site-header.nav-closing {background:linear-gradient(180deg,rgba(11,11,13,.98) 0%,rgba(11,11,13,.95) 72%,rgba(11,11,13,0) 100%) top/100% calc(68px + env(safe-area-inset-top,0px)) no-repeat;transition:none}
+ body:not(.battle-wide) .site-header,body:not(.battle-wide) .site-header.is-scrolled,body:not(.battle-wide):has(#home:not(.hide)) .site-header,body:not(.battle-wide):has(#home:not(.hide)) .site-header.is-scrolled,body:not(.battle-wide) :is(.site-header.nav-open,.site-header.nav-closing),body:not(.battle-wide):has(#home:not(.hide)) .site-header.nav-open,body:not(.battle-wide):has(#home:not(.hide)) .site-header.nav-closing {background:linear-gradient(180deg,rgba(11,11,13,.6) 0%,rgba(11,11,13,.28) 55%,rgba(11,11,13,0) 100%) top/100% calc(68px + env(safe-area-inset-top,0px)) no-repeat;transition:none}
 }
 /* v108: phone hero art keeps each subject centred */
 @media(max-width:800px) {
@@ -1920,4 +1920,9 @@ body:not(.battle-wide) #rules .rr-step-icon>svg {width:100%;height:100%;color:va
  body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-chips:not(.v3-chips-edition) {margin:-12px -24px 0;padding:0 24px 2px}
  body:not(.battle-wide) #decks #betaCardCollection .v3-chips:not(.v3-chips-edition) .v3-chip {height:40px;padding:0 13px;font-size:13px}
  body:not(.battle-wide) #decks #betaCardCollection .v3-chips-color .v3-chip:not([data-value="all"]) {width:40px;padding:0}
+}
+/* v118: phone header darkens only once page content (not the hero art) sits under it */
+@media(max-width:800px) {
+ body:not(.battle-wide) .site-header::after {content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(11,11,13,.97) 0%,rgba(11,11,13,.9) 62%,rgba(11,11,13,0) 100%);opacity:0;transition:opacity .25s}
+ body:not(.battle-wide) .site-header.is-over-content::after {opacity:1}
 }

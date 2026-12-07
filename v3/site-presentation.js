@@ -52,7 +52,11 @@
  'use strict';
  const header=document.querySelector('.site-header');if(!header)return;
  let frame=0;
- function update(){frame=0;header.classList.toggle('is-scrolled',scrollY>4)}
+ // is-over-content: the page's hero art has scrolled out from under the header
+ function update(){frame=0;header.classList.toggle('is-scrolled',scrollY>4);
+  const art=[...document.querySelectorAll('#home .hero-art,.site-page-heading>[class*="hero-art"]')].find(e=>e.offsetParent!==null);
+  const over=art?art.getBoundingClientRect().bottom<header.offsetHeight+40:scrollY>4;header.classList.toggle('is-over-content',over)}
+ window.addEventListener('hashchange',()=>setTimeout(update,60));
  window.addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(update)},{passive:true});
  update();
 })();
