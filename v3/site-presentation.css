@@ -2021,25 +2021,33 @@ body:not(.battle-wide) #rules .rules-timing>div {grid-template-columns:184px min
 @media(max-width:800px) {body:not(.battle-wide) #rules .rules-timing>div {grid-template-columns:1fr}}
 
 /* v143: HUD treatment (as the rules phase cards) for red-bar callouts and learn lesson titles: left bar, red fade, corner brackets, scan-in */
-body:not(.battle-wide) :is(#rules .rule-note,#learn #tableOrientation .field-map-key,#learn #labStage .chapter-quiz,#learn .lesson-references .lesson-ref>summary,#learn #labStage>h2).nct-hud {--hc:var(--site-accent);position:relative;border:0;box-shadow:inset 3px 0 0 var(--hc);background:
+body:not(.battle-wide) :is(#rules .rule-note,#learn #tableOrientation .field-map-key,#learn #labStage .chapter-quiz,#learn #labStage>h2).nct-hud {--hc:var(--site-accent);position:relative;border:0;box-shadow:inset 3px 0 0 var(--hc);background:
  linear-gradient(var(--hc),var(--hc)) right top/12px 1px no-repeat,linear-gradient(var(--hc),var(--hc)) right top/1px 12px no-repeat,
  linear-gradient(var(--hc),var(--hc)) right bottom/12px 1px no-repeat,linear-gradient(var(--hc),var(--hc)) right bottom/1px 12px no-repeat,
  linear-gradient(90deg,rgba(248,80,74,.16),rgba(248,80,74,.03) 70%,transparent)}
 body:not(.battle-wide) #rules .rule-note.nct-hud,body:not(.battle-wide) #learn #tableOrientation .field-map-key.nct-hud {padding:16px 22px 16px 20px}
 body:not(.battle-wide) #learn #labStage .chapter-quiz.nct-hud {padding:22px 24px}
-body:not(.battle-wide) #learn #labStage~.lesson-references .lesson-ref>summary.nct-hud,body:not(.battle-wide) #learn .lesson-references .lesson-ref>summary.nct-hud {padding:18px 20px 18px 20px;margin:10px 0}
 body:not(.battle-wide) #learn #labStage>h2.nct-hud {padding:14px 22px 16px 18px}
 @media(max-width:800px) {
  body:not(.battle-wide) #learn #labStage>h2.nct-hud.nct-hud {font-size:min(26px,calc((100vw - 88px) / 14.3))}
 }
 @media (prefers-reduced-motion:no-preference) {
- body:not(.battle-wide) :is(#rules .rule-note,#learn #tableOrientation .field-map-key,#learn #labStage .chapter-quiz,#learn .lesson-references .lesson-ref>summary,#learn #labStage>h2).nct-hud.nct-hud-wait {opacity:0}
- body:not(.battle-wide) :is(#rules .rule-note,#learn #tableOrientation .field-map-key,#learn #labStage .chapter-quiz,#learn .lesson-references .lesson-ref>summary,#learn #labStage>h2).nct-hud.nct-hud-in {animation:nctPhaseScan .65s cubic-bezier(.6,0,.2,1) backwards}
- body:not(.battle-wide) :is(#rules .rule-note,#learn #tableOrientation .field-map-key,#learn #labStage .chapter-quiz,#learn .lesson-references .lesson-ref>summary,#learn #labStage>h2).nct-hud.nct-hud-in>* {animation:nctPhaseFlicker .5s steps(1,end) .4s backwards}
+ body:not(.battle-wide) :is(#rules .rule-note,#learn #tableOrientation .field-map-key,#learn #labStage .chapter-quiz,#learn #labStage>h2).nct-hud.nct-hud-wait {opacity:0}
+ body:not(.battle-wide) :is(#rules .rule-note,#learn #tableOrientation .field-map-key,#learn #labStage .chapter-quiz,#learn #labStage>h2).nct-hud.nct-hud-in {animation:nctPhaseScan .65s cubic-bezier(.6,0,.2,1) backwards}
+ body:not(.battle-wide) :is(#rules .rule-note,#learn #tableOrientation .field-map-key,#learn #labStage .chapter-quiz,#learn #labStage>h2).nct-hud.nct-hud-in>* {animation:nctPhaseFlicker .5s steps(1,end) .4s backwards}
 }
 /* v143: rules turn steps: STEP label before the number */
 body:not(.battle-wide) #rules .rules-turn-flow>li:not(.rr-phase)>span:not(.rr-step-icon)::before {content:"STEP";margin-right:8px;font:700 11px/1 "Chakra Petch",sans-serif;letter-spacing:.16em;color:var(--site-muted);vertical-align:.45em}
 /* v145: light HUD for reference rows and notes: corner brackets + left bar, no red fade */
-body:not(.battle-wide) :is(#rules .rule-note,#learn #tableOrientation .field-map-key,#learn .lesson-references .lesson-ref>summary).nct-hud {background:
+body:not(.battle-wide) :is(#rules .rule-note,#learn #tableOrientation .field-map-key).nct-hud {background:
  linear-gradient(var(--hc),var(--hc)) right top/12px 1px no-repeat,linear-gradient(var(--hc),var(--hc)) right top/1px 12px no-repeat,
  linear-gradient(var(--hc),var(--hc)) right bottom/12px 1px no-repeat,linear-gradient(var(--hc),var(--hc)) right bottom/1px 12px no-repeat}
+/* v146: one accordion design: learn reference rows match the rules glossary rows (no frame, same padding, weight and +/- icon) */
+body:not(.battle-wide) #learn .lesson-references .lesson-ref>summary {padding:20px 0;margin:0;background:none;box-shadow:none}
+body:not(.battle-wide) #learn .lesson-references .lesson-ref>summary b {font-weight:500}
+/* v146: keyword icons: full square frame (no cut corner) */
+body:not(.battle-wide) #rules .rules-timing dt .rr-kw {clip-path:none}
+/* v146: phone diagrams: more room above and below the arrows between the two items */
+@media(max-width:700px) {
+ body:not(.battle-wide) #learn .vf-arrow,body:not(.battle-wide) #learn .vf-arrow.is-op {padding:22px 0 22px 22px}
+}
