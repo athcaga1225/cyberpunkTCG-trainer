@@ -571,7 +571,10 @@ series.addEventListener('change',filter);
 pageSelect.addEventListener('change',()=>{page=Number(pageSelect.value);render();root.scrollIntoView({block:'start',behavior:'smooth'})});
 prev.addEventListener('click',()=>{if(page>0){page--;render();root.scrollIntoView({block:'start',behavior:'smooth'})}});
 next.addEventListener('click',()=>{if((page+1)*PAGE_SIZE<filtered.length){page++;render();root.scrollIntoView({block:'start',behavior:'smooth'})}});
-fetch('./beta-cards.json?v=32',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(data=>{
+// Phones on flaky connections: retry the main data a few times before showing the failure.
+const fetchJSON=(url,tries=3)=>fetch(url,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()})
+ .catch(err=>tries>1?new Promise(res=>setTimeout(res,700*(4-tries))).then(()=>fetchJSON(url,tries-1)):Promise.reject(err));
+fetchJSON('./beta-cards.json?v=32').then(data=>{
  const cards=(data.cards||[]).map(card=>({...card,abilityZh:localizedAbilityForCard(card)}));
  // Validate the actual Beta numbering: B005 has two printings (A/B);
  // B172 is not part of this 178-card index. The six T cards are Box Toppers.
@@ -588,10 +591,7 @@ fetch('./beta-cards.json?v=32',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error
 
  // Retail records are separate physical printings. Reuse verified Beta rules
  // only when the official card identity matches, and never show Beta art as Retail.
- fetch('v3/retail-printings.json?v=8',{cache:'no-cache'}).then(r=>{
-  if(!r.ok)throw Error('Retail manifest HTTP '+r.status);
-  return r.json();
- }).then(manifest=>{
+ fetchJSON('v3/retail-printings.json?v=8').then(manifest=>{
   const retail=(manifest.cards||[]).map(entry=>{
    const base=cards.find(c=>c.id===entry.betaId&&c.name===entry.name);
    if(!base)return null;
@@ -662,7 +662,7 @@ fetch('./beta-cards.json?v=32',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error
 
  // Retail starter decks: separate physical printings (v3/retail-starters.json, identity = set+deck+id).
  // Shared Chinese rules come from the matching Beta starter face; image, number and rarity are Retail's own.
- fetch('v3/retail-starters.json?v=1',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Retail starters HTTP '+r.status);return r.json()}).then(manifest=>{
+ fetchJSON('v3/retail-starters.json?v=1').then(manifest=>{
   const added=(manifest.cards||[]).map(entry=>{
    const base=starterCards.find(c=>c.set==='starter'&&c.deck===entry.deck&&c.id===entry.betaStarterId);
    if(!base||!entry.retailImageUrl)return null;
@@ -693,8 +693,9 @@ fetch('./beta-cards.json?v=32',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error
  filter();
 }).catch(err=>{
  status.hidden=false;
- status.textContent='Beta 資料載入失敗：'+err.message+'。請檢查網路後重新整理。';
+ status.textContent='卡牌資料載入失敗（'+err.message+'），請檢查網路後重新整理。';
  count.textContent='資料暫時無法載入';
+ const again=create('button','v3-reload','重新載入');again.type='button';again.addEventListener('click',()=>location.reload());count.after(again);
 });
 switchTo();
 })();

@@ -1914,3 +1914,9 @@ body:not(.battle-wide) .nct-lines.is-on .nct-line {opacity:1;filter:none;transla
 body:not(.battle-wide) .nct-pic-wait {clip-path:inset(18% 0 18% 0)}
 body:not(.battle-wide) .nct-pic-wait img {scale:1.16}
 @media(prefers-reduced-motion:reduce){body:not(.battle-wide) .nct-lines .nct-line {opacity:1;filter:none;translate:none;transition:none}body:not(.battle-wide) .nct-pic-wait {clip-path:none}body:not(.battle-wide) .nct-pic-wait img {scale:1}}
+/* v138: phone section titles: one line, one size for the whole site (fits the longest, 14 characters) */
+@media(max-width:800px) {
+ body:not(.battle-wide) :is(#home .site-section-heading h2,#rules .rule-section h2,#learn #labStage h2,#learn .lesson-references>h2,#decks #betaCardCollection .v3-filter-heading .v3-filter-title) {font-size:min(26px,calc((100vw - 48px) / 14.3));white-space:nowrap}
+ body:not(.battle-wide) :is(#home .site-section-heading h2,#rules .rule-section h2,#learn #labStage h2,#learn .lesson-references>h2,#decks .v3-filter-title) br {display:none}
+}
+body:not(.battle-wide) #decks #betaCardCollection .v3-reload {margin-left:12px;padding:6px 12px;border:1px solid var(--site-accent);background:none;color:var(--site-accent);font:600 13px/1.2 inherit;cursor:pointer}
