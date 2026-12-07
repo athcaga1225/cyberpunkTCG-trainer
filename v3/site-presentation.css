@@ -1898,3 +1898,26 @@ body:not(.battle-wide) #rules .rr-step-icon>svg {width:100%;height:100%;color:va
  body:not(.battle-wide) #rules .rules-index nav button {gap:10px}
  body:not(.battle-wide) #rules .rules-index nav button span {flex:none;width:30px}
 }
+/* v116: phone catalogue filters (CyberDEX-style): numbered steps, segmented edition, one FILTER block */
+@media(max-width:800px) {
+ body:not(.battle-wide) #decks #betaCardCollection .beta-filters {row-gap:20px}
+ body:not(.battle-wide) #decks #betaCardCollection .beta-filters :is(.v3-filter-search,.v3-filter-series,label:has(#betaType)) {position:relative}
+ body:not(.battle-wide) #decks #betaCardCollection .beta-filters :is(.v3-filter-search,.v3-filter-series,label:has(#betaType))::before {padding-left:26px}
+ body:not(.battle-wide) #decks #betaCardCollection .beta-filters :is(.v3-filter-search,.v3-filter-series,label:has(#betaType))::after {position:absolute;left:0;top:0;font:600 12px/1.2 var(--ff-label);letter-spacing:.14em;color:var(--site-accent)}
+ body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-filter-search::after {content:"01"}
+ body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-filter-series::after {content:"03"}
+ body:not(.battle-wide) #decks #betaCardCollection .beta-filters label:has(#betaType)::after {content:"04"}
+ body:not(.battle-wide) #decks #betaCardCollection .beta-filters label:has(#betaType)::before {content:"FILTER · 類型／顏色／稀有度"}
+ body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-fgroup-edition .v3-flabel::before {content:"02";display:inline-block;width:26px;color:var(--site-accent)}
+ body:not(.battle-wide) #decks #betaCardCollection .beta-filters :is(.v3-fgroup-color,.v3-fgroup-rarity) {margin-top:-12px}
+ body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-fgroup:is(.v3-fgroup-type,.v3-fgroup-color,.v3-fgroup-rarity) .v3-chips.v3-chips {margin-top:0}
+ body:not(.battle-wide) #decks #betaCardCollection .beta-filters :is(.v3-fgroup-color,.v3-fgroup-rarity) label::before {content:none}
+ body:not(.battle-wide) #decks #betaCardCollection .beta-filters :is(.v3-fgroup-color,.v3-fgroup-rarity) label {display:none}
+ body:not(.battle-wide) #decks #betaCardCollection .v3-chips-edition {gap:0;margin:-12px 0 0;padding:0;-webkit-mask-image:none;mask-image:none}
+ body:not(.battle-wide) #decks #betaCardCollection .v3-chips-edition .v3-chip {flex:1 1 0;justify-content:center;padding:0}
+ body:not(.battle-wide) #decks #betaCardCollection .v3-chips-edition .v3-chip+.v3-chip {margin-left:-1px}
+ body:not(.battle-wide) #decks #betaCardCollection .v3-chips-edition .v3-chip[aria-pressed="true"] {position:relative;z-index:1}
+ body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-chips:not(.v3-chips-edition) {margin:-12px -24px 0;padding:0 24px 2px}
+ body:not(.battle-wide) #decks #betaCardCollection .v3-chips:not(.v3-chips-edition) .v3-chip {height:40px;padding:0 13px;font-size:13px}
+ body:not(.battle-wide) #decks #betaCardCollection .v3-chips-color .v3-chip:not([data-value="all"]) {width:40px;padding:0}
+}
