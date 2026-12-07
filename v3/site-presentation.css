@@ -1930,17 +1930,6 @@ body:not(.battle-wide) .site-header.nav-instant nav,body:not(.battle-wide) .site
  body:not(.battle-wide) :is(#learn,#decks,#rules) .site-page-heading h1 br {display:none}
 }
 @media(min-width:801px){body:not(.battle-wide) #rules .rules-hero-art img {right:-12%}}
-/* v125: hero parallax + catalogue card tilt */
-body:not(.battle-wide) :is(#home .hero-art,.site-page-heading>[class*="hero-art"]) img {transform:translate3d(0,var(--hero-shift,0px),0);will-change:transform}
-@media(hover:hover) and (pointer:fine) {
- body:not(.battle-wide) #decks #betaCardCollection .beta-tile .beta-card-art {transform-style:preserve-3d}
- body:not(.battle-wide) #decks #betaCardCollection .beta-tile .beta-card-art.is-tilting {transform:perspective(900px) translateY(-5px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition:transform .08s linear,filter .22s ease}
- body:not(.battle-wide) #decks #betaCardCollection .beta-tile .beta-card-art::after {content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;background:radial-gradient(circle at var(--glare-x,50%) var(--glare-y,0%),rgba(255,255,255,.22),rgba(255,255,255,0) 55%);opacity:0;transition:opacity .25s;mix-blend-mode:screen}
- body:not(.battle-wide) #decks #betaCardCollection .beta-tile .beta-card-art.is-tilting::after {opacity:1}
-}
-@media(prefers-reduced-motion:reduce) {
- body:not(.battle-wide) :is(#home .hero-art,.site-page-heading>[class*="hero-art"]) img {transform:none}
-}
 /* v126: revealed blocks drop their transform (no stacking context left behind), and the
    catalogue filters always sit above the results bar so open menus are never covered */
 body:not(.battle-wide).js-reveal [data-reveal].is-in {translate:none}
