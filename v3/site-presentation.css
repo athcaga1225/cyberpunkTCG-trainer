@@ -2051,3 +2051,48 @@ body:not(.battle-wide) #rules .rules-timing dt .rr-kw {clip-path:none}
 @media(max-width:700px) {
  body:not(.battle-wide) #learn .vf-arrow,body:not(.battle-wide) #learn .vf-arrow.is-op {padding:22px 0 22px 22px}
 }
+
+/* v147: 繁中 in the home facts row matched to the numerals' visual height */
+body:not(.battle-wide) #home .hero-facts>span:last-child strong {font-size:30px;line-height:40px}
+@media(max-width:700px) {body:not(.battle-wide) #home .hero-facts>span:last-child strong {font-size:22px;line-height:29px}}
+/* v147: first-visit loader */
+html.nct-loading body::before {content:"";position:fixed;inset:0;z-index:9998;background:#0b0b0d}
+.nct-loader {position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0b0b0d;color:#f4f2ef;cursor:pointer;transition:opacity .4s ease,visibility .4s}
+.nct-loader.is-out {opacity:0;visibility:hidden;pointer-events:none}
+.nct-loader-in {display:grid;justify-items:start;gap:10px;width:min(320px,76vw)}
+.nct-loader-tag {font:600 11px/1 "Chakra Petch",sans-serif;letter-spacing:.3em;color:#ff5048}
+.nct-loader-num {font:700 clamp(72px,16vw,120px)/.9 "Chakra Petch",ui-monospace,monospace;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.nct-loader-label {font:600 12px/1 "Chakra Petch",sans-serif;letter-spacing:.3em;color:#9d9592}
+.nct-loader-label i {display:inline-block;width:8px;height:12px;margin-left:6px;vertical-align:-1px;background:#ff5048;animation:nctBlink .6s steps(1,end) infinite}
+.nct-loader-bar {display:block;width:100%;height:2px;background:#2a2627;overflow:hidden}
+.nct-loader-bar i {display:block;height:100%;background:#ff5048;transform:scaleX(0);transform-origin:left}
+.nct-loader small {font-size:12px;color:#6f6866;margin-top:6px}
+@keyframes nctBlink {50%{opacity:0}}
+/* v147: page change sweep (desktop) */
+.nct-wipe {position:fixed;top:0;bottom:0;left:0;width:42vw;z-index:9000;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,80,72,.9) 30%,#ff5048 70%,rgba(255,80,72,.0));mix-blend-mode:screen}
+/* v147: home closing line, lit per character on scroll */
+body:not(.battle-wide) #home .home-closing h2 .nct-lit {opacity:.18;transition:opacity .15s linear}
+/* v147: rotating text badge in the home hero (desktop/tablet) */
+body:not(.battle-wide) #home .nct-badge {position:absolute;right:max(24px,calc(50% - 640px));bottom:150px;width:128px;height:128px;z-index:1;pointer-events:none;color:rgba(244,242,239,.75)}
+body:not(.battle-wide) #home .nct-badge svg {width:100%;height:100%;overflow:visible;animation:nctSpin 26s linear infinite}
+body:not(.battle-wide) #home .nct-badge text {font:600 9.2px "Chakra Petch",sans-serif;letter-spacing:.14em;fill:currentColor}
+body:not(.battle-wide) #home .nct-badge span {position:absolute;inset:0;display:grid;place-items:center;font:700 18px/1 "Chakra Petch",sans-serif;color:#ff5048}
+@keyframes nctSpin {to{rotate:360deg}}
+@media(max-width:800px) {body:not(.battle-wide) #home .nct-badge {display:none}}
+@media (prefers-reduced-motion:reduce) {body:not(.battle-wide) #home .nct-badge svg {animation:none}}
+/* v147: home entry cards: phone = swipe sideways; tablet (single column) = each card stacks over the previous on scroll */
+@media(max-width:700px) {
+ body:not(.battle-wide) #home .home-route-grid {display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px;padding:0 24px 8px;scroll-padding:0 24px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ body:not(.battle-wide) #home .home-route-grid::-webkit-scrollbar {display:none}
+ body:not(.battle-wide) #home .home-route-grid>.home-route {flex:0 0 82%;scroll-snap-align:start}
+ body:not(.battle-wide) #home .home-route-dots {display:flex;justify-content:center;gap:8px;margin-top:14px}
+ body:not(.battle-wide) #home .home-route-dots i {width:18px;height:2px;background:#3a3536;transition:background-color .2s,width .2s}
+ body:not(.battle-wide) #home .home-route-dots i.on {width:28px;background:#ff5048}
+}
+@media(min-width:701px) {body:not(.battle-wide) #home .home-route-dots {display:none}}
+@media(min-width:701px) and (max-width:1100px) {
+ body:not(.battle-wide) #home .home-route-grid {gap:24px}
+ body:not(.battle-wide) #home .home-route-grid>.home-route {position:sticky;top:110px;background:#0b0b0d;box-shadow:0 -18px 30px rgba(0,0,0,.55)}
+ body:not(.battle-wide) #home .home-route-grid>.home-route:nth-child(2) {top:126px}
+ body:not(.battle-wide) #home .home-route-grid>.home-route:nth-child(3) {top:142px}
+}

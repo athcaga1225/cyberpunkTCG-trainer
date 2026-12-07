@@ -531,7 +531,7 @@
  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
  const EASE='cubic-bezier(.2,.7,.2,1)';
  // 1) headings: wrap each <br>-separated line, reveal lines with a stagger
- const heads=document.querySelectorAll('#home .site-section-heading h2,#home .home-closing h2,#rules .rule-section h2,#learn .lesson-references>h2,#decks .v3-filter-heading h2');
+ const heads=document.querySelectorAll('#home .site-section-heading h2,#rules .rule-section h2,#learn .lesson-references>h2,#decks .v3-filter-heading h2');
  heads.forEach(h=>{
   const lines=h.innerHTML.split(/<br\s*\/?>/i);let n=0;
   // a single line with an accent <em> rises in two beats: plain words, then the accent
@@ -611,4 +611,47 @@
  tag();
  const stage=document.getElementById('labStage');
  if(stage&&window.MutationObserver)new MutationObserver(tag).observe(stage,{childList:true});
+})();
+
+// v147: first-visit loader (LOADING 000→100, ~1s, tap to skip; never again on this browser)
+(()=>{
+ const root=document.documentElement;if(!root.classList.contains('nct-loading'))return;
+ try{localStorage.setItem('nct-intro-seen','1')}catch(e){}
+ const ov=document.createElement('div');ov.className='nct-loader';ov.setAttribute('role','status');ov.setAttribute('aria-label','載入中');
+ ov.innerHTML='<div class="nct-loader-in"><span class="nct-loader-tag">NIGHT CITY TRAINING</span><b class="nct-loader-num">000</b><span class="nct-loader-label">LOADING<i></i></span><span class="nct-loader-bar"><i></i></span><small>點一下略過</small></div>';
+ document.body.append(ov);
+ const num=ov.querySelector('.nct-loader-num'),bar=ov.querySelector('.nct-loader-bar i');
+ let done=false,start=performance.now();const DUR=950;
+ const end=()=>{if(done)return;done=true;num.textContent='100';bar.style.transform='scaleX(1)';ov.classList.add('is-out');root.classList.remove('nct-loading');setTimeout(()=>ov.remove(),420)};
+ const tick=now=>{if(done)return;const k=Math.min(1,(now-start)/DUR),e=1-Math.pow(1-k,2);num.textContent=String(Math.round(e*100)).padStart(3,'0');bar.style.transform='scaleX('+e+')';if(k<1)requestAnimationFrame(tick);else setTimeout(end,160)};
+ requestAnimationFrame(tick);ov.addEventListener('click',end);addEventListener('keydown',end,{once:true});
+})();
+// v147: home closing line lights up character by character as it scrolls through the view
+(()=>{
+ const h=document.querySelector('#home .home-closing h2');if(!h||h.dataset.lit)return;h.dataset.lit='1';
+ const text=h.textContent;h.setAttribute('aria-label',text);
+ h.innerHTML=[...text].map(c=>'<span class="nct-lit" aria-hidden="true">'+c+'</span>').join('');
+ const chars=[...h.children];
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){chars.forEach(c=>c.style.opacity=1);return}
+ let raf=0;const upd=()=>{raf=0;if(document.getElementById('home')?.classList.contains('hide'))return;const r=h.getBoundingClientRect(),vh=innerHeight;
+  const atEnd=scrollY+vh>=document.documentElement.scrollHeight-4;const p=atEnd?1:Math.max(0,Math.min(1,(vh*.9-r.top)/(vh*.35)));const n=chars.length;
+  chars.forEach((c,i)=>{const v=Math.max(0,Math.min(1,p*n*1.15-i));c.style.opacity=(.18+.82*v).toFixed(3)})};
+ const q=()=>{if(!raf)raf=requestAnimationFrame(upd)};addEventListener('scroll',q,{passive:true});addEventListener('resize',q);
+ new MutationObserver(q).observe(document.getElementById('home'),{attributes:true,attributeFilter:['class']});upd();
+})();
+// v147: page change: a red band sweeps across the new page (desktop, fine pointer only)
+(()=>{
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const ok=()=>matchMedia('(min-width:1001px) and (hover:hover) and (pointer:fine)').matches&&!document.body.classList.contains('battle-wide');
+ const pages=[...document.querySelectorAll('main>section')];let ready=false;setTimeout(()=>ready=true,800);
+ const sweep=()=>{const b=document.createElement('div');b.className='nct-wipe';b.setAttribute('aria-hidden','true');document.body.append(b);
+  const a=b.animate([{transform:'translateX(-105%) skewX(-12deg)'},{transform:'translateX(105vw) skewX(-12deg)'}],{duration:480,easing:'cubic-bezier(.7,0,.25,1)'});a.onfinish=()=>b.remove()};
+ pages.forEach(s=>new MutationObserver(m=>{if(!ready||!ok())return;if(m.some(x=>x.oldValue&&/\bhide\b/.test(x.oldValue))&&!s.classList.contains('hide')&&s.id!=='battle')sweep()}).observe(s,{attributes:true,attributeFilter:['class'],attributeOldValue:true}));
+})();
+
+// v147: phone swipe dots for the home entry cards
+(()=>{
+ const g=document.querySelector('#home .home-route-grid');if(!g||g.nextElementSibling?.classList.contains('home-route-dots'))return;
+ const n=g.children.length,d=document.createElement('div');d.className='home-route-dots';d.setAttribute('aria-hidden','true');d.innerHTML='<i class="on"></i>'+'<i></i>'.repeat(n-1);g.after(d);
+ const dots=[...d.children];g.addEventListener('scroll',()=>{const w=g.children[0].getBoundingClientRect().width+12;const i=Math.max(0,Math.min(n-1,Math.round(g.scrollLeft/w)));dots.forEach((x,k)=>x.classList.toggle('on',k===i))},{passive:true});
 })();
