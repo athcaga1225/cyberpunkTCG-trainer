@@ -1908,3 +1908,9 @@ body:not(.battle-wide):has(#home:not(.hide)) .site-header:not(.is-scrolled) {bor
 }
 /* v121: picking a page in the phone menu closes it at once (no fade-out of the list) */
 body:not(.battle-wide) .site-header.nav-instant nav,body:not(.battle-wide) .site-header.nav-instant nav * {transition:none}
+/* v137: heading lines rise out of a blur; home pictures open from a crop */
+body:not(.battle-wide) .nct-lines .nct-line {display:inline-block;opacity:0;filter:blur(8px);translate:0 .38em;transition:opacity .7s cubic-bezier(.2,.7,.2,1),filter .7s cubic-bezier(.2,.7,.2,1),translate .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * 110ms + 80ms)}
+body:not(.battle-wide) .nct-lines.is-on .nct-line {opacity:1;filter:none;translate:0 0}
+body:not(.battle-wide) .nct-pic-wait {clip-path:inset(18% 0 18% 0)}
+body:not(.battle-wide) .nct-pic-wait img {scale:1.16}
+@media(prefers-reduced-motion:reduce){body:not(.battle-wide) .nct-lines .nct-line {opacity:1;filter:none;translate:none;transition:none}body:not(.battle-wide) .nct-pic-wait {clip-path:none}body:not(.battle-wide) .nct-pic-wait img {scale:1}}

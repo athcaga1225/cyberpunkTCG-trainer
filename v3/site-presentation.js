@@ -525,3 +525,30 @@
   const want=row.children[saved.idx];if(!want||want.getAttribute('aria-pressed')==='true')return;
   busy=true;row.classList.add('no-anim');want.click();void row.offsetWidth;busy=false;requestAnimationFrame(()=>requestAnimationFrame(()=>row.classList.remove('no-anim')))}).observe(stage,{childList:true,subtree:true});
 })();
+
+// Headings rise line by line out of a soft blur; home images open from a crop as they scroll in.
+(()=>{'use strict';
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+ const EASE='cubic-bezier(.2,.7,.2,1)';
+ // 1) headings: wrap each <br>-separated line, reveal lines with a stagger
+ const heads=document.querySelectorAll('#home .site-section-heading h2,#home .home-closing h2,#rules .rule-section h2,#learn .lesson-references>h2,#decks .v3-filter-heading h2');
+ heads.forEach(h=>{
+  const lines=h.innerHTML.split(/<br\s*\/?>/i);let n=0;
+  // a single line with an accent <em> rises in two beats: plain words, then the accent
+  h.innerHTML=lines.map(l=>{const k=lines.length===1?l.indexOf('<em'):-1;const segs=k>0?[l.slice(0,k),l.slice(k)]:[l];
+   return segs.map(seg=>'<span class="nct-line" style="--i:'+(n++)+'">'+seg+'</span>').join('')}).join('<br>');
+  h.classList.add('nct-lines');
+ });
+ const hio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('is-on');hio.unobserve(e.target)}),{rootMargin:'0px 0px -10% 0px'});
+ heads.forEach(h=>hio.observe(h));
+ // 2) images: crop opens to full frame while the picture settles from a slight zoom
+ const pics=document.querySelectorAll('#home .route-pic,#home .starter-feature-art');
+ pics.forEach(p=>p.classList.add('nct-pic-wait'));
+ const pio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const p=e.target;pio.unobserve(p);
+  const img=p.querySelector('img');
+  const a=p.animate([{clipPath:'inset(18% 0 18% 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:1100,easing:EASE,fill:'forwards'});
+  if(img)img.animate([{scale:'1.16'},{scale:'1'}],{duration:1300,easing:EASE,fill:'forwards'});
+  a.finished.then(()=>{p.classList.remove('nct-pic-wait');p.getAnimations().forEach(x=>x.cancel());if(img)img.getAnimations().filter(x=>x.effect&&x.effect.getKeyframes().some(k=>k.scale)).forEach(x=>x.cancel())}).catch(()=>{});
+ }),{rootMargin:'0px 0px -6% 0px'});
+ pics.forEach(p=>pio.observe(p));
+})();
