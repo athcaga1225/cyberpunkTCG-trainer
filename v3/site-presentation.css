@@ -1599,7 +1599,7 @@ body:not(.battle-wide) #decks #betaCardCollection .v3-picker.is-page .v3-picker-
 body:not(.battle-wide) #decks .beta-pages>button {display:inline-flex;align-items:center;justify-content:center;gap:8px}
 @media(max-width:700px) {
  body:not(.battle-wide) #decks .beta-pages>button .pg-word {display:none}
- body:not(.battle-wide) #decks .beta-pages>button {width:46px;padding:0}
+ body:not(.battle-wide) #decks .beta-pages>button {width:46px;height:46px;min-height:46px;padding:0}
 }
 /* catalogue: a loading bar holds the space until the gallery script reveals the browser, then it fades in */
 body:not(.battle-wide) #decks .catalog-loading {display:grid;min-height:60vh;align-content:start;padding:48px 0 0}
