@@ -150,13 +150,14 @@
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  // lesson swap fade
  const stage=document.getElementById('labStage');
- if(stage&&!reduced){let last='';new MutationObserver(()=>{const h=stage.querySelector('h2');const key=h?h.textContent:'';if(key===last)return;last=key;stage.classList.remove('is-swapping');void stage.offsetWidth;stage.classList.add('is-swapping');clearTimeout(stage._swapT);stage._swapT=setTimeout(()=>stage.classList.remove('is-swapping'),500)}).observe(stage,{childList:true})}
+ if(stage&&!reduced){let last='';new MutationObserver(()=>{const h=stage.querySelector('h2');const key=h?h.textContent:'';if(key===last)return;last=key;stage.classList.remove('is-swapping');void stage.offsetWidth;stage.classList.add('is-swapping');clearTimeout(stage._swapT);stage._swapT=setTimeout(()=>stage.classList.remove('is-swapping'),500);if(typeof rearm==='function')requestAnimationFrame(rearm)}).observe(stage,{childList:true})}
+ let rearm=null;
  // scroll reveal for big blocks (content stays visible if this never runs)
  if(reduced||!('IntersectionObserver' in window))return;
- const sel='#home .site-section-heading,#home .home-route,#home .home-closing,#rules .rule-section,#rules .rules-key-facts>div,#rules :is(.rules-setup,.rules-timing)>div,#rules .rules-turn-flow li,#rules .rule-note,#learn .lesson-references,#decks .v3-filter-heading,#decks .beta-filters';
+ const sel='#home .site-section-heading,#home .home-route,#home .home-closing,#rules .rule-section,#rules .rules-key-facts>div,#rules :is(.rules-setup,.rules-timing)>div,#rules .rules-turn-flow li,#rules .rule-note,#learn .lesson-references,#learn #labStage>:is(.lesson-fig,.lesson-colors,.chapter-quiz,.arena,.actions,.chapter-actions),#decks .v3-filter-heading,#decks .beta-filters';
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
  const arm=()=>document.querySelectorAll(sel).forEach((el,i)=>{if(el.dataset.reveal!==undefined||el.closest('.hide'))return;const r=el.getBoundingClientRect();el.dataset.reveal='';if(r.top<innerHeight){el.classList.add('is-in');return}const sib=[...el.parentElement.children].indexOf(el);el.style.transitionDelay=Math.min(sib,3)*60+'ms';io.observe(el)});
- document.body.classList.add('js-reveal');arm();
+ document.body.classList.add('js-reveal');arm();rearm=arm;
  window.addEventListener('hashchange',()=>requestAnimationFrame(arm));
 })();
 
