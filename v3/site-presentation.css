@@ -1930,6 +1930,11 @@ body:not(.battle-wide) #rules .rr-step-icon>svg {width:100%;height:100%;color:va
 @media(max-width:800px) {
  body:not(.battle-wide) :is(#learn .learning-sidebar,#rules .rules-index) {transition:background-color .25s}
  body:not(.battle-wide):has(.site-header.is-over-content) :is(#learn .learning-sidebar,#rules .rules-index) {background:#0b0b0d}
- body:not(.battle-wide):has(.site-header.is-over-content) :is(#learn .learning-sidebar,#rules .rules-index)::after {content:"";position:absolute;left:0;right:0;top:100%;height:12px;pointer-events:none;background:linear-gradient(180deg,#0b0b0d,rgba(11,11,13,0))}
  body:not(.battle-wide):has(.site-header.is-over-content) .site-header::after {background:#0b0b0d}
 }
+/* v120: scrolled phone header is one solid block; no section fade on phone page switch; darker learn hero */
+@media(max-width:800px) {
+ body:not(.battle-wide) .site-header.is-over-content::after {background:#0b0b0d;transition:opacity .15s}
+ body:not(.battle-wide) main>section:not(.hide) {animation:none}
+}
+body:not(.battle-wide) #learn .learn-hero-art img {filter:brightness(.72) saturate(.95)}
