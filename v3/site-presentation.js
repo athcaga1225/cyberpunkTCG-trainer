@@ -594,3 +594,17 @@
   const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){board.classList.add('nct-boot');setTimeout(()=>board.classList.remove('nct-boot'),1800);io.disconnect()}},{threshold:.35});io.observe(board);
  }
 })();
+
+// v143: HUD callouts and lesson titles: tag, then scan in once when they come into view (lesson titles replay on lesson change)
+(()=>{
+ const SEL='#rules .rule-note,#learn #tableOrientation .field-map-key,#learn .chapter-quiz,#learn .lesson-ref>summary,#learn #labStage>h2';
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const io='IntersectionObserver' in window&&!reduce?new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;const e=x.target;io.unobserve(e);e.classList.remove('nct-hud-wait');e.classList.remove('nct-hud-in');void e.offsetWidth;e.classList.add('nct-hud-in');setTimeout(()=>e.classList.remove('nct-hud-in'),1300)}),{threshold:.2}):null;
+ const tag=()=>document.querySelectorAll(SEL).forEach(e=>{
+  if(e.classList.contains('nct-hud'))return;
+  e.classList.add('nct-hud');if(io){e.classList.add('nct-hud-wait');io.observe(e)}
+ });
+ tag();
+ const stage=document.getElementById('labStage');
+ if(stage&&window.MutationObserver)new MutationObserver(tag).observe(stage,{childList:true});
+})();
