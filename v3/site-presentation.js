@@ -512,3 +512,16 @@
   e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})});
 })();
 
+
+// Colour tabs keep their choice when the lesson re-renders after an answer (they are independent of the quiz).
+(()=>{'use strict';
+ const stage=document.getElementById('labStage');if(!stage)return;
+ let saved={key:'',idx:0},busy=false;
+ const lessonKey=()=>{const h=stage.querySelector('h2');return h?h.textContent:''};
+ stage.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.lesson-colors-row button');if(!b||busy)return;
+  saved={key:lessonKey(),idx:[...b.parentElement.children].indexOf(b)}},true);
+ new MutationObserver(()=>{if(busy)return;const row=stage.querySelector('.lesson-colors-row');if(!row)return;
+  if(lessonKey()!==saved.key){saved={key:lessonKey(),idx:0};return}
+  const want=row.children[saved.idx];if(!want||want.getAttribute('aria-pressed')==='true')return;
+  busy=true;want.click();busy=false}).observe(stage,{childList:true,subtree:true});
+})();
