@@ -11,6 +11,7 @@ import hashlib
 import html
 import json
 import re
+import tempfile
 import time
 import urllib.request
 from pathlib import Path
@@ -82,10 +83,10 @@ def verify(card):
     assert mime.startswith('image/') and image[:4] == b'RIFF' and image[8:12] == b'WEBP'
     number = retail['collector_number'].zfill(3)
     local = f"v3/retail-art/starter-{card['deck']}-{number}.webp"
-    (ROOT / local).write_bytes(image)
     canonical = next((c for c in json.loads((ROOT / 'beta-cards.json').read_text())['cards']
                       if c['name'] == card['name']), None)
-    return dict(id=number, officialCollectorNumber=retail['collector_number'], set='retail-starter', deck=card['deck'],
+    assert card["isLegend"] == (family["card_type"] == "Legend")
+    record = dict(id=number, officialCollectorNumber=retail['collector_number'], set='retail-starter', deck=card['deck'],
                 qty=card['qty'], isLegend=card['isLegend'], name=card['name'],
                 betaId=canonical['id'] if canonical else None, betaStarterId=card['betaStarterId'],
                 retailPrintingId=retail['id'], betaPrintingId=beta['id'],
@@ -104,11 +105,13 @@ def verify(card):
                 imageSha256=hashlib.sha256(image).hexdigest(),
                 mappingStatus='official-starter-printing-verified',
                 comparisonScope='Official per-printing English rules text and rarity; not a visual/OCR comparison of every printed face.')
+    return record, image
 
 
 def main():
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
-        cards = list(pool.map(verify, source_cards()))
+        results = list(pool.map(verify, source_cards()))
+    cards = [record for record, _ in results]
     cards.sort(key=lambda c: (c['deck'], c['id']))
     for deck in DECKS:
         subset = [c for c in cards if c['deck'] == deck]
@@ -119,7 +122,15 @@ def main():
                   checkedAt=datetime.datetime.now(datetime.timezone.utc).isoformat(),
                   decklistSource='https://cyberpunktcg.com/blog/wnc-starter-decks',
                   decks={k: dict(name=v) for k, v in DECKS.items()}, cards=cards)
-    (ROOT / 'v3/retail-starters.json').write_text(json.dumps(output, ensure_ascii=False, indent=2) + '\n')
+    with tempfile.TemporaryDirectory(prefix=".retail-starters-", dir=ROOT / "v3") as temp:
+        stage = Path(temp)
+        for record, image in results:
+            (stage / Path(record["retailImageUrl"]).name).write_bytes(image)
+        manifest = stage / "retail-starters.json"
+        manifest.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n")
+        for record in cards:
+            (stage / Path(record["retailImageUrl"]).name).replace(ROOT / record["retailImageUrl"])
+        manifest.replace(ROOT / "v3/retail-starters.json")
     print(json.dumps(dict(cards=len(cards), rarityDifferences=[c['deck'] + ':' + c['id'] for c in cards if c['rarityDiffersFromBeta']],
                          printedTextDifferences=[c['deck'] + ':' + c['id'] for c in cards if c['printedRulesDifferFromBeta']]), indent=2))
 
