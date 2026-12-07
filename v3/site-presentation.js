@@ -565,7 +565,7 @@
    const box={left:img.offsetLeft+'px',top:img.offsetTop+'px',width:img.offsetWidth+'px',height:img.offsetHeight+'px'};
    const layers=['nct-g nct-g1','nct-g nct-g2'].map(cls=>{const c=img.cloneNode();c.removeAttribute('id');c.alt='';c.setAttribute('aria-hidden','true');c.className=cls;Object.assign(c.style,box);frame.append(c);return c});
    frame.classList.add('nct-glitch');
-   setTimeout(()=>{layers.forEach(e=>e.remove());frame.classList.remove('nct-glitch');frame.dataset.glitched='1'},600);
+   setTimeout(()=>{layers.forEach(e=>e.remove());frame.classList.remove('nct-glitch');frame.dataset.glitched='1'},480);
   };
   if(img.complete&&img.naturalWidth)requestAnimationFrame(go);else img.addEventListener('load',()=>requestAnimationFrame(go),{once:true});
  };

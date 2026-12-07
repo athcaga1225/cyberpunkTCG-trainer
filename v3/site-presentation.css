@@ -2087,3 +2087,10 @@ body:not(.battle-wide) #home .nct-badge span {position:absolute;inset:0;display:
  body:not(.battle-wide) #home .home-route-grid>.home-route:nth-child(2) {top:126px}
  body:not(.battle-wide) #home .home-route-grid>.home-route:nth-child(3) {top:142px}
 }
+/* v149: card popup glitch, softer: thin slices, small RGB offsets that settle, shorter */
+body:not(.battle-wide) #decks #betaCardDetail .nct-glitch>img:not(.nct-g) {animation:nctGlitchMain2 .42s cubic-bezier(.2,.7,.2,1) both}
+body:not(.battle-wide) #decks #betaCardDetail .nct-glitch>.nct-g1 {filter:sepia(1) saturate(6) hue-rotate(-45deg);opacity:.55;animation:nctGlitchA2 .42s steps(1,end) both}
+body:not(.battle-wide) #decks #betaCardDetail .nct-glitch>.nct-g2 {filter:sepia(1) saturate(6) hue-rotate(150deg);opacity:.55;animation:nctGlitchB2 .42s steps(1,end) both}
+@keyframes nctGlitchMain2 {0%{opacity:0;filter:brightness(1.6) contrast(1.2)}18%{opacity:1;filter:brightness(1.25)}40%{translate:-1px 0}55%{translate:1px 0;filter:none}100%{translate:0 0;opacity:1;filter:none}}
+@keyframes nctGlitchA2 {0%{clip-path:inset(18% 0 74% 0);translate:-6px 0}16%{clip-path:inset(46% 0 46% 0);translate:4px 0}32%{clip-path:inset(71% 0 22% 0);translate:-3px 0}48%{clip-path:inset(30% 0 64% 0);translate:2px 0}64%{clip-path:inset(84% 0 11% 0);translate:-1px 0}80%,100%{clip-path:inset(50% 0 50% 0);translate:0 0}}
+@keyframes nctGlitchB2 {0%{clip-path:inset(58% 0 34% 0);translate:5px 0}16%{clip-path:inset(12% 0 81% 0);translate:-4px 0}32%{clip-path:inset(38% 0 55% 0);translate:3px 0}48%{clip-path:inset(76% 0 18% 0);translate:-2px 0}64%{clip-path:inset(24% 0 71% 0);translate:1px 0}80%,100%{clip-path:inset(50% 0 50% 0);translate:0 0}}
