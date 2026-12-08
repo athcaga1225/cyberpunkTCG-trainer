@@ -216,7 +216,9 @@
 (function(){
  'use strict';
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const fire=(el,cls='is-glitch')=>{if(!el)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);setTimeout(()=>el.classList.remove(cls),520)};
+ const fire=(el,cls='is-glitch')=>{if(!el)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);setTimeout(()=>{el.classList.remove(cls);if(el.tagName==='H1')el.classList.add('nct-anim-done')},520)};
+ // a page title that has finished its glitch keeps still (removing the glitch class must not replay the entrance fade); re-armed when its page is hidden
+ document.querySelectorAll('main>section').forEach(s=>new MutationObserver(()=>{if(s.classList.contains('hide'))s.querySelectorAll('h1.nct-anim-done').forEach(h=>h.classList.remove('nct-anim-done'))}).observe(s,{attributes:true,attributeFilter:['class']}));
  // page titles glitch once when a page is shown
  const titleFor=id=>document.querySelector('#'+id+' .site-page-heading h1, #'+id+' .hero-copy h1');
  const onPage=()=>{const id=(location.hash||'#home').slice(1);setTimeout(()=>fire(titleFor(id)),760)};

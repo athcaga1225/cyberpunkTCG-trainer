@@ -2170,3 +2170,4 @@ body:not(.battle-wide).js-reveal :is(#home .site-section-heading,#home .home-clo
 body:not(.battle-wide) #learn #labStage.is-swapping>h2 {animation-name:nctFadeOnly}
 @keyframes nctGateIn {0%{opacity:0}100%{opacity:1}}
 @keyframes nctCatIn {from{opacity:0}to{opacity:1}}
+body:not(.battle-wide) main>section:not(.hide) :is(.site-page-heading>div,.hero-copy)>h1.nct-anim-done {animation:none}
