@@ -8,7 +8,7 @@ await open('referenceSetup');await open('referenceCards');
 for(const w of [390,601,768,900,1100,1440]){
  await p.setViewportSize({width:w,height:1000});
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no learning overflow '+w);
- assert.equal(await p.locator('.pregame-setup-flow>div').count(),4);assert.equal(await p.locator('#preGameChecklist .rf-metric').count(),3);assert.match(await p.locator('#preGameChecklist .rf-metric').nth(2).innerText(),/6\s*顆/);
+ assert.equal(await p.locator('.pregame-setup-flow>div').count(),4);assert.equal(await p.locator('#preGameChecklist .rf-metric').count(),3);assert.match(await p.locator('#preGameChecklist .rf-metric').nth(2).innerText(),/≤\s*3\s*張/);assert.equal(await p.locator('#preGameChecklist .rf-deck .vf-die').count(),0);assert.equal(await p.locator('.pregame-setup-flow>div').nth(1).locator('.vf-die').count(),6);
  const measurement=await p.locator('.pregame-setup-flow').evaluate(e=>({columns:getComputedStyle(e).gridTemplateColumns,steps:[...e.children].map(c=>({width:c.getBoundingClientRect().width,overflow:c.scrollWidth>c.clientWidth+1}))}));
  console.log('learn',w,JSON.stringify(measurement));assert(measurement.steps.every(c=>!c.overflow),'steps fit '+w);
 }

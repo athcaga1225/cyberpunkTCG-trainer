@@ -356,7 +356,7 @@
  mount('#preGameChecklist .ref-fig-deck','rf-deck',
   metric(`<span class="rf-cards is-step">${rep(3,()=>card('is-red'))}</span>`,'3','張','傳奇卡','不同名，另外放','is-accent')+
   metric(`<span class="rf-stack is-step">${rep(3,()=>cardDown())}</span>`,'40<span>–</span>50','張','主牌組','不含傳奇卡')+
-  metric(`<span class="rf-setup-dice">${DN.map(([n])=>die(n,'')).join('')}</span>`,'6','顆','委託骰','d4～d20，各 1 顆'));
+  metric(`<span class="rf-cards is-step">${rep(3,()=>card())}</span>`,'≤ 3','張','同名、同副標題','最多 3 張'));
 
  mount('#preGameChecklist .ref-fig-dice','rf-dice',DN.map(([n,zh])=>`<div class="rf-die">${die(n,'')}<strong>d${n}</strong><small>${zh}</small></div>`).join(''));
  const steps=document.querySelectorAll('#preGameChecklist .pregame-setup-flow>div');

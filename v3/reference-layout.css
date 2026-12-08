@@ -100,6 +100,8 @@ body:not(.battle-wide) #learn #referenceCards .rf-pay-row .rf-gain {font-size:16
  }
  body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-metric:first-child {border-top:0;padding-top:0}
  body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-visual {grid-area:visual;height:auto;margin:0}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-metric .rf-cards.is-step {gap:4px}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-metric .rf-cards.is-step .vf-card {width:26px;height:38px}
  body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-value {grid-area:value;margin:0}
  body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-metric>strong {grid-area:title}
  body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-metric>small {grid-area:note}

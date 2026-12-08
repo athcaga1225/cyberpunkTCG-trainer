@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | 準備與開局摘要 | 規則頁 `#rulesFlow .rules-setup` | 左標籤靠上、內文限制行長，圖示與說明靠近，縮減過度留白。 |
 | 能力觸發時機 | 規則頁 `#rulesActions .rules-timing` | 固定欄位、較緊湊列高、取消圖示外框，CALL 主規則與補充時機分層。關鍵字表共用相同列樣式。 |
-| 準備卡牌 | 教學第一課 `#referenceSetup` | 三項準備物品：3 張傳奇／40～50 張主牌／6 顆委託骰。同名最多 3 張列為組牌限制。 |
+| 準備卡牌 | 教學第一課 `#referenceSetup` | 三項卡牌資訊：3 張傳奇／40～50 張主牌／同名同副標題最多 3 張。使用者再次確認此區只介紹卡牌，已恢復右欄的三張卡牌示意；骰子留在開局擺放步驟。 |
 | 開局準備與擺放 | 同一教學展開區 | 四步：洗牌與蓋牌／擺骰／決定先後手／抽起始手牌。桌面四欄、平板兩欄、手機單欄，圖示帶與說明起點對齊。先手兩張已使用放在步驟下方。 |
 | 卡牌類型與支付 | 教學第一課 `#referenceCards` | 維持兩個獨立子區塊，桌面並排、窄版堆疊，取消外框、統一標題及圖文起點。卡面解說仍留在原處。 |
 
@@ -16,13 +16,13 @@
 
 ## 維護界線
 
-- 新增 `v3/reference-layout.css?v=1`，集中這五處規則，載在 presentation CSS 後。沿用既有變數與 SVG helpers，沒有新增色系或外部依賴。
-- `site-presentation.css` 未修改，保留 Claude 原有工作；`site-presentation.js` 只調整指定圖例與支付說明，版本升為 91。
+- 新增 `v3/reference-layout.css?v=2`，集中這五處規則，載在 presentation CSS 後。沿用既有變數與 SVG helpers，沒有新增色系或外部依賴。
+- `site-presentation.css` 未修改，保留 Claude 原有工作；`site-presentation.js` 只調整指定圖例與支付說明，版本升為 92。
 - 更新 `v3/index.html` 的原有內容與樣式引用。規則、教學、卡牌及對戰路由均維持。
 - 對戰 JS、桌面 CSS、首頁、卡牌列表穩定性修正未改動。
 
 ## 驗證
 
-- 新增 `tests/v3-lesson-reference-layout.browser.cjs`：390／601／768／900／1100／1440px，檢查水平溢出、四個步驟、三項物品、類型／支付圖例對齊及頁面錯誤，並擷取各區實際畫面。
+- 新增 `tests/v3-lesson-reference-layout.browser.cjs`：390／601／768／900／1100／1440px，檢查水平溢出、四個步驟、三項卡牌資訊、類型／支付圖例對齊及頁面錯誤，並擷取各區實際畫面。
 - 既有 `v3-site-presentation.browser.cjs` 通過，包含教學進度、展開、規則搜尋與導覽；另以前一版正式站作基準，比對對戰開局與桌面計算樣式／尺寸相同。
 - 22 個 Node 測試通過，無 `!important`，新增選擇器皆以 `body:not(.battle-wide)` 限定。
