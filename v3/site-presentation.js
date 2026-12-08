@@ -440,7 +440,7 @@
   '<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M7 14h4M13 14h4M7 10.5h10"/>'];
  spans.forEach((s,i)=>{const t=document.createElement('template');t.innerHTML='<svg class="hf-icon" viewBox="0 0 24 24" aria-hidden="true">'+P[i]+'</svg>';s.prepend(t.content.firstElementChild)});
 })();
-// Catalogue re-render: hold the grid height while cards are swapped, fade the batch in once, fade each artwork in when it has decoded.
+// Catalogue updates keep the list visible; only newly loaded artwork fades in.
 (()=>{'use strict';
  const grid=document.getElementById('betaResults');if(!grid)return;
  let held=0,release=0;
@@ -448,7 +448,6 @@
  new ResizeObserver(()=>{if(grid.childElementCount)held=grid.offsetHeight}).observe(grid);
  new MutationObserver(()=>{
   if(held){grid.style.minHeight=held+'px';clearTimeout(release);release=setTimeout(()=>{grid.style.minHeight='';held=grid.offsetHeight},600)}
-  grid.classList.remove('is-batch');void grid.offsetWidth;grid.classList.add('is-batch');
   grid.querySelectorAll('.beta-card-art img').forEach(prep);
  }).observe(grid,{childList:true});
  grid.querySelectorAll('.beta-card-art img').forEach(prep);

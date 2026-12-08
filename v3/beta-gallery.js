@@ -270,7 +270,7 @@ function sortResults(cards){
   return cardNumberSort(a,b);
  });
 }
-function filter(){
+function filter({preservePage=false}={}){
  const q=search.value.toLowerCase().trim().replace(/^β/,'b');
  const selectedSet=series.value,choice=rarity.value,type=typeFilter.value,color=colorFilter.value;
  const numberQuery=/^(?:b|r|t)?\d{1,3}[ab]?$/.test(q);
@@ -297,8 +297,8 @@ function filter(){
  // Every physical printing remains visible, including matching Beta / Retail / Starter editions.
  filtered=chosen;
  sortResults(filtered);
- page=0;
- render();
+ if(!preservePage)page=0;
+ render({closeDetail:!preservePage});
 }
 
 function openCard(c){
@@ -499,8 +499,10 @@ starter.addEventListener('click',event=>{
  openStarterCard(anchor);
 },true);
 
+const printingKey=c=>c.set+':'+(c.deck||'')+':'+c.id;
 function tile(c){
  const btn=create('button','beta-tile');btn.type='button';btn.dataset.cardId=c.id;btn.setAttribute('aria-pressed','false');btn.setAttribute('aria-label','檢視 '+printingLabel(c)+' '+zhName(c));
+ btn.dataset.printingKey=printingKey(c);
  const visual=create('span','beta-card-art');
  const img=document.createElement('img');img.loading='lazy';img.decoding='async';setBestArt(c,img);img.alt=c.name+' 卡圖';
  const fallback=create('span','beta-art-fallback',c.set==='retail'&&!c.imageUrl?'RETAIL 正式卡圖待補':'圖片無法顯示');
@@ -516,12 +518,18 @@ function tile(c){
  btn.addEventListener('click',()=>openCard(c));
  return btn;
 }
-function render(){
- if(detail.open)detail.close();
- grid.replaceChildren();
- const start=page*PAGE_SIZE,items=filtered.slice(start,start+PAGE_SIZE);
- for(const c of items)grid.append(tile(c));
+function render({closeDetail=true}={}){
+ if(closeDetail&&detail.open)detail.close();
  const totalPages=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE));
+ page=Math.min(page,totalPages-1);
+ const start=page*PAGE_SIZE,items=filtered.slice(start,start+PAGE_SIZE);
+ // Keep unchanged physical printings and decoded artwork alive across updates.
+ // Independent manifests may finish after the user has started reading cards.
+ const existing=new Map([...grid.querySelectorAll(':scope>.beta-tile')].map(el=>[el.dataset.printingKey,el]));
+ const nodes=items.map(c=>existing.get(printingKey(c))||tile(c));
+ if(nodes.length){
+  if(grid.children.length!==nodes.length||nodes.some((el,i)=>grid.children[i]!==el))grid.replaceChildren(...nodes);
+ }
  pages.textContent='／共 '+totalPages+' 頁';
  pageSelect.replaceChildren();
  for(let n=1;n<=totalPages;n++){const option=create('option','',`第 ${n} 頁`);option.value=String(n-1);pageSelect.append(option)}
@@ -533,7 +541,8 @@ function render(){
   const hint=query?'找不到符合「'+query+'」的卡牌，請檢查關鍵字或調整系列、顏色、稀有度等篩選條件。':'目前沒有符合篩選條件的卡牌，請調整系列、顏色或稀有度。';
   const empty=create('p','beta-empty v3-no-results',hint);
   empty.setAttribute('role','status');
-  grid.append(empty);
+  // Empty results replace the old cards together, keeping filters visible.
+  grid.replaceChildren(empty);
  }
 }
 document.getElementById('betaDetailClose').addEventListener('click',()=>detail.close());
@@ -607,7 +616,7 @@ fetchJSON('./beta-cards.json?v=32').then(data=>{
    const option=create('option','',label);option.value=label;rarity.append(option);
    existingRarityValues.add(label);
   }
-  filter();
+  filter({preservePage:true});
  }).catch(error=>console.warn('Retail printings not ready:',error));
  all=cards;filtered=all.slice();
  starterCards=[];
@@ -676,7 +685,7 @@ fetchJSON('./beta-cards.json?v=32').then(data=>{
   if(added.length!==40)console.warn('Retail starters: expected 40 printings, got',added.length);
   if(!added.length)return;
   starterCards.push(...added);
-  filter();
+  filter({preservePage:true});
  }).catch(error=>console.warn('Retail starters not ready:',error));
  const rarityNames=[...new Set([...cards,...all,...starterCards].map(c=>c.rarity).filter(Boolean))];
  const order=[...rarityHighToLow,'Nova Rare'];
