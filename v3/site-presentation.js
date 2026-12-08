@@ -553,23 +553,43 @@
  pics.forEach(p=>pio.observe(p));
 })();
 
-// v141: card detail popup: glitch the card image in once each time a card (or printing) is shown.
+// v162: card detail popup: canvas glitch (pixel mosaic, then horizontal smears) ~0.65s, 1s after the popup has fully appeared
 (()=>{
  const dlg=document.getElementById('betaCardDetail');
  if(!dlg||!window.MutationObserver||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const run=frame=>{
-  const img=frame.querySelector('img:not(.nct-g)');if(!img||frame.classList.contains('nct-glitch'))return;
-  const go=()=>{
-   if(!img.naturalWidth||!dlg.open)return;
-   frame.querySelectorAll('.nct-g').forEach(e=>e.remove());
-   const box={left:img.offsetLeft+'px',top:img.offsetTop+'px',width:img.offsetWidth+'px',height:img.offsetHeight+'px'};
-   const layers=['nct-g nct-g1','nct-g nct-g2'].map(cls=>{const c=img.cloneNode();c.removeAttribute('id');c.alt='';c.setAttribute('aria-hidden','true');c.className=cls;Object.assign(c.style,box);frame.append(c);return c});
-   frame.classList.add('nct-glitch');
-   setTimeout(()=>{layers.forEach(e=>e.remove());frame.classList.remove('nct-glitch');frame.dataset.glitched='1'},480);
-  };
-  if(img.complete&&img.naturalWidth)requestAnimationFrame(go);else img.addEventListener('load',()=>requestAnimationFrame(go),{once:true});
+ let openedAt=0;
+ new MutationObserver(()=>{if(dlg.open)openedAt=performance.now()}).observe(dlg,{attributes:true,attributeFilter:['open']});
+ const R=(a,b)=>a+Math.random()*(b-a);
+ const glitch=(frame,img)=>{
+  if(!dlg.open||!img.isConnected||!img.naturalWidth)return;
+  frame.querySelectorAll('.nct-gcv').forEach(e=>e.remove());
+  const W=img.offsetWidth,H=img.offsetHeight;if(W<40)return;
+  const pad=Math.round(W*.2),dpr=Math.min(2,devicePixelRatio||1);
+  const cv=document.createElement('canvas');cv.className='nct-gcv';cv.setAttribute('aria-hidden','true');
+  cv.width=(W+pad*2)*dpr;cv.height=H*dpr;Object.assign(cv.style,{left:(img.offsetLeft-pad)+'px',top:img.offsetTop+'px',width:(W+pad*2)+'px',height:H+'px'});
+  frame.append(cv);const g=cv.getContext('2d');g.scale(dpr,dpr);
+  const tiny=document.createElement('canvas');tiny.width=tiny.height=4;const tg=tiny.getContext('2d');
+  const sx=img.naturalWidth/W,sy=img.naturalHeight/H,grid=W/22,DUR=650;const t0=performance.now();let last=-1;
+  const frameDraw=now=>{
+   const t=(now-t0)/DUR;if(t>=1||!dlg.open){cv.remove();return}
+   const tick=Math.floor((now-t0)/45);if(tick===last){requestAnimationFrame(frameDraw);return}last=tick;
+   g.clearRect(0,0,W+pad*2,H);g.imageSmoothingEnabled=false;
+   if(t<.55){const k=1-t/.55,n=Math.round(4+16*k);g.filter='saturate(1.9) brightness(1.25)';
+    for(let i=0;i<n;i++){const bw=Math.round(R(1,3.2))*grid,bh=Math.round(R(1,2.4))*grid;const x=Math.floor(R(0,W-bw)/grid)*grid,y=Math.floor(R(0,H-bh)/grid)*grid;
+     const cells=Math.max(1,Math.round(bw/grid));tg.clearRect(0,0,4,4);tg.drawImage(img,x*sx,y*sy,bw*sx,bh*sy,0,0,Math.min(4,cells),Math.min(4,Math.max(1,Math.round(bh/grid))));
+     const off=Math.random()<.45?Math.round(R(-pad,pad)/grid)*grid:0;g.globalAlpha=R(.85,1);
+     g.drawImage(tiny,0,0,Math.min(4,cells),Math.min(4,Math.max(1,Math.round(bh/grid))),pad+x+off,y,bw,bh)}}
+   g.filter='none';if(t>.3){const k=1-Math.max(0,(t-.3)/.7),n=Math.round(1+6*k);
+    for(let i=0;i<n;i++){const y=R(H*.08,H*.92),h=R(1.5,5),stretch=R(.4,1)*pad;g.globalAlpha=R(.6,.95);
+     g.drawImage(img,0,y*sy,img.naturalWidth,h*sy,pad-stretch*R(.2,1),y,W+stretch*R(.6,1.6),h);
+     g.globalAlpha=.55;g.fillStyle='#ff3b5c';g.fillRect(pad-stretch*.8+3,y-1,W*.5,1);g.fillStyle='#2ee6ff';g.fillRect(pad+W*.4-3,y+h,W*.6+stretch*.6,1)}}
+   g.globalAlpha=1;requestAnimationFrame(frameDraw)};
+  requestAnimationFrame(frameDraw);
  };
- new MutationObserver(()=>{const f=dlg.querySelector('.beta-detail-image-frame:not([data-glitched])');if(f)run(f)}).observe(dlg,{childList:true,subtree:true});
+ const schedule=frame=>{const img=frame.querySelector('img');if(!img)return;frame.dataset.glitched='1';
+  const go=()=>setTimeout(()=>{const sinceOpen=performance.now()-openedAt;const wait=sinceOpen<1500?Math.max(0,380+1000-sinceOpen):300;setTimeout(()=>glitch(frame,img),wait)},0);
+  if(img.complete&&img.naturalWidth)go();else img.addEventListener('load',go,{once:true})};
+ new MutationObserver(()=>{const f=dlg.querySelector('.beta-detail-image-frame:not([data-glitched])');if(f)schedule(f)}).observe(dlg,{childList:true,subtree:true});
 })();
 
 // v142: rules turn flow phase title cards + learn field map boot-up
