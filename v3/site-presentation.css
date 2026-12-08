@@ -2125,3 +2125,15 @@ body:not(.battle-wide) #decks:has(#betaCardCollection .beta-tile,#betaCardCollec
 body:not(.battle-wide) #decks .catalog-loading.stage-loading {min-height:0;align-content:start;margin:48px 0 40vh}
 body:not(.battle-wide) #learn #labStage:has(>.stage-loading) {padding:56px 24px 24px}
 body:not(.battle-wide) #learn #labStage>.stage-loading {margin:0}
+/* v157: loader gates: learn stage and catalogue stay hidden until the loader has run to 100 */
+html.nct-gate-learn body:not(.battle-wide) #learn #labStage>:not(.stage-loading) {display:none}
+html.nct-gate-learn body:not(.battle-wide) #learn #labStage {padding:56px 24px 24px}
+html.nct-gate-decks body:not(.battle-wide) #decks #betaCardCollection {display:none}
+html.nct-gate-decks body:not(.battle-wide) #decks .catalog-loading {display:grid}
+body:not(.battle-wide) :is(#learn,#decks) .stage-loading .sl-pct {margin-left:auto;font:400 22px/1 "Chakra Petch",sans-serif;color:#ff5048;font-variant-numeric:tabular-nums;visibility:hidden}
+body:not(.battle-wide) :is(#learn,#decks) .stage-loading.is-determinate .sl-pct {visibility:visible}
+body:not(.battle-wide) :is(#learn,#decks) .stage-loading.is-determinate>i::before {animation:none;transform:scaleX(calc(var(--p,0) * .96))}
+body:not(.battle-wide) :is(#learn,#decks) .stage-loading.is-determinate>i::after {animation:none;left:calc(96% * var(--p,0) + 6px)}
+body:not(.battle-wide) :is(#learn,#decks) .stage-loading .sl-row {width:100%}
+body:not(.battle-wide) #learn.nct-gate-done #labStage>*,body:not(.battle-wide) #decks.nct-gate-done #betaCardCollection {animation:nctGateIn .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes nctGateIn {0%{opacity:0;translate:0 10px}100%{opacity:1;translate:0 0}}

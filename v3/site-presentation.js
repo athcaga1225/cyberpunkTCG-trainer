@@ -635,3 +635,27 @@
   requestAnimationFrame(()=>{key.classList.remove('nct-key-swap');void key.offsetWidth;key.classList.add('nct-key-swap')})});
  key.addEventListener('animationend',e=>{if(e.target.id==='fieldMapDescription')key.classList.remove('nct-key-swap')});
 })();
+
+// v157: learn and catalogue: the loader runs to 100 before the content shows (once per page load, on first visit to each)
+(()=>{
+ const root=document.documentElement;
+ const HUD='<b class="sl-cap sl-l" aria-hidden="true">+</b><b class="sl-cap sl-r" aria-hidden="true">+</b><em class="sl-sq sl-a"></em><em class="sl-sq sl-b"></em><em class="sl-sq sl-c"></em><em class="sl-sq sl-d"></em><span class="sl-row"><strong aria-hidden="true">LOADING</strong><span>正在載入互動教學</span><b class="sl-pct" aria-hidden="true">0</b></span><i aria-hidden="true"></i>';
+ const DUR=matchMedia('(prefers-reduced-motion: reduce)').matches?300:1100;
+ const gate=(secId,cls,getEl,ready,keep)=>{
+  if(!root.classList.contains(cls))return;const sec=document.getElementById(secId);if(!sec){root.classList.remove(cls);return}
+  let started=false;
+  const run=()=>{if(started)return;started=true;const el=getEl();if(!el){root.classList.remove(cls);return}
+   el.classList.add('is-determinate');const pct=el.querySelector('.sl-pct');const t0=performance.now();
+   const step=now=>{const k=Math.min(1,(now-t0)/DUR),e=1-Math.pow(1-k,2.2);el.style.setProperty('--p',e.toFixed(4));if(pct)pct.textContent=Math.round(e*100);
+    if(k<1)return requestAnimationFrame(step);
+    let waited=0;const fin=()=>{if(!ready()&&waited<6000){waited+=100;return setTimeout(fin,100)}
+     setTimeout(()=>{root.classList.remove(cls);sec.classList.add('nct-gate-done');setTimeout(()=>sec.classList.remove('nct-gate-done'),700);if(!keep)el.remove()},180)};fin()};
+   requestAnimationFrame(step)};
+  if(!sec.classList.contains('hide'))run();else{const mo=new MutationObserver(()=>{if(!sec.classList.contains('hide')){mo.disconnect();run()}});mo.observe(sec,{attributes:true,attributeFilter:['class']})}
+ };
+ const stage=document.getElementById('labStage');let lg=null;
+ const learnGate=()=>{if(!stage)return null;lg=stage.querySelector(':scope>.stage-loading');if(!lg){lg=document.createElement('div');lg.className='stage-loading nct-gate';lg.setAttribute('role','status');lg.innerHTML=HUD;stage.prepend(lg)}return lg};
+ if(stage&&window.MutationObserver)new MutationObserver(()=>{if(root.classList.contains('nct-gate-learn')&&lg&&!lg.isConnected)stage.prepend(lg)}).observe(stage,{childList:true});
+ gate('learn','nct-gate-learn',learnGate,()=>!!stage.querySelector(':scope>h2'),false);
+ gate('decks','nct-gate-decks',()=>document.querySelector('#decks .catalog-loading'),()=>!!document.querySelector('#betaCardCollection .beta-tile,#betaCardCollection .v3-reload'),true);
+})();
