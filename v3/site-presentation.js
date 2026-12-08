@@ -681,5 +681,5 @@
  const learnGate=()=>{if(!stage)return null;lg=stage.querySelector(':scope>.stage-loading');if(!lg){lg=document.createElement('div');lg.className='stage-loading nct-gate';lg.setAttribute('role','status');lg.innerHTML=HUD;stage.prepend(lg)}return lg};
  if(stage&&window.MutationObserver)new MutationObserver(()=>{if(root.classList.contains('nct-gate-learn')&&lg&&!lg.isConnected)stage.prepend(lg)}).observe(stage,{childList:true});
  gate('learn','nct-gate-learn',()=>document.querySelector('#learn .nct-page-gate'),()=>!!stage.querySelector(':scope>h2'),true);
- gate('decks','nct-gate-decks',()=>document.querySelector('#decks .catalog-loading'),()=>!!document.querySelector('#betaCardCollection .beta-tile,#betaCardCollection .v3-reload'),true);
+ gate('decks','nct-gate-decks',()=>document.querySelector('#decks .catalog-loading'),()=>!!document.querySelector('#betaCardCollection .beta-tile,#betaCardCollection .v3-no-results,#betaCardCollection .v3-reload'),true);
 })();

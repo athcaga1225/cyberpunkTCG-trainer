@@ -2119,10 +2119,10 @@ body:not(.battle-wide) :is(#learn,#decks) .stage-loading .sl-b {right:40px;top:6
 body:not(.battle-wide) :is(#learn,#decks) .stage-loading .sl-c {left:40px;bottom:4px}
 body:not(.battle-wide) :is(#learn,#decks) .stage-loading .sl-d {right:40px;bottom:4px}
 @media(max-width:600px) {body:not(.battle-wide) :is(#learn,#decks) .stage-loading {padding:30px 40px 26px}body:not(.battle-wide) :is(#learn,#decks) .stage-loading .sl-a,body:not(.battle-wide) :is(#learn,#decks) .stage-loading .sl-c {left:30px}body:not(.battle-wide) :is(#learn,#decks) .stage-loading .sl-b,body:not(.battle-wide) :is(#learn,#decks) .stage-loading .sl-d {right:30px}}
-/* v156: the catalogue loader stays up until cards (or the reload button) actually arrive */
-body:not(.battle-wide) #decks:not(:has(#betaCardCollection .beta-tile,#betaCardCollection .v3-reload)) #betaCardCollection {display:none}
-body:not(.battle-wide) #decks:not(:has(#betaCardCollection .beta-tile,#betaCardCollection .v3-reload)) .catalog-loading {display:grid}
-html:not(.nct-gate-decks) body:not(.battle-wide) #decks:has(#betaCardCollection .beta-tile,#betaCardCollection .v3-reload) .catalog-loading {display:none}
+/* Catalogue is ready when cards, an empty result, or the reload button arrive. */
+body:not(.battle-wide) #decks:not(:has(#betaCardCollection .beta-tile,#betaCardCollection .v3-no-results,#betaCardCollection .v3-reload)) #betaCardCollection {display:none}
+body:not(.battle-wide) #decks:not(:has(#betaCardCollection .beta-tile,#betaCardCollection .v3-no-results,#betaCardCollection .v3-reload)) .catalog-loading {display:grid}
+html:not(.nct-gate-decks) body:not(.battle-wide) #decks:has(#betaCardCollection .beta-tile,#betaCardCollection .v3-no-results,#betaCardCollection .v3-reload) .catalog-loading {display:none}
 body:not(.battle-wide) #decks .catalog-loading.stage-loading {min-height:0;align-content:start;margin:48px 0 40vh}
 body:not(.battle-wide) #learn #labStage:has(>.stage-loading) {padding:56px 24px 24px}
 body:not(.battle-wide) #learn #labStage>.stage-loading {margin:0}
