@@ -597,7 +597,7 @@
 
 // v143: HUD callouts and lesson titles: tag, then scan in once when they come into view (lesson titles replay on lesson change)
 (()=>{
- const SEL='#rules .rule-note,#learn #tableOrientation .field-map-key,#learn .chapter-quiz,#learn #labStage>h2';
+ const SEL='#rules .rule-note,#learn .chapter-quiz,#learn #labStage>h2';
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const io='IntersectionObserver' in window&&!reduce?new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;const e=x.target;io.unobserve(e);e.classList.remove('nct-hud-wait');e.classList.remove('nct-hud-in');void e.offsetWidth;e.classList.add('nct-hud-in');setTimeout(()=>e.classList.remove('nct-hud-in'),1300)}),{threshold:.2}):null;
  let titleShown=false;
@@ -638,4 +638,13 @@
   chars.forEach((c,i)=>{const v=Math.max(0,Math.min(1,p*n*1.15-i));c.style.opacity=(.18+.82*v).toFixed(3)})};
  const q=()=>{if(!raf)raf=requestAnimationFrame(upd)};addEventListener('scroll',q,{passive:true});addEventListener('resize',q);
  new MutationObserver(q).observe(document.getElementById('home'),{attributes:true,attributeFilter:['class']});upd();
+})();
+
+// v152: field map key: when a zone is picked, the name wipes in and the description rises in
+(()=>{
+ const key=document.getElementById('fieldMapKey'),board=document.querySelector('#tableOrientation .field-map-board');
+ if(!key||!board||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ board.addEventListener('click',e=>{if(!e.target.closest('.field-map-zone'))return;
+  requestAnimationFrame(()=>{key.classList.remove('nct-key-swap');void key.offsetWidth;key.classList.add('nct-key-swap')})});
+ key.addEventListener('animationend',e=>{if(e.target.id==='fieldMapDescription')key.classList.remove('nct-key-swap')});
 })();

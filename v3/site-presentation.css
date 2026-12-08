@@ -2109,3 +2109,10 @@ body:not(.battle-wide) #learn #tableOrientation .field-map-card-slots i,body:not
  body:not(.battle-wide) #learn #tableOrientation .field-map-zone .field-map-en {padding:3px 7px;font-size:8px;letter-spacing:.06em;clip-path:polygon(4px 0,calc(100% - 4px) 0,100% 50%,calc(100% - 4px) 100%,4px 100%,0 50%)}
 }
 body:not(.battle-wide) #learn #tableOrientation .field-map-scroll {padding-top:12px}
+/* v152: field map key (back to the plain left-bar style): name wipes in, description rises in when a zone is picked */
+body:not(.battle-wide) #learn #tableOrientation .field-map-key.nct-key-swap {animation:nctKeyBar .5s cubic-bezier(.2,.7,.2,1)}
+body:not(.battle-wide) #learn #tableOrientation .field-map-key.nct-key-swap>strong {animation:nctKeyName .45s cubic-bezier(.6,0,.2,1) both}
+body:not(.battle-wide) #learn #tableOrientation .field-map-key.nct-key-swap>p {animation:nctKeyText .45s cubic-bezier(.2,.7,.2,1) .12s both}
+@keyframes nctKeyBar {0%{border-left-color:transparent}30%{border-left-color:#fff}100%{border-left-color:var(--site-accent)}}
+@keyframes nctKeyName {0%{clip-path:inset(0 100% 0 0);translate:-8px 0}100%{clip-path:inset(0 0 0 0);translate:0 0}}
+@keyframes nctKeyText {0%{opacity:0;translate:0 8px}100%{opacity:1;translate:0 0}}
