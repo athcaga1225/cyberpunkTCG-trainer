@@ -639,12 +639,3 @@
  const q=()=>{if(!raf)raf=requestAnimationFrame(upd)};addEventListener('scroll',q,{passive:true});addEventListener('resize',q);
  new MutationObserver(q).observe(document.getElementById('home'),{attributes:true,attributeFilter:['class']});upd();
 })();
-// v147: page change: a red band sweeps across the new page (desktop, fine pointer only)
-(()=>{
- if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const ok=()=>matchMedia('(min-width:1001px) and (hover:hover) and (pointer:fine)').matches&&!document.body.classList.contains('battle-wide');
- const pages=[...document.querySelectorAll('main>section')];let ready=false;setTimeout(()=>ready=true,800);
- const sweep=()=>{const b=document.createElement('div');b.className='nct-wipe';b.setAttribute('aria-hidden','true');document.body.append(b);
-  const a=b.animate([{transform:'translateX(-105%) skewX(-12deg)'},{transform:'translateX(105vw) skewX(-12deg)'}],{duration:480,easing:'cubic-bezier(.7,0,.25,1)'});a.onfinish=()=>b.remove()};
- pages.forEach(s=>new MutationObserver(m=>{if(!ready||!ok())return;if(m.some(x=>x.oldValue&&/\bhide\b/.test(x.oldValue))&&!s.classList.contains('hide')&&s.id!=='battle')sweep()}).observe(s,{attributes:true,attributeFilter:['class'],attributeOldValue:true}));
-})();

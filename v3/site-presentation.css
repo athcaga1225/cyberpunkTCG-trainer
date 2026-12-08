@@ -2068,8 +2068,6 @@ html.nct-loading body::before {content:"";position:fixed;inset:0;z-index:9998;ba
 .nct-loader-bar i {display:block;height:100%;background:#ff5048;transform:scaleX(0);transform-origin:left}
 .nct-loader small {font-size:12px;color:#6f6866;margin-top:6px}
 @keyframes nctBlink {50%{opacity:0}}
-/* v147: page change sweep (desktop) */
-.nct-wipe {position:fixed;top:0;bottom:0;left:0;width:42vw;z-index:9000;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,80,72,.9) 30%,#ff5048 70%,rgba(255,80,72,.0));mix-blend-mode:screen}
 /* v147: home closing line, lit per character on scroll */
 body:not(.battle-wide) #home .home-closing h2 .nct-lit {opacity:.18;transition:opacity .15s linear}
 /* v147: rotating text badge in the home hero (desktop/tablet) */
