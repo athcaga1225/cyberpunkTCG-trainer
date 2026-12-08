@@ -1,5 +1,7 @@
 # Embracing Power desktop mirror practice — 2026-11-09
 
+> Correction (2026-12-08): the original Satori timing claim below was incorrect. Official rules 11.4.2.3 and 11.4.3 defeat the loser before resolving fight triggers. See [the corrective audit](fight-timing-fixes-2026-12-08.md), including the double-deck-out case that previously awarded the wrong winner.
+
 ## Available flow
 
 Select **Embracing Power** in the opening dialog's deck selector. This starts an Embracing Power versus Embracing Power mirror practice with the official 40-card main deck and three Legends on each side. Both first-player orders, shuffled six-card hands, one whole-hand Mulligan, actual source payment, Call, Go Solo, Gear, Program choices, reactions, normal victory, Overtime, draw failure, and restart use the existing V3 tabletop.
@@ -24,7 +26,7 @@ Sell Tags (20 main-deck cards, plus all three Legends), colors and RAM were cros
 | [MaxTac AV](https://cyberpunktcg.com/cards/maxtac-av) | Optional explicit swap preserves each die's identity, sides and value. |
 | [Arasaka Emergency Radioport](https://cyberpunktcg.com/cards/arasaka-emergency-radioport) | Optional private viewing; only the viewed eligible Legend can be called free, within the existing turn limit. |
 | [Mantis Blades](https://cyberpunktcg.com/cards/mantis-blades) | Attached power; flavor adds no effect. |
-| [Satori: Sword of Saburo](https://cyberpunktcg.com/cards/satori-sword-of-saburo) | Fight-winner draw resolves before defeating the loser; draw loss stops the fight result. Identical copies' draw instructions are combined without changing draw/loss order. |
+| [Satori: Sword of Saburo](https://cyberpunktcg.com/cards/satori-sword-of-saburo) | Corrected 2026-12-08: fight-winner draws become pending, the loser is defeated, then pending effects resolve in owner priority. Draw loss stops subsequent effects; it does not undo the defeat. |
 | [Industrial Assembly](https://cyberpunktcg.com/cards/industrial-assembly) | Either player's die may increase; draw checks a friendly value of at least eight afterward. |
 | [Over the Edge](https://cyberpunktcg.com/cards/over-the-edge) | Uses the value of a controlled d20, not the Fixer die; can defeat a friendly or rival eligible Unit. |
 | [Shattered Memories](https://cyberpunktcg.com/cards/shattered-memories) | Both hands are discarded, excluding the played Program; optional five-card draws proceed turn player first, then the conditional controller draw. Program continuation completes before payment-triggered effects. |

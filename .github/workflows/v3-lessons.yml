@@ -27,6 +27,7 @@ on:
       - 'v3/starter-match.js'
       - 'tests/v3-starter-match.test.js'
       - 'tests/v3-starter-timing.test.js'
+      - 'tests/v3-fight-timing.test.js'
       - 'scripts/audit-v3-starter-abilities.cjs'
       - 'v3/embracing-reference.js'
       - 'tests/v3-embracing.test.js'
@@ -124,6 +125,8 @@ jobs:
         run: node tests/v3-starter-match.test.js
       - name: Verify starter pending timing and original A1-A4 regressions
         run: node tests/v3-starter-timing.test.js
+      - name: Verify fight results precede triggers and draw-loss priority
+        run: node tests/v3-fight-timing.test.js
       - name: Verify 100 Heist vs Embracing Power matches
         run: V3_OPPONENT_DECK=embracingPower node tests/v3-full-match.test.js
       - name: Verify 100 Embracing Power vs Heist matches

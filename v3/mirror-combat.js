@@ -80,7 +80,9 @@
     owner.pendingRebootOptics=0;rival.pendingRebootOptics=0;
     const defeat=(who,u)=>E.defeatUnit(next,who,u.id,events);
     events.push('單位交戰：'+attacker.name+' '+ap+' PWR vs '+defender.name+' '+dp+' PWR');
-    if(ap>dp)E.wonFight(next,attack.attackingSide,attacker);else if(dp>ap)E.wonFight(next,who,defender);E.pump(next,events);if(next.finished)return ok(next,events);
+    // 11.4.2: fight triggers become pending, losers are defeated, then all
+    // pending effects resolve (11.4.3 / 10.13). Do not draw before defeats.
+    if(ap>dp)E.wonFight(next,attack.attackingSide,attacker);else if(dp>ap)E.wonFight(next,who,defender);
     if(ap<=dp&&dp>0&&!protectAttacker)defeat(attack.attackingSide,attacker);
     if(dp<=ap&&ap>0&&!protectDefender)defeat(who,defender);
     if(protectAttacker||protectDefender)events.push('Reboot Optics 保護已套用並消耗；勝負仍依戰力比較');
