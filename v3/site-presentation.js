@@ -622,12 +622,14 @@
  const SEL='#rules .rule-note,#learn .chapter-quiz,#learn #labStage>h2';
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const io='IntersectionObserver' in window&&!reduce?new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;const e=x.target;io.unobserve(e);e.classList.remove('nct-hud-wait');e.classList.remove('nct-hud-in');void e.offsetWidth;e.classList.add('nct-hud-in');setTimeout(()=>e.classList.remove('nct-hud-in'),1300)}),{threshold:.2}):null;
- let titleShown=false;
+ let titleShown=false,quizKey=null;
  const tag=()=>document.querySelectorAll(SEL).forEach(e=>{
   if(e.classList.contains('nct-hud'))return;
   e.classList.add('nct-hud');
   // lesson titles scan in only the first time; switching lessons shows them directly
   if(e.matches('#labStage>h2')){if(titleShown)return;titleShown=true}
+  // the quiz scans in once per lesson; re-renders after answering show it directly
+  if(e.matches('#labStage .chapter-quiz')){const k=(document.querySelector('#labStage .chapter-progress .number')||{}).textContent||'';if(k===quizKey)return;quizKey=k}
   if(io){e.classList.add('nct-hud-wait');io.observe(e)}
  });
  tag();
