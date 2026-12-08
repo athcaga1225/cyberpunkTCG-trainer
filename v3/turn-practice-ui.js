@@ -847,7 +847,11 @@ function renderEffectChoices(){
  if(e.type==='shatteredDraw'){
   add('span','Shattered Memories：是否抽 5 張牌？目前牌庫 '+state.player.deck.length+' 張。',tableControls,'v3-table-hint');
   tableButton('抽 5 張',()=>confirm({draw:true}));tableButton('不抽牌，繼續',()=>confirm({draw:false}));
- }else if(e.type==='defeatUnit'||e.type==='spendUnit'){
+ }else if(e.type==='defeatGear'){
+  add('span','可擊敗一張裝備；友方委託骰有相同費用點數時抽 1 張。',tableControls,'v3-table-hint');
+  for(const g of options)tableButton('擊敗：'+(g.side==='player'?'我方 · ':'對手 · ')+g.name,()=>confirm({gearId:g.id,side:g.side}));
+  tableButton('不擊敗裝備',()=>confirm({skip:true}));
+ }else if(e.type==='offduty'||e.type==='defeatUnit'||e.type==='spendUnit'){
   add('span',e.source+'：選擇符合條件的單位。',tableControls,'v3-table-hint');
   for(const u of options)tableButton((e.type==='defeatUnit'?'擊敗：':'橫置：')+(u.side==='player'?'我方 · ':'對手 · ')+u.name,()=>confirm({unitId:u.id,side:u.side}));
  }else if(e.type==='swapGigs'){
@@ -982,7 +986,7 @@ function renderTableControls(){
    else if(card.type==='Unit'){
     const pay=chosenPayments(card.cost);
     const options={delta:0};
-    if(card.onPlayGigAdjust){
+    if(card.onPlayGigAdjust&&!E.active(state)){
      const gigSelect=document.createElement('select');gigSelect.setAttribute('aria-label','登場委託骰調整');
      for(const [value,label] of [['','不調整委託骰'],...['player','ai'].flatMap(side=>
       (state[side]?.gigs||[]).flatMap(g=>[-1,1].filter(delta=>g.value+delta>=1&&g.value+delta<=g.sides)
@@ -992,7 +996,7 @@ function renderTableControls(){
      const selected=gigId&&gigDelta?gigSide+':'+gigId+':'+gigDelta:'';if([...gigSelect.options].some(o=>o.value===selected))gigSelect.value=selected;gigSelect.addEventListener('change',()=>{const [side,id,delta]=gigSelect.value?gigSelect.value.split(':'):['player',null,0];gigSide=side;gigId=id;gigDelta=Number(delta)});tableControls.append(gigSelect);
      options.gigSelect=gigSelect;
     }
-    if(card.onPlaySpendRival){
+    if(card.onPlaySpendRival&&!E.active(state)){
      const targets=state.ai.units.filter(u=>u.ready===true);
      if(targets.length){
       const select=document.createElement('select');select.setAttribute('aria-label','登場橫置目標');
@@ -1000,7 +1004,7 @@ function renderTableControls(){
       if(!targets.some(u=>u.id===rivalUnitId))rivalUnitId=targets[0].id;select.value=rivalUnitId;select.addEventListener('change',()=>{rivalUnitId=select.value});tableControls.append(select);options.rivalSelect=select;
      }
     }
-    if(card.onPlayDefeatGear){
+    if(card.onPlayDefeatGear&&!E.active(state)){
      const optionsGear=['player','ai'].flatMap(side=>[...(state[side]?.units||[]),...(state[side]?.legends||[]).filter(l=>l.faceUp)].flatMap(unit=>
       (unit.gear||[]).map(gear=>({side,unit,gear}))));
      if(optionsGear.length){
@@ -1414,9 +1418,9 @@ function render(){
    add('p','已指定 '+selected.length+' / '+chosen.cost+' Eddies',root,'v3-payment-count');
    const affordable=selected.length===chosen.cost;
    if(chosen.type==='Unit'){
-    if(chosen.onPlayGigAdjust)gigAdjustmentOptions();
+    if(chosen.onPlayGigAdjust&&!E.active(state))gigAdjustmentOptions();
     const rivals=(state.ai?.units||[]).filter(u=>u.ready===true);
-    if(chosen.onPlaySpendRival){
+    if(chosen.onPlaySpendRival&&!E.active(state)){
      const area=add('div','',root,'v3-selected-detail');
      add('strong','登場效果：橫置自己與一張對手單位',area);
      if(!rivals.length)add('p','對手目前沒有就緒單位，登場後僅橫置自己。',area);
@@ -1426,7 +1430,7 @@ function render(){
       btn.addEventListener('click',()=>{rivalUnitId=rival.id;render()});
      }
     }
-    if(chosen.onPlayDefeatGear){
+    if(chosen.onPlayDefeatGear&&!E.active(state)){
      const area=add('div','',root,'v3-selected-detail');
      add('strong','登場效果：可選擇擊敗場上的一張裝備',area);
      const candidates=['player','ai'].flatMap(side=>
@@ -1439,7 +1443,7 @@ function render(){
       btn.addEventListener('click',()=>{if(defeatGearId===entry.gear.id&&defeatGearSide===entry.side){defeatGearId=null}else{defeatGearId=entry.gear.id;defeatGearSide=entry.side}render()});
      }
     }
-    command('支付並打出 '+chosen.name,()=>P.play(state,selectedId,paid,{gigId,side:gigSide,delta:gigDelta,rivalUnitId,gearTargetId:defeatGearId,gearSide:defeatGearSide}),buttons,!affordable||(chosen.onPlayGigAdjust&&gigDelta!==0&&!gigId)||(chosen.onPlaySpendRival&&rivals.length>0&&!rivalUnitId));
+    command('支付並打出 '+chosen.name,()=>P.play(state,selectedId,paid,{gigId,side:gigSide,delta:gigDelta,rivalUnitId,gearTargetId:defeatGearId,gearSide:defeatGearSide}),buttons,!affordable||(!E.active(state)&&((chosen.onPlayGigAdjust&&gigDelta!==0&&!gigId)||(chosen.onPlaySpendRival&&rivals.length>0&&!rivalUnitId))));
    }else if(chosen.type==='Gear'){
     const area=add('div','',root,'v3-selected-detail');
     add('strong','裝備目標',area);

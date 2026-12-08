@@ -11,7 +11,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  const state=()=>page.evaluate(()=>window.__matchAudit.state),click=n=>page.getByRole('button',{name:n,exact:true}).click();
  const hand=async id=>{const target=board.locator('.hand-card[data-card-id="'+id+'"]');await target.focus();await page.keyboard.press('Enter');};
  function invariant(s){
-  const dice=[];for(const who of ['player','ai']){const p=s[who],cards=[...p.hand,...p.deck,...(p.trash||[]),...(p.removed||[]),...p.units,...p.legends];for(const c of [...p.units,...p.legends])cards.push(...(c.gear||[]));const normal=cards.filter(c=>c.type!=='Legend').map(c=>c.id).concat(p.eddies.map(c=>c.id.replace(/^eddie-/,'')));assert.equal(normal.length,40,'all 40 original main-deck cards remain accounted for');assert.equal(new Set(normal).size,40,'no duplicated cards across zones');assert.equal(cards.filter(c=>c.type==='Legend').length,3,'all three Legends remain accounted for');for(const g of p.gigs){assert(g.value>=1&&g.value<=g.sides);dice.push(g.sides);}dice.push(...p.fixer);}
+  const dice=[];for(const who of ['player','ai']){const p=s[who],cards=[...p.hand,...p.deck,...(p.trash||[]),...(p.removed||[]),...p.units,...p.legends,...(s.resolvingPrograms||[]).filter(e=>e.who===who).map(e=>e.card)];for(const c of [...p.units,...p.legends])cards.push(...(c.gear||[]));const normal=cards.filter(c=>c.type!=='Legend').map(c=>c.id).concat(p.eddies.map(c=>c.id.replace(/^eddie-/,'')));assert.equal(normal.length,40,'all 40 original main-deck cards remain accounted for');assert.equal(new Set(normal).size,40,'no duplicated cards across zones');assert.equal(cards.filter(c=>c.type==='Legend').length,3,'all three Legends remain accounted for');for(const g of p.gigs){assert(g.value>=1&&g.value<=g.sides);dice.push(g.sides);}dice.push(...p.fixer);}
   assert.equal(dice.length,12,'dice are transferred, never created or lost');for(const d of [4,6,8,10,12,20])assert.equal(dice.filter(x=>x===d).length,2);if(s.finished){assert.equal(s.phase,'finished');assert(!s.pendingAttack);assert.equal(s.pendingEffects.length,0);}
  }
  async function effects(s){const e=s.pendingEffects[0],buttons=board.locator('#v3CardActions');
@@ -26,6 +26,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
   else if(e.type==='swapGigs')await click('不交換，繼續');
   else if(e.type==='radioport')await click('不查看，繼續');
   else if(e.type==='defeatUnit')await buttons.getByRole('button',{name:/^擊敗：/}).first().click();
+  else if(e.type==='defeatGear')await click('不擊敗裝備');
+  else if(e.type==='offduty')await buttons.getByRole('button',{name:/^橫置：/}).first().click();
   else if(e.type==='spendUnit')await buttons.getByRole('button',{name:/^橫置：/}).first().click();
   else if(e.type==='adjust')await click('確認委託骰調整');
   else if(e.type==='readyEddies'){const n=Math.min(e.count,s.player.eddies.filter(c=>!c.ready).length);for(let i=0;i<n;i++)await buttons.getByRole('button',{name:/^Eddie /}).nth(i).click();await click('確認重置');}

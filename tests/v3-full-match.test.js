@@ -13,7 +13,7 @@ function checkInventory(s) {
  const dice = [], gigIds = [];
  for (const who of ['player', 'ai']) {
   const p = s[who];
-  const cards = [...p.hand, ...p.deck, ...(p.trash || []), ...(p.removed || []), ...p.units, ...p.legends];
+  const cards = [...p.hand, ...p.deck, ...(p.trash || []), ...(p.removed || []), ...p.units, ...p.legends, ...(s.resolvingPrograms||[]).filter(e=>e.who===who).map(e=>e.card)];
   for (const host of [...p.units, ...p.legends]) cards.push(...(host.gear || []));
   const normal = cards.filter(c => c.type !== 'Legend').map(c => c.id)
    .concat(p.eddies.map(c => c.id.replace(/^eddie-/, '')));
@@ -42,6 +42,8 @@ function choice(s, e) {
   case 'radioport': return {skip: true};
   case 'swapGigs': return {skip: true};
   case 'defeatUnit': return {side: cards[0].side, unitId: cards[0].id};
+  case 'defeatGear': return {skip: true};
+  case 'offduty': return {unitId: cards[0].id};
   case 'spendUnit': return {unitId: cards[0].id};
   case 'shatteredDraw': return {draw: false};
   default: throw Error('Uncovered effect: ' + e.type);

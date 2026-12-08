@@ -26,6 +26,8 @@ on:
       - 'v3/embracing-practice.js'
       - 'v3/starter-match.js'
       - 'tests/v3-starter-match.test.js'
+      - 'tests/v3-starter-timing.test.js'
+      - 'scripts/audit-v3-starter-abilities.cjs'
       - 'v3/embracing-reference.js'
       - 'tests/v3-embracing.test.js'
       - 'v3/index.html'
@@ -120,6 +122,8 @@ jobs:
 
       - name: Verify cross-deck composition and interactions
         run: node tests/v3-starter-match.test.js
+      - name: Verify starter pending timing and original A1-A4 regressions
+        run: node tests/v3-starter-timing.test.js
       - name: Verify 100 Heist vs Embracing Power matches
         run: V3_OPPONENT_DECK=embracingPower node tests/v3-full-match.test.js
       - name: Verify 100 Embracing Power vs Heist matches

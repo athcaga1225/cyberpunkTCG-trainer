@@ -61,7 +61,8 @@
    gearTarget={side:gearSide,hostId:host.id,gearId:opts.gearTargetId};
   }
   let rivalTarget=null;
-  if(c.onPlaySpendRival){
+  if(c.onPlaySpendRival&&E.active(state)&&(state[who==='player'?'ai':'player'].units||[]).some(u=>u.ready&&(u.gear||[]).some(g=>g.deferredEffect||g.unimplementedEffect)))return fail("對手單位有尚未支援的橫置觸發，不能略過結算");
+  if(c.onPlaySpendRival&&!E.active(state)){
    const rivalSide=who==="player"?"ai":"player";
    const candidates=(state[rivalSide]?.units||[]).filter(x=>x.ready===true);
    if(candidates.length){
@@ -73,10 +74,17 @@
   const payment=pay(state,who,c.cost,sources);if(!payment.ok)return payment;
   const s=payment.state,q=s[who],i=q.hand.findIndex(x=>x.id===cardId);
   q.hand.splice(i,1);
-  const entered={...c,ready:!c.onPlaySpendRival,lag:true,gear:[]};
+  const entered={...c,ready:E.active(s)||!c.onPlaySpendRival,lag:true,gear:[]};
   if(!c.onPlaySpendRival)entered.ready=true;
   q.units.push(entered);
   const events=[...payment.events,"打出 "+c.name+"（"+(entered.ready?"Ready":"Spent")+"，帶有 Lag）"];
+  // Play abilities wait alongside payment triggers; targets are chosen on resolution.
+  if(E.active(s)){
+   if(c.onPlayGigAdjust)E.queue(s,who,'adjust',{source:c.name,min:-1,max:1});
+   if(c.onPlaySpendRival)E.queue(s,who,'offduty',{source:c.name,unitId:c.id});
+   if(c.onPlayDefeatGear)E.queue(s,who,'defeatGear',{source:c.name});
+   return success(s,events);
+  }
   if(gigTarget){s[side].gigs.find(g=>g.id===opts.gigId).value+=delta;events.push("登場調整委託骰 "+(delta>0?"+":"")+delta);}
   if(c.onPlaySpendRival){
    if(rivalTarget){const rivalSide=who==="player"?"ai":"player";E.spend(s,rivalSide,s[rivalSide].units.find(u=>u.id===rivalTarget.id));events.push("橫置對手單位 "+rivalTarget.name);}
@@ -131,17 +139,19 @@
   if(card.programEffect){
    if(!['industrial','surveillance','over-edge','shattered'].includes(card.programEffect))return fail('此程式的效果尚未支援');
    const paid=pay(state,who,card.cost,sources);if(!paid.ok)return paid;const next=paid.state,q=next[who],events=paid.events;
-   q.hand.splice(q.hand.findIndex(c=>c.id===cardId),1);(q.trash??=[]).push(card);
+   q.hand.splice(q.hand.findIndex(c=>c.id===cardId),1);
+   (next.resolvingPrograms??=[]).push({who,card});
    const before=next.pendingEffects?.length||0;
    if(card.programEffect==='industrial')E.queue(next,who,'adjust',{source:card.name,min:0,max:4,drawOnAtLeast:8,resolving:true});
    if(card.programEffect==='surveillance')E.queue(next,who,'spendUnit',{source:card.name,costMax:4,resolving:true});
-   if(card.programEffect==='over-edge'){const d=q.gigs.find(g=>g.sides===20);if(d)E.queue(next,who,'defeatUnit',{source:card.name,powerMax:d.value,targetSides:['player','ai'],resolving:true});}
+   if(card.programEffect==='over-edge'){const dice=q.gigs.filter(g=>g.sides===20);if(dice.length)E.queue(next,who,'defeatUnit',{source:card.name,powerMax:Math.max(...dice.map(g=>g.value)),targetSides:['player','ai'],resolving:true});}
    if(card.programEffect==='shattered'){
     const discarded=next.player.hand.length+next.ai.hand.length;
     for(const side of [next.turn,next.turn==='player'?'ai':'player']){const p=next[side];(p.trash??=[]).push(...p.hand);p.hand=[];E.queue(next,side,'shatteredDraw',{source:card.name,resolving:true});}
     if(q.gigs.some(g=>g.value===discarded))E.queue(next,who,'draw',{source:card.name,count:2,resolving:true});
     events.push('雙方棄置全部手牌，共 '+discarded+' 張');
    }
+   E.queue(next,who,'programComplete',{source:card.name,programId:card.id,resolving:true});
    // The Program finishes resolving before payment-triggered effects.
    if(next.pendingEffects?.length>before)next.pendingEffects=next.pendingEffects.slice(before).concat(next.pendingEffects.slice(0,before));
    return success(next,[...events,'使用 '+card.name]);
