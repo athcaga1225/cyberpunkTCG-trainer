@@ -16,7 +16,7 @@
 
 ## 維護界線
 
-- 新增 `v3/reference-layout.css?v=2`，集中這五處規則，載在 presentation CSS 後。沿用既有變數與 SVG helpers，沒有新增色系或外部依賴。
+- 新增 `v3/reference-layout.css?v=3`，集中這五處規則，載在 presentation CSS 後。沿用既有變數與 SVG helpers，沒有新增色系或外部依賴。
 - `site-presentation.css` 未修改，保留 Claude 原有工作；`site-presentation.js` 只調整指定圖例與支付說明，版本升為 92。
 - 更新 `v3/index.html` 的原有內容與樣式引用。規則、教學、卡牌及對戰路由均維持。
 - 對戰 JS、桌面 CSS、首頁、卡牌列表穩定性修正未改動。
@@ -26,3 +26,7 @@
 - 新增 `tests/v3-lesson-reference-layout.browser.cjs`：390／601／768／900／1100／1440px，檢查水平溢出、四個步驟、三項卡牌資訊、類型／支付圖例對齊及頁面錯誤，並擷取各區實際畫面。
 - 既有 `v3-site-presentation.browser.cjs` 通過，包含教學進度、展開、規則搜尋與導覽；另以前一版正式站作基準，比對對戰開局與桌面計算樣式／尺寸相同。
 - 22 個 Node 測試通過，無 `!important`，新增選擇器皆以 `body:not(.battle-wide)` 限定。
+
+## 開局圖示留白修正
+
+依使用者回饋，取消標題列固定 44px，圖示區從 96px 縮為 76px（足以容納六張起手牌），列間距由 10px 縮為 8px；下方先手備註的上下間距一併減少。保留圖示尺寸與四步文字對齊，沒有改其他區塊。
