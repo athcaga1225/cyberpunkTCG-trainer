@@ -350,26 +350,27 @@
  const F=window.NCTFig;if(!F)return;
  const {die,card,cardDown,cardSpent,coin,sym}=F;
  const rep=(n,f)=>Array.from({length:n},f).join('');
+ const DN=[[4,'四面骰'],[6,'六面骰'],[8,'八面骰'],[10,'十面骰'],[12,'十二面骰'],[20,'二十面骰']];
  const mount=(sel,cls,html)=>{const el=document.querySelector(sel);if(!el)return;el.className='rf-fig '+cls;el.innerHTML=html};
  const metric=(v,value,unit,title,note,cls='')=>`<div class="rf-metric ${cls}"><div class="rf-visual">${v}</div><div class="rf-value"><b>${value}</b><i>${unit}</i></div><strong>${title}</strong><small>${note}</small></div>`;
  mount('#preGameChecklist .ref-fig-deck','rf-deck',
   metric(`<span class="rf-cards is-step">${rep(3,()=>card('is-red'))}</span>`,'3','張','傳奇卡','不同名，另外放','is-accent')+
   metric(`<span class="rf-stack is-step">${rep(3,()=>cardDown())}</span>`,'40<span>–</span>50','張','主牌組','不含傳奇卡')+
-  metric(`<span class="rf-cards is-step">${rep(3,()=>card())}</span>`,'≤ 3','張','同名、同副標題','最多 3 張'));
- const DN=[[4,'四面骰'],[6,'六面骰'],[8,'八面骰'],[10,'十面骰'],[12,'十二面骰'],[20,'二十面骰']];
+  metric(`<span class="rf-setup-dice">${DN.map(([n])=>die(n,'')).join('')}</span>`,'6','顆','委託骰','d4～d20，各 1 顆'));
+
  mount('#preGameChecklist .ref-fig-dice','rf-dice',DN.map(([n,zh])=>`<div class="rf-die">${die(n,'')}<strong>d${n}</strong><small>${zh}</small></div>`).join(''));
  const steps=document.querySelectorAll('#preGameChecklist .pregame-setup-flow>div');
- const downSpent=()=>`<svg class="vf-card is-spent is-red" viewBox="0 0 64 44" aria-hidden="true"><g transform="translate(64 0) rotate(90)"><rect x="1.5" y="1.5" width="41" height="61" rx="2" class="vf-card-body"/><path d="M7 8H37V56H7Z M7 36L29 8 M7 51L37 13 M15 56L37 29" class="vf-card-lines"/></g></svg>`;
  const stepFigs=[
-  `<span class="rf-cards is-step">${downSpent()+downSpent()+cardDown()}</span><em class="rf-mark">先手：最左 2 張已使用</em><em class="rf-sub">第一回合不能重置</em>`,
-  `<span class="rf-zone"><em>合事佬區</em><span class="rf-dice-big">${DN.map(([n])=>`<span>${die(n,'')}<b>d${n}</b></span>`).join('')}</span></span>`,
-  `<span class="rf-cards is-step is-hand">${rep(6,()=>cardDown())}</span><em class="rf-mark is-muted">起始手牌 6 張</em>`];
+  `<span class="rf-cards is-step">${rep(3,()=>cardDown())}</span>`,
+  `<span class="rf-dice-mini">${DN.map(([n])=>die(n,'')).join('')}</span>`,
+  `<span class="rf-order-dice">${die(20,'')+die(20,'')}</span>`,
+  `<span class="rf-opening-hand">${rep(6,()=>cardDown())}</span>`];
  steps.forEach((st,i)=>{if(st.querySelector('.rf-step-visual')||!stepFigs[i])return;const v=document.createElement('div');v.className='rf-step-visual';v.setAttribute('aria-hidden','true');v.innerHTML=stepFigs[i];(st.querySelector('.pregame-step-title')||st.querySelector('.pregame-mini-label'))?.after(v)});
  const T=[['M24 5L41 12V24Q41 36 24 44Q7 36 7 24V12Z','傳奇卡','LEGEND','決定 RAM'],['M24 9a6 6 0 1 1 0 12a6 6 0 1 1 0-12 M12 39c0-7 5-12 12-12s12 5 12 12','單位卡','UNIT','負責戰鬥'],['M24 16a8 8 0 1 1 0 16a8 8 0 1 1 0-16 M24 5V11M24 37V43M5 24H11M37 24H43M10 10L14 14M34 34L38 38M38 10L34 14M14 34L10 38','裝備卡','GEAR','強化角色'],['M18 16L10 24L18 32M30 16L38 24L30 32M26 13L22 35','程式卡','PROGRAM','一次性效果']];
  mount('#referenceCards .ref-fig-types','rf-types',T.map(([d,zh,en,note])=>`<div class="rf-type">${sym(d)}<strong>${zh}<em>${en}</em></strong><small>${note}</small></div>`).join(''));
  mount('#referenceCards .ref-fig-pay','rf-pay',
   `<div class="rf-pay-row"><span class="rf-icon">${card()}</span><span class="rf-body"><strong>變賣手牌</strong><small>具變賣標籤・每回合限 1 張・成為歐元</small></span><b class="rf-gain">+1 €$</b></div>`+
-  `<div class="rf-pay-row"><span class="rf-icon">${cardSpent('is-red')}</span><span class="rf-body"><strong>橫置傳奇卡</strong><small>尚未使用的傳奇卡皆可・不產生歐元</small></span><b class="rf-gain is-pay">支付 1 €$</b></div><p class="rf-footnote">完整支付操作仍待正式對戰引擎加入。</p>`);
+  `<div class="rf-pay-row"><span class="rf-icon">${cardSpent('is-red')}</span><span class="rf-body"><strong>橫置傳奇卡</strong><small>可支付的就緒傳奇卡・不產生歐元</small></span><b class="rf-gain is-pay">支付 1 €$</b></div><p class="rf-footnote">每張就緒資源可支付 1 €$；確認支付後才會橫置。</p>`);
  document.querySelectorAll('#learn :is(.field-die-label,.field-map-die)').forEach(el=>{const m=(el.textContent.match(/d(4|6|8|10|12|20)/)||[])[1];const old=el.querySelector(':scope>svg:not(.vf-die)');if(!m||!old||el.dataset.rf)return;const t=document.createElement('template');t.innerHTML=die(+m,'');old.replaceWith(t.content.firstElementChild);el.dataset.rf='1'});
 })();
 // Catalogue filters: row 1 search | series | go, row 2 type | colour, row 3 rarity.

@@ -11,6 +11,8 @@ on:
       - 'v3/turn-practice-ui.js'
       - 'v3/site.css'
       - 'v3/site-presentation.css'
+      - 'v3/reference-layout.css'
+      - 'tests/v3-lesson-reference-layout.browser.cjs'
       - 'v3/site-presentation.js'
       - 'tests/v3-site-presentation.browser.cjs'
       - 'v3/style-order.css'
