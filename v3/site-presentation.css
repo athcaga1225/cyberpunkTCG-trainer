@@ -2151,7 +2151,7 @@ body:not(.battle-wide) #learn .lesson-colors-row button[aria-pressed="true"] {ba
  body:not(.battle-wide) #rules .rules-turn-flow:has(.rr-phase)>li:not(.rr-phase)>.rr-step-icon {grid-column:1;grid-row:1/3;margin:0}
  body:not(.battle-wide) #rules .rules-turn-flow:has(.rr-phase)>li:not(.rr-phase)>span:not(.rr-step-icon) {grid-column:2;grid-row:1}
  body:not(.battle-wide) #rules .rules-turn-flow:has(.rr-phase)>li:not(.rr-phase)>strong {grid-column:2;grid-row:2}
- body:not(.battle-wide) #rules .rules-turn-flow:has(.rr-phase)>li:not(.rr-phase)>small {grid-column:1/-1;grid-row:3;margin-top:8px}
+ body:not(.battle-wide) #rules .rules-turn-flow:has(.rr-phase)>li:not(.rr-phase)>small {grid-column:1/-1;grid-row:3;margin-top:8px;text-align:center}
 }
 /* v162: card popup slides and fades in */
 @media (prefers-reduced-motion:no-preference) {

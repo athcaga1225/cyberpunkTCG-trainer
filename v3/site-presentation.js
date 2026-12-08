@@ -587,7 +587,7 @@
   requestAnimationFrame(frameDraw);
  };
  const schedule=frame=>{const img=frame.querySelector('img');if(!img)return;frame.dataset.glitched='1';
-  const go=()=>setTimeout(()=>{const sinceOpen=performance.now()-openedAt;const wait=sinceOpen<1500?Math.max(0,380+1000-sinceOpen):300;setTimeout(()=>glitch(frame,img),wait)},0);
+  const go=()=>setTimeout(()=>{const sinceOpen=performance.now()-openedAt;const wait=sinceOpen<1500?Math.max(0,380+500-sinceOpen):300;setTimeout(()=>glitch(frame,img),wait)},0);
   if(img.complete&&img.naturalWidth)go();else img.addEventListener('load',go,{once:true})};
  new MutationObserver(()=>{const f=dlg.querySelector('.beta-detail-image-frame:not([data-glitched])');if(f)schedule(f)}).observe(dlg,{childList:true,subtree:true});
 })();
