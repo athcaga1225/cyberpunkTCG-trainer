@@ -2163,3 +2163,10 @@ body:not(.battle-wide) #learn .lesson-colors-row button[aria-pressed="true"] {ba
 body:not(.battle-wide) #decks #betaCardDetail .beta-detail-image-frame {position:relative}
 body:not(.battle-wide) #decks #betaCardDetail .nct-gcv {position:absolute;z-index:3;pointer-events:none}
 body:not(.battle-wide) .nct-lines .nct-line,body:not(.battle-wide) .nct-lines.is-on .nct-line {translate:none}
+/* v167: headings never move up on entrance: page titles fade only; blocks that carry a heading fade without rising */
+@keyframes nctFadeOnly {from{opacity:0}to{opacity:1}}
+body:not(.battle-wide) main>section:not(.hide) :is(.site-page-heading,.hero-copy)>div>*,body:not(.battle-wide) main>section:not(.hide) .hero-copy>*,body:not(.battle-wide) main>section:not(.hide) .site-page-heading>p {animation-name:nctFadeOnly}
+body:not(.battle-wide).js-reveal :is(#home .site-section-heading,#home .home-closing,#rules .rule-section,#learn .lesson-references,#decks .v3-filter-heading)[data-reveal] {translate:none}
+body:not(.battle-wide) #learn #labStage.is-swapping>h2 {animation-name:nctFadeOnly}
+@keyframes nctGateIn {0%{opacity:0}100%{opacity:1}}
+@keyframes nctCatIn {from{opacity:0}to{opacity:1}}
