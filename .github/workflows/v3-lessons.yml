@@ -13,6 +13,7 @@ on:
       - 'v3/site-presentation.css'
       - 'v3/reference-layout.css'
       - 'tests/v3-lesson-reference-layout.browser.cjs'
+      - 'tests/v3-loading-mode.browser.cjs'
       - 'v3/site-presentation.js'
       - 'tests/v3-site-presentation.browser.cjs'
       - 'v3/style-order.css'

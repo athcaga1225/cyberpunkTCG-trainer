@@ -1,3 +1,5 @@
+// The full loading animation remains below; normal pages currently opt out.
+document.body.dataset.loadingScreen=window.NCT_FEATURES?.loadingScreen?'on':'off';
 /* Website navigation helpers. Game state is created only by its existing deck picker. */
 (()=>{'use strict';
  window.addEventListener('hashchange',()=>{
@@ -660,8 +662,10 @@
  key.addEventListener('animationend',e=>{if(e.target.id==='fieldMapDescription')key.classList.remove('nct-key-swap')});
 })();
 
-// v157: learn and catalogue: the loader runs to 100 before the content shows (once per page load, on first visit to each)
+// Preserved loading animation: opt in with NCT_FEATURES.loadingScreen.
+// It is intentionally dormant on normal pages, available for future reuse.
 (()=>{
+ if(!window.NCT_FEATURES?.loadingScreen)return;
  const root=document.documentElement;
  const HUD='<b class="sl-cap sl-l" aria-hidden="true">+</b><b class="sl-cap sl-r" aria-hidden="true">+</b><em class="sl-sq sl-a"></em><em class="sl-sq sl-b"></em><em class="sl-sq sl-c"></em><em class="sl-sq sl-d"></em><span class="sl-row"><strong aria-hidden="true">LOADING</strong><span>正在載入互動教學</span><b class="sl-pct" aria-hidden="true">0</b></span><i aria-hidden="true"></i>';
  const DUR=matchMedia('(prefers-reduced-motion: reduce)').matches?300:1100;

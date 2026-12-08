@@ -2112,8 +2112,8 @@ body:not(.battle-wide) :is(#learn,#decks) .stage-loading .sl-c {left:40px;bottom
 body:not(.battle-wide) :is(#learn,#decks) .stage-loading .sl-d {right:40px;bottom:4px}
 @media(max-width:600px) {body:not(.battle-wide) :is(#learn,#decks) .stage-loading {padding:30px 40px 26px}body:not(.battle-wide) :is(#learn,#decks) .stage-loading .sl-a,body:not(.battle-wide) :is(#learn,#decks) .stage-loading .sl-c {left:30px}body:not(.battle-wide) :is(#learn,#decks) .stage-loading .sl-b,body:not(.battle-wide) :is(#learn,#decks) .stage-loading .sl-d {right:30px}}
 /* Catalogue is ready when cards, an empty result, or the reload button arrive. */
-body:not(.battle-wide) #decks:not(:has(#betaCardCollection .beta-tile,#betaCardCollection .v3-no-results,#betaCardCollection .v3-reload)) #betaCardCollection {display:none}
-body:not(.battle-wide) #decks:not(:has(#betaCardCollection .beta-tile,#betaCardCollection .v3-no-results,#betaCardCollection .v3-reload)) .catalog-loading {display:grid}
+body:not(.battle-wide):not([data-loading-screen="off"]) #decks:not(:has(#betaCardCollection .beta-tile,#betaCardCollection .v3-no-results,#betaCardCollection .v3-reload)) #betaCardCollection {display:none}
+body:not(.battle-wide):not([data-loading-screen="off"]) #decks:not(:has(#betaCardCollection .beta-tile,#betaCardCollection .v3-no-results,#betaCardCollection .v3-reload)) .catalog-loading {display:grid}
 html:not(.nct-gate-decks) body:not(.battle-wide) #decks:has(#betaCardCollection .beta-tile,#betaCardCollection .v3-no-results,#betaCardCollection .v3-reload) .catalog-loading {display:none}
 body:not(.battle-wide) #decks .catalog-loading.stage-loading {min-height:0;align-content:start;margin:48px 0 40vh}
 body:not(.battle-wide) #learn #labStage:has(>.stage-loading) {padding:56px 24px 24px}
@@ -2167,3 +2167,11 @@ body:not(.battle-wide) main>section:not(.hide) :is(.site-page-heading>div,.hero-
 body:not(.battle-wide) #learn .ca-mk {background:rgba(11,11,13,.88);color:#f4f2ef;font-weight:700;box-shadow:0 0 0 1.5px #f8504a,0 2px 8px rgba(0,0,0,.7);transition:scale .2s,background-color .2s,color .2s,opacity .2s,box-shadow .2s}
 body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li:hover) .ca-mk {opacity:.55}
 body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="1"]:hover) .ca-mk[data-k="1"],body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="2"]:hover) .ca-mk[data-k="2"],body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="3"]:hover) .ca-mk[data-k="3"],body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="4"]:hover) .ca-mk[data-k="4"],body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="5"]:hover) .ca-mk[data-k="5"],body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="6"]:hover) .ca-mk[data-k="6"],body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="7"]:hover) .ca-mk[data-k="7"],body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="8"]:hover) .ca-mk[data-k="8"],body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="9"]:hover) .ca-mk[data-k="9"] {opacity:1;background:#f8504a;color:#fff;box-shadow:0 0 0 2px #0b0b0d,0 0 0 4px rgba(248,80,74,.5),0 0 16px rgba(248,80,74,.6)}
+
+/* The loading artwork / progress animation above is preserved, but opt-in.
+ * Keep real data status and retry controls available without a timed overlay.
+ */
+body:not(.battle-wide)[data-loading-screen="off"] #learn .nct-page-gate,
+body:not(.battle-wide)[data-loading-screen="off"] #learn #labStage>.stage-loading,
+body:not(.battle-wide)[data-loading-screen="off"] #decks:has(#betaCardCollection)>.catalog-loading {display:none}
+body:not(.battle-wide)[data-loading-screen="off"] #decks #betaCardCollection:not([hidden]) {display:block}

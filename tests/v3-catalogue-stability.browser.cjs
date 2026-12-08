@@ -39,12 +39,13 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   assert(await page.locator('#betaResults .beta-tile').count()>0);assert.deepEqual(errors,[]);
   console.log('PASS stable catalogue, delayed data, paging, dialog and scrolling:',width,reducedMotion);await page.close();
  }
- // Normal visitors use the first-visit gate (webdriver skips it by default).
+ // Explicitly opt into the preserved loading animation; normal pages keep it off.
  // Removing nct-gate-done used to restart a second collection entrance animation.
  for(const width of [390,1440]){
   const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'no-preference'});
   await context.addInitScript(()=>{
-   Object.defineProperty(navigator,'webdriver',{get:()=>false});window.collectionEntrances=[];
+   Object.defineProperty(navigator,'webdriver',{get:()=>false});
+   Object.defineProperty(window,'NCT_FEATURES',{get:()=>({loadingScreen:true}),set:()=>{},configurable:true});window.collectionEntrances=[];
    document.addEventListener('animationstart',e=>{if(e.target.id==='betaCardCollection')collectionEntrances.push(e.animationName);},true);
   });
   const page=await context.newPage();await page.goto((process.env.V3_TEST_URL||'http://127.0.0.1:8065/v3/')+'#decks',{waitUntil:'domcontentloaded'});
