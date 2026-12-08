@@ -2162,3 +2162,4 @@ body:not(.battle-wide) #learn .lesson-colors-row button[aria-pressed="true"] {ba
 @keyframes nctDlgBg {0%{opacity:0}100%{opacity:1}}
 body:not(.battle-wide) #decks #betaCardDetail .beta-detail-image-frame {position:relative}
 body:not(.battle-wide) #decks #betaCardDetail .nct-gcv {position:absolute;z-index:3;pointer-events:none}
+body:not(.battle-wide) .nct-lines .nct-line,body:not(.battle-wide) .nct-lines.is-on .nct-line {translate:none}
