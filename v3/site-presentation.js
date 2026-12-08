@@ -635,11 +635,3 @@
   requestAnimationFrame(()=>{key.classList.remove('nct-key-swap');void key.offsetWidth;key.classList.add('nct-key-swap')})});
  key.addEventListener('animationend',e=>{if(e.target.id==='fieldMapDescription')key.classList.remove('nct-key-swap')});
 })();
-
-// v156: loading states in learn and the catalogue use the HUD loader look (caps, corner squares, LOADING, bar with a leading block)
-(()=>{
- const dress=el=>{if(el.dataset.hud)return;el.dataset.hud='1';const zh=el.querySelector('span')?.textContent||'';
-  el.innerHTML='<b class="sl-cap sl-l" aria-hidden="true">+</b><b class="sl-cap sl-r" aria-hidden="true">+</b><em class="sl-sq sl-a"></em><em class="sl-sq sl-b"></em><em class="sl-sq sl-c"></em><em class="sl-sq sl-d"></em><span class="sl-row"><strong aria-hidden="true">LOADING</strong><span>'+zh+'</span></span><i aria-hidden="true"></i>'};
- document.querySelectorAll('#learn .stage-loading,#decks .stage-loading').forEach(dress);
- const st=document.getElementById('labStage');if(st&&window.MutationObserver)new MutationObserver(()=>{const l=st.querySelector('.stage-loading');if(l)dress(l)}).observe(st,{childList:true});
-})();
