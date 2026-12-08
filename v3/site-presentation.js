@@ -613,19 +613,6 @@
  if(stage&&window.MutationObserver)new MutationObserver(tag).observe(stage,{childList:true});
 })();
 
-// v147: first-visit loader (LOADING 000→100, ~1s, tap to skip; never again on this browser)
-(()=>{
- const root=document.documentElement;if(!root.classList.contains('nct-loading'))return;
- try{localStorage.setItem('nct-intro-seen','1')}catch(e){}
- const ov=document.createElement('div');ov.className='nct-loader';ov.setAttribute('role','status');ov.setAttribute('aria-label','載入中');
- ov.innerHTML='<div class="nct-loader-in"><span class="nl-t nl-tl-l"><i></i></span><span class="nl-t nl-tr-r"><i></i></span><span class="nl-cap nl-l"><b>+</b><i></i><i></i></span><span class="nl-cap nl-r"><b>+</b><i></i><i></i></span><span class="nl-sq nl-a"></span><span class="nl-sq nl-b"></span><span class="nl-sq nl-c"></span><span class="nl-sq nl-d"></span><div class="nl-num"><i></i><i></i><i></i><i></i><b class="nct-loader-num">0</b></div><span class="nl-label">LOADING</span><span class="nl-read">22 42<i></i>47 35</span><div class="nl-bar"><span class="nct-loader-bar"><i></i></span><em></em></div><div class="nl-sub"><span>ANALYZE</span><span class="nl-sub-line"><i></i></span></div></div><small class="nl-skip">點一下略過</small>';
- document.body.append(ov);
- const num=ov.querySelector('.nct-loader-num'),bar=ov.querySelector('.nct-loader-bar i'),head=ov.querySelector('.nl-bar em'),sub=ov.querySelector('.nl-sub-line i');const setK=e=>{bar.style.transform='scaleX('+e+')';head.style.left='calc((100% - 22px) * '+e.toFixed(4)+' + 6px)';head.style.opacity=e>.97?0:1;sub.style.transform='scaleX('+e+')'};
- let done=false,start=performance.now()+260;const DUR=1000;
- const end=()=>{if(done)return;done=true;num.textContent='100';setK(1);ov.classList.add('is-out');root.classList.remove('nct-loading');setTimeout(()=>ov.remove(),420)};
- const tick=now=>{if(done)return;const k=Math.max(0,Math.min(1,(now-start)/DUR)),e=1-Math.pow(1-k,2);num.textContent=String(Math.round(e*100));setK(e);if(k<1)requestAnimationFrame(tick);else setTimeout(end,160)};
- requestAnimationFrame(tick);ov.addEventListener('click',end);addEventListener('keydown',end,{once:true});
-})();
 // v147: home closing line lights up character by character as it scrolls through the view
 (()=>{
  const h=document.querySelector('#home .home-closing h2');if(!h||h.dataset.lit)return;h.dataset.lit='1';
@@ -647,4 +634,12 @@
  board.addEventListener('click',e=>{if(!e.target.closest('.field-map-zone'))return;
   requestAnimationFrame(()=>{key.classList.remove('nct-key-swap');void key.offsetWidth;key.classList.add('nct-key-swap')})});
  key.addEventListener('animationend',e=>{if(e.target.id==='fieldMapDescription')key.classList.remove('nct-key-swap')});
+})();
+
+// v156: loading states in learn and the catalogue use the HUD loader look (caps, corner squares, LOADING, bar with a leading block)
+(()=>{
+ const dress=el=>{if(el.dataset.hud)return;el.dataset.hud='1';const zh=el.querySelector('span')?.textContent||'';
+  el.innerHTML='<b class="sl-cap sl-l" aria-hidden="true">+</b><b class="sl-cap sl-r" aria-hidden="true">+</b><em class="sl-sq sl-a"></em><em class="sl-sq sl-b"></em><em class="sl-sq sl-c"></em><em class="sl-sq sl-d"></em><span class="sl-row"><strong aria-hidden="true">LOADING</strong><span>'+zh+'</span></span><i aria-hidden="true"></i>'};
+ document.querySelectorAll('#learn .stage-loading,#decks .stage-loading').forEach(dress);
+ const st=document.getElementById('labStage');if(st&&window.MutationObserver)new MutationObserver(()=>{const l=st.querySelector('.stage-loading');if(l)dress(l)}).observe(st,{childList:true});
 })();
