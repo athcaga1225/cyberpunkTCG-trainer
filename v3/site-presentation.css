@@ -2062,14 +2062,6 @@ html.nct-loading body::before {content:"";position:fixed;inset:0;z-index:9998;ba
 @keyframes nctBlink {50%{opacity:0}}
 /* v147: home closing line, lit per character on scroll */
 body:not(.battle-wide) #home .home-closing h2 .nct-lit {opacity:.18;transition:opacity .15s linear}
-/* v147: rotating text badge in the home hero (desktop/tablet) */
-body:not(.battle-wide) #home .nct-badge {position:absolute;right:max(24px,calc(50% - 640px));bottom:150px;width:128px;height:128px;z-index:1;pointer-events:none;color:rgba(244,242,239,.75)}
-body:not(.battle-wide) #home .nct-badge svg {width:100%;height:100%;overflow:visible;animation:nctSpin 26s linear infinite}
-body:not(.battle-wide) #home .nct-badge text {font:600 9.2px "Chakra Petch",sans-serif;letter-spacing:.14em;fill:currentColor}
-body:not(.battle-wide) #home .nct-badge span {position:absolute;inset:0;display:grid;place-items:center;font:700 18px/1 "Chakra Petch",sans-serif;color:#ff5048}
-@keyframes nctSpin {to{rotate:360deg}}
-@media(max-width:800px) {body:not(.battle-wide) #home .nct-badge {display:none}}
-@media (prefers-reduced-motion:reduce) {body:not(.battle-wide) #home .nct-badge svg {animation:none}}
 /* v147: home entry cards: tablet (single column) = each card stacks over the previous on scroll */
 @media(min-width:701px) and (max-width:1100px) {
  body:not(.battle-wide) #home .home-route-grid {gap:24px}
@@ -2108,34 +2100,62 @@ body:not(.battle-wide) #learn #tableOrientation .field-map-key.nct-key-swap>p {a
 @keyframes nctKeyBar {0%{border-left-color:transparent}30%{border-left-color:#fff}100%{border-left-color:var(--site-accent)}}
 @keyframes nctKeyName {0%{clip-path:inset(0 100% 0 0);translate:-8px 0}100%{clip-path:inset(0 0 0 0);translate:0 0}}
 @keyframes nctKeyText {0%{opacity:0;translate:0 8px}100%{opacity:1;translate:0 0}}
-/* v153: loader redrawn after the HUD reference: framed counter, LOADING bar with a leading block, side caps, corner squares */
-.nct-loader-in {position:relative;width:min(560px,82vw);padding:34px 40px;display:grid;gap:10px;font-family:"Chakra Petch",sans-serif}
-.nct-loader .nl-sq {position:absolute;width:9px;height:9px;border:1px solid rgba(255,80,72,.7)}
-.nct-loader .nl-tl {left:6px;top:0}.nct-loader .nl-tr {right:6px;top:0}.nct-loader .nl-bl {left:6px;bottom:0}.nct-loader .nl-br {right:6px;bottom:0}
-.nct-loader .nl-cap {position:absolute;top:50%;width:18px;height:30px;translate:0 -50%;border-top:2px solid #6f6866;border-bottom:2px solid #f4f2ef}
-.nct-loader .nl-cap::before {content:"+";position:absolute;inset:0;display:grid;place-items:center;font:400 15px/1 "Chakra Petch",sans-serif;color:#9d9592}
-.nct-loader .nl-l {left:-22px}.nct-loader .nl-r {right:-22px}
-.nct-loader .nl-num {position:relative;justify-self:center;padding:10px 26px}
-.nct-loader .nl-num>i {position:absolute;width:4px;height:4px;border-radius:50%;background:#ff5048}
+/* v155: loader, closer to the reference: red T-bars with lead lines, +/caps with dots, dotted corner squares, wide number frame, bar with leading block */
+.nct-loader-in {--w:min(760px,88vw);position:relative;width:var(--w);height:210px;font-family:"Chakra Petch",sans-serif}
+.nct-loader .nl-t {position:absolute;top:118px;width:calc(var(--w) * .12);height:1px;background:rgba(255,80,72,.55)}
+.nct-loader .nl-t::before {content:"";position:absolute;top:-14px;width:2px;height:28px;background:#ff5048}
+.nct-loader .nl-t::after {content:"";position:absolute;top:0;width:34%;height:1px;background:#ff5048}
+.nct-loader .nl-t i {position:absolute;top:-1px;width:4px;height:3px;background:#ff5048}
+.nct-loader .nl-tl-l {right:calc(100% + 26px)}.nct-loader .nl-tl-l::before {right:0}.nct-loader .nl-tl-l::after {right:0}.nct-loader .nl-tl-l i {left:0}
+.nct-loader .nl-tr-r {left:calc(100% + 26px)}.nct-loader .nl-tr-r::before {left:0}.nct-loader .nl-tr-r::after {left:0}.nct-loader .nl-tr-r i {right:0}
+.nct-loader .nl-cap {position:absolute;top:96px;width:26px;height:44px}
+.nct-loader .nl-cap::before,.nct-loader .nl-cap::after {content:"";position:absolute;left:0;right:0;height:2px}
+.nct-loader .nl-cap::before {top:0;background:#6f6866}.nct-loader .nl-cap::after {top:38px;background:#f4f2ef}
+.nct-loader .nl-cap b {position:absolute;left:0;right:0;top:9px;text-align:center;font:300 20px/1 "Chakra Petch",sans-serif;color:#9d9592}
+.nct-loader .nl-cap i {position:absolute;top:48px;width:3px;height:3px;background:#f4f2ef}
+.nct-loader .nl-cap i:first-of-type {left:0}.nct-loader .nl-cap i:last-of-type {right:0}
+.nct-loader .nl-l {left:-8px}.nct-loader .nl-r {right:-8px}
+.nct-loader .nl-sq {position:absolute;width:10px;height:10px;border:1.5px solid rgba(255,80,72,.8)}
+.nct-loader .nl-sq::before,.nct-loader .nl-sq::after {content:"";position:absolute;left:-6px;width:2px;height:2px;background:#ff5048}
+.nct-loader .nl-sq::before {top:-12px}.nct-loader .nl-sq::after {bottom:-12px}
+.nct-loader .nl-a {left:40px;top:28px}.nct-loader .nl-b {right:40px;top:28px}.nct-loader .nl-c {left:40px;bottom:16px}.nct-loader .nl-d {right:40px;bottom:16px}
+.nct-loader .nl-b::before,.nct-loader .nl-b::after,.nct-loader .nl-d::before,.nct-loader .nl-d::after {left:auto;right:-6px}
+.nct-loader .nl-num {position:absolute;left:50%;top:10px;translate:-50% 0;width:170px;height:82px;display:grid;place-items:center}
+.nct-loader .nl-num>i {position:absolute;width:5px;height:5px;border-radius:50%;background:#ff5048}
 .nct-loader .nl-num>i:nth-child(1){left:0;top:0}.nct-loader .nl-num>i:nth-child(2){right:0;top:0}.nct-loader .nl-num>i:nth-child(3){left:0;bottom:0}.nct-loader .nl-num>i:nth-child(4){right:0;bottom:0}
-.nct-loader .nct-loader-num {display:block;font:500 30px/1 "Chakra Petch",sans-serif;color:#ff5048;font-variant-numeric:tabular-nums;letter-spacing:.04em}
-.nct-loader .nl-row {display:flex;justify-content:space-between;align-items:flex-end}
-.nct-loader .nl-label {font:500 15px/1 "Chakra Petch",sans-serif;letter-spacing:.28em;color:#f4f2ef}
-.nct-loader .nl-read {font:500 10px/1 "Chakra Petch",sans-serif;letter-spacing:.08em;color:#8a8280;word-spacing:4px}
-.nct-loader .nl-read i {display:inline-block;width:3px;height:3px;margin:0 10px;vertical-align:middle;background:#ff5048}
-.nct-loader .nl-bar {position:relative;height:8px}
-.nct-loader .nct-loader-bar {display:block;width:calc(100% - 26px);height:100%;background:rgba(255,80,72,.08);overflow:visible}
-.nct-loader .nct-loader-bar i {display:block;height:100%;background:#ff5048;transform:scaleX(0);transform-origin:left;box-shadow:0 0 12px rgba(255,80,72,.45)}
-.nct-loader .nl-bar em {position:absolute;top:0;left:6px;width:20px;height:100%;background:#ff5048;transition:opacity .15s}
-.nct-loader .nl-sub {display:flex;justify-content:center;align-items:center;gap:12px;margin-top:6px}
-.nct-loader .nl-sub span:first-child {font:600 9px/1 "Chakra Petch",sans-serif;letter-spacing:.3em;color:#ff5048}
-.nct-loader .nl-sub-line {display:block;width:110px;height:1px;background:rgba(255,80,72,.2)}
+.nct-loader .nct-loader-num {font:400 40px/1 "Chakra Petch",sans-serif;color:#ff5048;font-variant-numeric:tabular-nums}
+.nct-loader .nl-label {position:absolute;left:46px;top:86px;font:500 20px/1 "Chakra Petch",sans-serif;letter-spacing:.2em;color:#f4f2ef}
+.nct-loader .nl-read {position:absolute;left:62%;top:92px;font:500 11px/1 "Chakra Petch",sans-serif;color:#b9b1ae;word-spacing:2px}
+.nct-loader .nl-read i {display:inline-block;width:2px;height:2px;margin:0 46px;vertical-align:middle;background:#ff5048}
+.nct-loader .nl-bar {position:absolute;left:46px;right:46px;top:114px;height:11px}
+.nct-loader .nct-loader-bar {display:block;width:calc(100% - 22px);height:100%}
+.nct-loader .nct-loader-bar i {display:block;height:100%;background:#ff5048;transform:scaleX(0);transform-origin:left}
+.nct-loader .nl-bar em {position:absolute;top:0;left:6px;width:16px;height:100%;background:#ff5048;transition:opacity .15s}
+.nct-loader .nl-sub {position:absolute;left:33%;top:152px;display:flex;align-items:center;gap:10px}
+.nct-loader .nl-sub span:first-child {font:600 10px/1 "Chakra Petch",sans-serif;letter-spacing:.3em;color:#ff5048;white-space:nowrap}
+.nct-loader .nl-sub-line {display:block;width:90px;height:1px;background:rgba(255,80,72,.25)}
 .nct-loader .nl-sub-line i {display:block;height:100%;background:#ff5048;transform:scaleX(0);transform-origin:left}
 .nct-loader .nl-skip {position:absolute;left:50%;bottom:32px;translate:-50% 0;font-size:12px;color:#6f6866}
-@media (prefers-reduced-motion:no-preference) {
- .nct-loader .nl-sq,.nct-loader .nl-cap {animation:nlBoot .35s steps(2,end) both}
- .nct-loader .nl-num,.nct-loader .nl-row,.nct-loader .nl-sub {animation:nlBoot .3s steps(2,end) .12s both}
+@media(max-width:600px) {
+ .nct-loader-in {--w:min(330px,80vw)}
+ .nct-loader .nl-t {width:24px}.nct-loader .nl-tl-l {right:calc(100% + 10px)}.nct-loader .nl-tr-r {left:calc(100% + 10px)}
+ .nct-loader .nl-cap {width:20px}.nct-loader .nl-l {left:-16px}.nct-loader .nl-r {right:-16px}
+ .nct-loader .nl-label {left:22px;font-size:15px}.nct-loader .nl-bar {left:22px;right:22px}
+ .nct-loader .nl-a,.nct-loader .nl-c {left:18px}.nct-loader .nl-b,.nct-loader .nl-d {right:18px}
+ .nct-loader .nl-num {width:120px;height:70px;top:14px}.nct-loader .nct-loader-num {font-size:32px}
+ .nct-loader .nl-read {display:none}.nct-loader .nl-sub {left:22px}
 }
+@media (prefers-reduced-motion:no-preference) {
+ .nct-loader .nl-t,.nct-loader .nl-cap,.nct-loader .nl-sq {animation:nlBoot .3s steps(2,end) both}
+ .nct-loader .nl-num,.nct-loader .nl-label,.nct-loader .nl-read,.nct-loader .nl-sub {animation:nlBoot .3s steps(2,end) .12s both}
+}
+/* v155: lesson panel loading state in the same language: LOADING label + bar with a moving leading block */
+body:not(.battle-wide) :is(#learn,#decks) .stage-loading {font:500 13px/1 "Chakra Petch",var(--ff-label),sans-serif;letter-spacing:.2em;color:#f4f2ef}
+body:not(.battle-wide) :is(#learn,#decks) .stage-loading i {height:6px;overflow:visible;background:transparent}
+body:not(.battle-wide) :is(#learn,#decks) .stage-loading i::after {width:16px;background:#ff5048;animation:nctStageHead 1.2s cubic-bezier(.6,0,.2,1) infinite}
+body:not(.battle-wide) :is(#learn,#decks) .stage-loading i::before {content:"";position:absolute;inset:0 auto 0 0;width:100%;background:#ff5048;transform-origin:left;animation:nctStageFill 1.2s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes nctStageFill {0%{transform:scaleX(0)}100%{transform:scaleX(.96)}}
+@keyframes nctStageHead {0%{left:4px}100%{left:calc(96% + 6px)}}
+@media (prefers-reduced-motion:reduce) {body:not(.battle-wide) :is(#learn,#decks) .stage-loading i::before {animation:none;transform:scaleX(.5)}}
 @keyframes nlBoot {0%{opacity:0}50%{opacity:.4}100%{opacity:1}}
-.nct-loader .nl-sub span:first-child {white-space:nowrap}
-@media(max-width:600px) {.nct-loader-in {padding:30px 24px}.nct-loader .nl-sub-line {width:64px}.nct-loader .nl-read {display:none}}
+@media(max-width:600px) {.nct-loader .nl-t {display:none}}
