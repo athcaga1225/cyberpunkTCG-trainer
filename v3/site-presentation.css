@@ -1603,7 +1603,7 @@ body:not(.battle-wide) #decks .beta-pages>button {display:inline-flex;align-item
 }
 /* catalogue: a loading bar holds the space until the gallery script reveals the browser, then it fades in */
 body:not(.battle-wide) #decks .catalog-loading {display:grid;min-height:60vh;align-content:start;padding:48px 0 0}
-body:not(.battle-wide) #decks .catalog-loading:has(~ #betaCardCollection:not([hidden])) {display:none}
+html:not(.nct-gate-decks) body:not(.battle-wide) #decks .catalog-loading:has(~ #betaCardCollection:not([hidden])) {display:none}
 body:not(.battle-wide) #decks #betaCardCollection:not([hidden]) {animation:nctCatIn .45s var(--ease-out) both}
 @keyframes nctCatIn {from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
 @media(prefers-reduced-motion:reduce) {
@@ -2121,7 +2121,7 @@ body:not(.battle-wide) :is(#learn,#decks) .stage-loading .sl-d {right:40px;botto
 /* v156: the catalogue loader stays up until cards (or the reload button) actually arrive */
 body:not(.battle-wide) #decks:not(:has(#betaCardCollection .beta-tile,#betaCardCollection .v3-reload)) #betaCardCollection {display:none}
 body:not(.battle-wide) #decks:not(:has(#betaCardCollection .beta-tile,#betaCardCollection .v3-reload)) .catalog-loading {display:grid}
-body:not(.battle-wide) #decks:has(#betaCardCollection .beta-tile,#betaCardCollection .v3-reload) .catalog-loading {display:none}
+html:not(.nct-gate-decks) body:not(.battle-wide) #decks:has(#betaCardCollection .beta-tile,#betaCardCollection .v3-reload) .catalog-loading {display:none}
 body:not(.battle-wide) #decks .catalog-loading.stage-loading {min-height:0;align-content:start;margin:48px 0 40vh}
 body:not(.battle-wide) #learn #labStage:has(>.stage-loading) {padding:56px 24px 24px}
 body:not(.battle-wide) #learn #labStage>.stage-loading {margin:0}
