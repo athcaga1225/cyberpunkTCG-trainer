@@ -2140,3 +2140,8 @@ body:not(.battle-wide) #learn .nct-page-gate {display:none}
 html.nct-gate-learn body:not(.battle-wide) #learn .nct-page-gate {display:grid}
 html.nct-gate-learn body:not(.battle-wide) #learn :is(.learning-layout,.lesson-references) {display:none}
 body:not(.battle-wide) #learn .nct-page-gate,body:not(.battle-wide) #decks .catalog-loading.stage-loading {width:min(760px,100%);margin:48px auto 34vh;box-sizing:border-box}
+/* v160: colour tabs: hover fills left to right with the tab colour (mask wipe); the selected tab stays filled */
+body:not(.battle-wide) #learn .lesson-colors-row button {isolation:isolate;overflow:hidden;background-image:linear-gradient(var(--c),var(--c));background-repeat:no-repeat;background-position:left top;background-size:0% 100%;transition:background-size .35s cubic-bezier(.6,0,.2,1),border-color .18s,color .18s}
+body:not(.battle-wide) #learn .lesson-colors-row button:is(:hover,[aria-pressed="true"]) {background:linear-gradient(var(--c),var(--c)) left top/100% 100% no-repeat transparent}
+body:not(.battle-wide) #learn .lesson-colors-row button[aria-pressed="true"] {background-color:var(--c)}
+@media (prefers-reduced-motion:reduce) {body:not(.battle-wide) #learn .lesson-colors-row button {transition:none}}
