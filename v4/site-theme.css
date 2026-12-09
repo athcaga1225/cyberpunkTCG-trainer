@@ -5,8 +5,6 @@ body:not(.battle-wide) {
  --site-type-section:var(--t-h2);--cta-h:48px;--chip-h:44px;--sp-block:48px;
  background:var(--site-bg);color:var(--site-text);
 }
-/* Keep texture in the artwork, rather than over every line of reading text. */
-body:not(.battle-wide)::before,body:not(.battle-wide)::after {background:none}
 /* Hero motion starts in JS after image decoding, rather than while loading. */
 body:not(.battle-wide) main>section:not(.hide) :is(.hero-art,.learn-hero-art,.rules-hero-art,.decks-hero-art) img {animation:none}
 
@@ -35,41 +33,16 @@ body:not(.battle-wide) #rules .rule-section {padding:40px 0;margin:0}
 body:not(.battle-wide) #rules #rulesVictory {padding-top:0}
 body:not(.battle-wide) #learn .lesson-references {margin-top:48px;padding-top:32px}
 
-/* Reading surfaces use a line or a modest accent bar, not corner frames. */
-body:not(.battle-wide) #learn #labStage::before,
-body:not(.battle-wide) #learn #labStage::after {content:none}
-body:not(.battle-wide) :is(#rules .rule-note,#learn #tableOrientation .field-map-key,#learn #labStage .chapter-quiz,#learn #labStage>h2).nct-hud {
- background:none;box-shadow:none;
-}
+/* Keep the original HUD layers, scan / flicker entrances and corner details.
+ * Only typography and spacing belong to this layout override. */
 body:not(.battle-wide) #learn #labStage>h2.nct-hud {
- padding:0;margin:22px 0 24px;background:none;box-shadow:none;border:0;
- font-size:var(--t-h2);line-height:1.35;letter-spacing:-.02em;
+ margin:22px 0 24px;font-size:var(--t-h2);line-height:1.35;letter-spacing:-.02em;
 }
-body:not(.battle-wide) #learn #labStage .chapter-quiz.nct-hud {
- padding:20px 0;background:none;box-shadow:none;border:0;border-top:1px solid var(--site-line);
-}
-body:not(.battle-wide) :is(#rules .rule-note,#learn #tableOrientation .field-map-key).nct-hud {
- padding:16px 20px;background:var(--site-raised);box-shadow:inset 2px 0 0 var(--site-accent);
-}
-body:not(.battle-wide) :is(#rules .rule-note,#learn #tableOrientation .field-map-key,#learn #labStage .chapter-quiz,#learn #labStage>h2).nct-hud {
- opacity:1;clip-path:none;animation:none;
-}
-body:not(.battle-wide) :is(#rules .rule-note,#learn #tableOrientation .field-map-key,#learn #labStage .chapter-quiz,#learn #labStage>h2).nct-hud.nct-hud-wait,
-body:not(.battle-wide) :is(#rules .rule-note,#learn #tableOrientation .field-map-key,#learn #labStage .chapter-quiz,#learn #labStage>h2).nct-hud.nct-hud-in {
- opacity:1;clip-path:none;animation:none;
-}
-body:not(.battle-wide) :is(#rules .rule-note,#learn #tableOrientation .field-map-key,#learn #labStage .chapter-quiz,#learn #labStage>h2).nct-hud.nct-hud-in>* {animation:none}
-body:not(.battle-wide) #rules .rules-turn-flow>li.rr-phase {
- background:none;box-shadow:inset 2px 0 0 var(--site-accent);padding:12px 16px;
-}
-body:not(.battle-wide) #rules .rules-turn-flow>li.rr-phase::before,
-body:not(.battle-wide) #rules .rules-turn-flow>li.rr-phase::after {content:none}
 
 /* Actions share one neutral / coral treatment. Preserve meaningful state colours. */
-body:not(.battle-wide) :is(.btn,.site-text-link,.v3-search-go) {border-radius:0;text-shadow:none;box-shadow:none}
 body:not(.battle-wide) :is(.btn.primary,#learn #labStage .chapter-actions .btn.primary,#decks #betaCardCollection .v3-search-go) {
  min-height:48px;padding:14px 22px;background:var(--site-accent);border:1px solid var(--site-accent);
- color:#140302;clip-path:none;font-size:16px;font-weight:700;transition:background-color .16s,border-color .16s;
+ color:#140302;font-size:16px;font-weight:700;
 }
 body:not(.battle-wide) #learn #labStage>.actions .btn {
  min-height:64px;padding:16px 20px;background:var(--site-raised);border:1px solid #4a4446;
@@ -77,9 +50,6 @@ body:not(.battle-wide) #learn #labStage>.actions .btn {
 }
 body:not(.battle-wide) #learn #labStage>.actions .btn:hover {background:#211d1f;border-color:var(--site-accent);transform:none}
 body:not(.battle-wide) #learn #labStage>.actions .btn:focus-visible {outline:2px solid var(--site-accent);outline-offset:3px}
-body:not(.battle-wide) #learn .lesson-colors-row button:is(:hover,[aria-pressed="true"]) {
- background:var(--site-raised);border-color:#655d60;border-top-color:var(--c);color:var(--site-text);
-}
 body:not(.battle-wide) #decks #betaCardCollection :is(.v3-picker-btn,#betaSearch) {
  background:#111113;border-color:#4a4446;border-radius:0;color:var(--site-text);
 }
