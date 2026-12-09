@@ -432,9 +432,6 @@ document.body.dataset.loadingScreen=window.NCT_FEATURES?.loadingScreen?'on':'off
  sel.addEventListener('change',()=>apply(editionOf(sel.value)));
  const series=box.querySelector('.v3-filter-series');(series||box.querySelector('.v3-search-row')).before(g);
  apply(editionOf(sel.value));
- // Match keyboard order to the catalogue's reading order.
- ['.v3-search-row','.v3-fgroup-edition','.v3-filter-series','.v3-fgroup-type','.v3-fgroup-color','.v3-fgroup-rarity']
-  .forEach(selector=>{const group=box.querySelector(':scope>'+selector);if(group)box.append(group)});
  document.getElementById('v3FiltersReset')?.addEventListener('click',()=>setTimeout(()=>apply(editionOf(sel.value)),0));
 })();
 // Series picker: a styled list instead of the native menu; the hidden select stays the source of truth.

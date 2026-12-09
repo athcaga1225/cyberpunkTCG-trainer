@@ -62,25 +62,6 @@ body:not(.battle-wide) {--reading-rail:clamp(210px,18vw,250px);--reading-gap:cla
  body:not(.battle-wide) #rules .rules-timing.rr-triggers {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
  body:not(.battle-wide) #rules .rules-timing.rr-triggers>div {grid-template-columns:minmax(0,1fr);gap:12px;align-content:start}
  body:not(.battle-wide) #rules .rules-timing.rr-triggers dd {padding-left:46px}
-
- /* Catalogue filters form a left column; the card browsing area stays alongside. */
- body:not(.battle-wide)[data-loading-screen="off"] #decks #betaCardCollection:not([hidden]) {display:grid;grid-template-columns:var(--reading-rail) minmax(0,1fr);column-gap:var(--reading-gap);align-items:start}
- body:not(.battle-wide) #decks #betaCardCollection>:is(.beta-browser-intro,.v3-filter-heading) {grid-column:1/-1}
- body:not(.battle-wide) #decks #betaCardCollection>.beta-browser-intro {grid-row:1}
- body:not(.battle-wide) #decks #betaCardCollection>.v3-filter-heading {grid-row:2}
- body:not(.battle-wide) #decks #betaCardCollection .beta-filters {grid-column:1;grid-row:3/6;display:flex;flex-direction:column;gap:24px;margin:0;min-width:0}
- body:not(.battle-wide) #decks #betaCardCollection .beta-filters label.v3-filter-series:has(#betaSeries) {order:0}
- body:not(.battle-wide) #decks #betaCardCollection>:is(.v3-results-bar,.beta-results,.beta-pages) {grid-column:2;min-width:0}
- body:not(.battle-wide) #decks #betaCardCollection>.v3-results-bar {grid-row:3}
- body:not(.battle-wide) #decks #betaCardCollection>.beta-results {grid-row:4}
- body:not(.battle-wide) #decks #betaCardCollection>.beta-pages {grid-row:5}
- body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-search-row {display:flex;flex-direction:column;gap:12px;align-items:stretch}
- body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-search-row>* {width:100%;min-width:0;margin:0}
- body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-search-row .v3-search-go {align-self:stretch}
- body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-search-row #v3FiltersReset {position:static;align-self:flex-start;min-height:44px;text-align:left;padding:0}
- body:not(.battle-wide) #decks #betaCardCollection .v3-chips-edition {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
- body:not(.battle-wide) #decks #betaCardCollection .v3-chips-edition .v3-chip {min-width:0}
- body:not(.battle-wide) #decks #betaCardCollection #betaResults {grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
 @media(max-width:400px) {
