@@ -1,30 +1,5 @@
 // The full loading animation remains below; normal pages currently opt out.
 document.body.dataset.loadingScreen=window.NCT_FEATURES?.loadingScreen?'on':'off';
-// Share one decoded-image entrance across all four website heroes.
-(()=>{'use strict';
- const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- const states=[...document.querySelectorAll('#home,#learn,#decks,#rules')].map(section=>({
-  section,img:section.querySelector(':is(.hero-art,.learn-hero-art,.rules-hero-art,.decks-hero-art) img'),
-  visible:false,version:0,animation:null
- })).filter(state=>state.img);
- async function update(state){
-  const visible=!state.section.classList.contains('hide')&&!state.section.hidden&&!document.body.classList.contains('battle-wide');
-  if(visible===state.visible)return;
-  state.visible=visible;const version=++state.version;
-  state.animation?.cancel();state.animation=null;
-  if(!visible||reduced.matches)return;
-  try{await state.img.decode()}catch{return}
-  if(version!==state.version||!state.visible||reduced.matches)return;
-  state.animation=state.img.animate([{scale:1.05},{scale:1}],{
-   duration:1400,easing:'cubic-bezier(.2,.7,.2,1)'
-  });
- }
- const observer=new MutationObserver(()=>states.forEach(update));
- states.forEach(state=>observer.observe(state.section,{attributes:true,attributeFilter:['class','hidden']}));
- observer.observe(document.body,{attributes:true,attributeFilter:['class']});
- reduced.addEventListener('change',()=>{for(const state of states){state.version++;state.animation?.cancel();state.animation=null}});
- states.forEach(update);
-})();
 /* Website navigation helpers. Game state is created only by its existing deck picker. */
 (()=>{'use strict';
  window.addEventListener('hashchange',()=>{
