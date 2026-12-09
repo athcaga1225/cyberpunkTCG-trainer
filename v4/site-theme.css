@@ -8,6 +8,10 @@ body:not(.battle-wide) {
 /* Hero motion starts in JS after image decoding, rather than while loading. */
 body:not(.battle-wide) main>section:not(.hide) :is(.hero-art,.learn-hero-art,.rules-hero-art,.decks-hero-art) img {animation:none}
 
+@media(prefers-reduced-motion:no-preference) {
+ body:not(.battle-wide) :is(.hero-art,.learn-hero-art,.rules-hero-art,.decks-hero-art) img:not(.hero-motion-started) {scale:1.05}
+}
+
 /* Inner pages share one hero rhythm; the homepage retains its larger artwork. */
 body:not(.battle-wide) :is(#learn,#decks,#rules) .site-page-heading {
  min-height:300px;padding:80px 0 36px;margin-bottom:36px;

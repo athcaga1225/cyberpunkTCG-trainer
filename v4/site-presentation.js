@@ -12,9 +12,14 @@ document.body.dataset.loadingScreen=window.NCT_FEATURES?.loadingScreen?'on':'off
   if(visible===state.visible)return;
   state.visible=visible;const version=++state.version;
   state.animation?.cancel();state.animation=null;
+  state.img.classList.remove('hero-motion-started');
   if(!visible||reduced.matches)return;
-  try{await state.img.decode()}catch{return}
+  try{await state.img.decode()}catch{
+   if(version===state.version)state.img.classList.add('hero-motion-started');
+   return;
+  }
   if(version!==state.version||!state.visible||reduced.matches)return;
+  state.img.classList.add('hero-motion-started');
   state.animation=state.img.animate([{scale:1.05},{scale:1}],{
    duration:1400,easing:'cubic-bezier(.2,.7,.2,1)'
   });
@@ -22,7 +27,7 @@ document.body.dataset.loadingScreen=window.NCT_FEATURES?.loadingScreen?'on':'off
  const observer=new MutationObserver(()=>states.forEach(update));
  states.forEach(state=>observer.observe(state.section,{attributes:true,attributeFilter:['class','hidden']}));
  observer.observe(document.body,{attributes:true,attributeFilter:['class']});
- reduced.addEventListener('change',()=>{for(const state of states){state.version++;state.animation?.cancel();state.animation=null}});
+ reduced.addEventListener('change',()=>{for(const state of states){state.version++;state.animation?.cancel();state.animation=null;state.img.classList.add('hero-motion-started')}});
  states.forEach(update);
 })();
 /* Website navigation helpers. Game state is created only by its existing deck picker. */
