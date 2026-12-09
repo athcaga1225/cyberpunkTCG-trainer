@@ -56,22 +56,26 @@ document.body.dataset.loadingScreen=window.NCT_FEATURES?.loadingScreen?'on':'off
  }
  search?.addEventListener('input',filterTerms);
  clear?.addEventListener('click',()=>{search.value='';filterTerms();search.focus()});
- // Keep the sticky chapter list below the header when its container meets the footer.
- const learning=document.getElementById('learn'),layout=learning?.querySelector('.learning-layout'),rail=learning?.querySelector('.learning-sidebar');
+ // Both reading rails keep their top position as the footer approaches.
+ const readingRails=[['learn','.learning-layout','.learning-sidebar','#chapterNav'],['rules','.rules-layout','.rules-index','#rulesNav']]
+  .map(([id,layout,rail,list])=>{const page=document.getElementById(id);return {page,layout:page?.querySelector(layout),rail:page?.querySelector(rail),list:page?.querySelector(list)}})
+  .filter(item=>item.layout&&item.rail);
  let railFrame=0;
  function sizeChapterRail(){
-  railFrame=0;if(!rail)return;
-  if(learning.classList.contains('hide')||innerWidth<=800){rail.style.removeProperty('--learning-rail-space');return;}
-  const top=parseFloat(getComputedStyle(rail).top)||0;
-  const available=Math.max(0,Math.floor(Math.min(innerHeight-top-20,layout.getBoundingClientRect().bottom-top)));
-  rail.style.removeProperty('--learning-rail-space');void available;
-  const list=document.getElementById('chapterNav');if(list)requestAnimationFrame(()=>list.classList.toggle('is-overflowing',list.scrollHeight>list.clientHeight+2));
+  railFrame=0;
+  for(const {page,layout,rail,list} of readingRails){
+   if(page.classList.contains('hide')||innerWidth<=800){rail.style.removeProperty('--reading-rail-space');continue;}
+   const top=parseFloat(getComputedStyle(rail).top)||0;
+   const available=Math.max(0,Math.floor(Math.min(innerHeight-top-20,layout.getBoundingClientRect().bottom-top)));
+   rail.style.setProperty('--reading-rail-space',available+'px');
+   if(list)list.classList.toggle('is-overflowing',list.scrollHeight>list.clientHeight+2);
+  }
  }
  function queueChapterRail(){if(!railFrame)railFrame=requestAnimationFrame(sizeChapterRail)}
  window.addEventListener('scroll',queueChapterRail,{passive:true});
  window.addEventListener('resize',queueChapterRail);
  window.addEventListener('hashchange',queueChapterRail);
- if(layout&&window.ResizeObserver)new ResizeObserver(queueChapterRail).observe(layout);
+ if(window.ResizeObserver){const observer=new ResizeObserver(queueChapterRail);readingRails.forEach(({layout})=>observer.observe(layout));}
  queueChapterRail();
 })();
 
@@ -423,6 +427,9 @@ document.body.dataset.loadingScreen=window.NCT_FEATURES?.loadingScreen?'on':'off
  sel.addEventListener('change',()=>apply(editionOf(sel.value)));
  const series=box.querySelector('.v3-filter-series');(series||box.querySelector('.v3-search-row')).before(g);
  apply(editionOf(sel.value));
+ // Match keyboard order to the catalogue's reading order.
+ ['.v3-search-row','.v3-fgroup-edition','.v3-filter-series','.v3-fgroup-type','.v3-fgroup-color','.v3-fgroup-rarity']
+  .forEach(selector=>{const group=box.querySelector(':scope>'+selector);if(group)box.append(group)});
  document.getElementById('v3FiltersReset')?.addEventListener('click',()=>setTimeout(()=>apply(editionOf(sel.value)),0));
 })();
 // Series picker: a styled list instead of the native menu; the hidden select stays the source of truth.
@@ -498,6 +505,12 @@ document.body.dataset.loadingScreen=window.NCT_FEATURES?.loadingScreen?'on':'off
  const dd=page.querySelectorAll('.rules-setup dd');
  add(dd[0],'<span class="rr-group"><span class="rr-cards">'+rep(3,()=>card('is-red'))+'</span><em>傳奇卡</em></span><span class="rr-group"><span class="rr-cards">'+cardDown()+'</span><em>40–50 主牌組</em></span><span class="rr-group"><span class="rr-dice is-small">'+[4,6,8,10,12,20].map(n=>die(n,'')).join('')+'</span><em>六顆委託骰</em></span>','rr-strip');
  add(dd[1],'<span class="rr-group"><span class="rr-cards">'+spentDown()+spentDown()+cardDown()+'</span><em>傳奇卡蓋放，先手最左 2 張已使用</em></span><span class="rr-group"><span class="rr-cards">'+rep(6,()=>cardDown())+'</span><em>起始手牌 6 張</em></span>','rr-strip');
+ // Give the existing rule text its own column without rewriting its content or drawing.
+ dd.forEach(el=>{const drawing=el.querySelector(':scope>.rr-strip');if(!drawing||el.querySelector(':scope>.reference-copy'))return;
+  const copy=document.createElement('div');copy.className='reference-copy';
+  while(el.firstChild!==drawing)copy.append(el.firstChild);
+  el.prepend(copy);
+ });
  const icons=[sym(S.reset),sym(S.draw),die(20,''),sym(S.main)];
  page.querySelectorAll('.rules-turn-flow>li:not(.rr-phase)').forEach((li,i)=>{if(!li.querySelector('.rr-step-icon')&&icons[i])li.insertAdjacentHTML('afterbegin','<span class="rr-step-icon" aria-hidden="true">'+icons[i]+'</span>')});
 })();

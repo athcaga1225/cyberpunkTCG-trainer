@@ -1,0 +1,90 @@
+/* V4 reading layouts. Keep drawings, content, animation hooks and battle intact. */
+body:not(.battle-wide) {--reading-rail:clamp(210px,18vw,250px);--reading-gap:clamp(28px,4vw,56px)}
+@media(min-width:801px) {
+ body:not(.battle-wide) :is(.learning-layout,.rules-layout) {
+  grid-template-columns:var(--reading-rail) minmax(0,1fr);gap:var(--reading-gap);align-items:start;
+ }
+ body:not(.battle-wide) :is(#learn .learning-sidebar,#rules .rules-index) {
+  display:flex;flex-direction:column;position:sticky;top:112px;min-width:0;min-height:0;max-height:min(calc(100dvh - 132px),var(--reading-rail-space,100dvh));
+ }
+ body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) {min-height:0;overflow-y:auto;flex:1 1 auto}
+}
+
+@media(min-width:1101px) {
+ /* A short introduction on the left, the complete card checklist on the right. */
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-step:not(.pregame-step-last) {
+  display:grid;grid-template-columns:minmax(180px,.75fr) minmax(0,1.4fr);
+  grid-template-areas:"heading metrics" "note metrics";gap:12px 36px;align-items:start;
+ }
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-step:not(.pregame-step-last) .pregame-heading {grid-area:heading;margin:0}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-step:not(.pregame-step-last)>.pregame-note {grid-area:note;margin:0}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-step:not(.pregame-step-last)>.rf-deck {grid-area:metrics;grid-template-columns:minmax(0,1fr)}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-metric {
+  display:grid;grid-template-columns:max-content minmax(0,1fr) 112px;
+  grid-template-areas:"value title visual" "note note visual";align-items:center;gap:6px 12px;
+  padding:16px 0;border:0;border-top:1px solid var(--site-line);
+ }
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-metric:first-child {border-top:0;padding-top:0}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-value {grid-area:value;margin:0}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-metric>strong {grid-area:title}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-metric>small {grid-area:note}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-visual {grid-area:visual;height:auto;margin:0;justify-self:end;align-self:center}
+
+ /* Two readable steps per row, keeping each description next to its illustration. */
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-step .pregame-setup-flow {
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;
+ }
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-step .pregame-setup-flow>div {
+  grid-template-columns:minmax(0,1fr) 112px;grid-template-rows:auto auto auto;
+  grid-template-areas:"step visual" "title visual" "description visual";
+  gap:8px 20px;align-items:start;padding:20px 0;border:0;border-top:1px solid var(--site-line);
+ }
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-mini-label {grid-area:step}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-step-title {grid-area:title}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-setup-flow p {grid-area:description}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-step-visual {grid-area:visual;height:auto;align-self:center;align-items:center;justify-content:center}
+
+ /* Card types and payment use the same introduction / illustration arrangement. */
+ body:not(.battle-wide) #learn #referenceCards .learning-overview {grid-template-columns:minmax(0,1fr);gap:32px}
+ body:not(.battle-wide) #learn #referenceCards .learning-overview>.panel:not(.ref-anatomy-panel) {
+  grid-template-columns:minmax(180px,.75fr) minmax(0,1.4fr);grid-template-rows:auto auto auto;
+  grid-template-areas:"label visual" "title visual" "copy visual";gap:12px 36px;
+ }
+ body:not(.battle-wide) #learn #referenceCards .learning-overview>.panel:not(.ref-anatomy-panel)>.number {grid-area:label;margin:0}
+ body:not(.battle-wide) #learn #referenceCards .learning-overview>.panel:not(.ref-anatomy-panel)>h2 {grid-area:title;margin:0}
+ body:not(.battle-wide) #learn #referenceCards .learning-overview>.panel:not(.ref-anatomy-panel)>p {grid-area:copy}
+ body:not(.battle-wide) #learn #referenceCards .learning-overview>.panel:not(.ref-anatomy-panel)>.rf-fig {grid-area:visual;margin:0}
+
+ /* Rule summaries pair their explanation with the corresponding table drawing. */
+ body:not(.battle-wide) #rules .rules-setup>div {grid-template-columns:minmax(0,1fr);gap:16px}
+ body:not(.battle-wide) #rules .rules-setup dd {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;max-width:none;align-items:start}
+ body:not(.battle-wide) #rules .rules-setup .rr-strip {margin:0;gap:20px 24px}
+ body:not(.battle-wide) #rules .rules-timing.rr-triggers {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+ body:not(.battle-wide) #rules .rules-timing.rr-triggers>div {grid-template-columns:minmax(0,1fr);gap:12px;align-content:start}
+ body:not(.battle-wide) #rules .rules-timing.rr-triggers dd {padding-left:46px}
+
+ /* Catalogue filters form a left column; the card browsing area stays alongside. */
+ body:not(.battle-wide)[data-loading-screen="off"] #decks #betaCardCollection:not([hidden]) {display:grid;grid-template-columns:var(--reading-rail) minmax(0,1fr);column-gap:var(--reading-gap);align-items:start}
+ body:not(.battle-wide) #decks #betaCardCollection>:is(.beta-browser-intro,.v3-filter-heading) {grid-column:1/-1}
+ body:not(.battle-wide) #decks #betaCardCollection>.beta-browser-intro {grid-row:1}
+ body:not(.battle-wide) #decks #betaCardCollection>.v3-filter-heading {grid-row:2}
+ body:not(.battle-wide) #decks #betaCardCollection .beta-filters {grid-column:1;grid-row:3/6;display:flex;flex-direction:column;gap:24px;margin:0;min-width:0}
+ body:not(.battle-wide) #decks #betaCardCollection .beta-filters label.v3-filter-series:has(#betaSeries) {order:0}
+ body:not(.battle-wide) #decks #betaCardCollection>:is(.v3-results-bar,.beta-results,.beta-pages) {grid-column:2;min-width:0}
+ body:not(.battle-wide) #decks #betaCardCollection>.v3-results-bar {grid-row:3}
+ body:not(.battle-wide) #decks #betaCardCollection>.beta-results {grid-row:4}
+ body:not(.battle-wide) #decks #betaCardCollection>.beta-pages {grid-row:5}
+ body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-search-row {display:flex;flex-direction:column;gap:12px;align-items:stretch}
+ body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-search-row>* {width:100%;min-width:0;margin:0}
+ body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-search-row .v3-search-go {align-self:stretch}
+ body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-search-row #v3FiltersReset {position:static;align-self:flex-start;min-height:44px;text-align:left;padding:0}
+ body:not(.battle-wide) #decks #betaCardCollection .v3-chips-edition {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ body:not(.battle-wide) #decks #betaCardCollection .v3-chips-edition .v3-chip {min-width:0}
+ body:not(.battle-wide) #decks #betaCardCollection #betaResults {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+@media(max-width:400px) {
+ body:not(.battle-wide) #decks #betaCardCollection .v3-results-bar {flex-wrap:wrap;gap:12px}
+ body:not(.battle-wide) #decks #betaCardCollection .v3-results-bar>label {width:100%}
+ body:not(.battle-wide) #decks #betaCardCollection .v3-results-bar .v3-picker {width:100%;min-width:0}
+}
