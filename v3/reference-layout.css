@@ -95,15 +95,17 @@ body:not(.battle-wide) #learn #referenceCards .rf-pay-row .rf-gain {font-size:16
 @media(max-width:500px) {
  body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-deck {grid-template-columns:minmax(0,1fr)}
  body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-metric {
-  display:grid;grid-template-columns:84px minmax(0,1fr);grid-template-areas:"visual value" "visual title" "visual note";
-  gap:2px 16px;padding:12px 0;border:0;border-top:1px solid var(--site-line);
+  display:grid;grid-template-columns:76px max-content minmax(0,1fr);grid-template-areas:"visual value title" "visual note note";
+  align-items:center;gap:4px 10px;padding:14px 0;border:0;border-top:1px solid var(--site-line);
  }
  body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-metric:first-child {border-top:0;padding-top:0}
  body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-visual {grid-area:visual;height:auto;margin:0}
  body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-metric .rf-cards.is-step {gap:4px}
  body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-metric .rf-cards.is-step .vf-card {width:22px;height:32px}
  body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-value {grid-area:value;margin:0}
- body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-metric>strong {grid-area:title}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-metric .rf-value b {font-size:22px;line-height:1.3}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-metric .rf-value i {font-size:11px}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-metric>strong {grid-area:title;font-size:14px;line-height:1.5;white-space:nowrap}
  body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-metric>small {grid-area:note}
  body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-step .pregame-setup-flow {grid-template-columns:minmax(0,1fr);gap:0}
  body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-step .pregame-setup-flow>div {
