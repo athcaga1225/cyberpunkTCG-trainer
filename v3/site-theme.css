@@ -101,6 +101,17 @@ body:not(.battle-wide) #rules :is(.rule-section p,.rules-setup dd,.rules-timing 
 body:not(.battle-wide) .site-footer {border-top:1px solid var(--site-line);color:var(--site-muted)}
 
 @media(max-width:800px) {
+ body:not(.battle-wide) .site-header.is-scrolled::after {opacity:1}
+ body:not(.battle-wide) #learn .learning-sidebar {padding:4px 0;top:calc(68px + env(safe-area-inset-top,0px));background:var(--site-bg)}
+ body:not(.battle-wide) #learn .learning-sidebar #chapterNav {padding:0 24px;gap:4px;overflow-x:auto;overflow-y:hidden}
+ body:not(.battle-wide) #learn .learning-sidebar #chapterNav button,
+ body:not(.battle-wide) #learn .learning-sidebar #chapterNav button.completed:not([aria-current="step"]) {
+  min-height:44px;padding:0 12px;gap:6px;border:0;border-bottom:2px solid transparent;background:none;font-size:13px;
+ }
+ body:not(.battle-wide) #learn .learning-sidebar #chapterNav button[aria-current="step"] {background:#171719;color:var(--site-text);border-bottom-color:var(--site-accent)}
+ body:not(.battle-wide) #learn .learning-sidebar #chapterNav .chapter-name {font-size:13px}
+ body:not(.battle-wide) #learn .learning-sidebar #chapterNav button[aria-current="step"] .chapter-index {color:var(--site-accent)}
+ body:not(.battle-wide) #learn :is(#labStage,.lesson-ref,.pregame-step) {scroll-margin-top:calc(132px + env(safe-area-inset-top,0px))}
  body:not(.battle-wide) {--t-body:15px;--t-h2:clamp(24px,5vw,28px)}
  body:not(.battle-wide) :is(#learn,#decks,#rules) .site-page-heading {
   min-height:0;padding:calc(min(70vw,300px) - 100px) 0 28px;margin-bottom:28px;
