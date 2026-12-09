@@ -36,7 +36,7 @@ body:not(.battle-wide) #learn .lesson-references {margin-top:48px;padding-top:32
 /* Keep the original HUD layers, scan / flicker entrances and corner details.
  * Only typography and spacing belong to this layout override. */
 body:not(.battle-wide) #learn #labStage>h2.nct-hud {
- margin:22px 0 24px;font-size:var(--t-h2);line-height:1.35;letter-spacing:-.02em;
+ margin:34px 0 24px;font-size:var(--t-h2);line-height:1.35;letter-spacing:-.02em;
 }
 
 /* Actions share one neutral / coral treatment. Preserve meaningful state colours. */
