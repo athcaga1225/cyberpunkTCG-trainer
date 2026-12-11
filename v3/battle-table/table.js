@@ -218,12 +218,21 @@ const TOUR_KEY='nct-battle-table-tour-v1';
 const seenTour=()=>{try{return localStorage.getItem(TOUR_KEY)==='1'}catch{return false}};
 const markTour=()=>{try{localStorage.setItem(TOUR_KEY,'1')}catch{}};
 let tourAt=-1;
+// Corners of a zone as drawn on screen (the mat is tilted), read from four probes at its corners.
+function quad(el){
+  const probes=[[0,0],[100,0],[100,100],[0,100]].map(([x,y])=>{const p=document.createElement('i');p.className='bt-probe';p.style.left=x+'%';p.style.top=y+'%';el.append(p);return p;});
+  const pts=probes.map(p=>{const r=p.getBoundingClientRect();p.remove();return [r.left,r.top];});
+  const cx=pts.reduce((a,p)=>a+p[0],0)/4,cy=pts.reduce((a,p)=>a+p[1],0)/4;
+  return pts.map(([x,y])=>{const dx=x-cx,dy=y-cy,d=Math.hypot(dx,dy)||1;return [x+dx/d*8,y+dy/d*8];});
+}
 function placeSpot(){
-  const spot=$('tourSpot');if(tourAt<0){spot.hidden=true;return;}
-  const el=document.querySelector(TOUR[tourAt].el);if(!el){spot.hidden=true;return;}
-  const r=el.getBoundingClientRect(),pad=6;
-  spot.style.cssText='left:'+(r.left-pad)+'px;top:'+(r.top-pad)+'px;width:'+(r.width+pad*2)+'px;height:'+(r.height+pad*2)+'px';
-  spot.hidden=false;
+  const spot=$('tourSpot');if(tourAt<0){spot.setAttribute('hidden','');return;}
+  const el=document.querySelector(TOUR[tourAt].el);if(!el){spot.setAttribute('hidden','');return;}
+  const q=quad(el),W=innerWidth,Hh=innerHeight,pts=q.map(p=>p.map(n=>Math.round(n)).join(',')).join(' ');
+  spot.setAttribute('viewBox','0 0 '+W+' '+Hh);
+  spot.querySelector('path').setAttribute('d','M0 0H'+W+'V'+Hh+'H0Z M'+q.map(p=>p.join(' ')).join(' L')+'Z');
+  spot.querySelector('polygon').setAttribute('points',pts);
+  spot.removeAttribute('hidden');
 }
 function showStep(i){
   tourAt=i;const t=TOUR[i];
@@ -231,7 +240,7 @@ function showStep(i){
   $('tourTitle').textContent=t.title;$('tourDesc').textContent=t.desc;$('tourAction').textContent=t.action;
   $('tourDetail').textContent=t.detail;$('tourDetail').hidden=!t.detail;
   $('tourPrev').disabled=i===0;$('tourNext').textContent=i===TOUR.length-1?'開始操作':'下一步';
-  $('tour').hidden=false;$('tour').classList.toggle('is-right',i===0||i===4||i===2);
+  $('tour').hidden=false;
   pv.hidden=true;placeSpot();$('tourTitle').focus();
 }
 function endTour(){tourAt=-1;$('tour').hidden=true;$('tourIntro').hidden=true;placeSpot();markTour();$('primary').focus();}

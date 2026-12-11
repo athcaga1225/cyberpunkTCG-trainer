@@ -171,11 +171,15 @@ button.bt-die{cursor:default}
 .bt-deal-card span{position:absolute;left:8px;top:10px;right:8px;font-size:13px;font-weight:700}
 
 /* ---------- table tour ---------- */
-.bt-spot{position:fixed;z-index:24;border:2px solid var(--y);box-shadow:0 0 0 9999px rgba(5,5,7,.62);pointer-events:none;transition:left .25s ease,top .25s ease,width .25s ease,height .25s ease}
+.bt-spot{position:fixed;inset:0;width:100vw;height:100vh;z-index:24;pointer-events:none}
+.bt-spot-dim{fill:rgba(5,5,7,.62)}
+.bt-spot-edge{fill:none;stroke:var(--y);stroke-width:2;stroke-linejoin:round}
 .bt-spot[hidden],.bt-tour[hidden]{display:none}
-.bt-tour{position:fixed;left:16px;top:84px;width:340px;padding:18px;background:#0f0e10;border:1px solid var(--line);border-top:2px solid var(--y);box-shadow:0 18px 48px rgba(0,0,0,.6);z-index:26}
-.bt-tour.is-right{left:auto;right:60px}
-.bt-tour-intro{left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,calc(100vw - 32px));z-index:28;box-shadow:0 0 0 9999px rgba(5,5,7,.55),0 18px 48px rgba(0,0,0,.6)}
+.bt-probe{position:absolute;width:0;height:0;pointer-events:none}
+.bt-dice,.bt-gig-me,.bt-phase{position:relative}
+/* one fixed spot so the buttons never move between steps (anchored at the bottom) */
+.bt-tour{position:fixed;right:60px;bottom:118px;width:364px;padding:18px;background:#0f0e10;border:1px solid var(--line);border-top:2px solid var(--y);box-shadow:0 18px 48px rgba(0,0,0,.6);z-index:26}
+.bt-tour-intro{left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);width:min(420px,calc(100vw - 32px));z-index:28;box-shadow:0 0 0 9999px rgba(5,5,7,.55),0 18px 48px rgba(0,0,0,.6)}
 .bt-tour-count{margin:0 0 6px;font:600 12px "Chakra Petch",sans-serif;letter-spacing:.12em;color:var(--y)}
 .bt-tour h2{margin:0 0 8px;font-size:18px;line-height:1.35}
 .bt-tour h2:focus{outline:none}
@@ -185,7 +189,6 @@ button.bt-die{cursor:default}
 .bt-tour-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:12px}
 .bt-tour-nav .bt-primary{height:44px}
 .bt-tour-nav .bt-chip:disabled{opacity:.4;cursor:default}
-@media (prefers-reduced-motion:reduce){.bt-spot{transition:none}}
 
 /* ---------- log ---------- */
 .bt-log-tab{position:fixed;right:0;top:50%;transform:translateY(-50%);width:44px;min-height:0;padding:16px 0;border-right:0;writing-mode:vertical-rl;letter-spacing:.2em;z-index:10}
@@ -259,4 +262,5 @@ button.bt-die{cursor:default}
   .bt-pv-img{max-height:28vh}
   .bt-units{position:static;padding-top:4px;overflow-x:auto}
 }
-@media (max-width:760px){.bt-tour,.bt-tour.is-right{left:12px;right:12px;top:auto;bottom:calc(12px + env(safe-area-inset-bottom));width:auto}}
+@media (max-width:760px){.bt-tour{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:auto}}
+#tourNext{min-width:112px}
