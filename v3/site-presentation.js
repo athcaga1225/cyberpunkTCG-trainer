@@ -687,3 +687,60 @@ document.body.dataset.loadingScreen=window.NCT_FEATURES?.loadingScreen?'on':'off
  gate('learn','nct-gate-learn',()=>document.querySelector('#learn .nct-page-gate'),()=>!!stage.querySelector(':scope>h2'),true);
  gate('decks','nct-gate-decks',()=>document.querySelector('#decks .catalog-loading'),()=>!!document.querySelector('#betaCardCollection .beta-tile,#betaCardCollection .v3-no-results,#betaCardCollection .v3-reload'),true);
 })();
+
+// v170 (from v4): hero zoom after image decode
+// The full loading animation remains below; normal pages currently opt out.
+document.body.dataset.loadingScreen=window.NCT_FEATURES?.loadingScreen?'on':'off';
+// Share one decoded-image entrance across all four website heroes.
+(()=>{'use strict';
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const states=[...document.querySelectorAll('#home,#learn,#decks,#rules')].map(section=>({
+  section,img:section.querySelector(':is(.hero-art,.learn-hero-art,.rules-hero-art,.decks-hero-art) img'),
+  visible:false,version:0,animation:null
+ })).filter(state=>state.img);
+ async function update(state){
+  const visible=!state.section.classList.contains('hide')&&!state.section.hidden&&!document.body.classList.contains('battle-wide');
+  if(visible===state.visible)return;
+  state.visible=visible;const version=++state.version;
+  state.animation?.cancel();state.animation=null;
+  state.img.classList.remove('hero-motion-started');
+  if(!visible||reduced.matches)return;
+  try{await state.img.decode()}catch{
+   if(version===state.version)state.img.classList.add('hero-motion-started');
+   return;
+  }
+  if(version!==state.version||!state.visible||reduced.matches)return;
+  state.img.classList.add('hero-motion-started');
+  state.animation=state.img.animate([{scale:1.05},{scale:1}],{
+   duration:1400,easing:'cubic-bezier(.2,.7,.2,1)'
+  });
+ }
+ const observer=new MutationObserver(()=>states.forEach(update));
+ states.forEach(state=>observer.observe(state.section,{attributes:true,attributeFilter:['class','hidden']}));
+ observer.observe(document.body,{attributes:true,attributeFilter:['class']});
+ reduced.addEventListener('change',()=>{for(const state of states){state.version++;state.animation?.cancel();state.animation=null;state.img.classList.add('hero-motion-started')}});
+ states.forEach(update);
+})();
+// v170 (from v4): reading rails keep clear of the header near the footer
+(()=>{ // Both reading rails keep their top position as the footer approaches.
+ const readingRails=[['learn','.learning-layout','.learning-sidebar','#chapterNav'],['rules','.rules-layout','.rules-index','#rulesNav']]
+  .map(([id,layout,rail,list])=>{const page=document.getElementById(id);return {page,layout:page?.querySelector(layout),rail:page?.querySelector(rail),list:page?.querySelector(list)}})
+  .filter(item=>item.layout&&item.rail);
+ let railFrame=0;
+ function sizeChapterRail(){
+  railFrame=0;
+  for(const {page,layout,rail,list} of readingRails){
+   if(page.classList.contains('hide')||innerWidth<=800){rail.style.removeProperty('--reading-rail-space');continue;}
+   const top=parseFloat(getComputedStyle(rail).top)||0;
+   const available=Math.max(0,Math.floor(Math.min(innerHeight-top-20,layout.getBoundingClientRect().bottom-top)));
+   rail.style.setProperty('--reading-rail-space',available+'px');
+   if(list)list.classList.toggle('is-overflowing',list.scrollHeight>list.clientHeight+2);
+  }
+ }
+ function queueChapterRail(){if(!railFrame)railFrame=requestAnimationFrame(sizeChapterRail)}
+ window.addEventListener('scroll',queueChapterRail,{passive:true});
+ window.addEventListener('resize',queueChapterRail);
+ window.addEventListener('hashchange',queueChapterRail);
+ if(window.ResizeObserver){const observer=new ResizeObserver(queueChapterRail);readingRails.forEach(({layout})=>observer.observe(layout));}
+ queueChapterRail();
+})();

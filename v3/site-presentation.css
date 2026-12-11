@@ -2175,3 +2175,93 @@ body:not(.battle-wide)[data-loading-screen="off"] #learn .nct-page-gate,
 body:not(.battle-wide)[data-loading-screen="off"] #learn #labStage>.stage-loading,
 body:not(.battle-wide)[data-loading-screen="off"] #decks:has(#betaCardCollection)>.catalog-loading {display:none}
 body:not(.battle-wide)[data-loading-screen="off"] #decks #betaCardCollection:not([hidden]) {display:block}
+
+/* v170: brought over from the v4 comparison (2026-12-11) */
+/* Reading rails (learn chapters / rules index): shared widths; the sticky list never slides under the header near the footer */
+body:not(.battle-wide) {--reading-rail:clamp(210px,18vw,250px);--reading-gap:clamp(28px,4vw,56px)}
+@media(min-width:801px) {
+ body:not(.battle-wide) :is(.learning-layout,.rules-layout) {
+  grid-template-columns:var(--reading-rail) minmax(0,1fr);gap:var(--reading-gap);align-items:start;
+ }
+ body:not(.battle-wide) :is(#learn .learning-sidebar,#rules .rules-index) {
+  display:flex;flex-direction:column;position:sticky;top:112px;min-width:0;min-height:0;max-height:min(calc(100dvh - 132px),var(--reading-rail-space,100dvh));
+ }
+ body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) {min-height:0;overflow-y:auto;flex:1 1 auto}
+}
+
+/* Desktop: explanation on the left, drawing on the right (rules setup, lesson card types); timing triggers in two columns */
+@media(min-width:1101px) {
+
+
+ /* Card types and payment use the same introduction / illustration arrangement. */
+ body:not(.battle-wide) #learn #referenceCards .learning-overview.learning-overview {grid-template-columns:minmax(0,1fr);gap:32px}
+ body:not(.battle-wide) #learn #referenceCards .learning-overview.learning-overview>.panel:not(.ref-anatomy-panel) {
+  grid-template-columns:minmax(180px,.75fr) minmax(0,1.4fr);grid-template-rows:auto auto auto;
+  grid-template-areas:"label visual" "title visual" "copy visual";gap:12px 36px;
+ }
+ body:not(.battle-wide) #learn #referenceCards .learning-overview.learning-overview>.panel:not(.ref-anatomy-panel)>.number {grid-area:label;margin:0}
+ body:not(.battle-wide) #learn #referenceCards .learning-overview.learning-overview>.panel:not(.ref-anatomy-panel)>h2 {grid-area:title;margin:0}
+ body:not(.battle-wide) #learn #referenceCards .learning-overview.learning-overview>.panel:not(.ref-anatomy-panel)>p {grid-area:copy}
+ body:not(.battle-wide) #learn #referenceCards .learning-overview.learning-overview>.panel:not(.ref-anatomy-panel)>.rf-fig {grid-area:visual;margin:0}
+
+ /* Rule summaries pair their explanation with the corresponding table drawing. */
+ body:not(.battle-wide) #rules .rules-setup>div {grid-template-columns:minmax(0,1fr);gap:16px}
+ body:not(.battle-wide) #rules .rules-setup dd {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;max-width:none;align-items:start}
+ body:not(.battle-wide) #rules .rules-setup .rr-strip {margin:0;gap:20px 24px}
+ body:not(.battle-wide) #rules .rules-timing.rr-triggers {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+ body:not(.battle-wide) #rules .rules-timing.rr-triggers>div {grid-template-columns:minmax(0,1fr);gap:12px;align-content:start}
+ body:not(.battle-wide) #rules .rules-timing.rr-triggers dd {padding-left:46px}
+}
+
+/* Hero: zoom starts only after the image has decoded (no jump) */
+body:not(.battle-wide) main>section:not(.hide) :is(.hero-art,.learn-hero-art,.rules-hero-art,.decks-hero-art) img {animation:none}
+@media(prefers-reduced-motion:no-preference) {
+ body:not(.battle-wide) :is(.hero-art,.learn-hero-art,.rules-hero-art,.decks-hero-art) img:not(.hero-motion-started) {scale:1.05}
+}
+/* Desktop navigation: keep the active marker; extend it on intent without moving text. */
+@media(min-width:801px) {
+ body:not(.battle-wide) .site-header nav button:not(.nav-play) {transition:color .18s ease}
+ body:not(.battle-wide) .site-header nav button:not(.nav-play)::after {
+  content:"";position:absolute;bottom:3px;left:0;width:100%;height:2px;
+  background:var(--site-accent);transform:scaleX(0);transform-origin:left;
+  transition:transform .24s var(--ease-out),width .24s var(--ease-out);
+ }
+ body:not(.battle-wide) .site-header nav button:not(.nav-play).active::after {width:20px;transform:scaleX(1)}
+ body:not(.battle-wide) .site-header nav button:not(.nav-play):focus-visible {color:var(--site-accent);outline:2px solid var(--site-accent);outline-offset:4px}
+ body:not(.battle-wide) .site-header nav button:not(.nav-play):focus-visible::after {width:100%;transform:scaleX(1)}
+}
+@media(min-width:801px) and (hover:hover) and (pointer:fine) {
+ body:not(.battle-wide) .site-header nav button:not(.nav-play):hover {color:var(--site-accent)}
+ body:not(.battle-wide) .site-header nav button:not(.nav-play):hover::after {width:100%;transform:scaleX(1)}
+}
+@media(min-width:801px) and (prefers-reduced-motion:reduce) {
+ body:not(.battle-wide) .site-header nav button:not(.nav-play),
+ body:not(.battle-wide) .site-header nav button:not(.nav-play)::after {transition:none}
+}
+
+@media(max-width:800px) {
+ body:not(.battle-wide) :is(.learning-layout,.rules-layout) {gap:20px}
+ body:not(.battle-wide) .site-header.is-scrolled::after {opacity:1}
+ body:not(.battle-wide) :is(#learn .learning-sidebar,#rules .rules-index) {margin:0 -24px;padding:4px 0;top:calc(68px + env(safe-area-inset-top,0px));background:var(--site-bg)}
+ body:not(.battle-wide) :is(#learn .learning-sidebar #chapterNav,#rules .rules-index #rulesNav) {padding:0 24px;gap:4px;overflow-x:auto;overflow-y:hidden}
+ body:not(.battle-wide) :is(#learn .learning-sidebar #chapterNav,#rules .rules-index #rulesNav) button,
+ body:not(.battle-wide) :is(#learn .learning-sidebar #chapterNav,#rules .rules-index #rulesNav) button.completed:not([aria-current="step"]) {
+  min-height:44px;padding:0 12px;gap:6px;border:0;border-bottom:2px solid transparent;background:none;font-size:13px;
+ }
+ body:not(.battle-wide) :is(#learn .learning-sidebar #chapterNav,#rules .rules-index #rulesNav) button[aria-current="step"] {background:#171719;color:var(--site-text);border-bottom-color:var(--site-accent)}
+ body:not(.battle-wide) :is(#learn .learning-sidebar #chapterNav,#rules .rules-index #rulesNav) .chapter-name {font-size:13px}
+ body:not(.battle-wide) :is(#learn .learning-sidebar #chapterNav,#rules .rules-index #rulesNav) button[aria-current="step"] .chapter-index {color:var(--site-accent)}
+ body:not(.battle-wide) :is(#learn #labStage,#learn .lesson-ref,#learn .pregame-step,#rules .rule-section) {scroll-margin-top:calc(132px + env(safe-area-inset-top,0px))}
+ body:not(.battle-wide) {--t-body:15px;--t-h2:clamp(24px,5vw,28px)}
+ body:not(.battle-wide) :is(#learn,#decks,#rules) .site-page-heading {
+  min-height:0;padding:calc(min(70vw,300px) - 100px) 0 28px;margin-bottom:28px;
+ }
+ body:not(.battle-wide) :is(#learn,#decks,#rules) .site-page-heading h1 {
+  font-size:min(36px,calc((100vw - 48px) / 10.3));line-height:1.25;white-space:nowrap;
+ }
+ body:not(.battle-wide) :is(#learn,#decks,#rules) .site-page-heading>p {font-size:15px;max-width:40ch}
+ body:not(.battle-wide) #learn #labStage>h2.nct-hud.nct-hud {font-size:24px;white-space:normal}
+ body:not(.battle-wide) #rules .rule-section {padding:32px 0}
+ body:not(.battle-wide) #learn #labStage>.actions .btn {padding:14px 16px;min-height:60px}
+ body:not(.battle-wide) #decks #betaCardCollection .beta-card-title {font-size:16px}
+}
