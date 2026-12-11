@@ -15,6 +15,9 @@ const PHASES=[
   {hint:'出牌、呼叫傳奇或攻擊；做完按結束回合',btn:'結束回合'}
 ];
 const $=id=>document.getElementById(id);
+const SHAPE={4:'20,4 37,35 3,35',6:'6,6 34,6 34,34 6,34',8:'20,2 38,20 20,38 2,20',10:'20,2 37,16 20,38 3,16',12:'20,2 38,15 31,37 9,37 2,15',20:'20,2 37,11 37,29 20,38 3,29 3,11'};
+function paint(el){const n=+el.dataset.sides;el.innerHTML='<svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="'+SHAPE[n]+'"/></svg><b>'+(el.dataset.value||('d'+n))+'</b>';}
+document.querySelectorAll('.bt-die[data-sides]').forEach(paint);
 const S={step:0,round:1,deck:34,hand:['kiroshi','mandibular','afterparty','psycho'],draws:['bombus','kiroshi','mandibular'],selected:-1,gig:[],
   log:['鏡像對手先攻：先執行對手的回合','對手抽 1 張','對手擲出 d4（4），放進委託區','對手變賣一張蓋牌，獲得 1 個就緒 Eddie','對手呼叫傳奇：V：企業流亡者','輪到你：ROUND 1']};
 
@@ -42,7 +45,7 @@ function render(){
   $('myDice').classList.toggle('is-choosing',S.step===2);
   $('myScore').firstChild.textContent=S.gig.length;
   $('myCred').textContent=S.gig.reduce((a,g)=>a+g.v,0);
-  $('myGigDice').replaceChildren(...S.gig.map(g=>{const d=document.createElement('span');d.className='bt-die is-mine';d.title='d'+g.n;d.textContent=g.v;return d;}));
+  $('myGigDice').replaceChildren(...S.gig.map(g=>{const d=document.createElement('span');d.className='bt-die is-mine';d.title='d'+g.n;d.dataset.sides=g.n;d.dataset.value=g.v;paint(d);return d;}));
   $('logCount').textContent=S.log.length;
   $('logList').replaceChildren(...S.log.map(t=>{const li=document.createElement('li');li.textContent=t;return li;}));
   renderHand();
