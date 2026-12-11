@@ -40,10 +40,9 @@ button{font-family:inherit}
 .bt-mini-hand i+i{margin-left:-14px}
 
 /* ---------- card backs (art is landscape; turn it upright) ---------- */
-.bt-back,.bt-mini-hand i{position:relative;display:block;width:var(--cw);height:var(--ch);flex:none;overflow:hidden;border-radius:5px;background:#141416;box-shadow:0 2px 6px rgba(0,0,0,.45)}
-.bt-back::before,.bt-mini-hand i::before{content:"";position:absolute;left:50%;top:50%;width:var(--ch);height:var(--cw);transform:translate(-50%,-50%) rotate(90deg);background:url(art/back-normal.webp) center/cover}
-.bt-back.is-legend::before{background-image:url(art/back-legend.webp)}
-.bt-eddie{width:var(--ch);height:var(--cw);border-radius:5px;background:url(art/back-normal.webp) center/cover;box-shadow:0 2px 6px rgba(0,0,0,.45)}
+.bt-back,.bt-mini-hand i{position:relative;display:block;width:var(--cw);height:var(--ch);flex:none;border-radius:5px;background:#000 url(art/back-normal.webp) center/cover no-repeat;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.45)}
+.bt-back.is-legend{background-image:url(art/back-legend.webp)}
+.bt-eddie{width:var(--ch);height:var(--cw);border-radius:5px;background:#000 url(art/back-normal-h.webp) center/cover no-repeat;box-shadow:0 2px 6px rgba(0,0,0,.45)}
 .bt-eddie.is-spent{opacity:.45}
 .bt-slot{width:var(--cw);height:var(--ch);border:1px solid #2c2a2e;border-radius:5px;background:rgba(0,0,0,.25)}
 .bt-card{position:relative;margin:0;width:var(--cw);height:var(--ch);flex:none;overflow:hidden;border-radius:5px;background:#1b1b1e;border:1px solid #4d4a46}
@@ -143,8 +142,9 @@ button.bt-die{cursor:default}
 .bt-eddies{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .bt-drop-hint{display:none;margin:0 16px 0 auto;font-size:12px;color:#6d675f;max-width:220px;text-align:right}
 .bt-z-eddies.can-sell .bt-drop-hint{display:block}
-.bt-back.is-spent{width:var(--ch);height:var(--cw);margin:0 calc((var(--cw) - var(--ch)) / 2);opacity:.55}
-.bt-back.is-spent::before{width:100%;height:100%;transform:translate(-50%,-50%)}
+.bt-back.is-spent{width:var(--ch);height:var(--cw);opacity:.55}
+.bt-back.is-spent{background-image:url(art/back-normal-h.webp)}
+.bt-back.is-legend.is-spent{background-image:url(art/back-legend-h.webp)}
 .is-target{outline:2px dashed var(--y);outline-offset:-2px;cursor:pointer}
 .bt-field.is-target,.bt-z-eddies.is-target{background:rgba(247,224,23,.06)}
 .is-target.is-over,.bt-unit.is-target.is-over{background:rgba(247,224,23,.14);outline-style:solid}
