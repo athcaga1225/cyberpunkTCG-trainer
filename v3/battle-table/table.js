@@ -68,4 +68,21 @@ $('logClose').onclick=()=>setLog(false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!log.hidden)setLog(false);});
 $('autopay').onclick=e=>{const b=e.currentTarget;b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));};
 render();
+// Fit the tilted mat: its top sits just under the top bar, its front edge just above the hand.
+const mat=$('mat'),stage=document.querySelector('.bt-stage');
+function fit(){
+  mat.style.removeProperty('height');mat.style.setProperty('--lift','0px');
+  if(matchMedia('(max-width:760px)').matches)return;
+  const sr=stage.getBoundingClientRect(),cs=getComputedStyle(stage);
+  const T=sr.top+parseFloat(cs.paddingTop),B=sr.bottom-parseFloat(cs.paddingBottom);
+  let H=B-T,L=0;
+  for(let i=0;i<5;i++){
+    mat.style.height=H+'px';mat.style.setProperty('--lift',L+'px');
+    const r=mat.getBoundingClientRect();
+    H=H*(B-T)/r.height;L+=T-r.top;
+  }
+  mat.style.height=H+'px';mat.style.setProperty('--lift',L+'px');
+}
+addEventListener('resize',fit);
+fit();if(document.fonts)document.fonts.ready.then(fit);
 })();
