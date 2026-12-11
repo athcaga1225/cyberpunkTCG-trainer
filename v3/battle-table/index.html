@@ -8,7 +8,7 @@
 <link rel="icon" href="../assets/icons/favicon.svg?v=4" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="table.css?v=5">
+<link rel="stylesheet" href="table.css?v=6">
 <link rel="preload" href="../retail-starters.json?v=1" as="fetch" crossorigin>
 </head>
 <body>
@@ -19,6 +19,7 @@
     <a class="bt-chip" href="../">返回首頁</a>
     <a class="bt-chip" href="../#rules">規則</a>
     <button class="bt-chip" type="button" id="autopay" aria-pressed="true">自動付費</button>
+    <button class="bt-chip" type="button" id="tourBtn">導覽</button>
     <button class="bt-chip" type="button">認輸</button>
   </nav>
 
@@ -54,7 +55,7 @@
         <div class="bt-pile"><div class="bt-back"></div><span class="bt-count">33</span></div>
         <div class="bt-pile"><div class="bt-slot"></div><span class="bt-count is-dim">0</span></div>
       </section>
-      <section class="bt-zone bt-z-eddies"><h2 class="bt-lbl">EDDIES <span class="bt-count">0 / 1</span></h2>
+      <section class="bt-zone bt-z-eddies"><h2 class="bt-lbl">EDDIES · 資源區 <span class="bt-count">0 / 1</span></h2>
         <div class="bt-eddie is-spent"></div>
       </section>
       <section class="bt-zone bt-z-legends"><h2 class="bt-lbl">LEGENDS · 傳奇</h2>
@@ -92,7 +93,7 @@
       <section class="bt-zone bt-z-legends"><h2 class="bt-lbl">LEGENDS · 傳奇</h2>
         <div class="bt-back is-legend"></div><div class="bt-back is-legend"></div><div class="bt-back is-legend"></div>
       </section>
-      <section class="bt-zone bt-z-eddies" id="myEddies" data-drop="eddies"><h2 class="bt-lbl">EDDIES <span class="bt-count" id="eddieCount">0 / 0</span></h2><div class="bt-eddies" id="eddieCards"></div><p class="bt-drop-hint">拖一張手牌到這裡變賣，換 1 個 Eddie（每回合 1 次）</p></section>
+      <section class="bt-zone bt-z-eddies" id="myEddies" data-drop="eddies"><h2 class="bt-lbl">EDDIES · 資源區 <span class="bt-count" id="eddieCount">0 / 0</span></h2><div class="bt-eddies" id="eddieCards"></div><p class="bt-drop-hint">拖一張手牌到這裡變賣，換 1 個 Eddie（每回合 1 次）</p></section>
       <section class="bt-zone bt-z-deck"><h2 class="bt-lbl">DECK · 牌庫／棄牌</h2>
         <div class="bt-pile"><div class="bt-back"></div><span class="bt-count" id="myDeck">34</span></div>
         <div class="bt-pile"><div class="bt-slot"></div><span class="bt-count is-dim" id="myTrash">0</span></div>
@@ -121,6 +122,29 @@
 
 <aside class="bt-preview" id="preview" hidden aria-live="polite"></aside>
 
+<div class="bt-spot" id="tourSpot" hidden aria-hidden="true"></div>
+<section class="bt-tour" id="tour" hidden aria-labelledby="tourTitle" role="dialog">
+  <p class="bt-tour-count" id="tourCount"></p>
+  <h2 id="tourTitle" tabindex="-1"></h2>
+  <p id="tourDesc"></p>
+  <p class="bt-tour-action" id="tourAction"></p>
+  <p class="bt-tour-detail" id="tourDetail"></p>
+  <div class="bt-tour-nav">
+    <button class="bt-chip" type="button" id="tourPrev">上一步</button>
+    <button class="bt-chip" type="button" id="tourEnd">結束導覽</button>
+    <button class="bt-primary" type="button" id="tourNext">下一步</button>
+  </div>
+</section>
+<section class="bt-tour bt-tour-intro" id="tourIntro" hidden aria-labelledby="tourIntroTitle" role="dialog">
+  <p class="bt-tour-count">FIRST VISIT</p>
+  <h2 id="tourIntroTitle" tabindex="-1">先花 30 秒認識桌面？</h2>
+  <p>用 8 個步驟帶你看每個區域放什麼、怎麼操作。之後可以隨時按上方的「導覽」重看。</p>
+  <div class="bt-tour-nav">
+    <button class="bt-chip" type="button" id="tourSkip">略過，直接操作</button>
+    <button class="bt-primary" type="button" id="tourStart">開始導覽</button>
+  </div>
+</section>
+
 <button class="bt-chip bt-log-tab" type="button" id="logTab" aria-expanded="false" aria-controls="log">行動紀錄 <b id="logCount">0</b></button>
 <aside class="bt-log" id="log" hidden>
   <header><h2>行動紀錄</h2><button class="bt-chip" type="button" id="logClose">關閉</button></header>
@@ -131,6 +155,6 @@
 <script src="../../localization.js?v=1"></script>
 <script src="../card-reference.js?v=1"></script>
 <script src="../heist-practice.js?v=1"></script>
-<script src="table.js?v=5"></script>
+<script src="table.js?v=6"></script>
 </body>
 </html>

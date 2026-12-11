@@ -18,7 +18,7 @@ document.querySelectorAll('.bt-die[data-sides]').forEach(paint);
 const PHASES=[
   {hint:'先重置資源：橫置的傳奇、Eddies 和單位轉回就緒',btn:'重置資源'},
   {hint:'從牌庫抽 1 張牌',btn:'抽 1 張'},
-  {hint:'點 Fixer 區的一顆骰子擲出，結果放進委託區',btn:'選一顆骰子'},
+  {hint:'點合事佬區（左邊那排骰子）的一顆骰子擲出，結果放進委託區',btn:'選一顆骰子'},
   {hint:'拖手牌到場地出牌、到 Eddies 變賣，或先點卡再點目標',btn:'結束回合'}
 ];
 const RETAIL={},S={step:0,round:1,deck:[],hand:[],trash:0,eddies:[],legends:[{ready:true},{ready:true},{ready:true}],units:[],gig:[],sold:false,selected:-1,
@@ -144,7 +144,7 @@ $('myUnits').addEventListener('drop',ev=>{const u=ev.target.closest('.bt-unit');
 
 $('primary').onclick=()=>{
   if(S.step===0){S.eddies.forEach(e=>e.ready=true);S.legends.forEach(l=>l.ready=true);S.log.push('重置資源：傳奇與 Eddies 轉回就緒');S.step=1;}
-  else if(S.step===1){const k=S.deck.shift();if(k){S.hand.push(k);S.log.push('抽 1 張：'+zh(k));}S.step=2;}
+  else if(S.step===1){const k=S.deck.shift();if(k){S.hand.push(k);S.log.push('抽 1 張：'+zh(k));}S.step=2;render();if(k)deal([S.hand.length-1]);return;}
   else if(S.step===3){S.log.push('結束回合（預覽頁略過對手回合）');S.round++;S.step=0;S.selected=-1;S.sold=false;}
   render();
 };
@@ -177,6 +177,74 @@ function hidePreview(){pvTimer=setTimeout(()=>{pv.hidden=true;},60);}
 function previewOn(el,name){el.addEventListener('mouseenter',()=>showPreview(name));el.addEventListener('mouseleave',hidePreview);el.addEventListener('focus',()=>showPreview(name));el.addEventListener('blur',hidePreview);}
 previewOn($('rivalLegend'),'V: Corporate Exile');
 
+
+/* ---------- deal: same motion as the original battle page (v3/turn-practice-ui.js) ---------- */
+function deal(indices){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||typeof Element.prototype.animate!=='function')return Promise.resolve();
+  const src=document.querySelector('.bt-row-me .bt-z-deck .bt-back');if(!src)return Promise.resolve();
+  const s=src.getBoundingClientRect(),sx=s.left+s.width/2,sy=s.top+s.height/2;
+  const layer=document.createElement('div');layer.className='bt-deal-layer';layer.setAttribute('aria-hidden','true');document.body.append(layer);
+  const cards=[...document.querySelectorAll('#hand .bt-hcard')];
+  const runs=indices.map((idx,order)=>{
+    const t=cards[idx];if(!t)return Promise.resolve();
+    const r=t.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight,cx=r.left+r.width/2,cy=r.top+r.height/2;
+    const clone=document.createElement('div');clone.className='bt-deal-card';
+    clone.style.cssText='left:'+(cx-w/2)+'px;top:'+(cy-h/2)+'px;width:'+w+'px;height:'+h+'px';
+    const img=t.querySelector('img');if(img){const c=img.cloneNode(false);clone.append(c);}else{const sp=document.createElement('span');sp.textContent=t.querySelector('span')?.textContent||'';clone.append(sp);}
+    layer.append(clone);t.style.visibility='hidden';
+    const rot=getComputedStyle(t).getPropertyValue('--r').trim()||'0deg';
+    const a=clone.animate([
+      {transform:'translate3d('+(sx-cx)+'px,'+(sy-cy)+'px,0) scale(.9) rotate(-3deg)',opacity:.8},
+      {transform:'translate3d(0,0,0) scale(1) rotate('+rot+')',opacity:1}
+    ],{duration:530,delay:order*95,easing:'cubic-bezier(.25,.75,.18,1)',fill:'both'});
+    const done=()=>{clone.remove();t.style.visibility='';};
+    return a.finished.then(done,done);
+  });
+  return Promise.all(runs).then(()=>layer.remove());
+}
+
+/* ---------- table tour: zone texts from the original board tour (v3/board-tour.js) ---------- */
+const TOUR=[
+  {el:'#myDice',title:'合事佬區 / FIXER',desc:'還沒擲出的委託骰先放在這裡。每回合開始時，選一顆骰子擲出，移到自己的委託區。二十面骰必須最後才擲。',action:'左邊這一排就是你的六顆骰子。到擲骰階段它們會亮起來，點一顆就能擲。',detail:'四面骰（d4）、六面骰（d6）、八面骰（d8）、十面骰（d10）、十二面骰（d12）與二十面骰（d20）。'},
+  {el:'.bt-gig-me',title:'我的委託區 / GIG',desc:'擲出或搶來的委託骰會放在此區。一般情況下，在你的回合開始時有至少 7 顆委託骰就能贏。',action:'注意這裡的「0 / 7」：看的是骰子「數量」，不是骰子的點數。',detail:'街頭聲望（Street Cred）是委託區骰子點數的合計，部分卡牌能力會用到。'},
+  {el:'#myField',title:'我的場地 / FIELD',desc:'角色單位登場後放在場地上；可裝備的裝備卡也會跟隨對應角色。部分傳奇角色使用獨武俠（GO SOLO）後，也會進入場地。',action:'主要階段把單位拖到這裡就能出牌；裝備要拖到場上的單位身上。',detail:''},
+  {el:'#myEddies',title:'我的資源區 / EDDIES',desc:'可以將一張具備賣牌標記的手牌面朝下放到資源區，成為 1 個 Eddies。支付費用時消耗資源。',action:'把有變賣標記的手牌拖到這裡，每回合可以變賣一次。',detail:'Eddies 與委託骰不同；前者用來出牌，後者與勝負條件有關。'},
+  {el:'.bt-row-me .bt-z-legends',title:'我的傳奇角色 / LEGENDS',desc:'開局有 3 張面朝下的傳奇卡。它們是牌組的核心，也可能提供支付費用的資源或其他能力。',action:'Eddies 不夠時，蓋著的傳奇也能拿來付費，用掉的會橫置，下回合重置。',detail:''},
+  {el:'#hand',title:'我的手牌 / HAND',desc:'你能看見自己手上的卡，依照時機與費用決定出牌，或把有賣牌標記的卡賣成 Eddies。',action:'滑鼠移到卡上，左邊會出現大圖和中文效果；主要階段可以出的牌會有黃框。',detail:'對手手牌內容不會直接公開，避免透露原本隱藏的資訊。'},
+  {el:'.bt-field-rival',title:'對手的場地 / RIVAL',desc:'對手的角色與裝備會顯示在上半部。攻擊目標和 Blocker 攔截，都需要依照卡牌狀態與官方規則判斷。',action:'觀察對手在上方，自己的場地在下方，雙方位置互相對應。',detail:''},
+  {el:'.bt-phase',title:'回合與操作提示 / PHASE',desc:'正式遊戲需要依序處理回合開始、主要階段、卡牌效果與回合結束等事項。遊戲會在這裡提示目前輪到誰、可以做什麼。',action:'跟著這裡的提示和桌面中間的黃色按鈕一步步做；主要階段做完，按「結束回合」。',detail:'這是對戰桌面預覽：卡牌效果不會執行，也還沒有對手 AI。'}
+];
+const TOUR_KEY='nct-battle-table-tour-v1';
+const seenTour=()=>{try{return localStorage.getItem(TOUR_KEY)==='1'}catch{return false}};
+const markTour=()=>{try{localStorage.setItem(TOUR_KEY,'1')}catch{}};
+let tourAt=-1;
+function placeSpot(){
+  const spot=$('tourSpot');if(tourAt<0){spot.hidden=true;return;}
+  const el=document.querySelector(TOUR[tourAt].el);if(!el){spot.hidden=true;return;}
+  const r=el.getBoundingClientRect(),pad=6;
+  spot.style.cssText='left:'+(r.left-pad)+'px;top:'+(r.top-pad)+'px;width:'+(r.width+pad*2)+'px;height:'+(r.height+pad*2)+'px';
+  spot.hidden=false;
+}
+function showStep(i){
+  tourAt=i;const t=TOUR[i];
+  $('tourCount').textContent='AREA '+String(i+1).padStart(2,'0')+' / '+String(TOUR.length).padStart(2,'0');
+  $('tourTitle').textContent=t.title;$('tourDesc').textContent=t.desc;$('tourAction').textContent=t.action;
+  $('tourDetail').textContent=t.detail;$('tourDetail').hidden=!t.detail;
+  $('tourPrev').disabled=i===0;$('tourNext').textContent=i===TOUR.length-1?'開始操作':'下一步';
+  $('tour').hidden=false;$('tour').classList.toggle('is-right',i===0||i===4||i===2);
+  pv.hidden=true;placeSpot();$('tourTitle').focus();
+}
+function endTour(){tourAt=-1;$('tour').hidden=true;$('tourIntro').hidden=true;placeSpot();markTour();$('primary').focus();}
+function openIntro(){$('tourIntro').hidden=false;$('tourIntroTitle').focus();}
+$('tourStart').onclick=()=>{$('tourIntro').hidden=true;showStep(0);};
+$('tourSkip').onclick=endTour;
+$('tourEnd').onclick=endTour;
+$('tourPrev').onclick=()=>{if(tourAt>0)showStep(tourAt-1);};
+$('tourNext').onclick=()=>{if(tourAt<TOUR.length-1)showStep(tourAt+1);else endTour();};
+$('tourBtn').onclick=()=>{$('tourIntro').hidden=true;showStep(0);};
+addEventListener('resize',placeSpot);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(tourAt>=0||!$('tourIntro').hidden)){e.stopImmediatePropagation();endTour();}},true);
+
 /* ---------- log drawer, autopay ---------- */
 const tab=$('logTab'),log=$('log');
 function setLog(open){log.hidden=!open;tab.setAttribute('aria-expanded',String(open));if(open)$('logClose').focus();else tab.focus();}
@@ -203,5 +271,6 @@ fetch('../retail-starters.json?v=1').then(r=>r.ok?r.json():Promise.reject(r.stat
   const list=(m.cards||[]).filter(c=>c.deck==='heist'&&!c.isLegend).flatMap(c=>Array(c.qty).fill(c.name));
   S.deck=shuffle(list,20261214);S.hand=S.deck.splice(0,6);
   render();fit();if(document.fonts)document.fonts.ready.then(fit);
+  deal(S.hand.map((_,i)=>i)).then(()=>{if(!seenTour())openIntro();});
 });
 })();
