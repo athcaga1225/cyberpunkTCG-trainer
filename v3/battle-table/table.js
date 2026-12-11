@@ -28,7 +28,7 @@ const RETAIL={},S={step:0,round:1,deck:[],hand:[],trash:0,eddies:[],legends:[{re
 function facts(name){
   const e=(H&&H.byName.get(name))||{},r=RETAIL[name]||{},ref=REF[name]||{};
   return {name,zh:zh(name),type:e.type||r.type||ref.type,cost:e.cost??r.retailCost??ref.cost??null,power:e.power??r.retailPower??ref.power??null,ram:r.retailRam??null,
-    sellTag:!!e.sellTag,img:r.retailImageUrl?'../'+r.retailImageUrl.replace(/^v3\//,''):'',text:ref.abilityZh||'',textEn:r.officialRulesEnglish||ref.abilityEnglish||'',
+    sellTag:!!e.sellTag,img:r.retailImageUrl?'art/'+r.retailImageUrl.split('/').pop():'',full:r.retailImageUrl?'../'+r.retailImageUrl.replace(/^v3\//,''):'',text:ref.abilityZh||'',textEn:r.officialRulesEnglish||ref.abilityEnglish||'',
     betaText:!!r.printedRulesDifferFromBeta,source:ref.source||r.officialUrl||''};
 }
 const payable=()=>S.eddies.filter(e=>e.ready).length+S.legends.filter(l=>l.ready).length;
@@ -54,7 +54,7 @@ function pay(n){
 function shuffle(a,seed){let t=seed>>>0;const r=()=>{t+=0x6D2B79F5;let x=Math.imul(t^t>>>15,1|t);x^=x+Math.imul(x^x>>>7,61|x);return((x^x>>>14)>>>0)/4294967296};for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a;}
 
 /* ---------- rendering ---------- */
-function cardImg(f){const img=new Image();img.alt='';img.decoding='async';img.src=f.img;img.onerror=()=>img.remove();return img;}
+function cardImg(f,full){const img=new Image();img.alt='';img.decoding='async';img.src=full?(f.full||f.img):f.img;img.onerror=()=>img.remove();return img;}
 function renderHand(){
   const n=S.hand.length,hand=$('hand');
   hand.replaceChildren(...S.hand.map((name,i)=>{
@@ -166,7 +166,7 @@ function showPreview(name){
   const stats=document.createElement('dl');
   [['類型',TYPE[f.type]||f.type],['費用',f.cost],['戰力',f.power],['RAM',f.ram],['變賣',f.type==='Legend'?null:(f.sellTag?'可以':'不行')]].forEach(([k,v])=>{if(v==null||v==='')return;const dt=document.createElement('dt');dt.textContent=k;const dd=document.createElement('dd');dd.textContent=v;stats.append(dt,dd);});
   const body=document.createElement('p');body.className='bt-pv-text';body.textContent=f.text||f.textEn||'（沒有能力文字）';
-  const parts=[];if(f.img){const img=cardImg(f);img.className='bt-pv-img';parts.push(img);}
+  const parts=[];if(f.img){const img=cardImg(f,true);img.className='bt-pv-img';parts.push(img);}
   parts.push(head,stats,body);
   const inHand=S.hand.includes(name)&&S.step===3;
   if(inHand){const st=document.createElement('p');st.className='bt-pv-state';const ok=canPlay(f);st.textContent=ok?'現在可以出':(why(f)||'現在不能出');st.classList.toggle('is-ok',ok);parts.push(st);}

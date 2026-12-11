@@ -41,9 +41,9 @@ button{font-family:inherit}
 
 /* ---------- card backs (art is landscape; turn it upright) ---------- */
 .bt-back,.bt-mini-hand i{position:relative;display:block;width:var(--cw);height:var(--ch);flex:none;overflow:hidden;border-radius:5px;background:#141416;box-shadow:0 2px 6px rgba(0,0,0,.45)}
-.bt-back::before,.bt-mini-hand i::before{content:"";position:absolute;left:50%;top:50%;width:var(--ch);height:var(--cw);transform:translate(-50%,-50%) rotate(90deg);background:url(../assets/card-backs/normal.png) center/cover}
-.bt-back.is-legend::before{background-image:url(../assets/card-backs/legend.png)}
-.bt-eddie{width:var(--ch);height:var(--cw);border-radius:5px;background:url(../assets/card-backs/normal.png) center/cover;box-shadow:0 2px 6px rgba(0,0,0,.45)}
+.bt-back::before,.bt-mini-hand i::before{content:"";position:absolute;left:50%;top:50%;width:var(--ch);height:var(--cw);transform:translate(-50%,-50%) rotate(90deg);background:url(art/back-normal.webp) center/cover}
+.bt-back.is-legend::before{background-image:url(art/back-legend.webp)}
+.bt-eddie{width:var(--ch);height:var(--cw);border-radius:5px;background:url(art/back-normal.webp) center/cover;box-shadow:0 2px 6px rgba(0,0,0,.45)}
 .bt-eddie.is-spent{opacity:.45}
 .bt-slot{width:var(--cw);height:var(--ch);border:1px solid #2c2a2e;border-radius:5px;background:rgba(0,0,0,.25)}
 .bt-card{position:relative;margin:0;width:var(--cw);height:var(--ch);flex:none;overflow:hidden;border-radius:5px;background:#1b1b1e;border:1px solid #4d4a46}
