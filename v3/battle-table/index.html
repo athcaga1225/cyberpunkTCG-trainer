@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>對戰桌面預覽 · NIGHT CITY TRAINING</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/icons/favicon.svg?v=4" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&display=swap">
+<link rel="stylesheet" href="table.css?v=1">
+</head>
+<body>
+<div class="bt-app" id="app">
+
+<header class="bt-top">
+  <nav class="bt-tools" aria-label="對戰工具">
+    <a class="bt-chip" href="../">返回首頁</a>
+    <a class="bt-chip" href="../#rules">規則</a>
+    <button class="bt-chip" type="button" id="autopay" aria-pressed="true">自動付費</button>
+    <button class="bt-chip" type="button">認輸</button>
+  </nav>
+
+  <div class="bt-phase">
+    <ol class="bt-steps" id="steps">
+      <li class="bt-round" id="round">ROUND 1</li>
+      <li data-step="0">重置</li>
+      <li data-step="1">抽牌</li>
+      <li data-step="2">擲骰</li>
+      <li data-step="3">主要階段</li>
+    </ol>
+    <p class="bt-hint" id="hint" aria-live="polite"></p>
+  </div>
+
+  <section class="bt-plate bt-plate-rival" aria-label="對手">
+    <div class="bt-mini-hand" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div>
+      <p class="bt-plate-name">對手 <span class="bt-tag-rival">自動</span></p>
+      <p class="bt-plate-sub">The Heist · 手牌 5</p>
+    </div>
+  </section>
+</header>
+
+<main class="bt-stage">
+  <div class="bt-mat" id="mat">
+
+    <div class="bt-dice bt-dice-rival" aria-label="對手 Fixer 區">
+      <span class="bt-die is-used">d4</span><span class="bt-die">d6</span><span class="bt-die">d8</span><span class="bt-die">d10</span><span class="bt-die">d12</span><span class="bt-die">d20</span>
+    </div>
+
+    <div class="bt-row bt-row-rival">
+      <section class="bt-zone bt-z-deck"><h2 class="bt-lbl">DECK · 牌庫／棄牌</h2>
+        <div class="bt-pile"><div class="bt-back"></div><span class="bt-count">33</span></div>
+        <div class="bt-pile"><div class="bt-slot"></div><span class="bt-count is-dim">0</span></div>
+      </section>
+      <section class="bt-zone bt-z-eddies"><h2 class="bt-lbl">EDDIES <span class="bt-count">0 / 1</span></h2>
+        <div class="bt-eddie is-spent"></div>
+      </section>
+      <section class="bt-zone bt-z-legends"><h2 class="bt-lbl">LEGENDS · 傳奇</h2>
+        <div class="bt-back is-legend"></div>
+        <div class="bt-back is-legend"></div>
+        <figure class="bt-card is-spent" title="V：企業流亡者"><img src="https://holohoard.app/api/img/cards/cyberpunk-tcg/the-heist-beta-starter-deck/webp/b012-v-corporate-exile.webp" alt="V：企業流亡者" loading="lazy" onerror="this.remove()"><figcaption>V：企業流亡者</figcaption></figure>
+      </section>
+    </div>
+
+    <section class="bt-zone bt-field bt-field-rival"><h2 class="bt-lbl">FIELD · 對手場地</h2></section>
+
+    <div class="bt-band">
+      <div class="bt-gig bt-gig-rival">
+        <span class="bt-gig-lbl">對手委託</span>
+        <span class="bt-die is-rival">4</span>
+        <span class="bt-cred">街頭聲望 <b>4</b></span>
+        <span class="bt-score">1<small>/7</small></span>
+      </div>
+      <button class="bt-primary" type="button" id="primary">重置資源</button>
+      <div class="bt-gig bt-gig-me">
+        <span class="bt-score" id="myScore">0<small>/7</small></span>
+        <span class="bt-cred">街頭聲望 <b id="myCred">0</b></span>
+        <span id="myGigDice" class="bt-gig-dice"></span>
+        <span class="bt-gig-lbl">我的委託</span>
+      </div>
+    </div>
+
+    <section class="bt-zone bt-field bt-field-me"><h2 class="bt-lbl">FIELD · 我的場地</h2><p class="bt-empty">把單位拖到這裡</p></section>
+
+    <div class="bt-dice bt-dice-me" id="myDice" aria-label="我的 Fixer 區">
+      <button type="button" class="bt-die" data-die="20">d20</button><button type="button" class="bt-die" data-die="12">d12</button><button type="button" class="bt-die" data-die="10">d10</button><button type="button" class="bt-die" data-die="8">d8</button><button type="button" class="bt-die" data-die="6">d6</button><button type="button" class="bt-die" data-die="4">d4</button>
+    </div>
+
+    <div class="bt-row bt-row-me">
+      <section class="bt-zone bt-z-legends"><h2 class="bt-lbl">LEGENDS · 傳奇</h2>
+        <div class="bt-back is-legend"></div><div class="bt-back is-legend"></div><div class="bt-back is-legend"></div>
+      </section>
+      <section class="bt-zone bt-z-eddies"><h2 class="bt-lbl">EDDIES <span class="bt-count">0 / 0</span></h2></section>
+      <section class="bt-zone bt-z-deck"><h2 class="bt-lbl">DECK · 牌庫／棄牌</h2>
+        <div class="bt-pile"><div class="bt-back"></div><span class="bt-count" id="myDeck">34</span></div>
+        <div class="bt-pile"><div class="bt-slot"></div><span class="bt-count is-dim">0</span></div>
+      </section>
+    </div>
+
+  </div>
+</main>
+
+<footer class="bt-bottom">
+  <section class="bt-plate bt-plate-me" aria-label="我方">
+    <div>
+      <p class="bt-plate-name">你</p>
+      <p class="bt-plate-sub">The Heist · 手牌 <span id="handCount">4</span></p>
+    </div>
+    <span class="bt-turn">你的回合</span>
+  </section>
+
+  <div class="bt-hand" id="hand" aria-label="我的手牌"></div>
+
+  <div class="bt-utils">
+    <button class="bt-chip bt-icon" type="button" aria-label="音效"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg></button>
+    <button class="bt-chip bt-icon" type="button" aria-label="設定"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+  </div>
+</footer>
+
+<button class="bt-chip bt-log-tab" type="button" id="logTab" aria-expanded="false" aria-controls="log">行動紀錄 <b id="logCount">0</b></button>
+<aside class="bt-log" id="log" hidden>
+  <header><h2>行動紀錄</h2><button class="bt-chip" type="button" id="logClose">關閉</button></header>
+  <ol id="logList"></ol>
+</aside>
+
+</div>
+<script src="table.js?v=1"></script>
+</body>
+</html>
