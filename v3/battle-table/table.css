@@ -527,3 +527,5 @@ body.is-building.is-hand-preview .bt-builder::after{content:"";position:fixed;in
 .bt-bd-pic.is-peek{border-color:var(--y);box-shadow:0 0 0 2px var(--y)}
 .bt-bd-list li{cursor:pointer}
 .bt-bd-legrow.is-peek{position:relative;z-index:6}
+.bt-dialog:has(.bt-decks){width:min(740px,calc(100vw - 32px))}
+@media (min-width:761px){.bt-dialog:has(.bt-decks) .bt-deck-opt span{white-space:nowrap}}
