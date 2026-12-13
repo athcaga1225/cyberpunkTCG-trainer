@@ -58,10 +58,10 @@ document.body.dataset.loadingScreen=window.NCT_FEATURES?.loadingScreen?'on':'off
  function update(){frame=0;header.classList.toggle('is-scrolled',scrollY>4);
   if(header.matches('.nav-open,.nav-closing'))return; // menu open/closing: keep the current state
   const art=[...document.querySelectorAll('#home .hero-art,.site-page-heading>[class*="hero-art"]')].find(e=>e.offsetParent!==null&&e.getBoundingClientRect().height>0);
-  if(!art)return; // between pages: keep the current state
+  if(!art){if(scrollY<8)header.classList.remove('is-over-content');return} // between pages (or a page still loading): at the top the header must stay see-through
   header.classList.toggle('is-over-content',art.getBoundingClientRect().bottom<header.offsetHeight+40)}
  // page switches change which hero is under the header without any scroll: re-check while the new page settles
- const settle=()=>{if(scrollY<8)header.classList.remove('is-over-content');[0,120,300,600,1000].forEach(t=>setTimeout(update,t))};
+ const settle=()=>{if(scrollY<8)header.classList.remove('is-over-content');[0,120,300,600,1000,1600,2500].forEach(t=>setTimeout(update,t))};
  window.addEventListener('hashchange',settle);
  const mo=new MutationObserver(settle);document.querySelectorAll('main>section,body>section,[data-page-section]').forEach(sec=>mo.observe(sec,{attributes:true,attributeFilter:['class','hidden']}));
  window.addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(update)},{passive:true});
