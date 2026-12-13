@@ -21,7 +21,7 @@ function paint(e){const n=+e.dataset.sides;e.innerHTML='<svg viewBox="0 0 40 40"
 /* ---------- state ---------- */
 const RETAIL={};
 let s=null,logLines=[],flash='',flashTimer=0,oppTimer=0,dealing=false;
-const UI={sel:null,attacker:null,legend:null,choice:{},afterparty:null,handShown:false};
+const UI={sel:null,attacker:null,legend:null,choice:{},afterparty:null,handShown:false,duel:null};
 const reset=()=>{UI.sel=null;UI.attacker=null;UI.legend=null;UI.afterparty=null;};
 const newGame=()=>SM.fresh('theHeist',{scenario:'random',opponentDeckKey:'theHeist',preGame:true,aiMode:'mirror',randomizeLegends:true});
 
@@ -30,10 +30,12 @@ function say(text){flash=text||'';clearTimeout(flashTimer);if(flash)flashTimer=s
 function run(fn,{keepSel=false}={}){
   if(!s)return false;
   const handBefore=new Set(s.player.hand.map(c=>c.id));
+  const gigsBefore={player:new Set(s.player.gigs.map(g=>g.id)),ai:new Set(s.ai.gigs.map(g=>g.id))},fixerRects=diceRects();
   let r;try{r=fn();}catch(err){r={ok:false,message:'發生錯誤：'+err.message};}
   if(!r||!r.ok){say(r?.message||'目前不能這樣做');return false;}
   s=r.state;addLog(r.message);if(!keepSel)reset();flash='';
   render();
+  rollIn(gigsBefore,fixerRects);
   const fresh=s.player.hand.map((c,i)=>handBefore.has(c.id)?-1:i).filter(i=>i>=0);
   if(fresh.length&&s.phase!=='pregame')deal(fresh).then(scheduleOpponent);else scheduleOpponent();
   return true;
@@ -201,7 +203,7 @@ function renderHand(){
     const f=facts(card),b=el('button','bt-hcard'),off=i-(n-1)/2,canPlay=playable(card)||q.has(card.id);
     b.type='button';b.classList.toggle('is-playable',canPlay);b.classList.toggle('is-sellable',!canPlay&&sellable(card));
     b.draggable=myMain()||q.has(card.id);b.dataset.id=card.id;
-    b.style.setProperty('--r',(off*4.5)+'deg');b.style.setProperty('--dy',(off*off*3.5)+'px');
+    b.style.setProperty('--r',(off*4.5)+'deg');b.style.setProperty('--dy',(off*off*2)+'px');
     b.setAttribute('aria-pressed',String(UI.sel===card.id));
     b.setAttribute('aria-label',f.zh+'，'+(TYPE[f.type]||'')+(f.cost!=null?'，費用 '+f.cost:'')+(canPlay?'，可以出':''));
     const cost=el('i','bt-cost',f.cost??'');cost.hidden=f.cost==null;
@@ -337,9 +339,17 @@ function openDialog(){
 }
 function openingDialog(){
   const o=s.opening||{};
-  if(!o.winner){dlg('OPENING','擲 d20 決定先後攻',[para('雙方各擲一顆 d20，點數高的一方選擇先攻或後攻；同點重擲。')],[['擲 d20',()=>{run(()=>P.rollForOrder(s,rnd(20),rnd(20)));openDialog();},{primary:true}]]);return;}
+  if(UI.duel){const u=UI.duel;const me=duelDie('我方',null,false),them=duelDie('對手',null,true);const box=el('div','bt-d20-duel');box.append(me.f,them.f);
+    dlg('OPENING','擲 d20…',[box],[['擲骰中',()=>{},{primary:true,disabled:true}]]);
+    if(calm()){UI.tie=(s.opening||{}).winner?null:{a:u.a,b:u.b};UI.duel=null;openDialog();return;}
+    [me,them].forEach((x,i)=>{x.d.classList.add('is-tumbling');const v=i?u.b:u.a;let t=setInterval(()=>{x.b.textContent=String(rnd(20));},70);setTimeout(()=>{clearInterval(t);x.b.textContent=String(v);},820);});
+    setTimeout(()=>{UI.tie=(s.opening||{}).winner?null:{a:u.a,b:u.b};UI.duel=null;openDialog();},1300);return;}
+  if(!o.winner){const tie=UI.tie;const parts=[para('雙方各擲一顆 d20，點數高的一方選擇先攻或後攻；同點重擲。')];
+    if(tie){const box=el('div','bt-d20-duel');box.append(duelDie('我方',tie.a,false).f,duelDie('對手',tie.b,true).f);parts.unshift(box);parts.push(para('同點，再擲一次。'));}
+    dlg('OPENING','擲 d20 決定先後攻',parts,[['擲 d20',()=>{const a=rnd(20),b=rnd(20);if(!run(()=>P.rollForOrder(s,a,b)))return;UI.duel={a,b};openDialog();},{primary:true}]]);return;}
   if(!o.orderChosen){
-    const rolls=para('我方 '+o.playerRoll+' ／ 對手 '+o.rivalRoll+'。'+(o.winner==='player'?'你取得選擇權。':'對手取得選擇權，對手會選擇先攻。'));
+    const duel=el('div','bt-d20-duel');duel.append(duelDie('我方',o.playerRoll,false,o.winner==='player').f,duelDie('對手',o.rivalRoll,true,o.winner==='ai').f);
+    const rolls=el('div');rolls.append(duel,para(o.winner==='player'?'你取得選擇權。':'對手取得選擇權，對手會選擇先攻。'));
     if(o.winner==='player')dlg('OPENING','你要先攻還是後攻？',[rolls],[['我方後攻',()=>{run(()=>P.chooseOrder(s,'ai'));openDialog();}],['我方先攻',()=>{run(()=>P.chooseOrder(s,'player'));openDialog();},{primary:true}]]);
     else dlg('OPENING','對手先攻',[rolls],[['繼續',()=>{run(()=>P.chooseOrder(s,'ai'));openDialog();},{primary:true}]]);
     return;
@@ -425,6 +435,39 @@ function showPreview(card){
 }
 function hidePreview(){pvTimer=setTimeout(()=>{pv.hidden=true;},60);}
 function previewOn(node,card){node.addEventListener('mouseenter',()=>showPreview(card));node.addEventListener('mouseleave',hidePreview);node.addEventListener('focus',()=>showPreview(card));node.addEventListener('blur',hidePreview);}
+
+/* ---------- dice in motion (visual only: the value was committed to the engine first) ---------- */
+const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||typeof Element.prototype.animate!=='function';
+function diceRects(){const out={player:{},ai:{}};document.querySelectorAll('#myDice .bt-die').forEach(d=>{out.player[d.dataset.sides]=d.getBoundingClientRect();});document.querySelectorAll('#rivalDice .bt-die').forEach(d=>{out.ai[d.dataset.sides]=d.getBoundingClientRect();});return out;}
+function rollIn(before,rects){
+  if(calm())return;
+  [['player','#myGigDice'],['ai','#rivalGigDice']].forEach(([side,sel])=>{
+    const gigs=s[side].gigs,nodes=[...document.querySelectorAll(sel+' .bt-die')];
+    gigs.forEach((g,i)=>{
+      if(before[side].has(g.id))return;const from=rects[side][g.sides],node=nodes[i];if(!from||!node)return;
+      const to=node.getBoundingClientRect();node.style.visibility='hidden';
+      const layer=el('div','bt-roll-layer'),d=el('div','bt-roll'+(side==='ai'?' is-rival':''));
+      d.innerHTML='<svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="'+(SHAPE[g.sides]||SHAPE[6])+'"/></svg>';const face=el('b',null,'');d.append(face);
+      const fx=from.left+from.width/2,fy=from.top+from.height/2,tx=to.left+to.width/2,ty=to.top+to.height/2,mx=(fx+tx)/2,my=Math.min(fy,ty)-90;
+      d.style.left=tx+'px';d.style.top=ty+'px';layer.append(d);document.body.append(layer);
+      let spin=setInterval(()=>{face.textContent=String(1+Math.floor(Math.random()*g.sides));},70);
+      const a=d.animate([
+        {transform:'translate('+(fx-tx)+'px,'+(fy-ty)+'px) rotate(0deg) scale(.7)'},
+        {transform:'translate('+(mx-tx)+'px,'+(my-ty)+'px) rotate(360deg) scale(1.25)',offset:.45},
+        {transform:'translate(0,0) rotate(700deg) scale(1)',offset:.85},
+        {transform:'translate(0,-8px) rotate(712deg) scale(1)',offset:.93},
+        {transform:'translate(0,0) rotate(720deg) scale(1)'}
+      ],{duration:1050,easing:'cubic-bezier(.3,.6,.3,1)',fill:'both'});
+      setTimeout(()=>{clearInterval(spin);spin=0;face.textContent=String(g.value);d.classList.add('is-landed');},880);
+      a.finished.catch(()=>{}).then(()=>setTimeout(()=>{if(spin)clearInterval(spin);layer.remove();node.style.visibility='';},180));
+    });
+  });
+}
+function duelDie(label,value,rival,win){
+  const f=el('figure'),d=el('div','bt-big-die'+(rival?' is-rival':'')+(win?' is-win':''));
+  d.innerHTML='<svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="'+SHAPE[20]+'"/></svg>';const b=el('b',null,value==null?'?':String(value));d.append(b);
+  f.append(d,el('span',null,label));return {f,d,b};
+}
 
 /* ---------- deal: same motion as the original battle page (v3/turn-practice-ui.js) ---------- */
 function deal(indices){
