@@ -19,8 +19,22 @@ document.body.dataset.loadingScreen=window.NCT_FEATURES?.loadingScreen?'on':'off
  const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
  for(const button of document.querySelectorAll('[data-rule-section]'))button.addEventListener('click',()=>{
   const section=document.getElementById(button.dataset.ruleSection);if(!section)return;
-  section.scrollIntoView({behavior:reduced()?'instant':'smooth',block:'start'});section.focus({preventScroll:true});
+  section.focus({preventScroll:true});
+  const top=Math.max(0,section.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(section).scrollMarginTop)||0));
+  if(reduced()){scrollTo(0,top);return}
+  glide(top);
  });
+ /* slower, eased page scroll for the rules index (the browser's smooth scroll jumps long distances very fast); any touch, wheel or key stops it */
+ let glideId=0;
+ function glide(to){
+  const from=scrollY,dist=to-from;if(Math.abs(dist)<2)return;
+  const dur=Math.min(1800,Math.max(700,Math.abs(dist)*0.55)),t0=performance.now(),id=++glideId;
+  const stop=()=>{glideId++;['wheel','touchstart','keydown'].forEach(ev=>removeEventListener(ev,stop))};
+  ['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,stop,{passive:true,once:true}));
+  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  const step=now=>{if(id!==glideId)return;const t=Math.min(1,(now-t0)/dur);scrollTo(0,from+dist*ease(t));if(t<1)requestAnimationFrame(step);else stop()};
+  requestAnimationFrame(step);
+ }
  const search=document.getElementById('ruleSearch'),entries=[...document.querySelectorAll('#rules .term-entry')];
  const clear=document.getElementById('ruleSearchClear'),status=document.getElementById('ruleSearchStatus'),empty=document.getElementById('ruleSearchEmpty');
  function filterTerms(){
