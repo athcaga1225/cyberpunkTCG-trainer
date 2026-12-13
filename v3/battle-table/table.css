@@ -154,9 +154,12 @@ button.bt-die{cursor:default}
 .bt-unit.is-target{outline-offset:0}
 
 /* ---------- card preview ---------- */
-.bt-preview{position:fixed;left:16px;top:72px;width:300px;max-height:calc(100dvh - 96px);overflow:auto;padding:14px;background:#0f0e10;border:1px solid var(--line);box-shadow:0 18px 48px rgba(0,0,0,.6);z-index:15;pointer-events:none}
+.bt-preview{position:fixed;left:16px;top:72px;width:300px;max-height:calc(100dvh - 96px);overflow:hidden;padding:14px;background:#0f0e10;border:1px solid var(--line);box-shadow:0 18px 48px rgba(0,0,0,.6);z-index:15;pointer-events:none}
 .bt-preview[hidden]{display:none}
-.bt-pv-img{display:block;width:100%;max-height:44vh;object-fit:contain;margin-bottom:10px}
+.bt-preview.has-pic{width:540px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:start}
+.bt-pv-pic{width:200px;aspect-ratio:5 / 7;border-radius:8px;overflow:hidden;background:#1b1b1e}
+.bt-pv-img{display:block;width:100%;height:100%;object-fit:cover}
+.bt-pv-info{min-width:0}
 .bt-preview h2{margin:0;font-size:17px;line-height:1.35}
 .bt-pv-en{margin:2px 0 0;font:500 12px "Chakra Petch",sans-serif;color:var(--mute)}
 .bt-preview dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:4px 14px;margin:10px 0;font-size:12px}
@@ -302,7 +305,8 @@ button.bt-die{cursor:default}
 @media (prefers-reduced-motion:reduce){.bt-hcard{transition:none}}
 @media (max-width:760px){
   .bt-preview{left:12px;right:12px;top:auto;bottom:calc(210px + env(safe-area-inset-bottom));width:auto;max-height:45vh}
-  .bt-pv-img{max-height:28vh}
+  .bt-preview.has-pic{width:auto;grid-template-columns:110px minmax(0,1fr);gap:12px}
+  .bt-pv-pic{width:110px}
   .bt-units{position:static;padding-top:4px;overflow-x:auto}
 }
 @media (max-width:760px){.bt-tour{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:auto}}
@@ -327,3 +331,26 @@ button.bt-die{cursor:default}
 .bt-d20-duel .is-win b{color:var(--y)}
 @keyframes btTumble{0%{transform:translateY(-18px) rotate(-200deg) scale(.7)}55%{transform:translateY(6px) rotate(20deg) scale(1.08)}75%{transform:translateY(-4px) rotate(-8deg)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.bt-d20-duel .is-tumbling{animation:none}}
+
+/* ---------- flashier dice: trail, impact ring, sparks ---------- */
+.bt-roll{filter:drop-shadow(0 0 10px currentColor) drop-shadow(0 10px 16px rgba(0,0,0,.6))}
+.bt-roll .bt-trail{position:absolute;inset:-6px;border-radius:50%;background:radial-gradient(circle,currentColor 0%,transparent 70%);opacity:.35}
+.bt-burst{position:fixed;width:0;height:0;pointer-events:none;z-index:32;color:var(--y)}
+.bt-burst.is-rival{color:var(--red)}
+.bt-burst .ring{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border:3px solid currentColor;border-radius:50%;box-shadow:0 0 18px currentColor,inset 0 0 12px currentColor}
+.bt-burst .spark{position:absolute;left:-2px;top:-9px;width:4px;height:18px;border-radius:2px;background:currentColor;box-shadow:0 0 8px currentColor;transform-origin:2px 9px}
+.bt-burst .flash{position:absolute;left:-46px;top:-46px;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle,#fff 0%,currentColor 30%,transparent 70%)}
+.bt-gig.is-landing .bt-score{animation:btScore .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes btScore{0%{transform:scale(1)}35%{transform:scale(1.45);color:var(--y);text-shadow:0 0 14px currentColor}100%{transform:scale(1)}}
+.bt-gig-rival.is-landing .bt-score{animation-name:btScoreR}
+@keyframes btScoreR{0%{transform:scale(1)}35%{transform:scale(1.45);color:var(--red);text-shadow:0 0 14px currentColor}100%{transform:scale(1)}}
+.bt-d20-duel{position:relative;align-items:center}
+.bt-d20-duel .bt-vs{font:700 18px "Chakra Petch",sans-serif;letter-spacing:.2em;color:var(--mute)}
+.bt-d20-duel .bt-big-die{filter:drop-shadow(0 0 12px currentColor)}
+.bt-d20-duel .is-tumbling{animation:btTumble 1.1s cubic-bezier(.15,.75,.2,1) both}
+.bt-d20-duel .is-tumbling b{animation:btBlur 1.1s linear both}
+@keyframes btTumble{0%{transform:translateY(-60px) rotate(-540deg) scale(.4);opacity:.2}50%{transform:translateY(10px) rotate(30deg) scale(1.2);opacity:1}68%{transform:translateY(-10px) rotate(-12deg) scale(.96)}84%{transform:translateY(2px) rotate(4deg) scale(1.03)}100%{transform:none}}
+@keyframes btBlur{0%,55%{filter:blur(1.5px)}100%{filter:none}}
+.bt-d20-duel .is-win{animation:btWin 1.2s ease-in-out 2}
+@keyframes btWin{0%,100%{filter:drop-shadow(0 0 10px currentColor)}50%{filter:drop-shadow(0 0 26px currentColor) drop-shadow(0 0 8px #fff)}}
+@media (prefers-reduced-motion:reduce){.bt-d20-duel .is-tumbling,.bt-d20-duel .is-tumbling b,.bt-d20-duel .is-win,.bt-gig.is-landing .bt-score{animation:none}}

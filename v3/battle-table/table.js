@@ -245,6 +245,7 @@ function renderActions(){
 }
 function render(){
   if(!s)return;
+  pv.hidden=true; // the hovered card may be replaced by this render and never get mouseleave
   const p=s.player,a=s.ai;
   // steps + round
   const cur=s.turn==='player'?(s.phase==='start'?s.step:s.phase==='main'?'main':''):'';
@@ -291,6 +292,7 @@ function render(){
   $('logCount').textContent=logLines.length;
   $('logList').replaceChildren(...logLines.map(t=>el('li',null,t)));
   renderHand();renderTargets();renderActions();renderHint();
+  preloadFull();
   if(E.pending(s)?.who==='player'||s.finished)openDialog();else if(!$('dialog').hidden&&s.phase!=='pregame'&&!UI.afterparty&&!confirmConcede)closeDialog();
 }
 
@@ -339,16 +341,16 @@ function openDialog(){
 }
 function openingDialog(){
   const o=s.opening||{};
-  if(UI.duel){const u=UI.duel;const me=duelDie('我方',null,false),them=duelDie('對手',null,true);const box=el('div','bt-d20-duel');box.append(me.f,them.f);
+  if(UI.duel){const u=UI.duel;const me=duelDie('我方',null,false),them=duelDie('對手',null,true);const box=el('div','bt-d20-duel');box.append(me.f,el('span','bt-vs','VS'),them.f);
     dlg('OPENING','擲 d20…',[box],[['擲骰中',()=>{},{primary:true,disabled:true}]]);
     if(calm()){UI.tie=(s.opening||{}).winner?null:{a:u.a,b:u.b};UI.duel=null;openDialog();return;}
-    [me,them].forEach((x,i)=>{x.d.classList.add('is-tumbling');const v=i?u.b:u.a;let t=setInterval(()=>{x.b.textContent=String(rnd(20));},70);setTimeout(()=>{clearInterval(t);x.b.textContent=String(v);},820);});
-    setTimeout(()=>{UI.tie=(s.opening||{}).winner?null:{a:u.a,b:u.b};UI.duel=null;openDialog();},1300);return;}
+    [me,them].forEach((x,i)=>{x.d.classList.add('is-tumbling');const v=i?u.b:u.a;let t=setInterval(()=>{x.b.textContent=String(rnd(20));},60);setTimeout(()=>{clearInterval(t);x.b.textContent=String(v);const r=x.d.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,i===1,true);},900);});
+    setTimeout(()=>{UI.tie=(s.opening||{}).winner?null:{a:u.a,b:u.b};UI.duel=null;openDialog();},1700);return;}
   if(!o.winner){const tie=UI.tie;const parts=[para('雙方各擲一顆 d20，點數高的一方選擇先攻或後攻；同點重擲。')];
-    if(tie){const box=el('div','bt-d20-duel');box.append(duelDie('我方',tie.a,false).f,duelDie('對手',tie.b,true).f);parts.unshift(box);parts.push(para('同點，再擲一次。'));}
+    if(tie){const box=el('div','bt-d20-duel');box.append(duelDie('我方',tie.a,false).f,el('span','bt-vs','VS'),duelDie('對手',tie.b,true).f);parts.unshift(box);parts.push(para('同點，再擲一次。'));}
     dlg('OPENING','擲 d20 決定先後攻',parts,[['擲 d20',()=>{const a=rnd(20),b=rnd(20);if(!run(()=>P.rollForOrder(s,a,b)))return;UI.duel={a,b};openDialog();},{primary:true}]]);return;}
   if(!o.orderChosen){
-    const duel=el('div','bt-d20-duel');duel.append(duelDie('我方',o.playerRoll,false,o.winner==='player').f,duelDie('對手',o.rivalRoll,true,o.winner==='ai').f);
+    const duel=el('div','bt-d20-duel');duel.append(duelDie('我方',o.playerRoll,false,o.winner==='player').f,el('span','bt-vs','VS'),duelDie('對手',o.rivalRoll,true,o.winner==='ai').f);
     const rolls=el('div');rolls.append(duel,para(o.winner==='player'?'你取得選擇權。':'對手取得選擇權，對手會選擇先攻。'));
     if(o.winner==='player')dlg('OPENING','你要先攻還是後攻？',[rolls],[['我方後攻',()=>{run(()=>P.chooseOrder(s,'ai'));openDialog();}],['我方先攻',()=>{run(()=>P.chooseOrder(s,'player'));openDialog();},{primary:true}]]);
     else dlg('OPENING','對手先攻',[rolls],[['繼續',()=>{run(()=>P.chooseOrder(s,'ai'));openDialog();},{primary:true}]]);
@@ -427,12 +429,25 @@ function showPreview(card){
   const head=el('header');head.append(el('h2',null,f.zh),el('p','bt-pv-en',f.name));
   const stats=el('dl');
   [['類型',TYPE[f.type]||f.type],['費用',f.cost],['戰力',typeof card==='object'&&card.type==='Unit'&&s?C.power(card):f.power],['RAM',f.ram],['變賣',f.type==='Legend'?null:(f.sellTag?'可以':'不行')]].forEach(([k,v])=>{if(v==null||v==='')return;stats.append(el('dt',null,k),el('dd',null,String(v)));});
-  const parts=[];if(f.img){const img=cardImg(f,true);img.className='bt-pv-img';parts.push(img);}
-  parts.push(head,stats,el('p','bt-pv-text',f.text||f.textEn||'（沒有能力文字）'));
-  if(typeof card==='object'&&s&&s.player.hand.some(c=>c.id===card.id)){const ok=playable(card)||quickIds().has(card.id);const st=el('p','bt-pv-state',ok?'現在可以出':(whyNot(card)||'現在不能出'));st.classList.toggle('is-ok',ok);parts.push(st);}
-  if(f.betaText)parts.push(el('p','bt-pv-note','零售版印刷文字與 Beta 版不同，中文為 Beta 版翻譯。'));
-  pv.replaceChildren(...parts);pv.hidden=false;
+  const parts=[];
+  const pic=el('div','bt-pv-pic');
+  if(f.img){const img=cardImg(f);img.className='bt-pv-img';pic.append(img);
+    // the small copy is already cached, so the picture shows at once; swap to the full art when it is ready
+    const full=f.full||'';if(full&&full!==f.img){if(FULL_OK.has(full))img.src=full;else{const hi=new Image();hi.onload=()=>{FULL_OK.add(full);if(img.isConnected)img.src=full;};hi.src=full;}}}
+  const info=el('div','bt-pv-info');
+  info.append(head,stats,el('p','bt-pv-text',f.text||f.textEn||'（沒有能力文字）'));
+  if(typeof card==='object'&&s&&s.player.hand.some(c=>c.id===card.id)){const ok=playable(card)||quickIds().has(card.id);const st=el('p','bt-pv-state',ok?'現在可以出':(whyNot(card)||'現在不能出'));st.classList.toggle('is-ok',ok);info.append(st);}
+  if(f.betaText)info.append(el('p','bt-pv-note','零售版印刷文字與 Beta 版不同，中文為 Beta 版翻譯。'));
+  pv.replaceChildren(...(f.img?[pic]:[]),info);pv.classList.toggle('has-pic',!!f.img);pv.hidden=false;
 }
+const FULL_OK=new Set();
+function preloadFull(){
+  if(!s)return;const names=new Set([...s.player.hand,...s.player.units,...s.ai.units,...s.player.legends.filter(l=>l.faceUp||l.knownToOwner),...s.ai.legends.filter(l=>l.faceUp)].map(c=>c.name));
+  const todo=[...names].map(n=>facts(n).full).filter(u=>u&&!FULL_OK.has(u));
+  const next=()=>{const u=todo.shift();if(!u)return;const im=new Image();im.onload=()=>{FULL_OK.add(u);idle(next);};im.onerror=()=>idle(next);im.src=u;};
+  idle(next);
+}
+const idle=fn=>('requestIdleCallback' in window?requestIdleCallback(fn,{timeout:1500}):setTimeout(fn,200));
 function hidePreview(){pvTimer=setTimeout(()=>{pv.hidden=true;},60);}
 function previewOn(node,card){node.addEventListener('mouseenter',()=>showPreview(card));node.addEventListener('mouseleave',hidePreview);node.addEventListener('focus',()=>showPreview(card));node.addEventListener('blur',hidePreview);}
 
@@ -447,21 +462,33 @@ function rollIn(before,rects){
       if(before[side].has(g.id))return;const from=rects[side][g.sides],node=nodes[i];if(!from||!node)return;
       const to=node.getBoundingClientRect();node.style.visibility='hidden';
       const layer=el('div','bt-roll-layer'),d=el('div','bt-roll'+(side==='ai'?' is-rival':''));
-      d.innerHTML='<svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="'+(SHAPE[g.sides]||SHAPE[6])+'"/></svg>';const face=el('b',null,'');d.append(face);
-      const fx=from.left+from.width/2,fy=from.top+from.height/2,tx=to.left+to.width/2,ty=to.top+to.height/2,mx=(fx+tx)/2,my=Math.min(fy,ty)-90;
+      d.innerHTML='<i class="bt-trail"></i><svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="'+(SHAPE[g.sides]||SHAPE[6])+'"/></svg>';const face=el('b',null,'');d.append(face);
+      const fx=from.left+from.width/2,fy=from.top+from.height/2,tx=to.left+to.width/2,ty=to.top+to.height/2,mx=(fx+tx)/2,my=Math.min(fy,ty)-150;
       d.style.left=tx+'px';d.style.top=ty+'px';layer.append(d);document.body.append(layer);
       let spin=setInterval(()=>{face.textContent=String(1+Math.floor(Math.random()*g.sides));},70);
       const a=d.animate([
-        {transform:'translate('+(fx-tx)+'px,'+(fy-ty)+'px) rotate(0deg) scale(.7)'},
-        {transform:'translate('+(mx-tx)+'px,'+(my-ty)+'px) rotate(360deg) scale(1.25)',offset:.45},
-        {transform:'translate(0,0) rotate(700deg) scale(1)',offset:.85},
-        {transform:'translate(0,-8px) rotate(712deg) scale(1)',offset:.93},
-        {transform:'translate(0,0) rotate(720deg) scale(1)'}
-      ],{duration:1050,easing:'cubic-bezier(.3,.6,.3,1)',fill:'both'});
-      setTimeout(()=>{clearInterval(spin);spin=0;face.textContent=String(g.value);d.classList.add('is-landed');},880);
+        {transform:'translate('+(fx-tx)+'px,'+(fy-ty)+'px) rotate(0deg) scale(.6)'},
+        {transform:'translate('+(mx-tx)+'px,'+(my-ty)+'px) rotate(540deg) scale(1.6)',offset:.45},
+        {transform:'translate(0,0) rotate(1040deg) scale(1.15)',offset:.8},
+        {transform:'translate(0,-16px) rotate(1068deg) scale(1.05)',offset:.9},
+        {transform:'translate(0,0) rotate(1080deg) scale(1)'}
+      ],{duration:1150,easing:'cubic-bezier(.3,.6,.3,1)',fill:'both'});
+      const gigBox=node.closest('.bt-gig');
+      setTimeout(()=>{clearInterval(spin);spin=0;face.textContent=String(g.value);d.classList.add('is-landed');burst(tx,ty,side==='ai',g.sides===20);
+        if(gigBox){gigBox.classList.remove('is-landing');void gigBox.offsetWidth;gigBox.classList.add('is-landing');setTimeout(()=>gigBox.classList.remove('is-landing'),700);}},920);
       a.finished.catch(()=>{}).then(()=>setTimeout(()=>{if(spin)clearInterval(spin);layer.remove();node.style.visibility='';},180));
     });
   });
+}
+function burst(x,y,rival,big){
+  if(calm())return;
+  const b=el('div','bt-burst'+(rival?' is-rival':''));b.style.left=x+'px';b.style.top=y+'px';
+  const flash=el('i','flash'),ring=el('i','ring');b.append(flash,ring);
+  const n=big?14:10,parts=[flash.animate([{transform:'scale(.3)',opacity:.9},{transform:'scale(1.4)',opacity:0}],{duration:420,easing:'ease-out',fill:'both'}),
+    ring.animate([{transform:'scale(.4)',opacity:1},{transform:'scale('+(big?3.2:2.4)+')',opacity:0}],{duration:620,easing:'cubic-bezier(.2,.7,.3,1)',fill:'both'})];
+  for(let i=0;i<n;i++){const sp=el('i','spark'),ang=i*360/n+Math.random()*14,dist=(big?70:46)+Math.random()*26;b.append(sp);
+    parts.push(sp.animate([{transform:'rotate('+ang+'deg) translateY(-8px) scaleY(1)',opacity:1},{transform:'rotate('+ang+'deg) translateY(-'+dist+'px) scaleY(.3)',opacity:0}],{duration:520+Math.random()*200,easing:'cubic-bezier(.1,.7,.3,1)',fill:'both'}));}
+  document.body.append(b);Promise.all(parts.map(a=>a.finished.catch(()=>{}))).then(()=>b.remove());
 }
 function duelDie(label,value,rival,win){
   const f=el('figure'),d=el('div','bt-big-die'+(rival?' is-rival':'')+(win?' is-win':''));
