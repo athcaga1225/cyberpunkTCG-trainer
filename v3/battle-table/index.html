@@ -8,7 +8,7 @@
 <link rel="icon" href="../assets/icons/favicon.svg?v=4" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="table.css?v=24">
+<link rel="stylesheet" href="table.css?v=26">
 <link rel="preload" href="../retail-starters.json?v=1" as="fetch" crossorigin>
 </head>
 <body>
@@ -18,7 +18,7 @@
   <nav class="bt-tools" aria-label="對戰工具">
     <a class="bt-chip" href="../">返回首頁</a>
     <a class="bt-chip" href="../#rules">規則</a>
-    <button class="bt-chip" type="button" id="autopay" aria-pressed="true" disabled title="目前固定自動付費：先用就緒的 Eddies，再用蓋著的傳奇。手動選擇付費來源之後再做。">自動付費</button>
+    <button class="bt-chip" type="button" id="autopay" aria-pressed="true" title="開：先用就緒的 Eddies，再用蓋著的傳奇自動付費。關：付費時自己點要橫置的 Eddies 或傳奇。">自動付費</button>
     <button class="bt-chip" type="button" id="tourBtn">導覽</button>
     <button class="bt-chip" type="button" id="concedeBtn">認輸</button>
   </nav>
@@ -98,16 +98,23 @@
   <section class="bt-plate bt-plate-me" aria-label="我方">
     <div>
       <p class="bt-plate-name">你</p>
-      <p class="bt-plate-sub">The Heist · 手牌 <span id="handCount">0</span></p>
+      <p class="bt-plate-sub"><span id="myDeckName">The Heist</span> · 手牌 <span id="handCount">0</span></p>
     </div>
     <span class="bt-turn" id="turnTag">你的回合</span>
   </section>
 
   <div class="bt-hand" id="hand" aria-label="我的手牌"></div>
 
+  <section class="bt-settings" id="settings" hidden aria-label="設定">
+    <h2>設定</h2>
+    <div class="bt-set-row"><span>音效</span><div class="bt-seg" data-set="sound"><button type="button" data-v="on">開</button><button type="button" data-v="off">關</button></div></div>
+    <label class="bt-set-row"><span>音量</span><input type="range" id="setVolume" min="0" max="100" step="5"><output id="setVolumeOut"></output></label>
+    <div class="bt-set-row"><span>動畫</span><div class="bt-seg" data-set="motion"><button type="button" data-v="full">完整</button><button type="button" data-v="less">精簡</button></div></div>
+    <div class="bt-set-row"><span>對手速度</span><div class="bt-seg" data-set="speed"><button type="button" data-v="fast">快</button><button type="button" data-v="normal">正常</button><button type="button" data-v="slow">慢</button></div></div>
+  </section>
   <div class="bt-utils">
-    <button class="bt-chip bt-icon" type="button" aria-label="音效"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg></button>
-    <button class="bt-chip bt-icon" type="button" aria-label="設定"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+    <button class="bt-chip bt-icon" type="button" id="soundBtn" aria-label="音效" aria-pressed="true" title="音效開關"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg></button>
+    <button class="bt-chip bt-icon" type="button" id="setBtn" aria-label="設定" aria-expanded="false" aria-controls="settings" title="設定"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
   </div>
 </footer>
 
@@ -162,6 +169,6 @@
 <script src="../starter-match.js?v=1"></script>
 <script src="../practice-guide.js?v=13"></script>
 <script src="../card-reference.js?v=3"></script>
-<script src="table.js?v=22"></script>
+<script src="table.js?v=24"></script>
 </body>
 </html>

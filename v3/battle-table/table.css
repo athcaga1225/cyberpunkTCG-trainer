@@ -425,3 +425,33 @@ body.is-hand-preview .bt-hand{z-index:16}
 @media (prefers-reduced-motion:reduce){.bt-atk line{animation:none}}
 .bt-unit .bt-card{transition:transform .2s ease-out}
 .bt-unit.is-lunge .bt-card{transform:translateY(-10px) scale(1.06);box-shadow:0 0 0 2px var(--y),0 0 18px rgba(247,224,23,.6)}
+.bt-eddie.is-pay,.bt-back.is-pay,.bt-card.is-pay{outline:2px dashed var(--y);outline-offset:2px;cursor:pointer}
+.bt-eddie.is-pay:hover,.bt-back.is-pay:hover{outline-style:solid;filter:brightness(1.2)}
+.bt-eddie.is-paid,.bt-back.is-paid,.bt-card.is-paid{outline:3px solid var(--y);outline-offset:2px;filter:brightness(.7);cursor:pointer}
+.bt-pay-count{align-self:center;font:600 14px "Chakra Petch","PingFang TC",sans-serif;color:var(--y);letter-spacing:.06em}
+body.is-paying .bt-hcard[aria-pressed="true"]{transform:translateY(var(--dy)) rotate(var(--r))}
+body.is-paying .is-target:not(.is-pay){outline:none;background:none}
+.bt-settings{position:fixed;right:16px;bottom:72px;z-index:30;width:300px;padding:16px 18px;background:#121114;border:1px solid var(--line);border-top:2px solid var(--y);box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.bt-settings[hidden]{display:none}
+.bt-settings h2{margin:0 0 12px;font:600 13px "Chakra Petch","PingFang TC",sans-serif;letter-spacing:.14em;color:var(--y)}
+.bt-set-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #222;font-size:13px;color:#cfc8c5}
+.bt-set-row>span{width:64px;flex:none;color:var(--mute)}
+.bt-set-row input[type=range]{flex:1;accent-color:var(--y)}
+.bt-set-row output{width:28px;text-align:right;font:600 13px "Chakra Petch",sans-serif;color:var(--ink)}
+.bt-seg{display:flex;flex:1}
+.bt-seg button{flex:1;min-height:32px;padding:0 6px;background:#141416;border:1px solid #3d3739;color:#cfc8c5;font:500 13px "PingFang TC","Noto Sans TC",sans-serif;cursor:pointer}
+.bt-seg button+button{border-left:0}
+.bt-seg button[aria-pressed="true"]{background:rgba(247,224,23,.12);border-color:var(--y);color:var(--y)}
+.bt-seg button:focus-visible{outline:2px solid var(--y);outline-offset:1px}
+.bt-decks{display:grid;gap:10px;margin:0 0 14px}
+.bt-deck-row{display:flex;align-items:center;gap:12px}
+.bt-deck-lbl{width:64px;flex:none;font-size:13px;color:var(--mute)}
+.bt-deck-opts{display:flex;gap:8px;flex:1;min-width:0}
+.bt-deck-opt{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:8px;min-height:52px;padding:5px 10px 5px 5px;background:#141416;border:1px solid #3d3739;color:#cfc8c5;font:500 13px "PingFang TC","Noto Sans TC",sans-serif;text-align:left;cursor:pointer}
+.bt-deck-opt img{width:30px;height:42px;object-fit:cover;object-position:top;border-radius:3px;flex:none}
+.bt-deck-opt span{line-height:1.25;overflow-wrap:anywhere}
+.bt-deck-rand{width:30px;height:42px;flex:none;display:grid;place-items:center;border:1px dashed #5a5450;border-radius:3px;font:600 16px "Chakra Petch",sans-serif;font-style:normal;color:var(--mute)}
+.bt-deck-opt:hover{border-color:#6d675f}
+.bt-deck-opt[aria-pressed="true"]{border-color:var(--y);background:rgba(247,224,23,.1);color:var(--y)}
+.bt-deck-opt:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+@media (max-width:760px){.bt-deck-row{flex-direction:column;align-items:stretch;gap:6px}.bt-deck-opt img,.bt-deck-rand{display:none}.bt-deck-opt{min-height:40px;justify-content:center;padding:5px}}
