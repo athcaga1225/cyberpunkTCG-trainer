@@ -51,11 +51,11 @@ function deckPicker(){
   const row=(label,key,opts)=>{const r=el('div','bt-deck-row');r.append(el('span','bt-deck-lbl',label));const g=el('div','bt-deck-opts');
     opts.forEach(k=>{const b=el('button','bt-deck-opt');b.type='button';b.setAttribute('aria-pressed',String(DECK[key]===k));
       if(DECKS[k]){const im=new Image();im.src=DECKS[k].art;im.alt='';b.append(im);}else b.append(el('i','bt-deck-rand',k==='custom'?'+':'?'));
-      b.append(el('span',null,DECKS[k]?DECKS[k].name:k==='custom'?'自訂牌組':'隨機'));
-      b.addEventListener('click',()=>{if(k==='custom'){const c=loadCustom();if(!c||!deckCheck(c).ok)return openBuilder();}if(DECK[key]===k)return;DECK[key]=k;try{localStorage.setItem('nct-bt-decks',JSON.stringify(DECK));}catch(e){}startNew();render();openDialog();});g.append(b);});
+      b.append(el('span',null,DECKS[k]?DECKS[k].name:k==='custom'?(loadCustom()?'自訂牌組（編輯）':'建立自訂牌組'):'隨機'));
+      b.addEventListener('click',()=>{if(k==='custom')return openBuilder();if(DECK[key]===k)return;DECK[key]=k;try{localStorage.setItem('nct-bt-decks',JSON.stringify(DECK));}catch(e){}startNew();render();openDialog();});g.append(b);});
     r.append(g);return r;};
   wrap.append(row('你的牌組','me',['theHeist','embracingPower','custom']),row('對手牌組','ai',['theHeist','embracingPower','random']));
-  const edit=el('button','bt-chip bt-sm bt-deck-edit',loadCustom()?'編輯自訂牌組':'建立自訂牌組');edit.type='button';edit.addEventListener('click',openBuilder);wrap.append(edit);
+
   return wrap;
 }
 
