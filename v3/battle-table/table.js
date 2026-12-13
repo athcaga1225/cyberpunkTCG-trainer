@@ -25,7 +25,13 @@ const UI={sel:null,attacker:null,legend:null,choice:{},afterparty:null,handShown
 const reset=()=>{UI.sel=null;UI.attacker=null;UI.legend=null;UI.afterparty=null;};
 const newGame=()=>SM.fresh('theHeist',{scenario:'random',opponentDeckKey:'theHeist',preGame:true,aiMode:'mirror',randomizeLegends:true});
 
-function addLog(msg){if(!msg)return;String(msg).split('；').map(x=>x.trim()).filter(Boolean).forEach(x=>logLines.push(x));if(logLines.length>300)logLines=logLines.slice(-300);}
+let logWho='me';
+const NAME_RE=()=>{if(NAME_RE.re)return NAME_RE.re;const names=Object.keys(RETAIL).concat(Object.keys(REF)).filter((n,i,a)=>n&&a.indexOf(n)===i).sort((a,b)=>b.length-a.length);
+  NAME_RE.re=names.length?new RegExp(names.map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g'):null;return NAME_RE.re;};
+const zhText=t=>{const re=NAME_RE();return re?t.replace(re,n=>zh(n)):t;};
+function addLog(msg,who){if(!msg)return;const w=who||logWho,r=s?s.round:1;
+  String(msg).split('；').map(x=>x.trim()).filter(Boolean).forEach(x=>logLines.push({who:w,text:zhText(x),round:r}));
+  if(logLines.length>300)logLines=logLines.slice(-300);}
 function say(text){flash=text||'';clearTimeout(flashTimer);if(flash)flashTimer=setTimeout(()=>{flash='';renderHint();},4500);renderHint();}
 function run(fn,{keepSel=false}={}){
   if(!s)return false;
@@ -49,7 +55,7 @@ function facts(card){
     sellTag:c.sellTag??false,img:r.retailImageUrl?'art/'+r.retailImageUrl.split('/').pop():'',full:r.retailImageUrl?'../'+r.retailImageUrl.replace(/^v3\//,''):'',
     text:ref.abilityZh||'',textEn:r.officialRulesEnglish||ref.abilityEnglish||'',betaText:!!r.printedRulesDifferFromBeta};
 }
-function cardImg(f,full){const img=new Image();img.alt='';img.decoding='async';img.src=full?(f.full||f.img):f.img;img.onerror=()=>img.remove();return img;}
+function cardImg(f,full){const img=new Image();img.alt='';img.decoding='async';img.draggable=false;img.src=full?(f.full||f.img):f.img;img.onerror=()=>img.remove();return img;}
 
 /* ---------- payment: ready Eddies first, then face-down Legends (same pool as the original) ---------- */
 const sources=()=>G.sources(s);
@@ -116,7 +122,7 @@ function actOnTarget(kind,id){
     if(c.name==="Afterparty at Lizzie's"){UI.afterparty={cardId:c.id};openDialog();return;}
     return run(()=>P.program(s,c.id,pay,{}));
   }
-  if(c.type==='Gear')return say('裝備要拖到自己的單位上');
+  if(c.type==='Gear')return say('裝備要裝在自己的單位上：點那個單位');
 }
 function clickLegend(l){
   if(!canAct())return say('對手回合中，等對手行動完再操作');
@@ -135,7 +141,7 @@ function clickMyUnit(u){
 }
 function primary(){
   if(!s)return;
-  if(s.finished){s=newGame();logLines=['新的一局'];reset();UI.handShown=false;render();openDialog();return;}
+  if(s.finished){s=newGame();logLines=[];addLog('新的一局','sys');reset();UI.handShown=false;render();openDialog();return;}
   if(s.phase==='pregame'){openDialog();return;}
   if(defending())return run(()=>P.defend(s,{kind:'end'}));
   if(s.turn!=='player')return;
@@ -146,7 +152,7 @@ function primary(){
 function scheduleOpponent(){
   clearTimeout(oppTimer);
   if(!s||dealing||s.finished||E.pending(s)||s.turn!=='ai'||s.phase!=='opponent'||s.step!=='pendingBot')return;
-  oppTimer=setTimeout(()=>{const d=s.ai.fixer.find(x=>x!==20)??s.ai.fixer[0];run(()=>P.opponentTurn(s,d?rnd(d):null));},900);
+  oppTimer=setTimeout(()=>{const d=s.ai.fixer.find(x=>x!==20)??s.ai.fixer[0];logWho='ai';run(()=>P.opponentTurn(s,d?rnd(d):null));logWho='me';},900);
 }
 
 /* ---------- guidance line ---------- */
@@ -166,7 +172,7 @@ function guide(){
     if(!playable(c))return why||'這張牌現在不能出';
     const verb=c.type==='Gear'?'點自己的單位裝備':c.name==='Floor It'&&s.ai.units.length?'點一張對手單位當目標':'點場地打出';
     return verb+'「'+zh(c.name)+'」（'+c.cost+' €$）'+(sellable(c)?'，或點資源區變賣':'');}}
-  return '拖手牌出牌或變賣；點自己的單位再點目標攻擊；點蓋著的傳奇呼叫。';
+  return '點兩下手牌出牌（或點卡再點目標）；點自己的單位再點目標攻擊；點蓋著的傳奇呼叫。';
 }
 function renderHint(){const h=$('hint');h.textContent=flash||guide();h.classList.toggle('is-error',!!flash);h.classList.toggle('is-select',!flash&&!!(UI.sel||UI.attacker||UI.legend));}
 
@@ -204,20 +210,34 @@ function renderHand(){
   $('hand').replaceChildren(...p.hand.map((card,i)=>{
     const f=facts(card),b=el('button','bt-hcard'),off=i-(n-1)/2,canPlay=playable(card)||q.has(card.id);
     b.type='button';b.classList.toggle('is-playable',canPlay);b.classList.toggle('is-sellable',!canPlay&&sellable(card));
-    b.draggable=myMain()||q.has(card.id);b.dataset.id=card.id;
+    b.draggable=false;b.dataset.id=card.id;
     b.style.setProperty('--r',(off*4.5)+'deg');b.style.setProperty('--dy',(off*off*2)+'px');
     b.setAttribute('aria-pressed',String(UI.sel===card.id));
     b.setAttribute('aria-label',f.zh+'，'+(TYPE[f.type]||'')+(f.cost!=null?'，費用 '+f.cost:'')+(canPlay?'，可以出':''));
     const cost=el('i','bt-cost',f.cost??'');cost.hidden=f.cost==null;
     b.append(el('span',null,f.zh),cost,cardImg(f));
-    b.addEventListener('click',()=>{if(!canAct())return say(s.finished?'本局已結束':'對手回合中，等對手行動完再操作');UI.attacker=null;UI.legend=null;UI.sel=UI.sel===card.id?null:card.id;render();});
-    b.addEventListener('dragstart',ev=>{UI.attacker=null;UI.legend=null;UI.sel=card.id;ev.dataTransfer.setData('text/plain',card.id);ev.dataTransfer.effectAllowed='move';hidePreview();renderTargets();requestAnimationFrame(()=>b.classList.add('is-dragging'));});
-    b.addEventListener('dragend',()=>{b.classList.remove('is-dragging');});
+    b.addEventListener('click',()=>{if(!canAct())return say(s.finished?'本局已結束':'對手回合中，等對手行動完再操作');UI.attacker=null;UI.legend=null;UI.sel=UI.sel===card.id?null:card.id;refreshSelection();});
+    b.addEventListener('dblclick',e=>{e.preventDefault();if(!canAct())return;UI.attacker=null;UI.legend=null;UI.sel=card.id;quickPlay(card);});
     previewOn(b,card);return b;
   }));
   $('hand').classList.toggle('is-acting',myMain()||defending());
   $('hand').classList.toggle('is-waiting',!canAct());
   $('handCount').textContent=n;
+}
+function refreshSelection(){
+  document.querySelectorAll('#hand .bt-hcard').forEach(b=>b.setAttribute('aria-pressed',String(UI.sel===b.dataset.id)));
+  renderTargets();renderActions();renderHint();
+}
+// double-click a hand card: play it to its natural target when there is only one
+function quickPlay(c){
+  if(defending()&&quickIds().has(c.id))return actOnTarget(s.ai.units.length?'rivalUnit':'field',s.pendingAttack.attackerId);
+  if(!playable(c)){
+    if(sellable(c))return actOnTarget('eddies');
+    refreshSelection();return say(whyNot(c)||'這張牌現在不能出');
+  }
+  if(c.type==='Unit')return actOnTarget('field');
+  if(c.type==='Program'){if(c.name==='Floor It'&&s.ai.units.length){refreshSelection();return say('Floor It：點一張對手單位當目標');}return actOnTarget('field');}
+  if(c.type==='Gear'){const hosts=gearHosts();if(hosts.length===1)return actOnTarget(s.player.units.length?'myUnit':'myLegend',hosts[0].id);refreshSelection();return say('點一個要裝備的單位');}
 }
 function renderTargets(){
   const c=UI.sel&&s.player.hand.find(x=>x.id===UI.sel);
@@ -294,7 +314,10 @@ function render(){
   $('rivalUnits').replaceChildren(...a.units.map(u=>unitNode(u,false)));
   // log
   $('logCount').textContent=logLines.length;
-  $('logList').replaceChildren(...logLines.map(t=>el('li',null,t)));
+  {const items=[];let lastRound=null;const WHO={me:'你',ai:'對手',sys:'系統'};
+   logLines.forEach(e=>{if(e.round!==lastRound&&e.who!=='sys'){lastRound=e.round;items.push(el('li','bt-log-round','ROUND '+e.round));}
+     const li=el('li','bt-log-'+e.who);li.append(el('b','bt-log-who',WHO[e.who]||''),el('span',null,e.text));items.push(li);});
+   $('logList').replaceChildren(...items);}
   renderHand();renderTargets();renderActions();renderHint();
   preloadFull();
   if(E.pending(s)?.who==='player'||s.finished)openDialog();else if(!$('dialog').hidden&&s.phase!=='pregame'&&!UI.afterparty&&!confirmConcede)closeDialog();
@@ -303,9 +326,6 @@ function render(){
 /* ---------- drag & drop / click targets on zones ---------- */
 function dropKind(t){const z=t.closest('[data-drop]');return z?{kind:z.dataset.drop,id:z.dataset.id||null,el:z}:null;}
 const mat=$('mat');
-mat.addEventListener('dragover',ev=>{const d=dropKind(ev.target);if(d&&d.el.classList.contains('is-target')){ev.preventDefault();d.el.classList.add('is-over');}});
-mat.addEventListener('dragleave',ev=>{const d=dropKind(ev.target);if(d)d.el.classList.remove('is-over');});
-mat.addEventListener('drop',ev=>{const d=dropKind(ev.target);if(!d)return;ev.preventDefault();d.el.classList.remove('is-over');actOnTarget(d.kind,d.id);});
 $('myField').addEventListener('click',ev=>{if(ev.target.closest('.bt-unit'))return;actOnTarget('field');});
 $('myEddies').addEventListener('click',()=>actOnTarget('eddies'));
 $('rivalGig').addEventListener('click',()=>actOnTarget('rivalGig'));
@@ -336,7 +356,7 @@ const picks=key=>UI.choice[key]||[];
 function openDialog(){
   if(!s)return;
   if(confirmConcede){dlg('CONCEDE','確定要認輸嗎？',[para('認輸會立刻結束這一局，算對手獲勝。')],[['取消',()=>{confirmConcede=false;closeDialog();}],['認輸',()=>{confirmConcede=false;closeDialog();run(()=>P.concede(s));},{primary:true}]]);return;}
-  if(s.finished){const r=E.resultSummary(s);dlg('GAME OVER',r.title,[para(r.reason),para('ROUND '+s.round+' · 我方委託 '+s.player.gigs.length+' / 對手委託 '+s.ai.gigs.length)],[['看一下桌面',closeDialog],['再來一場',()=>{s=newGame();logLines=['新的一局'];reset();UI.handShown=false;render();openDialog();},{primary:true}]]);return;}
+  if(s.finished){const r=E.resultSummary(s);dlg('GAME OVER',r.title,[para(r.reason),para('ROUND '+s.round+' · 我方委託 '+s.player.gigs.length+' / 對手委託 '+s.ai.gigs.length)],[['看一下桌面',closeDialog],['再來一場',()=>{s=newGame();logLines=[];addLog('新的一局','sys');reset();UI.handShown=false;render();openDialog();},{primary:true}]]);return;}
   if(s.phase==='pregame')return openingDialog();
   const e=E.pending(s);
   if(e&&e.who==='player')return effectDialog(e);
@@ -352,7 +372,7 @@ function openingDialog(){
     setTimeout(()=>{UI.tie=(s.opening||{}).winner?null:{a:u.a,b:u.b};UI.duel=null;openDialog();},1700);return;}
   if(!o.winner){const tie=UI.tie;const parts=[para('雙方各擲一顆 d20，點數高的一方選擇先攻或後攻；同點重擲。')];
     if(tie){const box=el('div','bt-d20-duel');box.append(duelDie('我方',tie.a,false).f,el('span','bt-vs','VS'),duelDie('對手',tie.b,true).f);parts.unshift(box);parts.push(para('同點，再擲一次。'));}
-    dlg('OPENING','擲 d20 決定先後攻',parts,[['擲 d20',()=>{const a=rnd(20),b=rnd(20);if(!run(()=>P.rollForOrder(s,a,b)))return;UI.duel={a,b};openDialog();},{primary:true}]]);return;}
+    dlg('OPENING','擲 d20 決定先後攻',parts,[['擲 d20',()=>{const a=rnd(20),b=rnd(20);logWho='sys';const okR=run(()=>P.rollForOrder(s,a,b));logWho='me';if(!okR)return;UI.duel={a,b};openDialog();},{primary:true}]]);return;}
   if(!o.orderChosen){
     const duel=el('div','bt-d20-duel');duel.append(duelDie('我方',o.playerRoll,false,o.winner==='player').f,el('span','bt-vs','VS'),duelDie('對手',o.rivalRoll,true,o.winner==='ai').f);
     const rolls=el('div');rolls.append(duel,para(o.winner==='player'?'你取得選擇權。':'對手取得選擇權，對手會選擇先攻。'));
@@ -431,8 +451,8 @@ const pv=$('preview');let pvTimer=0;
 function showPreview(card){
   clearTimeout(pvTimer);const f=facts(card);
   const head=el('header');head.append(el('h2',null,f.zh),el('p','bt-pv-en',f.name));
-  const stats=el('dl');
-  [['類型',TYPE[f.type]||f.type],['費用',f.cost],['戰力',typeof card==='object'&&card.type==='Unit'&&s?C.power(card):f.power],['RAM',f.ram],['變賣',f.type==='Legend'?null:(f.sellTag?'可以':'不行')]].forEach(([k,v])=>{if(v==null||v==='')return;stats.append(el('dt',null,k),el('dd',null,String(v)));});
+  const stats=el('div','bt-pv-stats');
+  [['類型',TYPE[f.type]||f.type],['費用',f.cost],['戰力',typeof card==='object'&&card.type==='Unit'&&s?C.power(card):f.power],['RAM',f.ram],['變賣',f.type==='Legend'?null:(f.sellTag?'可以':'不行')]].forEach(([k,v])=>{if(v==null||v==='')return;const box=el('div','bt-pv-stat'+(k==='變賣'?(v==='可以'?' is-yes':' is-no'):''));box.append(el('span',null,k),el('b',null,String(v)));stats.append(box);});
   const parts=[];
   const pic=el('div','bt-pv-pic');
   if(f.img){const img=cardImg(f);img.className='bt-pv-img';pic.append(img);
@@ -440,7 +460,7 @@ function showPreview(card){
     const full=f.full||'';if(full&&full!==f.img){if(FULL_OK.has(full))img.src=full;else{const hi=new Image();hi.onload=()=>{FULL_OK.add(full);if(img.isConnected)img.src=full;};hi.src=full;}}}
   const info=el('div','bt-pv-info');
   info.append(head,stats,el('p','bt-pv-text',f.text||f.textEn||'（沒有能力文字）'));
-  if(typeof card==='object'&&s&&s.player.hand.some(c=>c.id===card.id)){const ok=playable(card)||quickIds().has(card.id);const st=el('p','bt-pv-state',ok?'現在可以出':(whyNot(card)||'現在不能出'));st.classList.toggle('is-ok',ok);info.append(st);}
+  if(typeof card==='object'&&s&&s.phase!=='pregame'&&s.player.hand.some(c=>c.id===card.id)){const ok=playable(card)||quickIds().has(card.id);const st=el('p','bt-pv-state',ok?'現在可以出':(whyNot(card)||'現在不能出'));st.classList.toggle('is-ok',ok);info.append(st);}
   if(f.betaText)info.append(el('p','bt-pv-note','零售版印刷文字與 Beta 版不同，中文為 Beta 版翻譯。'));
   pv.replaceChildren(...(f.img?[pic]:[]),info);pv.classList.toggle('has-pic',!!f.img);pv.hidden=false;
 }
@@ -543,8 +563,8 @@ function undeal(){
 const TOUR=[
   {el:'#myDice',title:'合事佬區 / FIXER',desc:'還沒擲出的委託骰先放在這裡。每回合開始時，選一顆骰子擲出，移到自己的委託區。二十面骰必須最後才擲。',action:'左邊這一排就是你的六顆骰子。到擲骰階段它們會亮起來，點一顆就能擲。',detail:'四面骰（d4）、六面骰（d6）、八面骰（d8）、十面骰（d10）、十二面骰（d12）與二十面骰（d20）。'},
   {el:'.bt-gig-me',title:'我的委託區 / GIG',desc:'擲出或搶來的委託骰會放在此區。一般情況下，在你的回合開始時有至少 7 顆委託骰就能贏。',action:'注意這裡的「0 / 7」：看的是骰子「數量」，不是骰子的點數。',detail:'街頭聲望（Street Cred）是委託區骰子點數的合計，部分卡牌能力會用到。'},
-  {el:'#myField',title:'我的場地 / FIELD',desc:'角色單位登場後放在場地上；可裝備的裝備卡也會跟隨對應角色。部分傳奇角色使用獨武俠（GO SOLO）後，也會進入場地。',action:'主要階段把單位拖到這裡就能出牌；點自己就緒的單位，再點亮起的目標就能攻擊。',detail:'剛登場的單位有 Lag，這回合不能攻擊。'},
-  {el:'#myEddies',title:'我的資源區 / EDDIES',desc:'可以將一張具備賣牌標記的手牌面朝下放到資源區，成為 1 個 Eddies。支付費用時消耗資源。',action:'把有變賣標記的手牌拖到這裡，每回合可以變賣一次。',detail:'Eddies 與委託骰不同；前者用來出牌，後者與勝負條件有關。'},
+  {el:'#myField',title:'我的場地 / FIELD',desc:'角色單位登場後放在場地上；可裝備的裝備卡也會跟隨對應角色。部分傳奇角色使用獨武俠（GO SOLO）後，也會進入場地。',action:'主要階段點兩下單位手牌就能出到這裡；點自己就緒的單位，再點亮起的目標就能攻擊。',detail:'剛登場的單位有 Lag，這回合不能攻擊。'},
+  {el:'#myEddies',title:'我的資源區 / EDDIES',desc:'可以將一張具備賣牌標記的手牌面朝下放到資源區，成為 1 個 Eddies。支付費用時消耗資源。',action:'先點一張有變賣標記的手牌，再點這裡就能變賣，每回合一次。',detail:'Eddies 與委託骰不同；前者用來出牌，後者與勝負條件有關。'},
   {el:'#myLegends',title:'我的傳奇角色 / LEGENDS',desc:'開局有 3 張面朝下的傳奇卡。它們是牌組的核心，也可能提供支付費用的資源或其他能力。',action:'點蓋著的傳奇可以付 1 €$ 呼叫（每回合一次）；Eddies 不夠時，蓋著的傳奇也會被拿來付費。',detail:''},
   {el:'#hand',title:'我的手牌 / HAND',desc:'你能看見自己手上的卡，依照時機與費用決定出牌，或把有賣牌標記的卡賣成 Eddies。',action:'滑鼠移到卡上，左邊會出現大圖和中文效果；現在可以出的牌會有黃框。',detail:'對手手牌內容不會直接公開，避免透露原本隱藏的資訊。'},
   {el:'#rivalField',title:'對手的場地 / RIVAL',desc:'對手的角色與裝備會顯示在上半部。攻擊目標和 Blocker 攔截，都需要依照卡牌狀態與官方規則判斷。',action:'對手攻擊時會暫停等你反應：可以用攔截單位、Quick 手牌或呼叫傳奇，或直接「不反應」。',detail:''},
@@ -609,7 +629,7 @@ addEventListener('resize',()=>{fit();placeSpot();});
 /* ---------- boot ---------- */
 fetch('../retail-starters.json?v=1').then(r=>r.ok?r.json():Promise.reject(r.status)).catch(()=>({cards:[]})).then(m=>{
   (m.cards||[]).forEach(c=>{if(!RETAIL[c.name])RETAIL[c.name]=c;});
-  s=newGame();logLines=['新的一局：The Heist 對 The Heist（自動對手）'];
+  s=newGame();logLines=[];addLog('新的一局：The Heist 對 The Heist（自動對手）','sys');
   render();fit();if(document.fonts)document.fonts.ready.then(fit);
   openDialog();
 });

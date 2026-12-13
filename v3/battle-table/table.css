@@ -378,3 +378,28 @@ body.is-hand-preview .bt-hand{z-index:16}
 .bt-preview.has-pic .bt-pv-info{display:flex;flex-direction:column;align-self:stretch;min-height:100%}
 .bt-pv-info .bt-pv-state{margin-top:auto;align-self:flex-end;max-width:100%}
 .bt-pv-info .bt-pv-text{margin-bottom:12px}
+
+/* ---------- dice column: shrink to fit instead of overflowing the zone ---------- */
+.bt-dice{justify-content:space-evenly;min-height:0}
+.bt-dice .bt-die{flex:0 1 var(--die);height:auto;min-height:22px;width:auto;aspect-ratio:1 / 1;max-height:var(--die)}
+
+/* ---------- mulligan prompt sits on the right so the card preview (left) never covers it ---------- */
+.bt-dialog.is-soft{left:auto;right:64px;top:42%;transform:translateY(-50%);width:min(460px,calc(100vw - 600px))}
+
+/* ---------- log: who did what ---------- */
+.bt-log li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:8px;align-items:baseline}
+.bt-log-who{font:700 11px/1.6 "PingFang TC","Noto Sans TC",sans-serif;text-align:center;padding:0 4px;border:1px solid currentColor}
+.bt-log-me .bt-log-who{color:var(--y)}
+.bt-log-ai .bt-log-who{color:var(--red-soft)}
+.bt-log-sys .bt-log-who{color:var(--mute)}
+.bt-log-ai span{color:#e3c9c6}
+.bt-log li.bt-log-round{display:block;margin-top:10px;padding:6px 0;border-bottom:1px solid var(--line);font:600 12px "Chakra Petch",sans-serif;letter-spacing:.14em;color:var(--mute)}
+
+/* ---------- preview stats: one row of labelled tiles ---------- */
+.bt-pv-stats{display:flex;flex-wrap:nowrap;gap:6px;margin:12px 0}
+.bt-pv-stat{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px;border:1px solid #3d3739;background:#141416}
+.bt-pv-stat span{font-size:11px;letter-spacing:.06em;color:var(--mute)}
+.bt-pv-stat b{font:700 18px/1.2 "Chakra Petch","PingFang TC","Noto Sans TC",sans-serif;color:var(--ink)}
+.bt-pv-stat.is-yes b{color:var(--y)}
+.bt-pv-stat.is-no b{color:#8a847c}
+@media (max-width:760px){.bt-dialog.is-soft{left:12px;right:12px;width:auto}}
