@@ -533,7 +533,7 @@ function showPreview(card){
   const pic=el('div','bt-pv-pic');
   if(f.img){const img=cardImg(f);img.className='bt-pv-img';pic.append(img);
     // the small copy is already cached, so the picture shows at once; swap to the full art when it is ready
-    const full=f.full||'';if(full&&full!==f.img){if(FULL_OK.has(full))img.src=full;else{const hi=new Image();hi.onload=()=>{FULL_OK.add(full);if(img.isConnected)img.src=full;};hi.src=full;}}}
+    const full=f.full||'';if(full&&full!==f.img){if(FULL_OK.has(full))img.src=full;else{const hi=new Image();hi.src=full;(hi.decode?hi.decode():new Promise((ok,no)=>{hi.onload=ok;hi.onerror=no;})).then(()=>{FULL_OK.add(full);if(img.isConnected)img.src=full;},()=>{});}}}
   const info=el('div','bt-pv-info');
   info.append(head,stats);if(f.sellTag&&f.type!=='Legend')info.append(el('span','bt-pv-sell','可變賣'));info.append(el('p','bt-pv-text',f.text||f.textEn||'（沒有能力文字）'));
   if(typeof card==='object'&&s&&s.phase!=='pregame'&&s.player.hand.some(c=>c.id===card.id)){const ok=playable(card)||quickIds().has(card.id);const st=el('p','bt-pv-state',ok?'現在可以出':(whyNot(card)||'現在不能出'));st.classList.toggle('is-ok',ok);info.append(st);}
@@ -550,8 +550,11 @@ function preloadFull(){
 const idle=fn=>('requestIdleCallback' in window?requestIdleCallback(fn,{timeout:1500}):setTimeout(fn,200));
 function hidePreview(){pvTimer=setTimeout(()=>{pv.hidden=true;document.body.classList.remove('is-hand-preview');},60);}
 function previewOn(node,card){
-  const inHand=()=>!!node.closest('#hand');
-  const on=()=>{showPreview(card);document.body.classList.toggle('is-hand-preview',inHand());};
+  const inHand=()=>!!node.closest('#hand,#builder');
+  const on=()=>{showPreview(card);document.body.classList.toggle('is-hand-preview',inHand());
+    if(node.closest('#builder')){const r=node.getBoundingClientRect(),row=$('bdLegends').getBoundingClientRect(),left=r.left+r.width/2>innerWidth/2;
+      pv.style.top=Math.round(row.bottom+12)+'px';pv.style.left=left?'32px':'auto';pv.style.right=left?'auto':'32px';}
+    else{pv.style.top=pv.style.left=pv.style.right='';}};
   node.addEventListener('mouseenter',on);node.addEventListener('mouseleave',hidePreview);
   node.addEventListener('focus',()=>{if(node.matches(':focus-visible'))on();});node.addEventListener('blur',hidePreview);
 }
@@ -789,6 +792,7 @@ function openBuilder(){
   if(!Object.keys(RETAIL).length)return say('卡片資料還在載入，請稍等一下再試');
   const saved=loadCustom();B={draft:saved?JSON.parse(JSON.stringify(saved)):starterDeck('theHeist'),filter:'all'};
   closeDialog();$('builder').hidden=false;document.body.classList.add('is-building');renderBuilder();$('builderTitle').focus();
+  {const todo=[...Object.values(RETAIL).map(r=>facts(r.name).full)].filter(u=>u&&!FULL_OK.has(u));const next=()=>{const u=todo.shift();if(!u||!B)return;const im=new Image();im.src=u;(im.decode?im.decode():Promise.resolve()).then(()=>{FULL_OK.add(u);idle(next);},()=>idle(next));};idle(next);}
 }
 function closeBuilder(){B=null;$('builder').hidden=true;document.body.classList.remove('is-building');hidePreview();openDialog();}
 function renderBuilder(){
