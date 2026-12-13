@@ -158,7 +158,7 @@ document.body.dataset.loadingScreen=window.NCT_FEATURES?.loadingScreen?'on':'off
  if(reduced||!('IntersectionObserver' in window))return;
  const sel='#home .site-section-heading,#home .home-route,#home .home-closing,#rules .rule-section,#rules .rules-key-facts>div,#rules :is(.rules-setup,.rules-timing)>div,#rules .rules-turn-flow li,#rules .rule-note,#learn .lesson-references,#learn #labStage>:is(.lesson-fig,.lesson-colors,.chapter-quiz,.arena,.actions,.chapter-actions),#decks .v3-filter-heading,#decks .beta-filters';
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
- const arm=()=>document.querySelectorAll(sel).forEach((el,i)=>{if(el.dataset.reveal!==undefined||el.closest('.hide'))return;const r=el.getBoundingClientRect();el.dataset.reveal='';if(r.top<innerHeight){el.classList.add('is-in');return}const sib=[...el.parentElement.children].indexOf(el);el.style.transitionDelay=Math.min(sib,3)*60+'ms';io.observe(el)});
+ const arm=()=>document.querySelectorAll(sel).forEach((el,i)=>{if(el.dataset.reveal!==undefined||el.closest('.hide'))return;const r=el.getBoundingClientRect();el.dataset.reveal='';if(r.top<innerHeight){el.classList.add('is-in');return}const sib=[...el.parentElement.children].indexOf(el);el.style.transitionDelay=(el.matches('#home .home-route')&&matchMedia('(min-width:801px)').matches?sib*220:Math.min(sib,3)*60)+'ms';io.observe(el)});
  document.body.classList.add('js-reveal');arm();rearm=arm;
  window.addEventListener('hashchange',()=>requestAnimationFrame(arm));
 })();
@@ -546,7 +546,7 @@ document.body.dataset.loadingScreen=window.NCT_FEATURES?.loadingScreen?'on':'off
  const hio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('is-on');hio.unobserve(e.target)}),{rootMargin:'0px 0px -10% 0px'});
  heads.forEach(h=>hio.observe(h));
  // 2) images: crop opens to full frame while the picture settles from a slight zoom
- const pics=document.querySelectorAll('#home .route-pic,#home .starter-feature-art');
+ const pics=document.querySelectorAll(matchMedia('(min-width:801px)').matches?'#home .starter-feature-art':'#home .route-pic,#home .starter-feature-art'); /* desktop: route cards enter one by one instead (see .home-route reveal) */
  pics.forEach(p=>p.classList.add('nct-pic-wait'));
  const pio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const p=e.target;pio.unobserve(p);
   const img=p.querySelector('img');
