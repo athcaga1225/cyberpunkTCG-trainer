@@ -46,6 +46,10 @@ const newGame=()=>{const custom=DECK.me==='custom'&&loadCustom();const opp=DECKS
   return SM.fresh(DECKS[DECK.me]?DECK.me:'theHeist',{scenario:'random',opponentDeckKey:opp,preGame:true,aiMode:'mirror',randomizeLegends:true});};
 const deckName=k=>k==='custom'?'自訂牌組':(DECKS[k]||{}).name||k;
 function startNew(){s=newGame();logLines=[];addLog('新的一局：'+deckName(s.deckKey)+' 對 '+deckName(s.opponentDeckKey)+(DECK.ai==='random'?'（隨機）':''),'sys');reset();UI.handShown=false;UI.tie=null;}
+function deckSummary(){
+  const r=el('div','bt-deck-sum');r.append(el('span','bt-deck-lbl','牌組'),el('b',null,deckName(s.deckKey)),el('span','bt-deck-vs','對'),el('b',null,DECK.ai==='random'?'隨機':deckName(s.opponentDeckKey)));
+  const b=el('button','bt-chip bt-sm','更換牌組');b.type='button';b.addEventListener('click',()=>{UI.showDecks=true;openDialog();});r.append(b);return r;
+}
 function deckPicker(){
   const wrap=el('div','bt-decks');
   const row=(label,key,opts)=>{const r=el('div','bt-deck-row');r.append(el('span','bt-deck-lbl',label));const g=el('div','bt-deck-opts');
@@ -55,7 +59,9 @@ function deckPicker(){
       b.addEventListener('click',()=>{if(k==='custom'){const c=loadCustom();if(!c||!deckCheck(c).ok)return openBuilder();}if(DECK[key]===k)return;DECK[key]=k;try{localStorage.setItem('nct-bt-decks',JSON.stringify(DECK));}catch(e){}startNew();render();openDialog();});g.append(b);});
     r.append(g);return r;};
   wrap.append(row('你的牌組','me',['theHeist','embracingPower','custom']),row('對手牌組','ai',['theHeist','embracingPower','random']));
-  const edit=el('button','bt-chip bt-sm bt-deck-edit',loadCustom()?'編輯自訂牌組':'建立自訂牌組');edit.type='button';edit.addEventListener('click',openBuilder);wrap.append(edit);
+  const edit=el('button','bt-chip bt-sm',loadCustom()?'編輯自訂牌組':'建立自訂牌組');edit.type='button';edit.addEventListener('click',openBuilder);
+  const done=el('button','bt-chip bt-sm','收起');done.type='button';done.addEventListener('click',()=>{UI.showDecks=false;openDialog();});
+  const bar=el('div','bt-deck-bar');bar.append(edit,done);wrap.append(bar);
   return wrap;
 }
 
@@ -446,7 +452,7 @@ function openingDialog(){
     if(calm()){UI.tie=(s.opening||{}).winner?null:{a:u.a,b:u.b};UI.duel=null;openDialog();return;}
     sfx('dice');setTimeout(()=>sfx('dice'),500);setTimeout(()=>sfx('dice'),1000);[me,them].forEach((x,i)=>{x.d.classList.add('is-tumbling');const v=i?u.b:u.a;let t=setInterval(()=>{x.b.textContent=String(rnd(20));},60);setTimeout(()=>{clearInterval(t);x.b.textContent=String(v);const r=x.d.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,i===1,true);},900);});
     setTimeout(()=>{UI.tie=(s.opening||{}).winner?null:{a:u.a,b:u.b};UI.duel=null;openDialog();},1700);return;}
-  if(!o.winner){const tie=UI.tie;const parts=[...(tie?[]:[deckPicker()]),para('雙方各擲一顆 d20，點數高的一方選擇先攻或後攻；同點重擲。')];
+  if(!o.winner){const tie=UI.tie;const parts=[...(tie?[]:[UI.showDecks?deckPicker():deckSummary()]),para('雙方各擲一顆 d20，點數高的一方選擇先攻或後攻；同點重擲。')];
     if(tie){const box=el('div','bt-d20-duel');box.append(duelDie('我方',tie.a,false).f,el('span','bt-vs','VS'),duelDie('對手',tie.b,true).f);parts.unshift(box);parts.push(para('同點，再擲一次。'));}
     dlg('OPENING','擲 d20 決定先後攻',parts,[['擲 d20',()=>{const a=rnd(20),b=rnd(20);logWho='sys';const okR=run(()=>P.rollForOrder(s,a,b));logWho='me';if(!okR)return;UI.duel={a,b};openDialog();},{primary:true}]]);return;}
   if(!o.orderChosen){
@@ -830,7 +836,7 @@ $('bdFromPower').addEventListener('click',()=>{B.draft=starterDeck('embracingPow
 $('bdClear').addEventListener('click',()=>{B.draft={legends:[],cards:{}};renderBuilder();});
 $('bdCancel').addEventListener('click',closeBuilder);
 $('bdSave').addEventListener('click',()=>{if(!deckCheck(B.draft).ok)return;try{localStorage.setItem(CUSTOM_KEY,JSON.stringify(B.draft));}catch(e){}
-  DECK.me='custom';try{localStorage.setItem('nct-bt-decks',JSON.stringify(DECK));}catch(e){}B=null;$('builder').hidden=true;document.body.classList.remove('is-building');hidePreview();startNew();render();openDialog();});
+  DECK.me='custom';try{localStorage.setItem('nct-bt-decks',JSON.stringify(DECK));}catch(e){}B=null;UI.showDecks=false;$('builder').hidden=true;document.body.classList.remove('is-building');hidePreview();startNew();render();openDialog();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&B){e.stopImmediatePropagation();closeBuilder();}},true);
 
 /* ---------- sound + settings buttons ---------- */
