@@ -824,8 +824,12 @@ function peekRefresh(){
   const name=B&&B.peek,node=name&&[...document.querySelectorAll('#builder [data-peek]')].find(n=>n.dataset.peek===name);
   if(!node){clearTimeout(pvTimer);pv.hidden=true;document.body.classList.remove('is-hand-preview');if(B)B.peek=null;return;}
   node.classList.add('is-peek');node.closest('.bt-bd-card')?.classList.add('is-peek');node.closest('.bt-bd-legrow')?.classList.add('is-peek');showPreview(LEGEND_POOL().find(l=>l.name===name)||name);document.body.classList.add('is-hand-preview');
-  const r=node.getBoundingClientRect(),row=$('bdLegends').getBoundingClientRect(),left=r.left+r.width/2>innerWidth/2;
-  pv.style.top=Math.round(row.bottom+12)+'px';pv.style.left=left?'32px':'auto';pv.style.right=left?'auto':'32px';
+  const r=node.getBoundingClientRect(),row=$('bdLegends').getBoundingClientRect(),w=pv.offsetWidth,h=pv.offsetHeight,M=24;
+  let x,y;
+  if(node.closest('.bt-bd-legrow')){x=r.left;y=row.bottom+10;}
+  else{x=r.left+r.width/2<innerWidth/2?r.right+12:r.left-12-w;y=r.top;}
+  x=Math.max(M,Math.min(x,innerWidth-w-M));y=Math.max(row.bottom+10,Math.min(y,innerHeight-h-M));
+  pv.style.left=Math.round(x)+'px';pv.style.top=Math.round(y)+'px';pv.style.right='auto';
 }
 function bsay(t){$('bdMsg').textContent=t;clearTimeout(bsay.t);bsay.t=setTimeout(()=>{$('bdMsg').textContent='';},3000);}
 function add(n,k){const d=B.draft,q=(d.cards[n]||0)+k;if(q>3)return bsay('同名卡最多 3 張');if(k>0&&Object.values(d.cards).reduce((a,b)=>a+b,0)>=50)return bsay('主牌組最多 50 張');
