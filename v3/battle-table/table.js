@@ -46,10 +46,6 @@ const newGame=()=>{const custom=DECK.me==='custom'&&loadCustom();const opp=DECKS
   return SM.fresh(DECKS[DECK.me]?DECK.me:'theHeist',{scenario:'random',opponentDeckKey:opp,preGame:true,aiMode:'mirror',randomizeLegends:true});};
 const deckName=k=>k==='custom'?'自訂牌組':(DECKS[k]||{}).name||k;
 function startNew(){s=newGame();logLines=[];addLog('新的一局：'+deckName(s.deckKey)+' 對 '+deckName(s.opponentDeckKey)+(DECK.ai==='random'?'（隨機）':''),'sys');reset();UI.handShown=false;UI.tie=null;}
-function deckSummary(){
-  const r=el('div','bt-deck-sum');r.append(el('span','bt-deck-lbl','牌組'),el('b',null,deckName(s.deckKey)),el('span','bt-deck-vs','對'),el('b',null,DECK.ai==='random'?'隨機':deckName(s.opponentDeckKey)));
-  const b=el('button','bt-chip bt-sm','更換牌組');b.type='button';b.addEventListener('click',()=>{UI.showDecks=true;openDialog();});r.append(b);return r;
-}
 function deckPicker(){
   const wrap=el('div','bt-decks');
   const row=(label,key,opts)=>{const r=el('div','bt-deck-row');r.append(el('span','bt-deck-lbl',label));const g=el('div','bt-deck-opts');
@@ -59,9 +55,7 @@ function deckPicker(){
       b.addEventListener('click',()=>{if(k==='custom'){const c=loadCustom();if(!c||!deckCheck(c).ok)return openBuilder();}if(DECK[key]===k)return;DECK[key]=k;try{localStorage.setItem('nct-bt-decks',JSON.stringify(DECK));}catch(e){}startNew();render();openDialog();});g.append(b);});
     r.append(g);return r;};
   wrap.append(row('你的牌組','me',['theHeist','embracingPower','custom']),row('對手牌組','ai',['theHeist','embracingPower','random']));
-  const edit=el('button','bt-chip bt-sm',loadCustom()?'編輯自訂牌組':'建立自訂牌組');edit.type='button';edit.addEventListener('click',openBuilder);
-  const done=el('button','bt-chip bt-sm','收起');done.type='button';done.addEventListener('click',()=>{UI.showDecks=false;openDialog();});
-  const bar=el('div','bt-deck-bar');bar.append(edit,done);wrap.append(bar);
+  const edit=el('button','bt-chip bt-sm bt-deck-edit',loadCustom()?'編輯自訂牌組':'建立自訂牌組');edit.type='button';edit.addEventListener('click',openBuilder);wrap.append(edit);
   return wrap;
 }
 
@@ -452,7 +446,7 @@ function openingDialog(){
     if(calm()){UI.tie=(s.opening||{}).winner?null:{a:u.a,b:u.b};UI.duel=null;openDialog();return;}
     sfx('dice');setTimeout(()=>sfx('dice'),500);setTimeout(()=>sfx('dice'),1000);[me,them].forEach((x,i)=>{x.d.classList.add('is-tumbling');const v=i?u.b:u.a;let t=setInterval(()=>{x.b.textContent=String(rnd(20));},60);setTimeout(()=>{clearInterval(t);x.b.textContent=String(v);const r=x.d.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,i===1,true);},900);});
     setTimeout(()=>{UI.tie=(s.opening||{}).winner?null:{a:u.a,b:u.b};UI.duel=null;openDialog();},1700);return;}
-  if(!o.winner){const tie=UI.tie;const parts=[...(tie?[]:[UI.showDecks?deckPicker():deckSummary()]),para('雙方各擲一顆 d20，點數高的一方選擇先攻或後攻；同點重擲。')];
+  if(!o.winner){const tie=UI.tie;const parts=[...(tie?[]:[deckPicker()]),para('雙方各擲一顆 d20，點數高的一方選擇先攻或後攻；同點重擲。')];
     if(tie){const box=el('div','bt-d20-duel');box.append(duelDie('我方',tie.a,false).f,el('span','bt-vs','VS'),duelDie('對手',tie.b,true).f);parts.unshift(box);parts.push(para('同點，再擲一次。'));}
     dlg('OPENING','擲 d20 決定先後攻',parts,[['擲 d20',()=>{const a=rnd(20),b=rnd(20);logWho='sys';const okR=run(()=>P.rollForOrder(s,a,b));logWho='me';if(!okR)return;UI.duel={a,b};openDialog();},{primary:true}]]);return;}
   if(!o.orderChosen){
@@ -558,9 +552,7 @@ function hidePreview(){pvTimer=setTimeout(()=>{pv.hidden=true;document.body.clas
 function previewOn(node,card){
   const inHand=()=>!!node.closest('#hand,#builder');
   const on=()=>{showPreview(card);document.body.classList.toggle('is-hand-preview',inHand());
-    if(node.closest('#builder')){const r=node.getBoundingClientRect(),row=$('bdLegends').getBoundingClientRect(),left=r.left+r.width/2>innerWidth/2;
-      pv.style.top=Math.round(row.bottom+12)+'px';pv.style.left=left?'32px':'auto';pv.style.right=left?'auto':'32px';}
-    else{pv.style.top=pv.style.left=pv.style.right='';}};
+    pv.style.top=pv.style.left=pv.style.right='';};
   node.addEventListener('mouseenter',on);node.addEventListener('mouseleave',hidePreview);
   node.addEventListener('focus',()=>{if(node.matches(':focus-visible'))on();});node.addEventListener('blur',hidePreview);
 }
@@ -800,32 +792,40 @@ function openBuilder(){
   closeDialog();$('builder').hidden=false;document.body.classList.add('is-building');renderBuilder();$('builderTitle').focus();
   {const todo=[...Object.values(RETAIL).map(r=>facts(r.name).full)].filter(u=>u&&!FULL_OK.has(u));const next=()=>{const u=todo.shift();if(!u||!B)return;const im=new Image();im.src=u;(im.decode?im.decode():Promise.resolve()).then(()=>{FULL_OK.add(u);idle(next);},()=>idle(next));};idle(next);}
 }
-function closeBuilder(){B=null;$('builder').hidden=true;document.body.classList.remove('is-building');hidePreview();openDialog();}
+function closeBuilder(){pv.style.top=pv.style.left=pv.style.right='';B=null;$('builder').hidden=true;document.body.classList.remove('is-building');hidePreview();openDialog();}
 function renderBuilder(){
   if(!B)return;const d=B.draft,chk=deckCheck(d);
   $('bdCount').textContent=chk.total;$('bdCount').parentNode.classList.toggle('is-bad',chk.total<40||chk.total>50);
   $('bdCaps').replaceChildren(...Object.keys(COLORS).map(c=>{const t=el('span','bt-cap is-'+c.toLowerCase()+((chk.cap[c]||0)?'':' is-zero'));t.append(el('i'),document.createTextNode(COLORS[c]+' RAM ≤ '+(chk.cap[c]||0)));return t;}));
   // legends
   $('bdLegends').replaceChildren(...LEGEND_POOL().map(l=>{const on=d.legends.includes(l.name),b=el('button','bt-bd-leg');b.type='button';b.setAttribute('aria-pressed',String(on));
-    const f=facts(l);b.append(cardImg(f),el('span',null,f.zh));previewOn(b,l);
-    b.addEventListener('click',()=>{if(on)d.legends=d.legends.filter(n=>n!==l.name);else{if(d.legends.length>=3)return bsay('傳奇卡最多 3 張，先取消一張');d.legends.push(l.name);}renderBuilder();});return b;}));
+    const f=facts(l);b.append(cardImg(f),el('span',null,f.zh));b.dataset.peek=l.name;
+    b.addEventListener('click',()=>{if(on)d.legends=d.legends.filter(n=>n!==l.name);else{if(d.legends.length>=3){B.peek=l.name;renderBuilder();return bsay('傳奇卡最多 3 張，先取消一張');}d.legends.push(l.name);}B.peek=l.name;renderBuilder();});return b;}));
   // pool
   const pool=Object.values(RETAIL).filter(r=>!r.isLegend&&mainSpec(r.name)).sort((a,b)=>(a.retailCost??0)-(b.retailCost??0)||a.name.localeCompare(b.name));
   document.querySelectorAll('#bdFilter button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.f===B.filter)));
   $('bdPool').replaceChildren(...pool.filter(r=>B.filter==='all'||r.color===B.filter).map(r=>{
     const q=d.cards[r.name]||0,f=facts(r.name),over=(r.retailRam||0)>(chk.cap[r.color]||0);
-    const t=el('div','bt-bd-card'+(q?' has-qty':'')+(over?' is-over':''));const pic=el('button','bt-bd-pic');pic.type='button';pic.setAttribute('aria-label','加入 '+f.zh);
+    const t=el('div','bt-bd-card'+(q?' has-qty':'')+(over?' is-over':''));const pic=el('button','bt-bd-pic');pic.type='button';
     pic.append(cardImg(f));if(q)pic.append(el('b','bt-bd-qty','×'+q));if(over)pic.append(el('i','bt-bd-flag','RAM '+(r.retailRam||0)+' 超過'));
-    previewOn(pic,r.name);pic.addEventListener('click',()=>add(r.name,1));pic.addEventListener('contextmenu',e=>{e.preventDefault();add(r.name,-1);});
+    pic.dataset.peek=r.name;pic.setAttribute('aria-label','查看 '+f.zh);pic.addEventListener('click',()=>{B.peek=B.peek===r.name?null:r.name;peekRefresh();});pic.addEventListener('contextmenu',e=>{e.preventDefault();add(r.name,-1);});
     const ctl=el('div','bt-bd-ctl'),minus=el('button','bt-chip bt-sm','−'),plus=el('button','bt-chip bt-sm','+');minus.type=plus.type='button';
     minus.setAttribute('aria-label','減少 '+f.zh);plus.setAttribute('aria-label','增加 '+f.zh);minus.disabled=!q;plus.disabled=q>=3;
     minus.addEventListener('click',()=>add(r.name,-1));plus.addEventListener('click',()=>add(r.name,1));
     ctl.append(minus,el('span',null,f.zh),plus);t.append(pic,ctl);return t;}));
   // list
   const rows=Object.entries(d.cards).filter(([,q])=>q>0).map(([n,q])=>({n,q,r:RETAIL[n]||{}})).sort((a,b)=>(a.r.retailCost??0)-(b.r.retailCost??0)||a.n.localeCompare(b.n));
-  $('bdList').replaceChildren(...rows.map(({n,q,r})=>{const li=el('li','is-'+String(r.color||'').toLowerCase());li.append(el('b',null,String(r.retailCost??'–')),el('span',null,zh(n)),el('em',null,'×'+q));previewOn(li,n);return li;}));
+  $('bdList').replaceChildren(...rows.map(({n,q,r})=>{const li=el('li','is-'+String(r.color||'').toLowerCase());li.append(el('b',null,String(r.retailCost??'–')),el('span',null,zh(n)),el('em',null,'×'+q));li.dataset.peek=n;li.addEventListener('click',()=>{B.peek=B.peek===n?null:n;peekRefresh();});return li;}));
   $('bdErrs').replaceChildren(...(chk.ok?[el('li','is-ok','牌組合法，可以使用')]:chk.errs.slice(0,6).map(e=>el('li',null,e))));
-  $('bdSave').disabled=!chk.ok;
+  $('bdSave').disabled=!chk.ok;peekRefresh();
+}
+function peekRefresh(){
+  document.querySelectorAll('#builder .is-peek').forEach(n=>n.classList.remove('is-peek'));
+  const name=B&&B.peek,node=name&&[...document.querySelectorAll('#builder [data-peek]')].find(n=>n.dataset.peek===name);
+  if(!node){clearTimeout(pvTimer);pv.hidden=true;document.body.classList.remove('is-hand-preview');if(B)B.peek=null;return;}
+  node.classList.add('is-peek');node.closest('.bt-bd-card')?.classList.add('is-peek');showPreview(LEGEND_POOL().find(l=>l.name===name)||name);document.body.classList.add('is-hand-preview');
+  const r=node.getBoundingClientRect(),row=$('bdLegends').getBoundingClientRect(),left=r.left+r.width/2>innerWidth/2;
+  pv.style.top=Math.round(row.bottom+12)+'px';pv.style.left=left?'32px':'auto';pv.style.right=left?'auto':'32px';
 }
 function bsay(t){$('bdMsg').textContent=t;clearTimeout(bsay.t);bsay.t=setTimeout(()=>{$('bdMsg').textContent='';},3000);}
 function add(n,k){const d=B.draft,q=(d.cards[n]||0)+k;if(q>3)return bsay('同名卡最多 3 張');if(k>0&&Object.values(d.cards).reduce((a,b)=>a+b,0)>=50)return bsay('主牌組最多 50 張');
@@ -836,8 +836,9 @@ $('bdFromPower').addEventListener('click',()=>{B.draft=starterDeck('embracingPow
 $('bdClear').addEventListener('click',()=>{B.draft={legends:[],cards:{}};renderBuilder();});
 $('bdCancel').addEventListener('click',closeBuilder);
 $('bdSave').addEventListener('click',()=>{if(!deckCheck(B.draft).ok)return;try{localStorage.setItem(CUSTOM_KEY,JSON.stringify(B.draft));}catch(e){}
-  DECK.me='custom';try{localStorage.setItem('nct-bt-decks',JSON.stringify(DECK));}catch(e){}B=null;UI.showDecks=false;$('builder').hidden=true;document.body.classList.remove('is-building');hidePreview();startNew();render();openDialog();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&B){e.stopImmediatePropagation();closeBuilder();}},true);
+  DECK.me='custom';try{localStorage.setItem('nct-bt-decks',JSON.stringify(DECK));}catch(e){}pv.style.top=pv.style.left=pv.style.right='';B=null;$('builder').hidden=true;document.body.classList.remove('is-building');hidePreview();startNew();render();openDialog();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&B){e.stopImmediatePropagation();if(B.peek){B.peek=null;peekRefresh();}else closeBuilder();}},true);
+$('builder').addEventListener('click',e=>{if(B&&B.peek&&e.target===$('builder')){B.peek=null;peekRefresh();}});
 
 /* ---------- sound + settings buttons ---------- */
 const SPK_ON='<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9a4 4 0 0 1 0 6"/>',SPK_OFF='<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 10l4 4M21 10l-4 4"/>';

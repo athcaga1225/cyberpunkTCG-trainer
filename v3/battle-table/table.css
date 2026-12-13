@@ -522,10 +522,7 @@ body.is-building .bt-preview{z-index:30}
 .bt-bd-msg{margin:0;min-height:18px;font-size:12px;color:var(--y)}
 .bt-bd-nav{display:flex;gap:8px;justify-content:flex-end}
 .bt-deck-edit{margin-top:2px;justify-self:start}
-body.is-building.is-hand-preview .bt-builder::after{content:"";position:fixed;inset:0;background:rgba(4,4,6,.68);z-index:5;pointer-events:none}
-.bt-bd-pic:hover,.bt-bd-leg:hover,.bt-bd-list li:hover{position:relative;z-index:6}
-.bt-deck-sum{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:8px 10px;border:1px solid #2c2a2e;background:#141416;font-size:13px}
-.bt-deck-sum b{color:var(--ink);font-weight:600}
-.bt-deck-vs{color:var(--mute)}
-.bt-deck-sum .bt-chip{margin-left:auto}
-.bt-deck-bar{display:flex;gap:8px;justify-content:space-between}
+body.is-building.is-hand-preview .bt-builder::after{content:"";position:fixed;inset:0;background:rgba(4,4,6,.68);z-index:5;cursor:pointer}
+.bt-bd-card.is-peek,.bt-bd-pic.is-peek,.bt-bd-leg.is-peek,.bt-bd-list li.is-peek{position:relative;z-index:6}
+.bt-bd-pic.is-peek{border-color:var(--y);box-shadow:0 0 0 2px var(--y)}
+.bt-bd-list li{cursor:pointer}
