@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="v3/dice-animation.css?v=4">
 <link rel="stylesheet" href="v3/site.css?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Chakra+Petch:wght@600&display=swap">
-<link rel="stylesheet" href="v3/site-presentation.css?v=175">
+<link rel="stylesheet" href="v3/site-presentation.css?v=176">
 <link rel="stylesheet" href="v3/reference-layout.css?v=3">
 <link rel="stylesheet" href="v3/table-layout.css?v=5"><link rel="stylesheet" href="v3/table-theme.css?v=14"><link rel="stylesheet" href="v3/design-system.css?v=7">
 <script>window.NCT_FEATURES={loadingScreen:false};try{if(window.NCT_FEATURES.loadingScreen&&!navigator.webdriver){var r=document.documentElement;r.classList.add('nct-gate-learn','nct-gate-decks');setTimeout(function(){r.classList.remove('nct-gate-learn','nct-gate-decks')},9000)}}catch(e){}</script>
@@ -97,7 +97,7 @@
 </div></div></section>
 </main><footer class="footer site-footer"><div><div class="footer-links"><a href="https://cyberpunktcg.com" target="_blank" rel="noopener noreferrer">官方網站 ↗</a></div></div><p>非官方粉絲教學專案，本站不隸屬 CD PROJEKT 或遊戲發行方。卡牌圖像與商標屬原權利人；裁定依官方英文規則。學習進度僅儲存在本機瀏覽器。</p></footer>
 <script>
-const pages=[...document.querySelectorAll('main>section')],nav=[...document.querySelectorAll('[data-page]')];function show(page){if(page==='practice')page='learn';document.body.classList.toggle('battle-wide',page==='battle');pages.forEach(x=>x.classList.toggle('hide',x.id!==page));nav.forEach(x=>{x.classList.toggle('active',x.dataset.page===page);if(x.dataset.page===page)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});location.hash=page;window.scrollTo(0,0)}nav.forEach(x=>x.addEventListener('click',()=>show(x.dataset.page)));document.querySelector('[data-rule-link]')?.addEventListener('click',e=>{e.preventDefault();show('rules')});document.querySelectorAll('[data-go]').forEach(x=>x.addEventListener('click',()=>show(x.dataset.go)));
+const pages=[...document.querySelectorAll('main>section')],nav=[...document.querySelectorAll('[data-page]')];function show(page){if(page==='practice')page='learn';document.body.classList.toggle('battle-wide',page==='battle');pages.forEach(x=>x.classList.toggle('hide',x.id!==page));nav.forEach(x=>{x.classList.toggle('active',x.dataset.page===page);if(x.dataset.page===page)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});location.hash=page;window.scrollTo(0,0)}const BATTLE_TABLE='v3/battle-table/',goPage=p=>p==='battle'?location.assign(BATTLE_TABLE):show(p);nav.forEach(x=>x.addEventListener('click',()=>goPage(x.dataset.page)));document.querySelector('[data-rule-link]')?.addEventListener('click',e=>{e.preventDefault();show('rules')});document.querySelectorAll('[data-go]').forEach(x=>x.addEventListener('click',()=>goPage(x.dataset.go)));
 // 舊版課程進度由新版整合教學保留並轉換；此處只處理網站導覽。
 const requestedPage=location.hash.slice(1)==='practice'?'learn':location.hash.slice(1);show(['home','learn','battle','decks','rules'].includes(requestedPage)?requestedPage:'home');
 </script><script>
