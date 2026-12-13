@@ -28,18 +28,34 @@ const reset=()=>{UI.paying=null;UI.sel=null;UI.attacker=null;UI.legend=null;UI.a
 const DECKS={theHeist:{name:'The Heist',art:'art/starter-heist-001.webp'},embracingPower:{name:'Embracing Power',art:'art/starter-power-001.webp'}};
 const DECK=(()=>{const d={me:'theHeist',ai:'theHeist'};try{return Object.assign(d,JSON.parse(localStorage.getItem('nct-bt-decks')||'{}'));}catch(e){return d;}})();
 const pickAi=()=>DECK.ai==='random'?(Math.random()<.5?'theHeist':'embracingPower'):DECK.ai;
-const newGame=()=>SM.fresh(DECKS[DECK.me]?DECK.me:'theHeist',{scenario:'random',opponentDeckKey:DECKS[pickAi()]?pickAi():'theHeist',preGame:true,aiMode:'mirror',randomizeLegends:true});
-const deckName=k=>(DECKS[k]||{}).name||k;
+const HP=window.NCTV3Heist,EPD=window.NCTV3Embracing,PT=window.NCTV3TurnPractice;
+const CUSTOM_KEY='nct-bt-custom';
+const loadCustom=()=>{try{return JSON.parse(localStorage.getItem(CUSTOM_KEY)||'null');}catch(e){return null;}};
+const mainSpec=n=>HP.byName.get(n)||EPD.byName.get(n);
+const LEGEND_POOL=()=>[...['viktor','v','jackie'].map(k=>(PT.legendSpecs||{})[k]).filter(Boolean),...EPD.legends];
+function applyCustom(st,c){
+  const p=st.player,cards=[];
+  Object.entries(c.cards).forEach(([n,q])=>{const b=mainSpec(n);if(b)for(let i=0;i<q;i++)cards.push({...b,id:'cu-'+n.replace(/[^a-z0-9]/gi,'-')+'-'+i});});
+  const legs=c.legends.map(n=>LEGEND_POOL().find(l=>l.name===n)).filter(Boolean);
+  for(let i=legs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[legs[i],legs[j]]=[legs[j],legs[i]];}
+  p.hand=[];p.deck=cards;p.legends=legs.map((l,i)=>({...l,id:'cu-legend-'+i,ready:true,faceUp:false}));
+  st.deckKey='custom';return st;
+}
+const newGame=()=>{const custom=DECK.me==='custom'&&loadCustom();const opp=DECKS[pickAi()]?pickAi():'theHeist';
+  if(custom&&deckCheck(custom).ok)return applyCustom(SM.fresh('theHeist',{scenario:'random',opponentDeckKey:opp,preGame:true,aiMode:'mirror',randomizeLegends:true}),custom);
+  return SM.fresh(DECKS[DECK.me]?DECK.me:'theHeist',{scenario:'random',opponentDeckKey:opp,preGame:true,aiMode:'mirror',randomizeLegends:true});};
+const deckName=k=>k==='custom'?'自訂牌組':(DECKS[k]||{}).name||k;
 function startNew(){s=newGame();logLines=[];addLog('新的一局：'+deckName(s.deckKey)+' 對 '+deckName(s.opponentDeckKey)+(DECK.ai==='random'?'（隨機）':''),'sys');reset();UI.handShown=false;UI.tie=null;}
 function deckPicker(){
   const wrap=el('div','bt-decks');
   const row=(label,key,opts)=>{const r=el('div','bt-deck-row');r.append(el('span','bt-deck-lbl',label));const g=el('div','bt-deck-opts');
     opts.forEach(k=>{const b=el('button','bt-deck-opt');b.type='button';b.setAttribute('aria-pressed',String(DECK[key]===k));
-      if(DECKS[k]){const im=new Image();im.src=DECKS[k].art;im.alt='';b.append(im);}else b.append(el('i','bt-deck-rand','?'));
-      b.append(el('span',null,DECKS[k]?DECKS[k].name:'隨機'));
-      b.addEventListener('click',()=>{if(DECK[key]===k)return;DECK[key]=k;try{localStorage.setItem('nct-bt-decks',JSON.stringify(DECK));}catch(e){}startNew();render();openDialog();});g.append(b);});
+      if(DECKS[k]){const im=new Image();im.src=DECKS[k].art;im.alt='';b.append(im);}else b.append(el('i','bt-deck-rand',k==='custom'?'+':'?'));
+      b.append(el('span',null,DECKS[k]?DECKS[k].name:k==='custom'?'自訂牌組':'隨機'));
+      b.addEventListener('click',()=>{if(k==='custom'){const c=loadCustom();if(!c||!deckCheck(c).ok)return openBuilder();}if(DECK[key]===k)return;DECK[key]=k;try{localStorage.setItem('nct-bt-decks',JSON.stringify(DECK));}catch(e){}startNew();render();openDialog();});g.append(b);});
     r.append(g);return r;};
-  wrap.append(row('你的牌組','me',['theHeist','embracingPower']),row('對手牌組','ai',['theHeist','embracingPower','random']));
+  wrap.append(row('你的牌組','me',['theHeist','embracingPower','custom']),row('對手牌組','ai',['theHeist','embracingPower','random']));
+  const edit=el('button','bt-chip bt-sm bt-deck-edit',loadCustom()?'編輯自訂牌組':'建立自訂牌組');edit.type='button';edit.addEventListener('click',openBuilder);wrap.append(edit);
   return wrap;
 }
 
@@ -365,7 +381,6 @@ function render(){
   $('myUnits').replaceChildren(...p.units.map(u=>unitNode(u,true)));$('fieldEmpty').hidden=p.units.length>0;
   $('rivalUnits').replaceChildren(...a.units.map(u=>unitNode(u,false)));
   // log
-  $('logCount').textContent=logLines.length;
   {const items=[];let lastRound=null;const WHO={me:'你',ai:'對手',sys:'系統'};
    const bare=e=>e.who==='ai'?e.text.replace(/^對手[：:\s]*/,''):e.who==='me'?e.text.replace(/^(你|我方)[：:\s]*/,''):e.text;
    logLines.forEach((e,i)=>{const t=bare(e),nx=logLines[i+1];
@@ -754,6 +769,66 @@ $('tourBtn').onclick=()=>{$('tourIntro').hidden=true;showStep(0);};
 addEventListener('resize',placeSpot);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(tourAt>=0||!$('tourIntro').hidden)){e.stopImmediatePropagation();endTour();}},true);
 
+/* ---------- deck builder: the 34 main cards + 6 legends the engine already plays ---------- */
+const COLORS={Red:'紅',Green:'綠',Blue:'藍',Yellow:'黃'};
+function deckCheck(c){
+  const errs=[],legs=(c.legends||[]).map(n=>LEGEND_POOL().find(l=>l.name===n)).filter(Boolean);
+  const total=Object.values(c.cards||{}).reduce((a,b)=>a+b,0),cap={};
+  legs.forEach(l=>{const r=RETAIL[l.name];cap[l.color]=(cap[l.color]||0)+((r&&r.retailRam)||0);});
+  if(legs.length!==3)errs.push('傳奇卡要選 3 張（目前 '+legs.length+'）');
+  if(total<40||total>50)errs.push('主牌組要 40～50 張（目前 '+total+'）');
+  Object.entries(c.cards||{}).forEach(([n,q])=>{const b=mainSpec(n);if(!b)return;if(q>3)errs.push(zh(n)+' 超過 3 張');
+    const ram=(RETAIL[n]&&RETAIL[n].retailRam)||0;if(q&&ram>(cap[b.color]||0))errs.push(zh(n)+'：'+COLORS[b.color]+'色 RAM '+ram+' 超過上限 '+(cap[b.color]||0));});
+  return {ok:!errs.length,errs,total,cap};
+}
+let B=null;
+const starterDeck=k=>{const P_=k==='theHeist'?HP:EPD,cards={};const d=k==='theHeist'?'heist':'power';
+  Object.values(RETAIL).forEach(r=>{if(r.deck===d&&!r.isLegend&&P_.byName.get(r.name))cards[r.name]=r.qty;});
+  const legs=Object.values(RETAIL).filter(r=>r.deck===d&&r.isLegend).map(r=>r.name);return {legends:legs,cards};};
+function openBuilder(){
+  if(!Object.keys(RETAIL).length)return say('卡片資料還在載入，請稍等一下再試');
+  const saved=loadCustom();B={draft:saved?JSON.parse(JSON.stringify(saved)):starterDeck('theHeist'),filter:'all'};
+  closeDialog();$('builder').hidden=false;document.body.classList.add('is-building');renderBuilder();$('builderTitle').focus();
+}
+function closeBuilder(){B=null;$('builder').hidden=true;document.body.classList.remove('is-building');hidePreview();openDialog();}
+function renderBuilder(){
+  if(!B)return;const d=B.draft,chk=deckCheck(d);
+  $('bdCount').textContent=chk.total;$('bdCount').parentNode.classList.toggle('is-bad',chk.total<40||chk.total>50);
+  $('bdCaps').replaceChildren(...Object.keys(COLORS).map(c=>{const t=el('span','bt-cap is-'+c.toLowerCase()+((chk.cap[c]||0)?'':' is-zero'));t.append(el('i'),document.createTextNode(COLORS[c]+' RAM ≤ '+(chk.cap[c]||0)));return t;}));
+  // legends
+  $('bdLegends').replaceChildren(...LEGEND_POOL().map(l=>{const on=d.legends.includes(l.name),b=el('button','bt-bd-leg');b.type='button';b.setAttribute('aria-pressed',String(on));
+    const f=facts(l);b.append(cardImg(f),el('span',null,f.zh));previewOn(b,l);
+    b.addEventListener('click',()=>{if(on)d.legends=d.legends.filter(n=>n!==l.name);else{if(d.legends.length>=3)return bsay('傳奇卡最多 3 張，先取消一張');d.legends.push(l.name);}renderBuilder();});return b;}));
+  // pool
+  const pool=Object.values(RETAIL).filter(r=>!r.isLegend&&mainSpec(r.name)).sort((a,b)=>(a.retailCost??0)-(b.retailCost??0)||a.name.localeCompare(b.name));
+  document.querySelectorAll('#bdFilter button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.f===B.filter)));
+  $('bdPool').replaceChildren(...pool.filter(r=>B.filter==='all'||r.color===B.filter).map(r=>{
+    const q=d.cards[r.name]||0,f=facts(r.name),over=(r.retailRam||0)>(chk.cap[r.color]||0);
+    const t=el('div','bt-bd-card'+(q?' has-qty':'')+(over?' is-over':''));const pic=el('button','bt-bd-pic');pic.type='button';pic.setAttribute('aria-label','加入 '+f.zh);
+    pic.append(cardImg(f));if(q)pic.append(el('b','bt-bd-qty','×'+q));if(over)pic.append(el('i','bt-bd-flag','RAM '+(r.retailRam||0)+' 超過'));
+    previewOn(pic,r.name);pic.addEventListener('click',()=>add(r.name,1));pic.addEventListener('contextmenu',e=>{e.preventDefault();add(r.name,-1);});
+    const ctl=el('div','bt-bd-ctl'),minus=el('button','bt-chip bt-sm','−'),plus=el('button','bt-chip bt-sm','+');minus.type=plus.type='button';
+    minus.setAttribute('aria-label','減少 '+f.zh);plus.setAttribute('aria-label','增加 '+f.zh);minus.disabled=!q;plus.disabled=q>=3;
+    minus.addEventListener('click',()=>add(r.name,-1));plus.addEventListener('click',()=>add(r.name,1));
+    ctl.append(minus,el('span',null,f.zh),plus);t.append(pic,ctl);return t;}));
+  // list
+  const rows=Object.entries(d.cards).filter(([,q])=>q>0).map(([n,q])=>({n,q,r:RETAIL[n]||{}})).sort((a,b)=>(a.r.retailCost??0)-(b.r.retailCost??0)||a.n.localeCompare(b.n));
+  $('bdList').replaceChildren(...rows.map(({n,q,r})=>{const li=el('li','is-'+String(r.color||'').toLowerCase());li.append(el('b',null,String(r.retailCost??'–')),el('span',null,zh(n)),el('em',null,'×'+q));previewOn(li,n);return li;}));
+  $('bdErrs').replaceChildren(...(chk.ok?[el('li','is-ok','牌組合法，可以使用')]:chk.errs.slice(0,6).map(e=>el('li',null,e))));
+  $('bdSave').disabled=!chk.ok;
+}
+function bsay(t){$('bdMsg').textContent=t;clearTimeout(bsay.t);bsay.t=setTimeout(()=>{$('bdMsg').textContent='';},3000);}
+function add(n,k){const d=B.draft,q=(d.cards[n]||0)+k;if(q>3)return bsay('同名卡最多 3 張');if(k>0&&Object.values(d.cards).reduce((a,b)=>a+b,0)>=50)return bsay('主牌組最多 50 張');
+  if(q<=0)delete d.cards[n];else d.cards[n]=q;renderBuilder();}
+$('bdFilter').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!B)return;B.filter=b.dataset.f;renderBuilder();});
+$('bdFromHeist').addEventListener('click',()=>{B.draft=starterDeck('theHeist');renderBuilder();});
+$('bdFromPower').addEventListener('click',()=>{B.draft=starterDeck('embracingPower');renderBuilder();});
+$('bdClear').addEventListener('click',()=>{B.draft={legends:[],cards:{}};renderBuilder();});
+$('bdCancel').addEventListener('click',closeBuilder);
+$('bdSave').addEventListener('click',()=>{if(!deckCheck(B.draft).ok)return;try{localStorage.setItem(CUSTOM_KEY,JSON.stringify(B.draft));}catch(e){}
+  DECK.me='custom';try{localStorage.setItem('nct-bt-decks',JSON.stringify(DECK));}catch(e){}B=null;$('builder').hidden=true;document.body.classList.remove('is-building');hidePreview();startNew();render();openDialog();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&B){e.stopImmediatePropagation();closeBuilder();}},true);
+
 /* ---------- sound + settings buttons ---------- */
 const SPK_ON='<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9a4 4 0 0 1 0 6"/>',SPK_OFF='<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 10l4 4M21 10l-4 4"/>';
 function syncSettings(){
@@ -781,11 +856,11 @@ function slideLog(open){const m=$('logMask');clearTimeout(logT);
   else{log.classList.remove('is-open');m.classList.remove('is-open');logT=setTimeout(()=>{if(!log.classList.contains('is-open')){log.hidden=true;m.hidden=true;}},calm()?0:260);}}
 function setLog(open,quiet){slideLog(open);tab.setAttribute('aria-expanded',String(open));if(open)log.scrollTop=log.scrollHeight;if(!quiet){if(open)$('logClose').focus();else tab.focus();}if(!open)logByHover=false;}
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){
-  tab.addEventListener('mouseenter',()=>{if(!log.classList.contains('is-open')){logByHover=true;setLog(true,true);}});
-  log.addEventListener('mouseleave',()=>{if(logByHover)setLog(false,true);});
-  $('logMask').addEventListener('mousemove',()=>{if(logByHover)setLog(false,true);});
+  tab.addEventListener('mouseenter',()=>{if(!$('dialog').hidden)return;if(!log.classList.contains('is-open')){logByHover=true;setLog(true,true);}});
+  log.addEventListener('mouseleave',e=>{if(logByHover&&e.clientX<innerWidth-log.offsetWidth-8)setLog(false,true);});
+  $('logMask').addEventListener('mousemove',e=>{if(logByHover&&e.clientX<innerWidth-log.offsetWidth-8)setLog(false,true);});
 }
-tab.onclick=()=>{if(logByHover){logByHover=false;return;}setLog(!log.classList.contains('is-open'));};
+tab.onclick=()=>{if(!$('dialog').hidden)return;if(logByHover){logByHover=false;return;}setLog(!log.classList.contains('is-open'));};
 $('logClose').onclick=()=>setLog(false);
 $('logMask').onclick=()=>setLog(false,true);
 

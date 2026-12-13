@@ -8,7 +8,7 @@
 <link rel="icon" href="../assets/icons/favicon.svg?v=4" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="table.css?v=28">
+<link rel="stylesheet" href="table.css?v=29">
 <link rel="preload" href="../retail-starters.json?v=1" as="fetch" crossorigin>
 </head>
 <body>
@@ -120,6 +120,27 @@
 
 <aside class="bt-preview" id="preview" hidden aria-live="polite"></aside>
 
+<section class="bt-builder" id="builder" hidden role="dialog" aria-modal="true" aria-labelledby="builderTitle">
+  <header class="bt-bd-head">
+    <div><p class="bt-bd-kicker">DECK BUILDER</p><h2 id="builderTitle" tabindex="-1">自訂牌組</h2></div>
+    <p class="bt-bd-count">主牌組 <b id="bdCount">0</b> <small>/ 40～50</small></p>
+    <div class="bt-bd-caps" id="bdCaps"></div>
+    <div class="bt-bd-tools"><button class="bt-chip bt-sm" type="button" id="bdFromHeist">套用 The Heist</button><button class="bt-chip bt-sm" type="button" id="bdFromPower">套用 Embracing Power</button><button class="bt-chip bt-sm" type="button" id="bdClear">清空</button></div>
+  </header>
+  <div class="bt-bd-legrow"><span class="bt-bd-lbl">傳奇（選 3 張）</span><div class="bt-bd-legends" id="bdLegends"></div></div>
+  <div class="bt-bd-main">
+    <div class="bt-bd-poolwrap">
+      <div class="bt-bd-filter" id="bdFilter"><button type="button" data-f="all">全部</button><button type="button" data-f="Red">紅</button><button type="button" data-f="Green">綠</button><button type="button" data-f="Blue">藍</button><button type="button" data-f="Yellow">黃</button><span class="bt-bd-tip">點卡圖加 1 張，右鍵或 − 減 1 張</span></div>
+      <div class="bt-bd-pool" id="bdPool"></div>
+    </div>
+    <aside class="bt-bd-side">
+      <h3>牌表</h3><ol class="bt-bd-list" id="bdList"></ol>
+      <ul class="bt-bd-errs" id="bdErrs"></ul>
+      <p class="bt-bd-msg" id="bdMsg" role="status"></p>
+      <div class="bt-bd-nav"><button class="bt-chip" type="button" id="bdCancel">取消</button><button class="bt-primary" type="button" id="bdSave">儲存並使用</button></div>
+    </aside>
+  </div>
+</section>
 <section class="bt-dialog" id="dialog" hidden role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
   <p class="bt-tour-count" id="dialogKicker"></p>
   <h2 id="dialogTitle" tabindex="-1"></h2>
@@ -150,7 +171,7 @@
   </div>
 </section>
 
-<button class="bt-chip bt-log-tab" type="button" id="logTab" aria-expanded="false" aria-controls="log">行動紀錄 <b id="logCount">0</b></button>
+<button class="bt-chip bt-log-tab" type="button" id="logTab" aria-expanded="false" aria-controls="log">行動紀錄</button>
 <div class="bt-log-mask" id="logMask" hidden></div>
   <aside class="bt-log" id="log" hidden>
   <header><h2>行動紀錄</h2><button class="bt-chip" type="button" id="logClose">關閉</button></header>
@@ -170,6 +191,6 @@
 <script src="../practice-guide.js?v=13"></script>
 <script src="../card-reference.js?v=3"></script>
 <script src="../embracing-reference.js?v=2"></script>
-<script src="table.js?v=26"></script>
+<script src="table.js?v=27"></script>
 </body>
 </html>
