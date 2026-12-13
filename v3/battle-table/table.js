@@ -21,7 +21,7 @@ function paint(e){const n=+e.dataset.sides;e.innerHTML='<svg viewBox="0 0 40 40"
 /* ---------- state ---------- */
 const RETAIL={};
 let s=null,logLines=[],flash='',flashTimer=0,oppTimer=0,dealing=false;
-const UI={sel:null,attacker:null,legend:null,choice:{},afterparty:null};
+const UI={sel:null,attacker:null,legend:null,choice:{},afterparty:null,handShown:false};
 const reset=()=>{UI.sel=null;UI.attacker=null;UI.legend=null;UI.afterparty=null;};
 const newGame=()=>SM.fresh('theHeist',{scenario:'random',opponentDeckKey:'theHeist',preGame:true,aiMode:'mirror',randomizeLegends:true});
 
@@ -131,7 +131,7 @@ function clickMyUnit(u){
 }
 function primary(){
   if(!s)return;
-  if(s.finished){s=newGame();logLines=['新的一局'];reset();render();openDialog();return;}
+  if(s.finished){s=newGame();logLines=['新的一局'];reset();UI.handShown=false;render();openDialog();return;}
   if(s.phase==='pregame'){openDialog();return;}
   if(defending())return run(()=>P.defend(s,{kind:'end'}));
   if(s.turn!=='player')return;
@@ -195,6 +195,7 @@ function unitNode(u,mine){
   return w;
 }
 function renderHand(){
+  if(s.phase==='pregame'&&!UI.handShown){$('hand').replaceChildren();$('handCount').textContent=0;return;}
   const p=s.player,n=p.hand.length,q=quickIds();
   $('hand').replaceChildren(...p.hand.map((card,i)=>{
     const f=facts(card),b=el('button','bt-hcard'),off=i-(n-1)/2,canPlay=playable(card)||q.has(card.id);
@@ -306,7 +307,8 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('log').
 /* ---------- dialogs: opening, card-effect choices, Afterparty, concede, result ---------- */
 let confirmConcede=false;
 function closeDialog(){$('dialog').hidden=true;}
-function dlg(kicker,title,bodyNodes,buttons){
+function dlg(kicker,title,bodyNodes,buttons,{soft=false}={}){
+  $('dialog').classList.toggle('is-soft',soft);
   $('dialogKicker').textContent=kicker;$('dialogTitle').textContent=title;
   $('dialogBody').replaceChildren(...bodyNodes.filter(Boolean));
   $('dialogNav').replaceChildren(...buttons.map(([label,fn,opts={}])=>{const b=el('button',opts.primary?'bt-primary':'bt-chip',label);b.type='button';b.disabled=!!opts.disabled;b.addEventListener('click',fn);return b;}));
@@ -326,7 +328,7 @@ const picks=key=>UI.choice[key]||[];
 function openDialog(){
   if(!s)return;
   if(confirmConcede){dlg('CONCEDE','確定要認輸嗎？',[para('認輸會立刻結束這一局，算對手獲勝。')],[['取消',()=>{confirmConcede=false;closeDialog();}],['認輸',()=>{confirmConcede=false;closeDialog();run(()=>P.concede(s));},{primary:true}]]);return;}
-  if(s.finished){const r=E.resultSummary(s);dlg('GAME OVER',r.title,[para(r.reason),para('ROUND '+s.round+' · 我方委託 '+s.player.gigs.length+' / 對手委託 '+s.ai.gigs.length)],[['看一下桌面',closeDialog],['再來一場',()=>{s=newGame();logLines=['新的一局'];reset();render();openDialog();},{primary:true}]]);return;}
+  if(s.finished){const r=E.resultSummary(s);dlg('GAME OVER',r.title,[para(r.reason),para('ROUND '+s.round+' · 我方委託 '+s.player.gigs.length+' / 對手委託 '+s.ai.gigs.length)],[['看一下桌面',closeDialog],['再來一場',()=>{s=newGame();logLines=['新的一局'];reset();UI.handShown=false;render();openDialog();},{primary:true}]]);return;}
   if(s.phase==='pregame')return openingDialog();
   const e=E.pending(s);
   if(e&&e.who==='player')return effectDialog(e);
@@ -343,18 +345,29 @@ function openingDialog(){
     return;
   }
   if(!o.handDecisions?.player){
-    const grid=el('div','bt-choices is-static');s.player.hand.forEach(c=>{const f=facts(c),b=el('div','bt-choice');if(f.img)b.append(cardImg(f));b.append(el('span',null,f.zh+'（'+(f.cost??'-')+' €$）'));previewOn(b,c);grid.append(b);});
-    dlg('MULLIGAN','起手 6 張：保留還是重抽？',[para((o.first==='player'?'你先攻。':'對手先攻。')+'可以保留這 6 張，或整手洗回牌庫重抽一次（可能抽回原牌）。'),grid],
-      [['整手重抽一次',()=>{run(()=>P.openingHand(s,'mulligan'));openDialog();}],['保留這 6 張',()=>{run(()=>P.openingHand(s,'keep'));openDialog();},{primary:true}]]);
+    if(!UI.handShown){closeDialog();UI.handShown=true;render();dealing=true;deal(s.player.hand.map((_,k)=>k)).then(()=>{dealing=false;openDialog();});return;}
+    if(dealing)return;
+    dlg('MULLIGAN','起手 6 張：保留還是重抽？',[para((o.first==='player'?'你先攻。':'對手先攻。')+'下方就是你的起手。滑鼠移到卡上可以看效果。可以保留，或整手洗回牌庫重抽一次（可能抽回原牌）。')],
+      [['整手重抽一次',mulligan],['保留這 6 張',()=>{run(()=>P.openingHand(s,'keep'));openDialog();},{primary:true}]],{soft:true});
     return;
   }
-  dlg('READY',o.mulliganUsed?.player?'已重抽，準備開始':'已保留起手，準備開始',[para((o.first==='player'?'你先攻。':'對手先攻，開始後對手會先行動。')+(o.handDecisions.ai==='mulligan'?'對手重抽了一次。':'對手保留起手。'))],
+  dlg('READY',o.mulliganUsed?.player?'已重抽，準備開始':'已保留起手，準備開始',[para((o.first==='player'?'你先攻。先攻方開局時有 2 張傳奇是橫置的，第一回合能用的 €$ 比較少。':'對手先攻，開始後對手會先行動；對手開局有 2 張傳奇橫置。')+(o.handDecisions.ai==='mulligan'?'對手重抽了一次。':'對手保留起手。'))],
     [['開始對戰',startMatch,{primary:true}]]);
 }
-function startMatch(){
+function mulligan(){
   closeDialog();dealing=true;
+  undeal().then(()=>{
+    UI.handShown=false;
+    if(!run(()=>P.openingHand(s,'mulligan'))){dealing=false;UI.handShown=true;render();return;}
+    UI.handShown=true;render();
+    return deal(s.player.hand.map((_,k)=>k));
+  }).then(()=>{dealing=false;openDialog();});
+}
+function startMatch(){
+  closeDialog();
+  const dealt=UI.handShown;dealing=!dealt;
   if(!run(()=>P.beginOpening(s))){dealing=false;return;}
-  deal(s.player.hand.map((_,i)=>i)).then(()=>{dealing=false;if(!seenTour())openIntro();scheduleOpponent();});
+  (dealt?Promise.resolve():deal(s.player.hand.map((_,i)=>i))).then(()=>{dealing=false;if(!seenTour())openIntro();scheduleOpponent();});
 }
 const EFFECT_TITLE={order:'選擇結算順序',radioport:'Radioport：查看一張傳奇',peekOne:'查看一張蓋著的傳奇',peekResult:'傳奇內容',freeCall:'免費呼叫傳奇',defeatUnit:'選擇要擊敗的單位',defeatGear:'選擇要擊敗的裝備',offduty:'選擇要橫置的對手單位',spendUnit:'選擇要橫置的對手單位',swapGigs:'交換委託骰',shatteredDraw:'要抽 5 張嗎？',search:'Viktor：搜尋裝備',rippler:'Tetratronic Rippler：牌庫頂',discard:'選一張手牌棄置',readyEddies:'選擇要重置的 Eddie',adjust:'調整委託骰'};
 function effectDialog(e){
@@ -430,6 +443,21 @@ function deal(indices){
     const a=clone.animate([{transform:'translate3d('+(sx-cx)+'px,'+(sy-cy)+'px,0) scale(.9) rotate(-3deg)',opacity:.8},{transform:'translate3d(0,0,0) scale(1) rotate('+rot+')',opacity:1}],{duration:530,delay:order*95,easing:'cubic-bezier(.25,.75,.18,1)',fill:'both'});
     const done=()=>{clone.remove();t.style.visibility='';};return a.finished.then(done,done);
   })).then(()=>layer.remove());
+}
+
+function undeal(){
+  const cards=[...document.querySelectorAll('#hand .bt-hcard')];
+  if(!cards.length||matchMedia('(prefers-reduced-motion: reduce)').matches||typeof Element.prototype.animate!=='function'){$('hand').replaceChildren();return Promise.resolve();}
+  const src=document.querySelector('.bt-row-me .bt-z-deck .bt-back');const r0=src.getBoundingClientRect(),sx=r0.left+r0.width/2,sy=r0.top+r0.height/2;
+  const layer=el('div','bt-deal-layer');layer.setAttribute('aria-hidden','true');document.body.append(layer);
+  const runs=cards.map((t,order)=>{
+    const r=t.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight,cx=r.left+r.width/2,cy=r.top+r.height/2;
+    const clone=el('div','bt-deal-card');clone.style.cssText='left:'+(cx-w/2)+'px;top:'+(cy-h/2)+'px;width:'+w+'px;height:'+h+'px';
+    const img=t.querySelector('img');clone.append(img?img.cloneNode(false):el('span'));layer.append(clone);t.style.visibility='hidden';
+    const rot=getComputedStyle(t).getPropertyValue('--r').trim()||'0deg';
+    return clone.animate([{transform:'translate3d(0,0,0) scale(1) rotate('+rot+')',opacity:1},{transform:'translate3d('+(sx-cx)+'px,'+(sy-cy)+'px,0) scale(.9) rotate(-3deg)',opacity:.6}],{duration:420,delay:(cards.length-1-order)*70,easing:'cubic-bezier(.5,0,.75,0)',fill:'both'}).finished.catch(()=>{});
+  });
+  return Promise.all(runs).then(()=>{layer.remove();$('hand').replaceChildren();});
 }
 
 /* ---------- table tour: zone texts from the original board tour (v3/board-tour.js) ---------- */
