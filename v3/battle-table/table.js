@@ -213,6 +213,7 @@ function renderHand(){
     b.addEventListener('dragend',()=>{b.classList.remove('is-dragging');});
     previewOn(b,card);return b;
   }));
+  $('hand').classList.toggle('is-acting',myMain()||defending());
   $('handCount').textContent=n;
 }
 function renderTargets(){
