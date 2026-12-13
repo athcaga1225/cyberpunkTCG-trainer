@@ -1,237 +1,465 @@
-// Battle table preview. Not wired to the battle engine: card effects are not executed.
-// Card data comes from the site's own sources:
-//   type / cost / power / Sell Tag  -> v3/heist-practice.js (the engine's The Heist manifest)
-//   art + printed stats             -> v3/retail-starters.json, v3/retail-art/
-//   Chinese names / ability text    -> localization.js, v3/card-reference.js
-// Play rules mirror v3/battle-actions.js: main phase only, one sell per turn (Sell Tag cards),
-// pay with ready Eddies then ready face-down Legends, Gear must go on a friendly Unit.
+// Battle table — a new face for the original v3 battle engine.
+// All rules, card effects, the automatic opponent and win/loss come from the engine
+// (v3/turn-practice.js and the modules it uses). This file only draws the engine's
+// state and turns clicks / drags into the same engine calls v3/turn-practice-ui.js makes.
+// Art + printed stats: v3/retail-starters.json (small copies in ./art). Chinese text:
+// localization.js and v3/card-reference.js.
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const H=window.NCTV3Heist,REF=window.NCTV3CardReference||{},L=window.NCTLocale;
+const P=window.NCTV3TurnPractice,E=window.NCTV3Effects,C=window.NCTV3Combat,G=window.NCTV3Guide,SM=window.NCTV3StarterMatch;
+const REF=window.NCTV3CardReference||{},L=window.NCTLocale;
+if(!P||!E||!C||!G||!SM){$('hint').textContent='對戰引擎沒有載入，請重新整理頁面。';return;}
 const zh=n=>(L&&L.cardName(n))||n;
 const TYPE={Unit:'單位',Gear:'裝備',Program:'程式',Legend:'傳奇'};
 const SHAPE={4:'20,4 37,35 3,35',6:'6,6 34,6 34,34 6,34',8:'20,2 38,20 20,38 2,20',10:'20,2 37,16 20,38 3,16',12:'20,2 38,15 31,37 9,37 2,15',20:'20,2 37,11 37,29 20,38 3,29 3,11'};
-function paint(el){const n=+el.dataset.sides;el.innerHTML='<svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="'+SHAPE[n]+'"/></svg><b>'+(el.dataset.value||('d'+n))+'</b>';}
-document.querySelectorAll('.bt-die[data-sides]').forEach(paint);
+const rnd=n=>1+Math.floor(Math.random()*n);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;};
+function die(sides,value,cls){const d=el('span','bt-die'+(cls?' '+cls:''));d.dataset.sides=sides;if(value!=null)d.dataset.value=value;paint(d);return d;}
+function paint(e){const n=+e.dataset.sides;e.innerHTML='<svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="'+(SHAPE[n]||SHAPE[6])+'"/></svg><b>'+(e.dataset.value||('d'+n))+'</b>';}
 
-const PHASES=[
-  {hint:'先重置資源：橫置的傳奇、Eddies 和單位轉回就緒',btn:'重置資源'},
-  {hint:'從牌庫抽 1 張牌',btn:'抽 1 張'},
-  {hint:'點合事佬區（左邊那排骰子）的一顆骰子擲出，結果放進委託區',btn:'選一顆骰子'},
-  {hint:'拖手牌到場地出牌、到 Eddies 變賣，或先點卡再點目標',btn:'結束回合'}
-];
-const RETAIL={},S={step:0,round:1,deck:[],hand:[],trash:0,eddies:[],legends:[{ready:true},{ready:true},{ready:true}],units:[],gig:[],sold:false,selected:-1,
-  log:['鏡像對手先攻：先執行對手的回合','對手抽 1 張','對手擲出 d4（4），放進委託區','對手變賣一張手牌，獲得 1 個就緒 Eddie','對手支付 5 €$ 呼叫傳奇：V：企業流亡者','輪到你：ROUND 1']};
+/* ---------- state ---------- */
+const RETAIL={};
+let s=null,logLines=[],flash='',flashTimer=0,oppTimer=0,dealing=false;
+const UI={sel:null,attacker:null,legend:null,choice:{},afterparty:null};
+const reset=()=>{UI.sel=null;UI.attacker=null;UI.legend=null;UI.afterparty=null;};
+const newGame=()=>SM.fresh('theHeist',{scenario:'random',opponentDeckKey:'theHeist',preGame:true,aiMode:'mirror',randomizeLegends:true});
+
+function addLog(msg){if(!msg)return;String(msg).split('；').map(x=>x.trim()).filter(Boolean).forEach(x=>logLines.push(x));if(logLines.length>300)logLines=logLines.slice(-300);}
+function say(text){flash=text||'';clearTimeout(flashTimer);if(flash)flashTimer=setTimeout(()=>{flash='';renderHint();},4500);renderHint();}
+function run(fn,{keepSel=false}={}){
+  if(!s)return false;
+  const handBefore=new Set(s.player.hand.map(c=>c.id));
+  let r;try{r=fn();}catch(err){r={ok:false,message:'發生錯誤：'+err.message};}
+  if(!r||!r.ok){say(r?.message||'目前不能這樣做');return false;}
+  s=r.state;addLog(r.message);if(!keepSel)reset();flash='';
+  render();
+  const fresh=s.player.hand.map((c,i)=>handBefore.has(c.id)?-1:i).filter(i=>i>=0);
+  if(fresh.length&&s.phase!=='pregame')deal(fresh).then(scheduleOpponent);else scheduleOpponent();
+  return true;
+}
 
 /* ---------- card facts ---------- */
-function facts(name){
-  const e=(H&&H.byName.get(name))||{},r=RETAIL[name]||{},ref=REF[name]||{};
-  return {name,zh:zh(name),type:e.type||r.type||ref.type,cost:e.cost??r.retailCost??ref.cost??null,power:e.power??r.retailPower??ref.power??null,ram:r.retailRam??null,
-    sellTag:!!e.sellTag,img:r.retailImageUrl?'art/'+r.retailImageUrl.split('/').pop():'',full:r.retailImageUrl?'../'+r.retailImageUrl.replace(/^v3\//,''):'',text:ref.abilityZh||'',textEn:r.officialRulesEnglish||ref.abilityEnglish||'',
-    betaText:!!r.printedRulesDifferFromBeta,source:ref.source||r.officialUrl||''};
+function facts(card){
+  const name=typeof card==='string'?card:card.name;const c=typeof card==='string'?{}:card;
+  const r=RETAIL[name]||{},ref=REF[name]||{};
+  return {name,zh:zh(name),type:c.type||r.type||ref.type,cost:c.cost??r.retailCost??ref.cost??null,power:c.power??r.retailPower??ref.power??null,ram:r.retailRam??null,
+    sellTag:c.sellTag??false,img:r.retailImageUrl?'art/'+r.retailImageUrl.split('/').pop():'',full:r.retailImageUrl?'../'+r.retailImageUrl.replace(/^v3\//,''):'',
+    text:ref.abilityZh||'',textEn:r.officialRulesEnglish||ref.abilityEnglish||'',betaText:!!r.printedRulesDifferFromBeta};
 }
-const payable=()=>S.eddies.filter(e=>e.ready).length+S.legends.filter(l=>l.ready).length;
-function canPlay(f){
-  if(S.step!==3||f.cost==null)return false;
-  if(!['Unit','Gear','Program'].includes(f.type))return false;
-  if(f.type==='Gear'&&!S.units.length)return false;
-  return f.cost<=payable();
-}
-const canSell=f=>S.step===3&&!S.sold&&f.sellTag;
-function why(f){
-  if(S.step!==3)return '只能在主要階段出牌';
-  if(f.type==='Gear'&&!S.units.length)return '裝備要裝在友方單位上，場上還沒有單位';
-  if(f.cost>payable())return '可用 €$ 不足（需要 '+f.cost+'，目前 '+payable()+'）';
-  return '';
-}
-function pay(n){
-  for(const e of S.eddies)if(n&&e.ready){e.ready=false;n--;}
-  for(const l of S.legends)if(n&&l.ready){l.ready=false;n--;}
-}
-
-/* ---------- seeded shuffle so the preview opens the same way every time ---------- */
-function shuffle(a,seed){let t=seed>>>0;const r=()=>{t+=0x6D2B79F5;let x=Math.imul(t^t>>>15,1|t);x^=x+Math.imul(x^x>>>7,61|x);return((x^x>>>14)>>>0)/4294967296};for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a;}
-
-/* ---------- rendering ---------- */
 function cardImg(f,full){const img=new Image();img.alt='';img.decoding='async';img.src=full?(f.full||f.img):f.img;img.onerror=()=>img.remove();return img;}
-function renderHand(){
-  const n=S.hand.length,hand=$('hand');
-  hand.replaceChildren(...S.hand.map((name,i)=>{
-    const f=facts(name),b=document.createElement('button'),off=i-(n-1)/2,play=canPlay(f);
-    b.type='button';b.className='bt-hcard'+(play?' is-playable':'');b.draggable=S.step===3;b.dataset.index=i;b.dataset.card=name;
-    b.style.setProperty('--r',(off*4.5)+'deg');b.style.setProperty('--dy',(off*off*3.5)+'px');
-    b.setAttribute('aria-pressed',String(S.selected===i));
-    b.setAttribute('aria-label',f.zh+'，'+(TYPE[f.type]||'')+(f.cost!=null?'，費用 '+f.cost:'')+(play?'，可以出':''));
-    const nm=document.createElement('span');nm.textContent=f.zh;
-    const cost=document.createElement('i');cost.className='bt-cost';cost.textContent=f.cost??'';cost.hidden=f.cost==null;
-    b.append(nm,cost,cardImg(f));
-    b.addEventListener('click',()=>{S.selected=S.selected===i?-1:i;renderTargets();renderHand();});
-    b.addEventListener('dragstart',ev=>{S.selected=i;ev.dataTransfer.setData('text/plain',String(i));ev.dataTransfer.effectAllowed='move';hidePreview();renderTargets();requestAnimationFrame(()=>b.classList.add('is-dragging'));});
-    b.addEventListener('dragend',()=>{b.classList.remove('is-dragging');if(S.selected===i){S.selected=-1;renderTargets();renderHand();}});
-    previewOn(b,name);
-    return b;
-  }));
-  $('handCount').textContent=n;
+
+/* ---------- payment: ready Eddies first, then face-down Legends (same pool as the original) ---------- */
+const sources=()=>G.sources(s);
+function autoPay(n,exclude){
+  const pool=sources().filter(x=>x.id!==exclude).sort((a,b)=>(a.kind==='eddie'?0:1)-(b.kind==='eddie'?0:1));
+  return pool.length>=n?pool.slice(0,n).map(({kind,id})=>({kind,id})):null;
 }
-function renderUnits(){
-  $('myUnits').replaceChildren(...S.units.map((u,ui)=>{
-    const f=facts(u.name),el=document.createElement('div');el.className='bt-unit';el.dataset.unit=ui;el.dataset.drop='unit';
-    const c=document.createElement('figure');c.className='bt-card';c.tabIndex=0;c.append(cardImg(f));
-    const cap=document.createElement('figcaption');cap.textContent=f.zh;c.prepend(cap);
-    if(f.power!=null){const p=document.createElement('i');p.className='bt-power';p.textContent=f.power;c.append(p);}
-    previewOn(c,u.name);el.append(c);
-    u.gear.forEach((g,gi)=>{const gf=facts(g),t=document.createElement('button');t.type='button';t.className='bt-gear';t.style.setProperty('--gi',-gi);t.textContent=gf.zh;previewOn(t,g);el.append(t);});
-    el.addEventListener('click',ev=>{if(ev.target.closest('.bt-gear'))return;tryTarget('unit',ui);});
-    return el;
-  }));
-  $('fieldEmpty').hidden=S.units.length>0;
+
+/* ---------- what the player may do right now ---------- */
+const myMain=()=>s&&!s.finished&&s.turn==='player'&&s.phase==='main'&&!E.pending(s)&&!s.pendingAttack;
+const defending=()=>s&&s.phase==='react'&&s.pendingAttack?.defendingSide==='player'&&!E.pending(s);
+const gearHosts=()=>[...s.player.units,...s.player.legends.filter(l=>l.faceUp)];
+const KNOWN_PROGRAMS=['Floor It','Reboot Optics',"Afterparty at Lizzie's"];
+function playable(c){
+  if(!myMain()||c.cost==null||c.unimplementedEffect||c.playRestriction)return false;
+  if(c.cost>sources().length)return false;
+  if(c.type==='Unit')return true;
+  if(c.type==='Gear')return !c.requiresTarget&&gearHosts().length>0;
+  if(c.type==='Program')return KNOWN_PROGRAMS.includes(c.name)||!!c.programEffect;
+  return false;
 }
-function renderEddies(){
-  const ready=S.eddies.filter(e=>e.ready).length;
-  $('eddieCount').textContent=ready+' / '+S.eddies.length;
-  $('eddieCards').replaceChildren(...S.eddies.map(e=>{const d=document.createElement('div');d.className='bt-eddie'+(e.ready?'':' is-spent');return d;}));
-  document.querySelectorAll('.bt-row-me .bt-z-legends .bt-back').forEach((el,i)=>el.classList.toggle('is-spent',!S.legends[i].ready));
-}
-function renderTargets(){
-  const name=S.hand[S.selected],f=name?facts(name):null;
-  const field=!!f&&canPlay(f)&&f.type!=='Gear',sell=!!f&&canSell(f),gear=!!f&&canPlay(f)&&f.type==='Gear';
-  $('myField').classList.toggle('is-target',field);
-  $('myEddies').classList.toggle('is-target',sell);
-  document.querySelectorAll('.bt-unit').forEach(u=>u.classList.toggle('is-target',gear));
-  const msg=$('hint');
-  msg.classList.toggle('is-select',!!f);
-  if(!f){msg.textContent=PHASES[S.step].hint;return;}
-  msg.textContent=field?(f.type==='Program'?'點場地打出程式「'+f.zh+'」':'點場地打出「'+f.zh+'」'):gear?'點一個單位裝備「'+f.zh+'」':sell?'點 Eddies 變賣「'+f.zh+'」':(why(f)||'這張牌現在不能出')+(f.sellTag&&S.sold?'；本回合已變賣過':'');
-}
-function render(){
-  document.querySelectorAll('#steps [data-step]').forEach(li=>{const s=+li.dataset.step;li.className=s===S.step?'is-current':s<S.step?'is-done':'';li.toggleAttribute('aria-current',s===S.step);});
-  $('round').textContent='ROUND '+S.round;
-  $('hint').textContent=PHASES[S.step].hint;
-  const p=$('primary');p.textContent=PHASES[S.step].btn;p.disabled=S.step===2;
-  $('myDeck').textContent=S.deck.length;$('myTrash').textContent=S.trash;
-  $('myDice').classList.toggle('is-choosing',S.step===2);
-  $('myScore').firstChild.textContent=S.gig.length;
-  $('myCred').textContent=S.gig.reduce((a,g)=>a+g.v,0);
-  $('myGigDice').replaceChildren(...S.gig.map(g=>{const d=document.createElement('span');d.className='bt-die is-mine';d.title='d'+g.n;d.dataset.sides=g.n;d.dataset.value=g.v;paint(d);return d;}));
-  $('myEddies').classList.toggle('can-sell',S.step===3&&!S.sold);
-  $('logCount').textContent=S.log.length;
-  $('logList').replaceChildren(...S.log.map(t=>{const li=document.createElement('li');li.textContent=t;return li;}));
-  renderEddies();renderUnits();renderHand();renderTargets();
+const sellable=c=>myMain()&&!s.player.soldThisTurn&&!!c.sellTag;
+const quickIds=()=>defending()?new Set(C.quicks(s).map(c=>c.id)):new Set();
+function whyNot(c){
+  if(!s||s.finished)return '本局已結束';
+  if(E.pending(s))return '先處理待結算能力';
+  if(defending())return quickIds().has(c.id)?'':'防守時只能使用支援的 Quick 手牌';
+  if(s.turn!=='player')return '現在是對手回合';
+  if(s.phase!=='main')return '只能在主要階段出牌';
+  if(c.cost>sources().length)return '可用 €$ 不足（需要 '+c.cost+'，目前 '+sources().length+'）';
+  if(c.type==='Gear'&&!gearHosts().length)return '裝備要裝在友方單位或已翻開的傳奇上';
+  if(c.unimplementedEffect||c.playRestriction)return '這張牌的效果引擎還不支援';
+  return '';
 }
 
 /* ---------- actions ---------- */
-function take(i){const name=S.hand[i];S.hand.splice(i,1);S.selected=-1;return name;}
-function tryTarget(kind,unitIndex){
-  const i=S.selected;if(i<0)return;const f=facts(S.hand[i]);
-  if(kind==='eddies'&&canSell(f)){take(i);S.eddies.push({ready:true});S.sold=true;S.log.push('變賣「'+f.zh+'」，獲得 1 個就緒 Eddie');}
-  else if(kind==='field'&&canPlay(f)&&f.type==='Unit'){take(i);pay(f.cost);S.units.push({name:f.name,gear:[]});S.log.push('支付 '+f.cost+' €$，打出單位「'+f.zh+'」');}
-  else if(kind==='field'&&canPlay(f)&&f.type==='Program'){take(i);pay(f.cost);S.trash++;S.log.push('支付 '+f.cost+' €$，打出程式「'+f.zh+'」後放進棄牌區（預覽頁不執行卡片效果）');}
-  else if(kind==='unit'&&canPlay(f)&&f.type==='Gear'){const u=S.units[unitIndex];take(i);pay(f.cost);u.gear.push(f.name);S.log.push('支付 '+f.cost+' €$，把「'+f.zh+'」裝在「'+zh(u.name)+'」');}
-  else return;
-  render();
+function actOnTarget(kind,id){
+  const c=s.player.hand.find(x=>x.id===UI.sel);
+  if(UI.attacker){
+    if(kind==='rivalGig')return run(()=>P.reactAttack(s,UI.attacker,{kind:'gig'}));
+    if(kind==='rivalUnit')return run(()=>P.reactAttack(s,UI.attacker,{kind:'unit',defenderId:id}));
+    return;
+  }
+  if(defending()){
+    if(kind==='myUnit'&&C.blockers(s).some(b=>b.id===id))return run(()=>P.defend(s,{kind:'block',blockerId:id}));
+    if(c&&quickIds().has(c.id)){const pay=autoPay(c.cost);if(!pay)return say('可用 €$ 不足');return run(()=>P.defend(s,{kind:'quick',cardId:c.id,sources:pay,rivalUnitId:kind==='rivalUnit'?id:s.pendingAttack.attackerId}));}
+    return;
+  }
+  if(!c)return;
+  if(kind==='eddies'){if(!sellable(c))return say(s.player.soldThisTurn?'本回合已經變賣過了':'這張牌沒有變賣標記');return run(()=>P.sell(s,c.id));}
+  const pay=autoPay(c.cost);
+  if(!pay)return say('可用 €$ 不足（需要 '+c.cost+'，目前 '+sources().length+'）');
+  if(kind==='field'&&c.type==='Unit')return run(()=>P.play(s,c.id,pay));
+  if((kind==='myUnit'||kind==='myLegend')&&c.type==='Gear')return run(()=>P.gear(s,c.id,pay,id));
+  if(c.type==='Program'){
+    if(c.name==='Floor It'){
+      if(kind==='rivalUnit')return run(()=>P.program(s,c.id,pay,{rivalUnitId:id}));
+      if(s.ai.units.length)return say('Floor It：點一張對手單位當目標');
+      if(kind==='field')return run(()=>P.program(s,c.id,pay,{}));
+      return;
+    }
+    if(kind!=='field')return;
+    if(c.name==="Afterparty at Lizzie's"){UI.afterparty={cardId:c.id};openDialog();return;}
+    return run(()=>P.program(s,c.id,pay,{}));
+  }
+  if(c.type==='Gear')return say('裝備要拖到自己的單位上');
 }
-['myField','myEddies'].forEach(id=>{
-  const z=$(id),kind=z.dataset.drop;
-  z.addEventListener('click',ev=>{if(ev.target.closest('.bt-unit'))return;tryTarget(kind);});
-  z.addEventListener('dragover',ev=>{if(z.classList.contains('is-target')){ev.preventDefault();z.classList.add('is-over');}});
-  z.addEventListener('dragleave',()=>z.classList.remove('is-over'));
-  z.addEventListener('drop',ev=>{ev.preventDefault();z.classList.remove('is-over');if(ev.target.closest('.bt-unit'))return;tryTarget(kind);});
-});
-$('myUnits').addEventListener('dragover',ev=>{const u=ev.target.closest('.bt-unit');if(u&&u.classList.contains('is-target')){ev.preventDefault();ev.stopPropagation();u.classList.add('is-over');}});
-$('myUnits').addEventListener('dragleave',ev=>{const u=ev.target.closest('.bt-unit');if(u)u.classList.remove('is-over');});
-$('myUnits').addEventListener('drop',ev=>{const u=ev.target.closest('.bt-unit');if(!u)return;ev.preventDefault();ev.stopPropagation();u.classList.remove('is-over');tryTarget('unit',+u.dataset.unit);});
+function clickLegend(l){
+  if(UI.sel){const c=s.player.hand.find(x=>x.id===UI.sel);if(c?.type==='Gear'&&l.faceUp)return actOnTarget('myLegend',l.id);}
+  if(!(myMain()||defending()))return say('只能在自己的主要階段或防守時使用傳奇');
+  UI.sel=null;UI.attacker=null;UI.legend=UI.legend===l.id?null:l.id;render();
+}
+function clickMyUnit(u){
+  if(UI.sel||defending())return actOnTarget('myUnit',u.id);
+  if(!myMain())return;
+  const t=C.targets(s,'player',u.id);
+  if(!t.gigs&&!t.units.length){
+    return say(u.lag&&!u.goSolo?'這個單位剛登場（Lag），這回合不能攻擊':!u.ready?'這個單位已橫置，不能攻擊':'現在沒有合法的攻擊目標（對手單位必須是橫置的）');
+  }
+  UI.legend=null;UI.attacker=UI.attacker===u.id?null:u.id;render();
+}
+function primary(){
+  if(!s)return;
+  if(s.finished){s=newGame();logLines=['新的一局'];reset();render();openDialog();return;}
+  if(s.phase==='pregame'){openDialog();return;}
+  if(defending())return run(()=>P.defend(s,{kind:'end'}));
+  if(s.turn!=='player')return;
+  if(s.phase==='start'&&s.step==='ready')return run(()=>P.ready(s));
+  if(s.phase==='start'&&s.step==='draw')return run(()=>P.draw(s));
+  if(s.phase==='main')return run(()=>P.pass(s));
+}
+function scheduleOpponent(){
+  clearTimeout(oppTimer);
+  if(!s||dealing||s.finished||E.pending(s)||s.turn!=='ai'||s.phase!=='opponent'||s.step!=='pendingBot')return;
+  oppTimer=setTimeout(()=>{const d=s.ai.fixer.find(x=>x!==20)??s.ai.fixer[0];run(()=>P.opponentTurn(s,d?rnd(d):null));},900);
+}
 
-$('primary').onclick=()=>{
-  if(S.step===0){S.eddies.forEach(e=>e.ready=true);S.legends.forEach(l=>l.ready=true);S.log.push('重置資源：傳奇與 Eddies 轉回就緒');S.step=1;}
-  else if(S.step===1){const k=S.deck.shift();if(k){S.hand.push(k);S.log.push('抽 1 張：'+zh(k));}S.step=2;render();if(k)deal([S.hand.length-1]);return;}
-  else if(S.step===3){S.log.push('結束回合（預覽頁略過對手回合）');S.round++;S.step=0;S.selected=-1;S.sold=false;}
-  render();
-};
-$('myDice').addEventListener('click',e=>{
-  const d=e.target.closest('button.bt-die');if(!d||S.step!==2||d.disabled)return;
-  const n=+d.dataset.die,v=1+Math.floor(Math.random()*n);
-  d.disabled=true;S.gig.push({n,v});S.log.push('擲出 d'+n+'（'+v+'），放進委託區');S.step=3;render();
-});
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('log').hidden){setLog(false);return;}if(S.selected>=0){S.selected=-1;renderTargets();renderHand();}});
+/* ---------- guidance line ---------- */
+function guide(){
+  if(!s)return '載入中…';
+  if(s.finished){const r=E.resultSummary(s);return r.title+'：'+r.reason;}
+  if(s.phase==='pregame')return '先完成開局：雙方擲 d20 決定先後攻，再決定要不要重抽起手。';
+  if(E.pending(s))return E.pending(s).who==='player'?'先在中間的視窗完成待結算能力，才能繼續。':'對手正在處理能力…';
+  if(defending()){const p=s.pendingAttack,a=s.ai.units.find(u=>u.id===p.attackerId);const tgt=p.target.kind==='gig'?'你的委託區':(zh(s.player.units.find(u=>u.id===p.target.defenderId)?.name||'你的單位'));
+    return '對手攻擊：'+zh(a?.name||'')+'（'+C.power(a)+' PWR）→ '+tgt+'。可以攔截、用亮起的 Quick，或按「不反應」。';}
+  if(s.turn==='ai')return '對手行動中…';
+  if(s.phase==='start'){if(s.step==='ready')return '先重置資源：橫置的傳奇、Eddies 和單位轉回就緒。';if(s.step==='draw')return '從牌庫抽 1 張牌。';if(s.step==='roll')return '點合事佬區（左邊那排骰子）的一顆骰子擲出；d20 要留到最後。';}
+  if(UI.attacker)return '選攻擊目標：點亮起的對手委託區，或點亮起的對手單位（必須是橫置的）。';
+  if(UI.legend){const l=s.player.legends.find(x=>x.id===UI.legend);return l?.faceUp?'已翻開的傳奇：'+zh(l.name):'呼叫這張傳奇要付 1 €$，每回合一次。';}
+  if(UI.sel){const c=s.player.hand.find(x=>x.id===UI.sel);if(c){const why=whyNot(c);
+    if(sellable(c)&&!playable(c))return '點資源區變賣「'+zh(c.name)+'」'+(why?'（'+why+'，不能出牌）':'');
+    if(!playable(c))return why||'這張牌現在不能出';
+    const verb=c.type==='Gear'?'點自己的單位裝備':c.name==='Floor It'&&s.ai.units.length?'點一張對手單位當目標':'點場地打出';
+    return verb+'「'+zh(c.name)+'」（'+c.cost+' €$）'+(sellable(c)?'，或點資源區變賣':'');}}
+  return '拖手牌出牌或變賣；點自己的單位再點目標攻擊；點蓋著的傳奇呼叫。';
+}
+function renderHint(){const h=$('hint');h.textContent=flash||guide();h.classList.toggle('is-error',!!flash);h.classList.toggle('is-select',!flash&&!!(UI.sel||UI.attacker||UI.legend));}
+
+/* ---------- rendering ---------- */
+function legendNode(l,mine){
+  const known=l.faceUp||(mine&&l.knownToOwner);
+  let node;
+  if(l.faceUp){const f=facts(l);node=el('figure','bt-card');node.append(el('figcaption',null,f.zh),cardImg(f));}
+  else node=el('div','bt-back is-legend');
+  node.classList.toggle('is-spent',!l.ready);
+  if(known)previewOn(node,l);
+  if(mine){node.tabIndex=0;node.setAttribute('role','button');node.setAttribute('aria-label',(l.faceUp?zh(l.name):'蓋著的傳奇')+(l.ready?'，就緒':'，已橫置'));
+    node.classList.toggle('is-selected',UI.legend===l.id);
+    const c=UI.sel&&s.player.hand.find(x=>x.id===UI.sel);
+    node.classList.toggle('is-target',!!(c&&c.type==='Gear'&&l.faceUp&&playable(c)));
+    node.addEventListener('click',()=>clickLegend(l));node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();clickLegend(l);}});
+    node.dataset.drop='myLegend';node.dataset.id=l.id;}
+  return node;
+}
+function unitNode(u,mine){
+  const f=facts(u),w=el('div','bt-unit');w.dataset.id=u.id;w.classList.toggle('is-spent',!u.ready);
+  const c=el('figure','bt-card');c.tabIndex=0;c.append(el('figcaption',null,f.zh),cardImg(f));
+  c.append(el('i','bt-power',String(C.power(u))));
+  if(u.lag&&!u.goSolo)c.append(el('i','bt-lag','LAG'));
+  previewOn(c,u);w.append(c);
+  (u.gear||[]).forEach((g,gi)=>{const t=el('button','bt-gear',facts(g).zh);t.type='button';t.style.setProperty('--gi',-gi);previewOn(t,g);w.append(t);});
+  if(mine){w.dataset.drop='myUnit';c.setAttribute('role','button');c.setAttribute('aria-label',f.zh+'，戰力 '+C.power(u)+(u.ready?'，就緒':'，已橫置')+(u.lag?'，Lag':''));
+    w.addEventListener('click',e=>{if(e.target.closest('.bt-gear'))return;clickMyUnit(u);});c.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clickMyUnit(u);}});}
+  else{w.dataset.drop='rivalUnit';w.addEventListener('click',()=>actOnTarget('rivalUnit',u.id));}
+  return w;
+}
+function renderHand(){
+  const p=s.player,n=p.hand.length,q=quickIds();
+  $('hand').replaceChildren(...p.hand.map((card,i)=>{
+    const f=facts(card),b=el('button','bt-hcard'),off=i-(n-1)/2,canPlay=playable(card)||q.has(card.id);
+    b.type='button';b.classList.toggle('is-playable',canPlay);b.classList.toggle('is-sellable',!canPlay&&sellable(card));
+    b.draggable=myMain()||q.has(card.id);b.dataset.id=card.id;
+    b.style.setProperty('--r',(off*4.5)+'deg');b.style.setProperty('--dy',(off*off*3.5)+'px');
+    b.setAttribute('aria-pressed',String(UI.sel===card.id));
+    b.setAttribute('aria-label',f.zh+'，'+(TYPE[f.type]||'')+(f.cost!=null?'，費用 '+f.cost:'')+(canPlay?'，可以出':''));
+    const cost=el('i','bt-cost',f.cost??'');cost.hidden=f.cost==null;
+    b.append(el('span',null,f.zh),cost,cardImg(f));
+    b.addEventListener('click',()=>{UI.attacker=null;UI.legend=null;UI.sel=UI.sel===card.id?null:card.id;render();});
+    b.addEventListener('dragstart',ev=>{UI.attacker=null;UI.legend=null;UI.sel=card.id;ev.dataTransfer.setData('text/plain',card.id);ev.dataTransfer.effectAllowed='move';hidePreview();renderTargets();requestAnimationFrame(()=>b.classList.add('is-dragging'));});
+    b.addEventListener('dragend',()=>{b.classList.remove('is-dragging');});
+    previewOn(b,card);return b;
+  }));
+  $('handCount').textContent=n;
+}
+function renderTargets(){
+  const c=UI.sel&&s.player.hand.find(x=>x.id===UI.sel);
+  const field=!!c&&playable(c)&&(c.type==='Unit'||(c.type==='Program'&&!(c.name==='Floor It'&&s.ai.units.length)));
+  const gear=!!c&&playable(c)&&c.type==='Gear';
+  const floor=!!c&&((playable(c)&&c.name==='Floor It')||(defending()&&quickIds().has(c.id)&&c.name==='Floor It'));
+  $('myField').classList.toggle('is-target',field);
+  $('myEddies').classList.toggle('is-target',!!c&&sellable(c));
+  const atk=UI.attacker?C.targets(s,'player',UI.attacker):{units:[],gigs:false};
+  $('rivalGig').classList.toggle('is-target',atk.gigs);
+  const blockers=defending()?new Set(C.blockers(s).map(b=>b.id)):new Set();
+  document.querySelectorAll('#myUnits .bt-unit').forEach(u=>{u.classList.toggle('is-target',gear||blockers.has(u.dataset.id));u.classList.toggle('is-selected',UI.attacker===u.dataset.id);});
+  document.querySelectorAll('#rivalUnits .bt-unit').forEach(u=>u.classList.toggle('is-target',atk.units.includes(u.dataset.id)||floor));
+  const pa=s.pendingAttack;
+  document.querySelectorAll('#rivalUnits .bt-unit').forEach(u=>u.classList.toggle('is-attacker',!!pa&&pa.attackingSide==='ai'&&pa.attackerId===u.dataset.id));
+  document.querySelectorAll('#myUnits .bt-unit').forEach(u=>u.classList.toggle('is-threat',!!pa&&pa.attackingSide==='ai'&&pa.target?.kind==='unit'&&pa.target.defenderId===u.dataset.id));
+  $('myGig').classList.toggle('is-threat',!!pa&&pa.attackingSide==='ai'&&pa.target?.kind==='gig');
+  document.querySelectorAll('#myUnits .bt-unit').forEach(u=>u.classList.toggle('is-attacker',!!pa&&pa.attackingSide==='player'&&pa.attackerId===u.dataset.id));
+}
+function renderActions(){
+  const box=$('actions');box.replaceChildren();
+  const btn=(label,fn,primaryStyle)=>{const b=el('button',primaryStyle?'bt-primary bt-sm':'bt-chip bt-sm',label);b.type='button';b.addEventListener('click',fn);box.append(b);return b;};
+  if(UI.legend){
+    const l=s.player.legends.find(x=>x.id===UI.legend);
+    if(l&&!l.faceUp){const b=btn('呼叫傳奇（1 €$）',()=>{const pay=autoPay(1,l.id);if(!pay)return say('可用 €$ 不足：呼叫要 1 €$');run(()=>P.callLegend(s,l.id,pay));},true);b.disabled=!!s.player.calledThisTurn;if(s.player.calledThisTurn)b.title='每回合只能呼叫一次';}
+    if(l&&l.goSolo&&myMain()){btn('獨武俠 Go Solo（'+l.cost+' €$）',()=>{const pay=autoPay(l.cost,l.id);if(!pay)return say('可用 €$ 不足');run(()=>P.goSolo(s,l.id,pay));},true);}
+    btn('取消',()=>{UI.legend=null;render();});
+  }else if(UI.sel||UI.attacker){btn('取消選取',()=>{reset();render();});}
+}
+function render(){
+  if(!s)return;
+  const p=s.player,a=s.ai;
+  // steps + round
+  const cur=s.turn==='player'?(s.phase==='start'?s.step:s.phase==='main'?'main':''):'';
+  const order=['ready','draw','roll','main'],ci=order.indexOf(cur);
+  document.querySelectorAll('#steps [data-step]').forEach(li=>{const i=order.indexOf(li.dataset.step);li.className=i===ci?'is-current':ci>=0&&i<ci?'is-done':'';li.toggleAttribute('aria-current',i===ci);});
+  $('round').textContent='ROUND '+(s.round||1);
+  const pre=s.phase==='pregame';$('turnTag').textContent=s.finished?'本局結束':pre?'開局':s.turn==='player'?'你的回合':'對手回合';$('turnTag').classList.toggle('is-rival',!pre&&s.turn!=='player'&&!s.finished);
+  // primary
+  const pb=$('primary');let label='結束回合',dis=false;
+  if(s.finished)label='再來一場';else if(s.phase==='pregame')label='開局';else if(E.pending(s)){label='先完成選擇';dis=true;}
+  else if(defending())label='不反應';else if(s.turn!=='player'){label='對手行動中';dis=true;}
+  else if(s.phase==='start')({ready:()=>label='重置資源',draw:()=>label='抽 1 張',roll:()=>{label='選一顆骰子';dis=true;}})[s.step]?.();
+  pb.textContent=label;pb.disabled=dis;
+  // counts
+  $('myDeck').textContent=p.deck.length;$('myTrash').textContent=(p.trash||[]).length;
+  $('rivalDeck').textContent=a.deck.length;$('rivalTrash').textContent=(a.trash||[]).length;
+  $('rivalHandCount').textContent=a.hand.length;
+  $('rivalMiniHand').replaceChildren(...a.hand.slice(0,8).map(()=>el('i')));
+  // dice
+  const rollable=s.turn==='player'&&s.phase==='start'&&s.step==='roll'&&!E.pending(s);
+  $('myDice').classList.toggle('is-choosing',rollable);
+  $('myDice').replaceChildren(...[20,12,10,8,6,4].map(side=>{const b=el('button','bt-die');b.type='button';b.dataset.sides=side;paint(b);
+    const has=p.fixer.includes(side);b.disabled=!has||(rollable&&side===20&&p.fixer.length>1);b.classList.toggle('is-used',!has);
+    b.setAttribute('aria-label','d'+side+(has?'':'（已擲出）')+(side===20&&p.fixer.length>1?'，必須最後擲':''));
+    b.addEventListener('click',()=>{if(!rollable)return;if(side===20&&p.fixer.length>1)return say('d20 必須最後擲出');run(()=>P.roll(s,side,rnd(side)));});return b;}));
+  $('rivalDice').replaceChildren(...[4,6,8,10,12,20].map(side=>die(side,null,a.fixer.includes(side)?'':'is-used')));
+  $('myGigDice').replaceChildren(...p.gigs.map(g=>die(g.sides,g.value,'is-mine')));
+  $('rivalGigDice').replaceChildren(...a.gigs.map(g=>die(g.sides,g.value,'is-rival')));
+  $('myScore').firstChild.textContent=p.gigs.length;$('rivalScore').firstChild.textContent=a.gigs.length;
+  $('myCred').textContent=p.gigs.reduce((t,g)=>t+g.value,0);$('rivalCred').textContent=a.gigs.reduce((t,g)=>t+g.value,0);
+  // eddies
+  const eddies=(list)=>list.map(e=>el('div','bt-eddie'+(e.ready?'':' is-spent')));
+  $('eddieCards').replaceChildren(...eddies(p.eddies));$('eddieCards').classList.toggle('is-crowded',p.eddies.length>5);$('rivalEddies').classList.toggle('is-crowded',a.eddies.length>5);$('eddieCount').textContent=p.eddies.filter(e=>e.ready).length+' / '+p.eddies.length;
+  $('rivalEddies').replaceChildren(...eddies(a.eddies));$('rivalEddieCount').textContent=a.eddies.filter(e=>e.ready).length+' / '+a.eddies.length;
+  $('myEddies').classList.toggle('can-sell',myMain()&&!p.soldThisTurn);
+  // legends
+  const keepLabel=box=>box.querySelector('.bt-lbl');
+  $('myLegends').replaceChildren(keepLabel($('myLegends')),...p.legends.map(l=>legendNode(l,true)));
+  $('rivalLegends').replaceChildren(keepLabel($('rivalLegends')),...a.legends.map(l=>legendNode(l,false)));
+  // units
+  $('myUnits').replaceChildren(...p.units.map(u=>unitNode(u,true)));$('fieldEmpty').hidden=p.units.length>0;
+  $('rivalUnits').replaceChildren(...a.units.map(u=>unitNode(u,false)));
+  // log
+  $('logCount').textContent=logLines.length;
+  $('logList').replaceChildren(...logLines.map(t=>el('li',null,t)));
+  renderHand();renderTargets();renderActions();renderHint();
+  if(E.pending(s)?.who==='player'||s.finished)openDialog();else if(!$('dialog').hidden&&s.phase!=='pregame'&&!UI.afterparty&&!confirmConcede)closeDialog();
+}
+
+/* ---------- drag & drop / click targets on zones ---------- */
+function dropKind(t){const z=t.closest('[data-drop]');return z?{kind:z.dataset.drop,id:z.dataset.id||null,el:z}:null;}
+const mat=$('mat');
+mat.addEventListener('dragover',ev=>{const d=dropKind(ev.target);if(d&&d.el.classList.contains('is-target')){ev.preventDefault();d.el.classList.add('is-over');}});
+mat.addEventListener('dragleave',ev=>{const d=dropKind(ev.target);if(d)d.el.classList.remove('is-over');});
+mat.addEventListener('drop',ev=>{const d=dropKind(ev.target);if(!d)return;ev.preventDefault();d.el.classList.remove('is-over');actOnTarget(d.kind,d.id);});
+$('myField').addEventListener('click',ev=>{if(ev.target.closest('.bt-unit'))return;actOnTarget('field');});
+$('myEddies').addEventListener('click',()=>actOnTarget('eddies'));
+$('rivalGig').addEventListener('click',()=>actOnTarget('rivalGig'));
+$('primary').addEventListener('click',primary);
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('log').hidden){setLog(false);return;}if(UI.sel||UI.attacker||UI.legend){reset();render();}});
+
+/* ---------- dialogs: opening, card-effect choices, Afterparty, concede, result ---------- */
+let confirmConcede=false;
+function closeDialog(){$('dialog').hidden=true;}
+function dlg(kicker,title,bodyNodes,buttons){
+  $('dialogKicker').textContent=kicker;$('dialogTitle').textContent=title;
+  $('dialogBody').replaceChildren(...bodyNodes.filter(Boolean));
+  $('dialogNav').replaceChildren(...buttons.map(([label,fn,opts={}])=>{const b=el('button',opts.primary?'bt-primary':'bt-chip',label);b.type='button';b.disabled=!!opts.disabled;b.addEventListener('click',fn);return b;}));
+  const wasHidden=$('dialog').hidden;$('dialog').hidden=false;if(wasHidden)$('dialogTitle').focus();
+}
+const para=t=>el('p',null,t);
+function choiceGrid(items,{multi=false,max=1,key='sel'}={}){
+  const grid=el('div','bt-choices');const picked=UI.choice[key]||(UI.choice[key]=[]);
+  items.forEach(it=>{const b=el('button','bt-choice');b.type='button';b.setAttribute('aria-pressed',String(picked.includes(it.id)));b.disabled=!!it.disabled;
+    if(it.card){const f=facts(it.card);if(f.img)b.append(cardImg(f));previewOn(b,it.card);}
+    b.append(el('span',null,it.label));
+    b.addEventListener('click',()=>{const i=picked.indexOf(it.id);if(i>=0)picked.splice(i,1);else{if(!multi)picked.length=0;if(picked.length<max)picked.push(it.id);}openDialog();});
+    grid.append(b);});
+  return grid;
+}
+const picks=key=>UI.choice[key]||[];
+function openDialog(){
+  if(!s)return;
+  if(confirmConcede){dlg('CONCEDE','確定要認輸嗎？',[para('認輸會立刻結束這一局，算對手獲勝。')],[['取消',()=>{confirmConcede=false;closeDialog();}],['認輸',()=>{confirmConcede=false;closeDialog();run(()=>P.concede(s));},{primary:true}]]);return;}
+  if(s.finished){const r=E.resultSummary(s);dlg('GAME OVER',r.title,[para(r.reason),para('ROUND '+s.round+' · 我方委託 '+s.player.gigs.length+' / 對手委託 '+s.ai.gigs.length)],[['看一下桌面',closeDialog],['再來一場',()=>{s=newGame();logLines=['新的一局'];reset();render();openDialog();},{primary:true}]]);return;}
+  if(s.phase==='pregame')return openingDialog();
+  const e=E.pending(s);
+  if(e&&e.who==='player')return effectDialog(e);
+  if(UI.afterparty)return afterpartyDialog();
+  closeDialog();
+}
+function openingDialog(){
+  const o=s.opening||{};
+  if(!o.winner){dlg('OPENING','擲 d20 決定先後攻',[para('雙方各擲一顆 d20，點數高的一方選擇先攻或後攻；同點重擲。')],[['擲 d20',()=>{run(()=>P.rollForOrder(s,rnd(20),rnd(20)));openDialog();},{primary:true}]]);return;}
+  if(!o.orderChosen){
+    const rolls=para('我方 '+o.playerRoll+' ／ 對手 '+o.rivalRoll+'。'+(o.winner==='player'?'你取得選擇權。':'對手取得選擇權，對手會選擇先攻。'));
+    if(o.winner==='player')dlg('OPENING','你要先攻還是後攻？',[rolls],[['我方後攻',()=>{run(()=>P.chooseOrder(s,'ai'));openDialog();}],['我方先攻',()=>{run(()=>P.chooseOrder(s,'player'));openDialog();},{primary:true}]]);
+    else dlg('OPENING','對手先攻',[rolls],[['繼續',()=>{run(()=>P.chooseOrder(s,'ai'));openDialog();},{primary:true}]]);
+    return;
+  }
+  if(!o.handDecisions?.player){
+    const grid=el('div','bt-choices is-static');s.player.hand.forEach(c=>{const f=facts(c),b=el('div','bt-choice');if(f.img)b.append(cardImg(f));b.append(el('span',null,f.zh+'（'+(f.cost??'-')+' €$）'));previewOn(b,c);grid.append(b);});
+    dlg('MULLIGAN','起手 6 張：保留還是重抽？',[para((o.first==='player'?'你先攻。':'對手先攻。')+'可以保留這 6 張，或整手洗回牌庫重抽一次（可能抽回原牌）。'),grid],
+      [['整手重抽一次',()=>{run(()=>P.openingHand(s,'mulligan'));openDialog();}],['保留這 6 張',()=>{run(()=>P.openingHand(s,'keep'));openDialog();},{primary:true}]]);
+    return;
+  }
+  dlg('READY',o.mulliganUsed?.player?'已重抽，準備開始':'已保留起手，準備開始',[para((o.first==='player'?'你先攻。':'對手先攻，開始後對手會先行動。')+(o.handDecisions.ai==='mulligan'?'對手重抽了一次。':'對手保留起手。'))],
+    [['開始對戰',startMatch,{primary:true}]]);
+}
+function startMatch(){
+  closeDialog();dealing=true;
+  if(!run(()=>P.beginOpening(s))){dealing=false;return;}
+  deal(s.player.hand.map((_,i)=>i)).then(()=>{dealing=false;if(!seenTour())openIntro();scheduleOpponent();});
+}
+const EFFECT_TITLE={order:'選擇結算順序',radioport:'Radioport：查看一張傳奇',peekOne:'查看一張蓋著的傳奇',peekResult:'傳奇內容',freeCall:'免費呼叫傳奇',defeatUnit:'選擇要擊敗的單位',defeatGear:'選擇要擊敗的裝備',offduty:'選擇要橫置的對手單位',spendUnit:'選擇要橫置的對手單位',swapGigs:'交換委託骰',shatteredDraw:'要抽 5 張嗎？',search:'Viktor：搜尋裝備',rippler:'Tetratronic Rippler：牌庫頂',discard:'選一張手牌棄置',readyEddies:'選擇要重置的 Eddie',adjust:'調整委託骰'};
+function effectDialog(e){
+  if(UI.choice.effectId!==e.id)UI.choice={effectId:e.id};
+  const opts=E.options(s,e),title=EFFECT_TITLE[e.type]||('待結算：'+(e.source||e.type)),kick='EFFECT'+(e.source?' · '+zh(e.source):'');
+  const send=choice=>run(()=>P.resolveEffect(s,choice));
+  const legendItems=()=>opts.map(l=>({id:l.id,label:l.knownToOwner||l.faceUp?zh(l.name):'第 '+(s.player.legends.indexOf(l)+1)+' 張傳奇',card:l.knownToOwner?l:null}));
+  const unitItems=()=>opts.map(u=>({id:(u.side||'')+':'+u.id,label:(u.side==='ai'||(!u.side&&s.ai.units.includes(u))?'對手 ':'我方 ')+zh(u.name)+'（'+C.power(u)+' PWR）',card:u}));
+  const gigItems=list=>list.map(g=>({id:(g.side||'')+':'+g.id,label:(g.side==='ai'?'對手':'我方')+' d'+g.sides+'：'+g.value}));
+  const split=v=>{const i=v.indexOf(':');return [v.slice(0,i),v.slice(i+1)];};
+  switch(e.type){
+    case 'order':return dlg(kick,title,[para('同時觸發了多個能力，選一個先結算。'),choiceGrid(opts.map(c=>({id:c.id,label:zh(c.source||c.type)})))],[['結算這個',()=>send({effectId:picks('sel')[0]}),{primary:true,disabled:!picks('sel').length}]]);
+    case 'radioport':return dlg(kick,title,[para('可以私下查看一張自己的蓋牌傳奇；符合條件時可以免費呼叫。'),choiceGrid(legendItems())],[['不查看',()=>send({skip:true})],['查看',()=>send({legendId:picks('sel')[0]}),{primary:true,disabled:!picks('sel').length}]]);
+    case 'peekOne':return dlg(kick,title,[para('選一張自己的蓋牌傳奇私下查看（對手看不到）。'),choiceGrid(legendItems())],[['查看',()=>send({legendId:picks('sel')[0]}),{primary:true,disabled:!picks('sel').length}]]);
+    case 'peekResult':return dlg(kick,title,[...(e.cards||[]).map(c=>para('第 '+c.position+' 張傳奇是：'+zh(c.name)))],[['知道了',()=>send({kind:'ack'}),{primary:true}]]);
+    case 'freeCall':return dlg(kick,title,[para('可以免費翻開一張蓋牌傳奇（算這回合的呼叫）。'),choiceGrid(legendItems())],[['不呼叫',()=>send({})],['呼叫',()=>send({legendId:picks('sel')[0]}),{primary:true,disabled:!picks('sel').length}]]);
+    case 'defeatUnit':return dlg(kick,title,[para('選一個戰力 '+e.powerMax+' 以下的單位擊敗。'),choiceGrid(unitItems())],[['擊敗',()=>{const [side,unitId]=split(picks('sel')[0]);send({unitId,side});},{primary:true,disabled:!picks('sel').length}]]);
+    case 'defeatGear':return dlg(kick,title,[para('可以選一件場上的裝備擊敗。'),choiceGrid(opts.map(g=>({id:g.side+':'+g.id,label:(g.side==='ai'?'對手 ':'我方 ')+zh(g.name),card:g})))],[['不擊敗',()=>send({skip:true})],['擊敗',()=>{const [side,gearId]=split(picks('sel')[0]);send({gearId,side});},{primary:true,disabled:!picks('sel').length}]]);
+    case 'offduty':case 'spendUnit':return dlg(kick,title,[opts.length?choiceGrid(opts.map(u=>({id:u.id,label:zh(u.name)+'（'+C.power(u)+' PWR）',card:u}))):para('沒有符合條件的對手單位。')],[[opts.length?'橫置':'繼續',()=>send(opts.length?{unitId:picks('sel')[0]}:{}),{primary:true,disabled:opts.length>0&&!picks('sel').length}]]);
+    case 'swapGigs':{const mine=opts.filter(g=>g.side===e.who),theirs=opts.filter(g=>g.side!==e.who);
+      return dlg(kick,title,[para('選自己一顆、對手一顆委託骰互換（保留原點數）。'),el('h3',null,'我方'),choiceGrid(gigItems(mine),{key:'mine'}),el('h3',null,'對手'),choiceGrid(gigItems(theirs),{key:'theirs'})],
+        [['不交換',()=>send({skip:true})],['交換',()=>send({friendlyGigId:split(picks('mine')[0])[1],rivalGigId:split(picks('theirs')[0])[1]}),{primary:true,disabled:!(picks('mine').length&&picks('theirs').length)}]]);}
+    case 'shatteredDraw':return dlg(kick,title,[para('可以選擇抽 5 張牌。')],[['不抽',()=>send({draw:false})],['抽 5 張',()=>send({draw:true}),{primary:true}]]);
+    case 'search':return dlg(kick,title,[para('牌庫頂 5 張：最多選 2 張費用 2 以下的裝備加入手牌，其餘隨機放回牌庫底。'),choiceGrid(opts.map(c=>({id:c.id,label:zh(c.name)+'（'+(TYPE[c.type]||c.type)+'，'+c.cost+' €$）',card:c,disabled:!(c.type==='Gear'&&c.cost<=2)})),{multi:true,max:2})],[['確定（'+picks('sel').length+' 張）',()=>send({cardIds:picks('sel')}),{primary:true}]]);
+    case 'rippler':return dlg(kick,title,[para('你的牌庫頂是：'+(opts[0]?zh(opts[0].name):'（沒有牌）')+'。要棄置它還是留在牌庫頂？')],[['留著',()=>send({trash:false})],['棄置',()=>send({trash:true}),{primary:true}]]);
+    case 'discard':return dlg(kick,title,[choiceGrid(opts.map(c=>({id:c.id,label:zh(c.name),card:c})))],[['棄置',()=>send({cardId:picks('sel')[0]}),{primary:true,disabled:!picks('sel').length}]]);
+    case 'readyEddies':{const need=Math.min(e.count,opts.length);return dlg(kick,title,[para('選 '+need+' 張已使用的 Eddie 重置。'),choiceGrid(opts.map((c,i)=>({id:c.id,label:'Eddie '+(s.player.eddies.indexOf(c)+1)})),{multi:true,max:need})],[['重置',()=>send({eddieIds:picks('sel')}),{primary:true,disabled:picks('sel').length!==need}]]);}
+    case 'adjust':{const deltas=[];for(let d=e.min;d<=e.max;d++)deltas.push(d);
+      return dlg(kick,title,[para('選一顆委託骰調整點數，或不調整。'),choiceGrid(gigItems(opts)),el('h3',null,'調整'),choiceGrid(deltas.map(d=>({id:String(d),label:d>0?'+'+d:String(d)})),{key:'delta'})],
+        [['不調整',()=>send({delta:0})],['調整',()=>{const [side,gigId]=split(picks('sel')[0]);send({gigId,side,delta:Number(picks('delta')[0])});},{primary:true,disabled:!(picks('sel').length&&picks('delta').length)}]]);}
+    default:return dlg(kick,title,[para('這個能力需要選擇，但新桌面還沒有對應的畫面。')],[['略過',()=>send({}),{primary:true}]]);
+  }
+}
+function afterpartyDialog(){
+  const c=s.player.hand.find(x=>x.id===UI.afterparty?.cardId);if(!c){UI.afterparty=null;return closeDialog();}
+  const gigs=[...s.player.gigs.map(g=>({...g,side:'player'})),...s.ai.gigs.map(g=>({...g,side:'ai'}))];
+  dlg('PROGRAM','莉姿酒吧的續攤派對',[para('可以把任一顆委託骰的點數調整 ±1，或不調整。'),choiceGrid(gigs.map(g=>({id:g.side+':'+g.id,label:(g.side==='ai'?'對手':'我方')+' d'+g.sides+'：'+g.value}))),el('h3',null,'調整'),choiceGrid([{id:'-1',label:'-1'},{id:'1',label:'+1'}],{key:'delta'})],
+    [['取消',()=>{UI.afterparty=null;UI.choice={};closeDialog();}],['不調整，直接打出',()=>{const pay=autoPay(c.cost);UI.afterparty=null;UI.choice={};closeDialog();if(!pay)return say('可用 €$ 不足');run(()=>P.program(s,c.id,pay,{side:'player',gigId:null,delta:0}));}],
+     ['打出並調整',()=>{const v=picks('sel')[0],i=v.indexOf(':'),side=v.slice(0,i),gigId=v.slice(i+1),delta=Number(picks('delta')[0]);const pay=autoPay(c.cost);UI.afterparty=null;UI.choice={};closeDialog();if(!pay)return say('可用 €$ 不足');run(()=>P.program(s,c.id,pay,{side,gigId,delta}));},{primary:true,disabled:!(picks('sel').length&&picks('delta').length)}]]);
+}
+$('concedeBtn').addEventListener('click',()=>{if(!s||s.finished||s.phase==='pregame')return;confirmConcede=true;openDialog();});
 
 /* ---------- card preview ---------- */
 const pv=$('preview');let pvTimer=0;
-function showPreview(name){
-  clearTimeout(pvTimer);const f=facts(name);
-  const head=document.createElement('header');
-  const h=document.createElement('h2');h.textContent=f.zh;
-  const en=document.createElement('p');en.className='bt-pv-en';en.textContent=f.name;
-  head.append(h,en);
-  const stats=document.createElement('dl');
-  [['類型',TYPE[f.type]||f.type],['費用',f.cost],['戰力',f.power],['RAM',f.ram],['變賣',f.type==='Legend'?null:(f.sellTag?'可以':'不行')]].forEach(([k,v])=>{if(v==null||v==='')return;const dt=document.createElement('dt');dt.textContent=k;const dd=document.createElement('dd');dd.textContent=v;stats.append(dt,dd);});
-  const body=document.createElement('p');body.className='bt-pv-text';body.textContent=f.text||f.textEn||'（沒有能力文字）';
+function showPreview(card){
+  clearTimeout(pvTimer);const f=facts(card);
+  const head=el('header');head.append(el('h2',null,f.zh),el('p','bt-pv-en',f.name));
+  const stats=el('dl');
+  [['類型',TYPE[f.type]||f.type],['費用',f.cost],['戰力',typeof card==='object'&&card.type==='Unit'&&s?C.power(card):f.power],['RAM',f.ram],['變賣',f.type==='Legend'?null:(f.sellTag?'可以':'不行')]].forEach(([k,v])=>{if(v==null||v==='')return;stats.append(el('dt',null,k),el('dd',null,String(v)));});
   const parts=[];if(f.img){const img=cardImg(f,true);img.className='bt-pv-img';parts.push(img);}
-  parts.push(head,stats,body);
-  const inHand=S.hand.includes(name)&&S.step===3;
-  if(inHand){const st=document.createElement('p');st.className='bt-pv-state';const ok=canPlay(f);st.textContent=ok?'現在可以出':(why(f)||'現在不能出');st.classList.toggle('is-ok',ok);parts.push(st);}
-  if(f.betaText){const n=document.createElement('p');n.className='bt-pv-note';n.textContent='零售版印刷文字與 Beta 版不同，中文為 Beta 版翻譯。';parts.push(n);}
+  parts.push(head,stats,el('p','bt-pv-text',f.text||f.textEn||'（沒有能力文字）'));
+  if(typeof card==='object'&&s&&s.player.hand.some(c=>c.id===card.id)){const ok=playable(card)||quickIds().has(card.id);const st=el('p','bt-pv-state',ok?'現在可以出':(whyNot(card)||'現在不能出'));st.classList.toggle('is-ok',ok);parts.push(st);}
+  if(f.betaText)parts.push(el('p','bt-pv-note','零售版印刷文字與 Beta 版不同，中文為 Beta 版翻譯。'));
   pv.replaceChildren(...parts);pv.hidden=false;
 }
 function hidePreview(){pvTimer=setTimeout(()=>{pv.hidden=true;},60);}
-function previewOn(el,name){el.addEventListener('mouseenter',()=>showPreview(name));el.addEventListener('mouseleave',hidePreview);el.addEventListener('focus',()=>showPreview(name));el.addEventListener('blur',hidePreview);}
-previewOn($('rivalLegend'),'V: Corporate Exile');
-
+function previewOn(node,card){node.addEventListener('mouseenter',()=>showPreview(card));node.addEventListener('mouseleave',hidePreview);node.addEventListener('focus',()=>showPreview(card));node.addEventListener('blur',hidePreview);}
 
 /* ---------- deal: same motion as the original battle page (v3/turn-practice-ui.js) ---------- */
 function deal(indices){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||typeof Element.prototype.animate!=='function')return Promise.resolve();
   const src=document.querySelector('.bt-row-me .bt-z-deck .bt-back');if(!src)return Promise.resolve();
-  const s=src.getBoundingClientRect(),sx=s.left+s.width/2,sy=s.top+s.height/2;
-  const layer=document.createElement('div');layer.className='bt-deal-layer';layer.setAttribute('aria-hidden','true');document.body.append(layer);
+  const r0=src.getBoundingClientRect(),sx=r0.left+r0.width/2,sy=r0.top+r0.height/2;
+  const layer=el('div','bt-deal-layer');layer.setAttribute('aria-hidden','true');document.body.append(layer);
   const cards=[...document.querySelectorAll('#hand .bt-hcard')];
-  const runs=indices.map((idx,order)=>{
+  return Promise.all(indices.map((idx,order)=>{
     const t=cards[idx];if(!t)return Promise.resolve();
     const r=t.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight,cx=r.left+r.width/2,cy=r.top+r.height/2;
-    const clone=document.createElement('div');clone.className='bt-deal-card';
-    clone.style.cssText='left:'+(cx-w/2)+'px;top:'+(cy-h/2)+'px;width:'+w+'px;height:'+h+'px';
-    const img=t.querySelector('img');if(img){const c=img.cloneNode(false);clone.append(c);}else{const sp=document.createElement('span');sp.textContent=t.querySelector('span')?.textContent||'';clone.append(sp);}
+    const clone=el('div','bt-deal-card');clone.style.cssText='left:'+(cx-w/2)+'px;top:'+(cy-h/2)+'px;width:'+w+'px;height:'+h+'px';
+    const img=t.querySelector('img');clone.append(img?img.cloneNode(false):el('span',null,t.querySelector('span')?.textContent||''));
     layer.append(clone);t.style.visibility='hidden';
     const rot=getComputedStyle(t).getPropertyValue('--r').trim()||'0deg';
-    const a=clone.animate([
-      {transform:'translate3d('+(sx-cx)+'px,'+(sy-cy)+'px,0) scale(.9) rotate(-3deg)',opacity:.8},
-      {transform:'translate3d(0,0,0) scale(1) rotate('+rot+')',opacity:1}
-    ],{duration:530,delay:order*95,easing:'cubic-bezier(.25,.75,.18,1)',fill:'both'});
-    const done=()=>{clone.remove();t.style.visibility='';};
-    return a.finished.then(done,done);
-  });
-  return Promise.all(runs).then(()=>layer.remove());
+    const a=clone.animate([{transform:'translate3d('+(sx-cx)+'px,'+(sy-cy)+'px,0) scale(.9) rotate(-3deg)',opacity:.8},{transform:'translate3d(0,0,0) scale(1) rotate('+rot+')',opacity:1}],{duration:530,delay:order*95,easing:'cubic-bezier(.25,.75,.18,1)',fill:'both'});
+    const done=()=>{clone.remove();t.style.visibility='';};return a.finished.then(done,done);
+  })).then(()=>layer.remove());
 }
 
 /* ---------- table tour: zone texts from the original board tour (v3/board-tour.js) ---------- */
 const TOUR=[
   {el:'#myDice',title:'合事佬區 / FIXER',desc:'還沒擲出的委託骰先放在這裡。每回合開始時，選一顆骰子擲出，移到自己的委託區。二十面骰必須最後才擲。',action:'左邊這一排就是你的六顆骰子。到擲骰階段它們會亮起來，點一顆就能擲。',detail:'四面骰（d4）、六面骰（d6）、八面骰（d8）、十面骰（d10）、十二面骰（d12）與二十面骰（d20）。'},
   {el:'.bt-gig-me',title:'我的委託區 / GIG',desc:'擲出或搶來的委託骰會放在此區。一般情況下，在你的回合開始時有至少 7 顆委託骰就能贏。',action:'注意這裡的「0 / 7」：看的是骰子「數量」，不是骰子的點數。',detail:'街頭聲望（Street Cred）是委託區骰子點數的合計，部分卡牌能力會用到。'},
-  {el:'#myField',title:'我的場地 / FIELD',desc:'角色單位登場後放在場地上；可裝備的裝備卡也會跟隨對應角色。部分傳奇角色使用獨武俠（GO SOLO）後，也會進入場地。',action:'主要階段把單位拖到這裡就能出牌；裝備要拖到場上的單位身上。',detail:''},
+  {el:'#myField',title:'我的場地 / FIELD',desc:'角色單位登場後放在場地上；可裝備的裝備卡也會跟隨對應角色。部分傳奇角色使用獨武俠（GO SOLO）後，也會進入場地。',action:'主要階段把單位拖到這裡就能出牌；點自己就緒的單位，再點亮起的目標就能攻擊。',detail:'剛登場的單位有 Lag，這回合不能攻擊。'},
   {el:'#myEddies',title:'我的資源區 / EDDIES',desc:'可以將一張具備賣牌標記的手牌面朝下放到資源區，成為 1 個 Eddies。支付費用時消耗資源。',action:'把有變賣標記的手牌拖到這裡，每回合可以變賣一次。',detail:'Eddies 與委託骰不同；前者用來出牌，後者與勝負條件有關。'},
-  {el:'.bt-row-me .bt-z-legends',title:'我的傳奇角色 / LEGENDS',desc:'開局有 3 張面朝下的傳奇卡。它們是牌組的核心，也可能提供支付費用的資源或其他能力。',action:'Eddies 不夠時，蓋著的傳奇也能拿來付費，用掉的會橫置，下回合重置。',detail:''},
-  {el:'#hand',title:'我的手牌 / HAND',desc:'你能看見自己手上的卡，依照時機與費用決定出牌，或把有賣牌標記的卡賣成 Eddies。',action:'滑鼠移到卡上，左邊會出現大圖和中文效果；主要階段可以出的牌會有黃框。',detail:'對手手牌內容不會直接公開，避免透露原本隱藏的資訊。'},
-  {el:'.bt-field-rival',title:'對手的場地 / RIVAL',desc:'對手的角色與裝備會顯示在上半部。攻擊目標和 Blocker 攔截，都需要依照卡牌狀態與官方規則判斷。',action:'觀察對手在上方，自己的場地在下方，雙方位置互相對應。',detail:''},
-  {el:'.bt-phase',title:'回合與操作提示 / PHASE',desc:'正式遊戲需要依序處理回合開始、主要階段、卡牌效果與回合結束等事項。遊戲會在這裡提示目前輪到誰、可以做什麼。',action:'跟著這裡的提示和桌面中間的黃色按鈕一步步做；主要階段做完，按「結束回合」。',detail:'這是對戰桌面預覽：卡牌效果不會執行，也還沒有對手 AI。'}
+  {el:'#myLegends',title:'我的傳奇角色 / LEGENDS',desc:'開局有 3 張面朝下的傳奇卡。它們是牌組的核心，也可能提供支付費用的資源或其他能力。',action:'點蓋著的傳奇可以付 1 €$ 呼叫（每回合一次）；Eddies 不夠時，蓋著的傳奇也會被拿來付費。',detail:''},
+  {el:'#hand',title:'我的手牌 / HAND',desc:'你能看見自己手上的卡，依照時機與費用決定出牌，或把有賣牌標記的卡賣成 Eddies。',action:'滑鼠移到卡上，左邊會出現大圖和中文效果；現在可以出的牌會有黃框。',detail:'對手手牌內容不會直接公開，避免透露原本隱藏的資訊。'},
+  {el:'#rivalField',title:'對手的場地 / RIVAL',desc:'對手的角色與裝備會顯示在上半部。攻擊目標和 Blocker 攔截，都需要依照卡牌狀態與官方規則判斷。',action:'對手攻擊時會暫停等你反應：可以用攔截單位、Quick 手牌或呼叫傳奇，或直接「不反應」。',detail:''},
+  {el:'.bt-phase',title:'回合與操作提示 / PHASE',desc:'正式遊戲需要依序處理回合開始、主要階段、卡牌效果與回合結束等事項。遊戲會在這裡提示目前輪到誰、可以做什麼。',action:'跟著這裡的提示和桌面中間的黃色按鈕一步步做；主要階段做完，按「結束回合」，對手會自動行動。',detail:'規則、卡牌效果與對手行動都由原本 v3 對戰的引擎處理。'}
 ];
 const TOUR_KEY='nct-battle-table-tour-v1';
 const seenTour=()=>{try{return localStorage.getItem(TOUR_KEY)==='1'}catch{return false}};
 const markTour=()=>{try{localStorage.setItem(TOUR_KEY,'1')}catch{}};
 let tourAt=-1;
-// Corners of a zone as drawn on screen (the mat is tilted), read from four probes at its corners.
-function quad(el){
-  const probes=[[0,0],[100,0],[100,100],[0,100]].map(([x,y])=>{const p=document.createElement('i');p.className='bt-probe';p.style.left=x+'%';p.style.top=y+'%';el.append(p);return p;});
+function quad(node){
+  const probes=[[0,0],[100,0],[100,100],[0,100]].map(([x,y])=>{const p=el('i','bt-probe');p.style.left=x+'%';p.style.top=y+'%';node.append(p);return p;});
   const pts=probes.map(p=>{const r=p.getBoundingClientRect();p.remove();return [r.left,r.top];});
   const cx=pts.reduce((a,p)=>a+p[0],0)/4,cy=pts.reduce((a,p)=>a+p[1],0)/4;
   return pts.map(([x,y])=>{const dx=x-cx,dy=y-cy,d=Math.hypot(dx,dy)||1;return [x+dx/d*8,y+dy/d*8];});
 }
 function placeSpot(){
   const spot=$('tourSpot');if(tourAt<0){spot.setAttribute('hidden','');return;}
-  const el=document.querySelector(TOUR[tourAt].el);if(!el){spot.setAttribute('hidden','');return;}
-  const q=quad(el),W=innerWidth,Hh=innerHeight,pts=q.map(p=>p.map(n=>Math.round(n)).join(',')).join(' ');
-  spot.setAttribute('viewBox','0 0 '+W+' '+Hh);
-  spot.querySelector('path').setAttribute('d','M0 0H'+W+'V'+Hh+'H0Z M'+q.map(p=>p.join(' ')).join(' L')+'Z');
-  spot.querySelector('polygon').setAttribute('points',pts);
+  const node=document.querySelector(TOUR[tourAt].el);if(!node){spot.setAttribute('hidden','');return;}
+  const q=quad(node),W=innerWidth,H=innerHeight;
+  spot.setAttribute('viewBox','0 0 '+W+' '+H);
+  spot.querySelector('path').setAttribute('d','M0 0H'+W+'V'+H+'H0Z M'+q.map(p=>p.join(' ')).join(' L')+'Z');
+  spot.querySelector('polygon').setAttribute('points',q.map(p=>p.map(n=>Math.round(n)).join(',')).join(' '));
   spot.removeAttribute('hidden');
 }
 function showStep(i){
@@ -240,46 +468,43 @@ function showStep(i){
   $('tourTitle').textContent=t.title;$('tourDesc').textContent=t.desc;$('tourAction').textContent=t.action;
   $('tourDetail').textContent=t.detail;$('tourDetail').hidden=!t.detail;
   $('tourPrev').disabled=i===0;$('tourNext').textContent=i===TOUR.length-1?'開始操作':'下一步';
-  $('tour').hidden=false;
-  pv.hidden=true;placeSpot();$('tourTitle').focus();
+  $('tour').hidden=false;pv.hidden=true;placeSpot();$('tourTitle').focus();
 }
 function endTour(){tourAt=-1;$('tour').hidden=true;$('tourIntro').hidden=true;placeSpot();markTour();$('primary').focus();}
 function openIntro(){$('tourIntro').hidden=false;$('tourIntroTitle').focus();}
 $('tourStart').onclick=()=>{$('tourIntro').hidden=true;showStep(0);};
-$('tourSkip').onclick=endTour;
-$('tourEnd').onclick=endTour;
+$('tourSkip').onclick=endTour;$('tourEnd').onclick=endTour;
 $('tourPrev').onclick=()=>{if(tourAt>0)showStep(tourAt-1);};
 $('tourNext').onclick=()=>{if(tourAt<TOUR.length-1)showStep(tourAt+1);else endTour();};
 $('tourBtn').onclick=()=>{$('tourIntro').hidden=true;showStep(0);};
 addEventListener('resize',placeSpot);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(tourAt>=0||!$('tourIntro').hidden)){e.stopImmediatePropagation();endTour();}},true);
 
-/* ---------- log drawer, autopay ---------- */
+/* ---------- log drawer ---------- */
 const tab=$('logTab'),log=$('log');
-function setLog(open){log.hidden=!open;tab.setAttribute('aria-expanded',String(open));if(open)$('logClose').focus();else tab.focus();}
+function setLog(open){log.hidden=!open;tab.setAttribute('aria-expanded',String(open));if(open){$('logClose').focus();log.scrollTop=log.scrollHeight;}else tab.focus();}
 tab.onclick=()=>setLog(log.hidden);
 $('logClose').onclick=()=>setLog(false);
-$('autopay').onclick=e=>{const b=e.currentTarget;b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));};
 
 /* ---------- fit the tilted mat between the top bar and the hand ---------- */
-const mat=$('mat'),stage=document.querySelector('.bt-stage');
+const stage=document.querySelector('.bt-stage');
 function fit(){
   mat.style.removeProperty('height');mat.style.setProperty('--lift','0px');
   if(matchMedia('(max-width:760px)').matches)return;
   const sr=stage.getBoundingClientRect(),cs=getComputedStyle(stage);
   const T=sr.top+parseFloat(cs.paddingTop),B=sr.bottom-parseFloat(cs.paddingBottom);
-  let Hh=B-T,Lf=0;
-  for(let i=0;i<5;i++){mat.style.height=Hh+'px';mat.style.setProperty('--lift',Lf+'px');const r=mat.getBoundingClientRect();Hh=Hh*(B-T)/r.height;Lf+=T-r.top;}
-  mat.style.height=Hh+'px';mat.style.setProperty('--lift',Lf+'px');
+  let h=B-T,lift=0;
+  for(let i=0;i<5;i++){mat.style.height=h+'px';mat.style.setProperty('--lift',lift+'px');const r=mat.getBoundingClientRect();h=h*(B-T)/r.height;lift+=T-r.top;}
+  mat.style.height=h+'px';mat.style.setProperty('--lift',lift+'px');
 }
-addEventListener('resize',fit);
+addEventListener('resize',()=>{fit();placeSpot();});
 
-/* ---------- boot with the real starter list ---------- */
+/* ---------- boot ---------- */
 fetch('../retail-starters.json?v=1').then(r=>r.ok?r.json():Promise.reject(r.status)).catch(()=>({cards:[]})).then(m=>{
-  (m.cards||[]).filter(c=>c.deck==='heist').forEach(c=>{RETAIL[c.name]=c;});
-  const list=(m.cards||[]).filter(c=>c.deck==='heist'&&!c.isLegend).flatMap(c=>Array(c.qty).fill(c.name));
-  S.deck=shuffle(list,20261214);S.hand=S.deck.splice(0,6);
+  (m.cards||[]).forEach(c=>{if(!RETAIL[c.name])RETAIL[c.name]=c;});
+  s=newGame();logLines=['新的一局：The Heist 對 The Heist（自動對手）'];
   render();fit();if(document.fonts)document.fonts.ready.then(fit);
-  deal(S.hand.map((_,i)=>i)).then(()=>{if(!seenTour())openIntro();});
+  openDialog();
 });
+window.__btDebug={get state(){return s;},run:fn=>run(()=>fn(s,P))};
 })();
