@@ -124,7 +124,7 @@ button.bt-die{cursor:default}
 .bt-hcard{--r:0deg;--dy:0px;position:relative;width:var(--hw,130px);height:var(--hh,182px);flex:none;padding:0;overflow:hidden;border-radius:8px;background:#1b1b1e;border:1px solid #4d4a46;color:var(--ink);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.5);transform:translateY(var(--dy)) rotate(var(--r));transition:transform .32s cubic-bezier(.2,.7,.2,1)}
 .bt-hcard+.bt-hcard{margin-left:-22px}
 .bt-hcard{backface-visibility:hidden;outline:1px solid transparent;will-change:transform}
-.bt-hcard+.bt-hcard{box-shadow:-10px 2px 16px rgba(0,0,0,.6),0 6px 18px rgba(0,0,0,.5)}
+.bt-hcard+.bt-hcard{box-shadow:-5px 1px 9px rgba(0,0,0,.32),0 6px 14px rgba(0,0,0,.35)}
 .bt-hcard img{transition:filter .2s ease}
 .bt-hcard span{position:absolute;left:8px;right:8px;top:10px;font-size:13px;font-weight:700;line-height:1.3;text-align:left}
 .bt-hcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -370,6 +370,7 @@ body.is-hand-preview .bt-hand{z-index:16}
 
 /* opponent's turn: the hand can be read (hover) but not used */
 .bt-hand.is-waiting .bt-hcard{cursor:default}
+.bt-hand.is-waiting .bt-hcard:hover,.bt-hand.is-waiting .bt-hcard:focus-visible{transform:translateY(var(--dy)) rotate(var(--r))}
 .bt-hand.is-waiting .bt-hcard img{filter:brightness(.8) saturate(.85)}
 
 /* playability note: inside the preview, pinned to its bottom-right corner */
