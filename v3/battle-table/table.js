@@ -775,12 +775,17 @@ syncSettings();
 /* ---------- log drawer ---------- */
 const tab=$('logTab'),log=$('log');
 let logByHover=false;
-function setLog(open,quiet){log.hidden=!open;$('logMask').hidden=!open;tab.setAttribute('aria-expanded',String(open));if(open)log.scrollTop=log.scrollHeight;if(!quiet){if(open)$('logClose').focus();else tab.focus();}if(!open)logByHover=false;}
+let logT=0;
+function slideLog(open){const m=$('logMask');clearTimeout(logT);
+  if(open){log.hidden=false;m.hidden=false;void log.offsetWidth;log.classList.add('is-open');m.classList.add('is-open');}
+  else{log.classList.remove('is-open');m.classList.remove('is-open');logT=setTimeout(()=>{if(!log.classList.contains('is-open')){log.hidden=true;m.hidden=true;}},calm()?0:260);}}
+function setLog(open,quiet){slideLog(open);tab.setAttribute('aria-expanded',String(open));if(open)log.scrollTop=log.scrollHeight;if(!quiet){if(open)$('logClose').focus();else tab.focus();}if(!open)logByHover=false;}
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){
-  tab.addEventListener('mouseenter',()=>{if(log.hidden){logByHover=true;setLog(true,true);}});
+  tab.addEventListener('mouseenter',()=>{if(!log.classList.contains('is-open')){logByHover=true;setLog(true,true);}});
   log.addEventListener('mouseleave',()=>{if(logByHover)setLog(false,true);});
+  $('logMask').addEventListener('mousemove',()=>{if(logByHover)setLog(false,true);});
 }
-tab.onclick=()=>{if(logByHover){logByHover=false;return;}setLog(log.hidden);};
+tab.onclick=()=>{if(logByHover){logByHover=false;return;}setLog(!log.classList.contains('is-open'));};
 $('logClose').onclick=()=>setLog(false);
 $('logMask').onclick=()=>setLog(false,true);
 
