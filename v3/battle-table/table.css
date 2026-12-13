@@ -21,7 +21,8 @@ button{font-family:inherit}
 /* ---------- top: one row ---------- */
 .bt-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;padding:12px 16px 0}
 .bt-tools{display:flex;gap:8px}
-.bt-phase{display:flex;align-items:center;justify-content:center;gap:14px;min-width:0}
+.bt-phase{display:flex;align-items:center;justify-content:flex-start;gap:14px;min-width:0;padding-left:clamp(0px,4vw,72px)}
+.bt-steps{flex:none}
 .bt-steps{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:6px}
 .bt-steps li{padding:7px 12px;border:1px solid var(--line);color:var(--mute);font-size:13px;white-space:nowrap}
 .bt-steps .bt-round{border:0;padding:0 6px 0 0;font:600 15px "Chakra Petch",sans-serif;letter-spacing:.06em}
@@ -255,7 +256,7 @@ button.bt-die{cursor:default}
 
 /* ---------- narrower desktops ---------- */
 @media (max-width:1300px){
-  .bt-phase{flex-direction:column;gap:6px}
+  .bt-phase{flex-direction:column;align-items:flex-start;gap:6px}
 }
 @media (max-width:1100px){
   :root{--cw:66px;--ch:92px}
