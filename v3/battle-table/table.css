@@ -10,12 +10,13 @@ button{font-family:inherit}
 /* ---------- buttons: site chip + primary ---------- */
 .bt-chip{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;background:#0f0e10;border:1px solid #3d3739;border-radius:0;color:#cfc8c5;font:600 14px/1 "Chakra Petch","PingFang TC","Noto Sans TC",sans-serif;letter-spacing:.56px;text-decoration:none;cursor:pointer}
 .bt-chip:hover{border-color:#6a6264;color:var(--ink)}
-.bt-chip:focus-visible,.bt-hcard:focus-visible,button.bt-die:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.bt-chip:focus-visible{outline:none;border-color:var(--y)}
+.bt-hcard:focus-visible,button.bt-die:focus-visible{outline:none}
 .bt-chip[aria-pressed="true"]{background:rgba(247,224,23,.1);border-color:var(--y);color:var(--y)}
 .bt-icon{width:44px;padding:0}
 .bt-primary{height:42px;padding:0 22px;border:0;border-radius:0;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%);background:var(--y);color:#141402;font:800 14px/1 "PingFang TC","Noto Sans TC",sans-serif;letter-spacing:.64px;white-space:nowrap;cursor:pointer}
 .bt-primary:hover{background:#fff27a}
-.bt-primary:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.bt-primary:focus-visible{outline:none;filter:brightness(1.08)}
 .bt-primary:disabled{background:#2a2817;color:#bdb27a;cursor:default}
 
 /* ---------- top: one row ---------- */
@@ -440,9 +441,11 @@ body.is-paying .is-target:not(.is-pay){outline:none;background:none}
 .bt-set-row output{width:28px;text-align:right;font:600 13px "Chakra Petch",sans-serif;color:var(--ink)}
 .bt-seg{display:flex;flex:1}
 .bt-seg button{flex:1;min-height:32px;padding:0 6px;background:#141416;border:1px solid #3d3739;color:#cfc8c5;font:500 13px "PingFang TC","Noto Sans TC",sans-serif;cursor:pointer}
-.bt-seg button+button{border-left:0}
+.bt-seg button{position:relative}
+.bt-seg button+button{margin-left:-1px}
+.bt-seg button[aria-pressed="true"]{z-index:1}
 .bt-seg button[aria-pressed="true"]{background:rgba(247,224,23,.12);border-color:var(--y);color:var(--y)}
-.bt-seg button:focus-visible{outline:2px solid var(--y);outline-offset:1px}
+.bt-seg button:focus-visible{outline:none;border-color:var(--y);z-index:1}
 .bt-decks{display:grid;gap:10px;margin:0 0 14px}
 .bt-deck-row{display:flex;align-items:center;gap:12px}
 .bt-deck-lbl{width:64px;flex:none;font-size:13px;color:var(--mute)}
@@ -453,5 +456,10 @@ body.is-paying .is-target:not(.is-pay){outline:none;background:none}
 .bt-deck-rand{width:30px;height:42px;flex:none;display:grid;place-items:center;border:1px dashed #5a5450;border-radius:3px;font:600 16px "Chakra Petch",sans-serif;font-style:normal;color:var(--mute)}
 .bt-deck-opt:hover{border-color:#6d675f}
 .bt-deck-opt[aria-pressed="true"]{border-color:var(--y);background:rgba(247,224,23,.1);color:var(--y)}
-.bt-deck-opt:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.bt-deck-opt:focus-visible{outline:none;border-color:var(--y)}
 @media (max-width:760px){.bt-deck-row{flex-direction:column;align-items:stretch;gap:6px}.bt-deck-opt img,.bt-deck-rand{display:none}.bt-deck-opt{min-height:40px;justify-content:center;padding:5px}}
+button:focus,[tabindex]:focus,.bt-card:focus{outline:none}
+.bt-dialog.is-soft{box-shadow:0 0 0 9999px rgba(5,5,7,.62),0 18px 48px rgba(0,0,0,.65)}
+body.is-soft-dialog .bt-hand{z-index:28}
+body.is-soft-dialog .bt-preview{z-index:29}
+.bt-chip[aria-expanded="true"]{border-color:var(--y);color:var(--y)}

@@ -395,9 +395,9 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('log').
 
 /* ---------- dialogs: opening, card-effect choices, Afterparty, concede, result ---------- */
 let confirmConcede=false;
-function closeDialog(){$('dialog').hidden=true;}
+function closeDialog(){$('dialog').hidden=true;document.body.classList.remove('is-soft-dialog');}
 function dlg(kicker,title,bodyNodes,buttons,{soft=false}={}){
-  $('dialog').classList.toggle('is-soft',soft);
+  $('dialog').classList.toggle('is-soft',soft);document.body.classList.toggle('is-soft-dialog',soft);
   $('dialogKicker').textContent=kicker;$('dialogTitle').textContent=title;
   $('dialogBody').replaceChildren(...bodyNodes.filter(Boolean));
   $('dialogNav').replaceChildren(...buttons.map(([label,fn,opts={}])=>{const b=el('button',opts.primary?'bt-primary':'bt-chip',label);b.type='button';b.disabled=!!opts.disabled;b.addEventListener('click',fn);return b;}));
@@ -774,10 +774,15 @@ syncSettings();
 
 /* ---------- log drawer ---------- */
 const tab=$('logTab'),log=$('log');
-function setLog(open){log.hidden=!open;$('logMask').hidden=!open;tab.setAttribute('aria-expanded',String(open));if(open){$('logClose').focus();log.scrollTop=log.scrollHeight;}else tab.focus();}
-tab.onclick=()=>setLog(log.hidden);
+let logByHover=false;
+function setLog(open,quiet){log.hidden=!open;$('logMask').hidden=!open;tab.setAttribute('aria-expanded',String(open));if(open)log.scrollTop=log.scrollHeight;if(!quiet){if(open)$('logClose').focus();else tab.focus();}if(!open)logByHover=false;}
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+  tab.addEventListener('mouseenter',()=>{if(log.hidden){logByHover=true;setLog(true,true);}});
+  log.addEventListener('mouseleave',()=>{if(logByHover)setLog(false,true);});
+}
+tab.onclick=()=>{if(logByHover){logByHover=false;return;}setLog(log.hidden);};
 $('logClose').onclick=()=>setLog(false);
-$('logMask').onclick=()=>setLog(false);
+$('logMask').onclick=()=>setLog(false,true);
 
 /* ---------- fit the tilted mat between the top bar and the hand ---------- */
 const stage=document.querySelector('.bt-stage');
