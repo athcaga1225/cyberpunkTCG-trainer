@@ -452,14 +452,14 @@ function showPreview(card){
   clearTimeout(pvTimer);const f=facts(card);
   const head=el('header');head.append(el('h2',null,f.zh),el('p','bt-pv-en',f.name));
   const stats=el('div','bt-pv-stats');
-  [['類型',TYPE[f.type]||f.type],['費用',f.cost],['戰力',typeof card==='object'&&card.type==='Unit'&&s?C.power(card):f.power],['RAM',f.ram],['變賣',f.type==='Legend'?null:(f.sellTag?'可以':'不行')]].forEach(([k,v])=>{if(v==null||v==='')return;const box=el('div','bt-pv-stat'+(k==='變賣'?(v==='可以'?' is-yes':' is-no'):''));box.append(el('span',null,k),el('b',null,String(v)));stats.append(box);});
+  [['類型',TYPE[f.type]||f.type],['費用',f.cost],['戰力',typeof card==='object'&&card.type==='Unit'&&s?C.power(card):f.power],['RAM',f.ram]].forEach(([k,v])=>{if(v==null||v==='')return;const box=el('div','bt-pv-stat');box.append(el('span',null,k),el('b',null,String(v)));stats.append(box);});
   const parts=[];
   const pic=el('div','bt-pv-pic');
   if(f.img){const img=cardImg(f);img.className='bt-pv-img';pic.append(img);
     // the small copy is already cached, so the picture shows at once; swap to the full art when it is ready
     const full=f.full||'';if(full&&full!==f.img){if(FULL_OK.has(full))img.src=full;else{const hi=new Image();hi.onload=()=>{FULL_OK.add(full);if(img.isConnected)img.src=full;};hi.src=full;}}}
   const info=el('div','bt-pv-info');
-  info.append(head,stats,el('p','bt-pv-text',f.text||f.textEn||'（沒有能力文字）'));
+  info.append(head,stats);if(f.sellTag&&f.type!=='Legend')info.append(el('span','bt-pv-sell','可變賣'));info.append(el('p','bt-pv-text',f.text||f.textEn||'（沒有能力文字）'));
   if(typeof card==='object'&&s&&s.phase!=='pregame'&&s.player.hand.some(c=>c.id===card.id)){const ok=playable(card)||quickIds().has(card.id);const st=el('p','bt-pv-state',ok?'現在可以出':(whyNot(card)||'現在不能出'));st.classList.toggle('is-ok',ok);info.append(st);}
   if(f.betaText)info.append(el('p','bt-pv-note','零售版印刷文字與 Beta 版不同，中文為 Beta 版翻譯。'));
   pv.replaceChildren(...(f.img?[pic]:[]),info);pv.classList.toggle('has-pic',!!f.img);pv.hidden=false;

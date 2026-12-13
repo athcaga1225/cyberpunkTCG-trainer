@@ -400,6 +400,6 @@ body.is-hand-preview .bt-hand{z-index:16}
 .bt-pv-stat{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px;border:1px solid #3d3739;background:#141416}
 .bt-pv-stat span{font-size:11px;letter-spacing:.06em;color:var(--mute)}
 .bt-pv-stat b{font:700 18px/1.2 "Chakra Petch","PingFang TC","Noto Sans TC",sans-serif;color:var(--ink)}
-.bt-pv-stat.is-yes b{color:var(--y)}
-.bt-pv-stat.is-no b{color:#8a847c}
+.bt-pv-sell{display:inline-block;align-self:flex-start;margin:0 0 8px;padding:3px 12px;background:var(--y);color:#111;font-size:12px;font-weight:700;letter-spacing:.06em;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
+.bt-die:has(polygon[points^="20,4 "]) b{top:11%}
 @media (max-width:760px){.bt-dialog.is-soft{left:12px;right:12px;width:auto}}
