@@ -364,10 +364,6 @@ body.is-hand-preview .bt-app::after{opacity:1}
 body.is-hand-preview .bt-hand{z-index:16}
 @media (prefers-reduced-motion:reduce){.bt-app::after{transition:none}}
 
-/* playability of the hovered hand card: fixed above the bottom-right buttons */
-.bt-play-state{position:fixed;right:16px;bottom:84px;margin:0;padding:10px 14px;max-width:320px;background:#0f0e10;border:1px solid var(--line);border-left:0;border-top:2px solid var(--mute);color:#cfc8c5;font-size:14px;line-height:1.5;z-index:17;box-shadow:0 10px 30px rgba(0,0,0,.55)}
-.bt-play-state.is-ok{border-top-color:var(--y);color:var(--y)}
-.bt-play-state[hidden]{display:none}
 
 /* keep [hidden] winning over the grid layout above */
 .bt-preview[hidden],.bt-preview.has-pic[hidden]{display:none}
@@ -375,3 +371,8 @@ body.is-hand-preview .bt-hand{z-index:16}
 /* opponent's turn: the hand can be read (hover) but not used */
 .bt-hand.is-waiting .bt-hcard{cursor:default}
 .bt-hand.is-waiting .bt-hcard img{filter:brightness(.8) saturate(.85)}
+
+/* playability note: inside the preview, pinned to its bottom-right corner */
+.bt-preview.has-pic .bt-pv-info{display:flex;flex-direction:column;align-self:stretch;min-height:100%}
+.bt-pv-info .bt-pv-state{margin-top:auto;align-self:flex-end;max-width:100%}
+.bt-pv-info .bt-pv-text{margin-bottom:12px}
