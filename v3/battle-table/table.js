@@ -245,7 +245,7 @@ function renderActions(){
 }
 function render(){
   if(!s)return;
-  pv.hidden=true; // the hovered card may be replaced by this render and never get mouseleave
+  pv.hidden=true;document.body.classList.remove('is-hand-preview'); // the hovered card may be replaced by this render and never get mouseleave
   const p=s.player,a=s.ai;
   // steps + round
   const cur=s.turn==='player'?(s.phase==='start'?s.step:s.phase==='main'?'main':''):'';
@@ -448,8 +448,12 @@ function preloadFull(){
   idle(next);
 }
 const idle=fn=>('requestIdleCallback' in window?requestIdleCallback(fn,{timeout:1500}):setTimeout(fn,200));
-function hidePreview(){pvTimer=setTimeout(()=>{pv.hidden=true;},60);}
-function previewOn(node,card){node.addEventListener('mouseenter',()=>showPreview(card));node.addEventListener('mouseleave',hidePreview);node.addEventListener('focus',()=>showPreview(card));node.addEventListener('blur',hidePreview);}
+function hidePreview(){pvTimer=setTimeout(()=>{pv.hidden=true;document.body.classList.remove('is-hand-preview');},60);}
+function previewOn(node,card){
+  const inHand=()=>!!node.closest('#hand');
+  const on=()=>{showPreview(card);document.body.classList.toggle('is-hand-preview',inHand());};
+  node.addEventListener('mouseenter',on);node.addEventListener('mouseleave',hidePreview);node.addEventListener('focus',on);node.addEventListener('blur',hidePreview);
+}
 
 /* ---------- dice in motion (visual only: the value was committed to the engine first) ---------- */
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||typeof Element.prototype.animate!=='function';

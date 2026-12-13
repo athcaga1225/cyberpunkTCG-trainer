@@ -354,3 +354,9 @@ button.bt-die{cursor:default}
 .bt-d20-duel .is-win{animation:btWin 1.2s ease-in-out 2}
 @keyframes btWin{0%,100%{filter:drop-shadow(0 0 10px currentColor)}50%{filter:drop-shadow(0 0 26px currentColor) drop-shadow(0 0 8px #fff)}}
 @media (prefers-reduced-motion:reduce){.bt-d20-duel .is-tumbling,.bt-d20-duel .is-tumbling b,.bt-d20-duel .is-win,.bt-gig.is-landing .bt-score{animation:none}}
+
+/* ---------- reading a hand card: dim the table behind the preview and the hand ---------- */
+.bt-app::after{content:"";position:fixed;inset:0;background:rgba(4,4,6,.68);opacity:0;pointer-events:none;transition:opacity .18s ease;z-index:14}
+body.is-hand-preview .bt-app::after{opacity:1}
+body.is-hand-preview .bt-hand{z-index:16}
+@media (prefers-reduced-motion:reduce){.bt-app::after{transition:none}}
