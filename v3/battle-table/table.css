@@ -126,7 +126,8 @@ button.bt-die{cursor:default}
 .bt-hcard span{position:absolute;left:8px;right:8px;top:10px;font-size:13px;font-weight:700;line-height:1.3;text-align:left}
 .bt-hcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .bt-hcard:hover,.bt-hcard:focus-visible{z-index:2;transform:translateY(calc(var(--dy) - 18px)) rotate(var(--r))}
-.bt-hcard[aria-pressed="true"]{z-index:3;transform:translateY(calc(var(--dy) - 28px)) rotate(var(--r));border-color:var(--ink)}
+.bt-hcard[aria-pressed="true"]{z-index:3;transform:translateY(calc(var(--dy) - 26px)) rotate(var(--r)) scale(1.04);border-color:var(--y);box-shadow:0 0 0 2px var(--y),0 0 28px rgba(247,224,23,.45),0 10px 24px rgba(0,0,0,.6)}
+.bt-hcard[aria-pressed="true"]::after{content:"已選取";position:absolute;left:50%;top:6px;transform:translateX(-50%);padding:2px 8px;background:var(--y);color:#141402;font:700 11px/1.4 "PingFang TC","Noto Sans TC",sans-serif;z-index:2}
 .bt-hcard.is-playable{border-color:var(--y);box-shadow:0 0 0 1px var(--y),0 0 22px rgba(247,224,23,.3)}
 
 /* ---------- hand states, field units, drop targets ---------- */
@@ -360,3 +361,11 @@ button.bt-die{cursor:default}
 body.is-hand-preview .bt-app::after{opacity:1}
 body.is-hand-preview .bt-hand{z-index:16}
 @media (prefers-reduced-motion:reduce){.bt-app::after{transition:none}}
+
+/* playability of the hovered hand card: fixed above the bottom-right buttons */
+.bt-play-state{position:fixed;right:16px;bottom:84px;margin:0;padding:10px 14px;max-width:320px;background:#0f0e10;border:1px solid var(--line);border-left:0;border-top:2px solid var(--mute);color:#cfc8c5;font-size:14px;line-height:1.5;z-index:17;box-shadow:0 10px 30px rgba(0,0,0,.55)}
+.bt-play-state.is-ok{border-top-color:var(--y);color:var(--y)}
+.bt-play-state[hidden]{display:none}
+
+/* keep [hidden] winning over the grid layout above */
+.bt-preview[hidden],.bt-preview.has-pic[hidden]{display:none}

@@ -245,7 +245,7 @@ function renderActions(){
 }
 function render(){
   if(!s)return;
-  pv.hidden=true;document.body.classList.remove('is-hand-preview'); // the hovered card may be replaced by this render and never get mouseleave
+  pv.hidden=true;$('playState').hidden=true;document.body.classList.remove('is-hand-preview'); // the hovered card may be replaced by this render and never get mouseleave
   const p=s.player,a=s.ai;
   // steps + round
   const cur=s.turn==='player'?(s.phase==='start'?s.step:s.phase==='main'?'main':''):'';
@@ -436,7 +436,7 @@ function showPreview(card){
     const full=f.full||'';if(full&&full!==f.img){if(FULL_OK.has(full))img.src=full;else{const hi=new Image();hi.onload=()=>{FULL_OK.add(full);if(img.isConnected)img.src=full;};hi.src=full;}}}
   const info=el('div','bt-pv-info');
   info.append(head,stats,el('p','bt-pv-text',f.text||f.textEn||'（沒有能力文字）'));
-  if(typeof card==='object'&&s&&s.player.hand.some(c=>c.id===card.id)){const ok=playable(card)||quickIds().has(card.id);const st=el('p','bt-pv-state',ok?'現在可以出':(whyNot(card)||'現在不能出'));st.classList.toggle('is-ok',ok);info.append(st);}
+  const ps=$('playState');if(typeof card==='object'&&s&&s.player.hand.some(c=>c.id===card.id)){const ok=playable(card)||quickIds().has(card.id);ps.textContent=ok?'現在可以出':(whyNot(card)||'現在不能出');ps.classList.toggle('is-ok',ok);ps.hidden=false;}else ps.hidden=true;
   if(f.betaText)info.append(el('p','bt-pv-note','零售版印刷文字與 Beta 版不同，中文為 Beta 版翻譯。'));
   pv.replaceChildren(...(f.img?[pic]:[]),info);pv.classList.toggle('has-pic',!!f.img);pv.hidden=false;
 }
@@ -448,11 +448,12 @@ function preloadFull(){
   idle(next);
 }
 const idle=fn=>('requestIdleCallback' in window?requestIdleCallback(fn,{timeout:1500}):setTimeout(fn,200));
-function hidePreview(){pvTimer=setTimeout(()=>{pv.hidden=true;document.body.classList.remove('is-hand-preview');},60);}
+function hidePreview(){pvTimer=setTimeout(()=>{pv.hidden=true;$('playState').hidden=true;document.body.classList.remove('is-hand-preview');},60);}
 function previewOn(node,card){
   const inHand=()=>!!node.closest('#hand');
   const on=()=>{showPreview(card);document.body.classList.toggle('is-hand-preview',inHand());};
-  node.addEventListener('mouseenter',on);node.addEventListener('mouseleave',hidePreview);node.addEventListener('focus',on);node.addEventListener('blur',hidePreview);
+  node.addEventListener('mouseenter',on);node.addEventListener('mouseleave',hidePreview);
+  node.addEventListener('focus',()=>{if(node.matches(':focus-visible'))on();});node.addEventListener('blur',hidePreview);
 }
 
 /* ---------- dice in motion (visual only: the value was committed to the engine first) ---------- */
