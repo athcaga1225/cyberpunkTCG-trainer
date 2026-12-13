@@ -56,6 +56,7 @@ document.body.dataset.loadingScreen=window.NCT_FEATURES?.loadingScreen?'on':'off
  let frame=0;
  // is-over-content: the page's hero art has scrolled out from under the header
  function update(){frame=0;header.classList.toggle('is-scrolled',scrollY>4);
+  if(scrollY<8){header.classList.remove('is-over-content');return} // every page starts with its hero art under the header
   if(header.matches('.nav-open,.nav-closing'))return; // menu open/closing: keep the current state
   const art=[...document.querySelectorAll('#home .hero-art,.site-page-heading>[class*="hero-art"]')].find(e=>e.offsetParent!==null&&e.getBoundingClientRect().height>0);
   if(!art){if(scrollY<8)header.classList.remove('is-over-content');return} // between pages (or a page still loading): at the top the header must stay see-through
@@ -79,7 +80,7 @@ document.body.dataset.loadingScreen=window.NCT_FEATURES?.loadingScreen?'on':'off
   toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'關閉選單':'開啟選單');
   if(open){saved=scrollY;header.classList.remove('nav-closing');header.classList.add('nav-open');document.documentElement.classList.add('nav-locked');return}
   header.classList.remove('nav-open');header.classList.add('nav-closing');
-  const done=()=>{header.classList.remove('nav-closing');document.documentElement.classList.remove('nav-locked');if(restore)scrollTo(0,saved)};
+  const done=()=>{header.classList.remove('nav-closing');document.documentElement.classList.remove('nav-locked');scrollTo(0,restore?saved:0); /* a page switch lands at the top: iOS ignores the page's own scrollTo while the menu holds overflow:hidden */requestAnimationFrame(()=>window.dispatchEvent(new Event('scroll')))};
   if(instant||matchMedia('(prefers-reduced-motion: reduce)').matches){header.classList.add('nav-instant');done();requestAnimationFrame(()=>requestAnimationFrame(()=>header.classList.remove('nav-instant')))}else closing=setTimeout(done,240);
  }
  toggle.addEventListener('click',()=>set(!header.classList.contains('nav-open')));
