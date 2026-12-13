@@ -823,7 +823,7 @@ function peekRefresh(){
   document.querySelectorAll('#builder .is-peek').forEach(n=>n.classList.remove('is-peek'));
   const name=B&&B.peek,node=name&&[...document.querySelectorAll('#builder [data-peek]')].find(n=>n.dataset.peek===name);
   if(!node){clearTimeout(pvTimer);pv.hidden=true;document.body.classList.remove('is-hand-preview');if(B)B.peek=null;return;}
-  node.classList.add('is-peek');node.closest('.bt-bd-card')?.classList.add('is-peek');showPreview(LEGEND_POOL().find(l=>l.name===name)||name);document.body.classList.add('is-hand-preview');
+  node.classList.add('is-peek');node.closest('.bt-bd-card')?.classList.add('is-peek');node.closest('.bt-bd-legrow')?.classList.add('is-peek');showPreview(LEGEND_POOL().find(l=>l.name===name)||name);document.body.classList.add('is-hand-preview');
   const r=node.getBoundingClientRect(),row=$('bdLegends').getBoundingClientRect(),left=r.left+r.width/2>innerWidth/2;
   pv.style.top=Math.round(row.bottom+12)+'px';pv.style.left=left?'32px':'auto';pv.style.right=left?'auto':'32px';
 }

@@ -526,3 +526,4 @@ body.is-building.is-hand-preview .bt-builder::after{content:"";position:fixed;in
 .bt-bd-card.is-peek,.bt-bd-pic.is-peek,.bt-bd-leg.is-peek,.bt-bd-list li.is-peek{position:relative;z-index:6}
 .bt-bd-pic.is-peek{border-color:var(--y);box-shadow:0 0 0 2px var(--y)}
 .bt-bd-list li{cursor:pointer}
+.bt-bd-legrow.is-peek{position:relative;z-index:6}
