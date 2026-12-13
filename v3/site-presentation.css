@@ -2276,3 +2276,7 @@ body:not(.battle-wide) main>section:not(.hide) :is(.hero-art,.learn-hero-art,.ru
  body:not(.battle-wide).js-reveal #home .home-route[data-reveal] {opacity:0;translate:0 56px;transition:opacity .6s var(--ease-out),translate .85s cubic-bezier(.2,.7,.2,1),transform .25s}
  body:not(.battle-wide).js-reveal #home .home-route[data-reveal].is-in {opacity:1;translate:none}
 }
+/* phones: pull the headline up on short screens so 開始學習 / 進入對戰 show on the first screen */
+@media(max-width:800px) {
+ body:not(.battle-wide) #home .site-hero {padding-top:calc(clamp(190px,100vh - 390px,min(128vw,640px) - 150px) + env(safe-area-inset-top,0px));padding-top:calc(clamp(190px,100svh - 390px,min(128vw,640px) - 150px) + env(safe-area-inset-top,0px))}
+}
