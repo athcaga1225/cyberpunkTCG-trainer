@@ -402,6 +402,24 @@ body.is-hand-preview .bt-hand{z-index:16}
 .bt-pv-stat{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px;border:1px solid #3d3739;background:#141416}
 .bt-pv-stat span{font-size:11px;letter-spacing:.06em;color:var(--mute)}
 .bt-pv-stat b{font:700 18px/1.2 "Chakra Petch","PingFang TC","Noto Sans TC",sans-serif;color:var(--ink)}
-.bt-pv-sell{display:inline-block;align-self:flex-start;margin:0 0 8px;padding:3px 12px;background:var(--y);color:#111;font-size:12px;font-weight:700;letter-spacing:.06em;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
+.bt-pv-sell{display:inline-block;align-self:flex-start;margin:0 0 6px;color:var(--y);font-size:13px;font-weight:700;letter-spacing:.06em}
 .bt-die:has(polygon[points^="20,4 "]) b{top:11%}
 @media (max-width:760px){.bt-dialog.is-soft{left:12px;right:12px;width:auto}}
+
+.bt-log li.is-cont{border-top:0;padding-top:2px}
+.bt-log li.is-cont .bt-log-who{visibility:hidden}
+.bt-log li.is-grouped{border-bottom:0;padding-bottom:2px}
+.bt-ghost{position:fixed;margin:0;z-index:40;pointer-events:none;overflow:hidden}
+.bt-ghost-tag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);padding:2px 8px;border:2px solid var(--red);background:rgba(20,10,12,.85);color:var(--red);font:700 14px "Chakra Petch","PingFang TC",sans-serif;letter-spacing:.1em;white-space:nowrap}
+.bt-fly{position:fixed;margin:0;z-index:40;pointer-events:none}
+.bt-unit.is-new .bt-card,.bt-card.is-flash,.bt-back.is-flash{animation:bt-new 1.2s ease-out}
+@keyframes bt-new{0%{box-shadow:0 0 0 2px var(--red),0 0 22px rgba(255,80,72,.8)}100%{box-shadow:0 0 0 0 transparent}}
+#myUnits .bt-unit.is-new .bt-card,#myLegends .is-flash{animation-name:bt-new-me}
+@keyframes bt-new-me{0%{box-shadow:0 0 0 2px var(--y),0 0 22px rgba(247,224,23,.7)}100%{box-shadow:0 0 0 0 transparent}}
+.bt-atk{position:fixed;inset:0;z-index:15;pointer-events:none;overflow:visible}
+.bt-atk line{stroke:var(--red);stroke-width:3;stroke-dasharray:10 7;animation:bt-atk-dash .6s linear infinite;filter:drop-shadow(0 0 4px rgba(255,80,72,.8))}
+.bt-atk.is-mine line{stroke:var(--y);filter:drop-shadow(0 0 4px rgba(247,224,23,.7))}
+.bt-atk polygon{fill:var(--red)}
+.bt-atk.is-mine polygon{fill:var(--y)}
+@keyframes bt-atk-dash{to{stroke-dashoffset:-17}}
+@media (prefers-reduced-motion:reduce){.bt-atk line{animation:none}}
