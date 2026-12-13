@@ -467,7 +467,7 @@ function showPreview(card){
   clearTimeout(pvTimer);const f=facts(card);
   const head=el('header');head.append(el('h2',null,f.zh),el('p','bt-pv-en',f.name));
   const stats=el('div','bt-pv-stats');
-  [['類型',TYPE[f.type]||f.type],['費用',f.cost],['戰力',typeof card==='object'&&card.type==='Unit'&&s?C.power(card):f.power],['RAM',f.ram]].forEach(([k,v])=>{if(v==null||v==='')return;const box=el('div','bt-pv-stat');box.append(el('span',null,k),el('b',null,String(v)));stats.append(box);});
+  [['類型',TYPE[f.type]||f.type],['費用',f.cost],['戰力',typeof card==='object'&&card.type==='Unit'&&s?C.power(card):f.type==='Gear'&&f.power!=null?'+'+f.power:f.power],['RAM',f.ram]].forEach(([k,v])=>{if(v==null||v==='')return;const box=el('div','bt-pv-stat');box.append(el('span',null,k),el('b',null,String(v)));stats.append(box);});
   const parts=[];
   const pic=el('div','bt-pv-pic');
   if(f.img){const img=cardImg(f);img.className='bt-pv-img';pic.append(img);
