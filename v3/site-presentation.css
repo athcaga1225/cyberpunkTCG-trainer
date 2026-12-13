@@ -2264,3 +2264,7 @@ body:not(.battle-wide) main>section:not(.hide) :is(.hero-art,.learn-hero-art,.ru
  body:not(.battle-wide) #learn #labStage>.actions .btn {padding:14px 16px;min-height:60px}
  body:not(.battle-wide) #decks #betaCardCollection .beta-card-title {font-size:16px}
 }
+/* short laptop screens: keep the whole hero, including the three facts, inside the first screen */
+@media(min-width:801px) and (max-height:880px) {
+ body:not(.battle-wide) #home .site-hero {min-height:max(560px,100vh);min-height:max(560px,100svh);padding:104px 0 146px}
+}
