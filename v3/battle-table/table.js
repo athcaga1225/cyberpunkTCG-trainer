@@ -221,7 +221,7 @@ function renderHand(){
     previewOn(b,card);return b;
   }));
   $('hand').classList.toggle('is-acting',myMain()||defending());
-  $('hand').classList.toggle('is-waiting',!canAct());
+  $('hand').classList.toggle('is-waiting',!canAct()&&s.phase!=='pregame');
   $('handCount').textContent=n;
 }
 function refreshSelection(){
@@ -315,8 +315,11 @@ function render(){
   // log
   $('logCount').textContent=logLines.length;
   {const items=[];let lastRound=null;const WHO={me:'你',ai:'對手',sys:'系統'};
-   logLines.forEach(e=>{if(e.round!==lastRound&&e.who!=='sys'){lastRound=e.round;items.push(el('li','bt-log-round','ROUND '+e.round));}
-     const li=el('li','bt-log-'+e.who);li.append(el('b','bt-log-who',WHO[e.who]||''),el('span',null,e.text));items.push(li);});
+   const bare=e=>e.who==='ai'?e.text.replace(/^對手[：:\s]*/,''):e.who==='me'?e.text.replace(/^(你|我方)[：:\s]*/,''):e.text;
+   logLines.forEach((e,i)=>{const t=bare(e),nx=logLines[i+1];
+     if(nx&&nx.who===e.who&&t.length<nx.text.length&&bare(nx).startsWith(t))return;
+     if(e.round!==lastRound&&e.who!=='sys'){lastRound=e.round;items.push(el('li','bt-log-round','ROUND '+e.round));}
+     const li=el('li','bt-log-'+e.who);li.append(el('b','bt-log-who',WHO[e.who]||''),el('span',null,t));items.push(li);});
    $('logList').replaceChildren(...items);}
   renderHand();renderTargets();renderActions();renderHint();
   preloadFull();
@@ -609,9 +612,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(tourAt>=0||!$('tou
 
 /* ---------- log drawer ---------- */
 const tab=$('logTab'),log=$('log');
-function setLog(open){log.hidden=!open;tab.setAttribute('aria-expanded',String(open));if(open){$('logClose').focus();log.scrollTop=log.scrollHeight;}else tab.focus();}
+function setLog(open){log.hidden=!open;$('logMask').hidden=!open;tab.setAttribute('aria-expanded',String(open));if(open){$('logClose').focus();log.scrollTop=log.scrollHeight;}else tab.focus();}
 tab.onclick=()=>setLog(log.hidden);
 $('logClose').onclick=()=>setLog(false);
+$('logMask').onclick=()=>setLog(false);
 
 /* ---------- fit the tilted mat between the top bar and the hand ---------- */
 const stage=document.querySelector('.bt-stage');

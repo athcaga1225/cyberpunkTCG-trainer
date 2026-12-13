@@ -232,7 +232,7 @@ button.bt-die{cursor:default}
 .bt-dialog h3{margin:12px 0 6px;font:600 12px "Chakra Petch","PingFang TC",sans-serif;letter-spacing:.1em;color:var(--mute)}
 .bt-dialog p{margin:0 0 10px;font-size:14px;line-height:1.7;color:#d8d2c8}
 .bt-choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:6px 0 4px}
-.bt-choice{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:44px;padding:6px;background:#141416;border:1px solid #3d3739;color:#e3ddd5;font:500 13px/1.35 "PingFang TC","Noto Sans TC",sans-serif;text-align:center;cursor:pointer}
+.bt-choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px;background:#141416;border:1px solid #3d3739;color:#e3ddd5;font:500 13px/1.35 "PingFang TC","Noto Sans TC",sans-serif;text-align:center;cursor:pointer}
 .bt-choice img{width:100%;aspect-ratio:5 / 7;object-fit:cover;border-radius:5px}
 .bt-choice[aria-pressed="true"]{border-color:var(--y);background:rgba(247,224,23,.1);color:var(--ink)}
 .bt-choice:disabled{opacity:.35;cursor:default}
@@ -245,6 +245,8 @@ button.bt-die{cursor:default}
 .bt-log-tab b{color:var(--y)}
 .bt-log{position:fixed;top:0;right:0;bottom:0;width:min(340px,90vw);padding:16px 18px;overflow:auto;background:#0f0e10;border-left:1px solid var(--line);z-index:20}
 .bt-log[hidden]{display:none}
+.bt-log-mask{position:fixed;inset:0;z-index:19;background:rgba(0,0,0,.6)}
+.bt-log-mask[hidden]{display:none}
 .bt-log header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .bt-log h2{margin:0;font-size:16px}
 .bt-log ol{margin:0;padding:0;list-style:none;font-size:13px;line-height:1.6;color:#cfc8c5}
