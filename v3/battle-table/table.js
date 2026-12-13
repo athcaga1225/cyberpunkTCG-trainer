@@ -71,6 +71,7 @@ function playable(c){
   if(c.type==='Program')return KNOWN_PROGRAMS.includes(c.name)||!!c.programEffect;
   return false;
 }
+const canAct=()=>!!s&&!s.finished&&s.phase!=='pregame'&&!dealing&&(s.turn==='player'||defending());
 const sellable=c=>myMain()&&!s.player.soldThisTurn&&!!c.sellTag;
 const quickIds=()=>defending()?new Set(C.quicks(s).map(c=>c.id)):new Set();
 function whyNot(c){
@@ -118,6 +119,7 @@ function actOnTarget(kind,id){
   if(c.type==='Gear')return say('裝備要拖到自己的單位上');
 }
 function clickLegend(l){
+  if(!canAct())return say('對手回合中，等對手行動完再操作');
   if(UI.sel){const c=s.player.hand.find(x=>x.id===UI.sel);if(c?.type==='Gear'&&l.faceUp)return actOnTarget('myLegend',l.id);}
   if(!(myMain()||defending()))return say('只能在自己的主要階段或防守時使用傳奇');
   UI.sel=null;UI.attacker=null;UI.legend=UI.legend===l.id?null:l.id;render();
@@ -208,12 +210,13 @@ function renderHand(){
     b.setAttribute('aria-label',f.zh+'，'+(TYPE[f.type]||'')+(f.cost!=null?'，費用 '+f.cost:'')+(canPlay?'，可以出':''));
     const cost=el('i','bt-cost',f.cost??'');cost.hidden=f.cost==null;
     b.append(el('span',null,f.zh),cost,cardImg(f));
-    b.addEventListener('click',()=>{UI.attacker=null;UI.legend=null;UI.sel=UI.sel===card.id?null:card.id;render();});
+    b.addEventListener('click',()=>{if(!canAct())return say(s.finished?'本局已結束':'對手回合中，等對手行動完再操作');UI.attacker=null;UI.legend=null;UI.sel=UI.sel===card.id?null:card.id;render();});
     b.addEventListener('dragstart',ev=>{UI.attacker=null;UI.legend=null;UI.sel=card.id;ev.dataTransfer.setData('text/plain',card.id);ev.dataTransfer.effectAllowed='move';hidePreview();renderTargets();requestAnimationFrame(()=>b.classList.add('is-dragging'));});
     b.addEventListener('dragend',()=>{b.classList.remove('is-dragging');});
     previewOn(b,card);return b;
   }));
   $('hand').classList.toggle('is-acting',myMain()||defending());
+  $('hand').classList.toggle('is-waiting',!canAct());
   $('handCount').textContent=n;
 }
 function renderTargets(){

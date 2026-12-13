@@ -371,3 +371,7 @@ body.is-hand-preview .bt-hand{z-index:16}
 
 /* keep [hidden] winning over the grid layout above */
 .bt-preview[hidden],.bt-preview.has-pic[hidden]{display:none}
+
+/* opponent's turn: the hand can be read (hover) but not used */
+.bt-hand.is-waiting .bt-hcard{cursor:default}
+.bt-hand.is-waiting .bt-hcard img{filter:brightness(.8) saturate(.85)}
