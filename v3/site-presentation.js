@@ -90,13 +90,13 @@ document.body.dataset.loadingScreen=window.NCT_FEATURES?.loadingScreen?'on':'off
 
 (function(){
  'use strict';
- const nav=document.getElementById('chapterNav');if(!nav)return;
+ ['chapterNav','rulesNav'].forEach(id=>{const nav=document.getElementById(id);if(!nav)return; /* rules index scrolls sideways on phones too: keep its current item in view */
  function center(){const cur=nav.querySelector('[aria-current="step"]');if(!cur)return;
   if(nav.scrollHeight>nav.clientHeight+4){const r=cur.offsetTop-nav.offsetTop,b=r+cur.offsetHeight;if(r<nav.scrollTop||b>nav.scrollTop+nav.clientHeight)nav.scrollTo({top:Math.max(0,r-nav.clientHeight/2+cur.offsetHeight/2),behavior:'smooth'})}
   if(nav.scrollWidth<=nav.clientWidth+4)return;
   const left=cur.getBoundingClientRect().left-nav.getBoundingClientRect().left+nav.scrollLeft-(nav.clientWidth-cur.offsetWidth)/2;nav.scrollTo({left:Math.max(0,left),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
  new MutationObserver(center).observe(nav,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-current']});
- center();
+ center();});
 })();
 
 (function(){
