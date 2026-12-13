@@ -406,9 +406,9 @@ body.is-hand-preview .bt-hand{z-index:16}
 .bt-die:has(polygon[points^="20,4 "]) b{top:11%}
 @media (max-width:760px){.bt-dialog.is-soft{left:12px;right:12px;width:auto}}
 
-.bt-log li.is-cont{border-top:0;padding-top:2px}
+.bt-log li.is-cont{border-top:0;padding-top:7px}
 .bt-log li.is-cont .bt-log-who{visibility:hidden}
-.bt-log li.is-grouped{border-bottom:0;padding-bottom:2px}
+.bt-log li.is-grouped{border-bottom:1px solid #1a191c;padding-bottom:7px}
 .bt-ghost{position:fixed;margin:0;z-index:40;pointer-events:none;overflow:hidden}
 .bt-ghost-tag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);padding:2px 8px;border:2px solid var(--red);background:rgba(20,10,12,.85);color:var(--red);font:700 14px "Chakra Petch","PingFang TC",sans-serif;letter-spacing:.1em;white-space:nowrap}
 .bt-fly{position:fixed;margin:0;z-index:40;pointer-events:none}
@@ -423,3 +423,5 @@ body.is-hand-preview .bt-hand{z-index:16}
 .bt-atk.is-mine polygon{fill:var(--y)}
 @keyframes bt-atk-dash{to{stroke-dashoffset:-17}}
 @media (prefers-reduced-motion:reduce){.bt-atk line{animation:none}}
+.bt-unit .bt-card{transition:transform .2s ease-out}
+.bt-unit.is-lunge .bt-card{transform:translateY(-10px) scale(1.06);box-shadow:0 0 0 2px var(--y),0 0 18px rgba(247,224,23,.6)}

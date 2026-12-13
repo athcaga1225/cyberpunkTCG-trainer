@@ -20,7 +20,7 @@ function paint(e){const n=+e.dataset.sides;e.innerHTML='<svg viewBox="0 0 40 40"
 
 /* ---------- state ---------- */
 const RETAIL={};
-let s=null,logLines=[],flash='',flashTimer=0,oppTimer=0,dealing=false;
+let s=null,logLines=[],flash='',flashTimer=0,oppTimer=0,dealing=false,charging=false,atkPreview=null;
 const UI={sel:null,attacker:null,legend:null,choice:{},afterparty:null,handShown:false,duel:null};
 const reset=()=>{UI.sel=null;UI.attacker=null;UI.legend=null;UI.afterparty=null;};
 const newGame=()=>SM.fresh('theHeist',{scenario:'random',opponentDeckKey:'theHeist',preGame:true,aiMode:'mirror',randomizeLegends:true});
@@ -93,11 +93,20 @@ function whyNot(c){
 }
 
 /* ---------- actions ---------- */
+/* show the attack arrow for a moment before the engine resolves it */
+function charge(target){
+  const id=UI.attacker,go=()=>run(()=>P.reactAttack(s,id,target));
+  if(calm())return go();
+  charging=true;atkPreview={attackingSide:'player',attackerId:id,target};drawAttack();
+  const w=document.querySelector('#myUnits .bt-unit[data-id="'+id+'"]');if(w)w.classList.add('is-lunge');
+  setTimeout(()=>{charging=false;atkPreview=null;if(w)w.classList.remove('is-lunge');go();},800);
+}
 function actOnTarget(kind,id){
+  if(charging)return;
   const c=s.player.hand.find(x=>x.id===UI.sel);
   if(UI.attacker){
-    if(kind==='rivalGig')return run(()=>P.reactAttack(s,UI.attacker,{kind:'gig'}));
-    if(kind==='rivalUnit')return run(()=>P.reactAttack(s,UI.attacker,{kind:'unit',defenderId:id}));
+    if(kind==='rivalGig')return charge({kind:'gig'});
+    if(kind==='rivalUnit')return charge({kind:'unit',defenderId:id});
     return;
   }
   if(defending()){
@@ -140,6 +149,7 @@ function clickMyUnit(u){
   UI.legend=null;UI.attacker=UI.attacker===u.id?null:u.id;render();
 }
 function primary(){
+  if(charging)return;
   if(!s)return;
   if(s.finished){s=newGame();logLines=[];addLog('新的一局','sys');reset();UI.handShown=false;render();openDialog();return;}
   if(s.phase==='pregame'){openDialog();return;}
@@ -539,7 +549,7 @@ function afterFx(b){
   [...s.player.legends,...s.ai.legends].forEach(l=>{if(!l.faceUp||b.legUp.has(l.id))return;const n=document.querySelector('[data-lid="'+l.id+'"]');if(n){n.classList.add('is-flash');setTimeout(()=>n.classList.remove('is-flash'),1300);}});
 }
 function drawAttack(){
-  let svg=$('atkLine');const pa=s&&!s.finished&&s.pendingAttack;
+  let svg=$('atkLine');const pa=atkPreview||(s&&!s.finished&&s.pendingAttack);
   if(!pa){if(svg)svg.remove();return;}
   const mine=pa.attackingSide==='player',a=document.querySelector((mine?'#myUnits':'#rivalUnits')+' .bt-unit[data-id="'+pa.attackerId+'"] .bt-card');
   const t=pa.target?.kind==='unit'?document.querySelector((mine?'#rivalUnits':'#myUnits')+' .bt-unit[data-id="'+pa.target.defenderId+'"] .bt-card'):$(mine?'rivalGig':'myGig');
