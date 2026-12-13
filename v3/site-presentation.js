@@ -145,6 +145,7 @@ document.body.dataset.loadingScreen=window.NCT_FEATURES?.loadingScreen?'on':'off
  const btns=[...nav.querySelectorAll('[data-rule-section]')];
  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){btns.forEach(b=>{if(b.dataset.ruleSection===e.target.id)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')})}})},{rootMargin:'-40% 0px -55% 0px'});
  btns.forEach(b=>{const t=document.getElementById(b.dataset.ruleSection);if(t)io.observe(t)});
+ if(btns[0]&&!btns.some(b=>b.hasAttribute('aria-current')))btns[0].setAttribute('aria-current','step'); /* first section is shown on arrival, mark it like the learn rail */
 })();
 
 (function(){
