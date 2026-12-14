@@ -2324,3 +2324,6 @@ body:not(.battle-wide) #home .site-hero .site-eyebrow {text-shadow:0 1px 2px rgb
 }
 /* page-hero eyebrows read like the home one: Title Case, not forced capitals */
 body:not(.battle-wide) :is(#learn,#rules,#decks) .site-page-heading .site-eyebrow {text-transform:none}
+
+/* phone menu picks reload the site: show the requested page from the first paint instead of flashing home (data-boot is set in <head>, cleared by show()) */
+html[data-boot] main>section#home{display:none}html[data-boot=learn] main>section#learn.hide,html[data-boot=decks] main>section#decks.hide,html[data-boot=rules] main>section#rules.hide{display:block}
