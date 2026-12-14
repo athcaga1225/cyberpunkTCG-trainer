@@ -667,7 +667,7 @@ document.body.dataset.loadingScreen=window.NCT_FEATURES?.loadingScreen?'on':'off
   if(e.matches('#labStage .chapter-quiz')){const k=(document.querySelector('#labStage .chapter-progress .number')||{}).textContent||'';if(k===quizKey)return;quizKey=k}
   if(io){e.classList.add('nct-hud-wait');io.observe(e)}
  });
- tag();
+ tag();document.documentElement.classList.remove('nct-hud-boot');
  const stage=document.getElementById('labStage');
  if(stage&&window.MutationObserver)new MutationObserver(tag).observe(stage,{childList:true});
 })();

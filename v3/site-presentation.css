@@ -2013,15 +2013,15 @@ body:not(.battle-wide) #rules .rules-timing>div {grid-template-columns:184px min
 @media(max-width:800px) {body:not(.battle-wide) #rules .rules-timing>div {grid-template-columns:1fr}}
 
 /* v143: HUD treatment (as the rules phase cards) for red-bar callouts and learn lesson titles: left bar, red fade, corner brackets, scan-in */
-body:not(.battle-wide) :is(#rules .rule-note,#learn #tableOrientation .field-map-key,#learn #labStage .chapter-quiz,#learn #labStage>h2).nct-hud {--hc:var(--site-accent);position:relative;border:0;box-shadow:inset 3px 0 0 var(--hc);background:
+body:not(.battle-wide) :is(#rules .rule-note,#learn #tableOrientation .field-map-key,#learn #labStage .chapter-quiz,#learn #labStage>h2):is(.nct-hud,html.nct-hud-boot *) {--hc:var(--site-accent);position:relative;border:0;box-shadow:inset 3px 0 0 var(--hc);background:
  linear-gradient(var(--hc),var(--hc)) right top/12px 1px no-repeat,linear-gradient(var(--hc),var(--hc)) right top/1px 12px no-repeat,
  linear-gradient(var(--hc),var(--hc)) right bottom/12px 1px no-repeat,linear-gradient(var(--hc),var(--hc)) right bottom/1px 12px no-repeat,
  linear-gradient(90deg,rgba(248,80,74,.16),rgba(248,80,74,.03) 70%,transparent)}
 body:not(.battle-wide) #rules .rule-note.nct-hud,body:not(.battle-wide) #learn #tableOrientation .field-map-key.nct-hud {padding:16px 22px 16px 20px}
-body:not(.battle-wide) #learn #labStage .chapter-quiz.nct-hud {padding:22px 24px}
-body:not(.battle-wide) #learn #labStage>h2.nct-hud {padding:14px 22px 16px 18px}
+body:not(.battle-wide) #learn #labStage .chapter-quiz:is(.nct-hud,html.nct-hud-boot *) {padding:22px 24px}
+body:not(.battle-wide) #learn #labStage>h2:is(.nct-hud,html.nct-hud-boot *) {padding:14px 22px 16px 18px}
 @media(max-width:800px) {
- body:not(.battle-wide) #learn #labStage>h2.nct-hud.nct-hud {font-size:min(26px,calc((100vw - 88px) / 14.3))}
+ body:not(.battle-wide) #learn #labStage>h2:is(.nct-hud,html.nct-hud-boot *):is(.nct-hud,html.nct-hud-boot *) {font-size:min(26px,calc((100vw - 88px) / 14.3))}
 }
 @media (prefers-reduced-motion:no-preference) {
  body:not(.battle-wide) :is(#rules .rule-note,#learn #tableOrientation .field-map-key,#learn #labStage .chapter-quiz,#learn #labStage>h2).nct-hud.nct-hud-wait {opacity:0}
@@ -2258,7 +2258,7 @@ body:not(.battle-wide) main>section:not(.hide) :is(.hero-art,.learn-hero-art,.ru
   font-size:min(36px,calc((100vw - 48px) / 10.3));line-height:1.25;white-space:nowrap;
  }
  body:not(.battle-wide) :is(#learn,#decks,#rules) .site-page-heading>p {font-size:15px;max-width:40ch}
- body:not(.battle-wide) #learn #labStage>h2.nct-hud.nct-hud {font-size:24px;white-space:normal}
+ body:not(.battle-wide) #learn #labStage>h2:is(.nct-hud,html.nct-hud-boot *):is(.nct-hud,html.nct-hud-boot *) {font-size:24px;white-space:normal}
  body:not(.battle-wide) #rules .rule-section {padding:32px 0}
  body:not(.battle-wide) #learn #labStage>.actions .btn {padding:14px 16px;min-height:60px}
  body:not(.battle-wide) #decks #betaCardCollection .beta-card-title {font-size:16px}
@@ -2327,3 +2327,6 @@ body:not(.battle-wide) :is(#learn,#rules,#decks) .site-page-heading .site-eyebro
 
 /* phone menu picks reload the site: show the requested page from the first paint instead of flashing home (data-boot is set in <head>, cleared by show()) */
 html[data-boot] main>section#home{display:none}html[data-boot=learn] main>section#learn.hide,html[data-boot=decks] main>section#decks.hide,html[data-boot=rules] main>section#rules.hide{display:block}
+
+/* until the HUD scan-in is armed, keep the lesson title and quiz hidden (the lesson renders before site-presentation.js runs) */
+html.nct-hud-boot #learn #labStage>:is(h2,.chapter-quiz){opacity:0}
