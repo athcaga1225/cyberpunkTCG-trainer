@@ -114,7 +114,8 @@ document.body.dataset.loadingScreen=window.NCT_FEATURES?.loadingScreen?'on':'off
   if(instant||matchMedia('(prefers-reduced-motion: reduce)').matches){header.classList.add('nav-instant');done();requestAnimationFrame(()=>requestAnimationFrame(()=>header.classList.remove('nav-instant')))}else closing=setTimeout(done,240);
  }
  toggle.addEventListener('click',()=>set(!header.classList.contains('nav-open')));
- header.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>set(false,false,true)));
+ /* on phones a page pick reloads the site (index.html); keep the menu up until the new page paints, otherwise closing it scrolls the old page to its top and the home hero flashes */
+ header.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.page!=='battle'&&matchMedia('(max-width:800px)').matches)return;set(false,false,true)}));
  document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
  document.addEventListener('click',e=>{if(!header.contains(e.target))set(false)});
 })();
