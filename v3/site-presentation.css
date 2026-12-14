@@ -2302,3 +2302,7 @@ body:not(.battle-wide) #home .site-hero .site-eyebrow {text-shadow:0 1px 2px rgb
  body:not(.battle-wide) .site-header.is-over-content,body:not(.battle-wide):has(#home:not(.hide)) .site-header.is-over-content {background:rgb(11 11 13 / 94%);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:#252223}
  body:not(.battle-wide) :is(#learn,#rules,#decks) .site-page-heading {padding-top:212px}
 }
+/* desktop menu: all items white; the red underline alone marks the current page */
+@media(min-width:801px) {
+ body:not(.battle-wide) .site-header nav button {color:#f4f2ef}
+}
