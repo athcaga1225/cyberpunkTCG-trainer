@@ -2240,7 +2240,6 @@ body:not(.battle-wide) main>section:not(.hide) :is(.hero-art,.learn-hero-art,.ru
 
 @media(max-width:800px) {
  body:not(.battle-wide) :is(.learning-layout,.rules-layout) {gap:20px}
- body:not(.battle-wide) .site-header.is-scrolled::after {opacity:1}
  body:not(.battle-wide) :is(#learn .learning-sidebar,#rules .rules-index) {margin:0 -24px;padding:4px 0;top:calc(68px + env(safe-area-inset-top,0px));background:var(--site-bg)}
  body:not(.battle-wide) :is(#learn .learning-sidebar #chapterNav,#rules .rules-index #rulesNav) {padding:0 24px;gap:4px;overflow-x:auto;overflow-y:hidden}
  body:not(.battle-wide) :is(#learn .learning-sidebar #chapterNav,#rules .rules-index #rulesNav) button,

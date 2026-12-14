@@ -775,27 +775,3 @@ document.body.dataset.loadingScreen=window.NCT_FEATURES?.loadingScreen?'on':'off
  queueChapterRail();
 })();
 
-/* temporary diagnostics for the phone header (open the site with ?hdrdebug=1): shows what the header is doing, live */
-(function(){
- 'use strict';
- if(!/[?&]hdrdebug=1/.test(location.search))return;
- const errs=[];addEventListener('error',e=>errs.push((e.message||'error')+' @'+(e.lineno||'')));
- const box=document.createElement('pre');box.style.cssText='position:fixed;left:6px;right:6px;bottom:6px;z-index:2147483647;margin:0;padding:8px;background:rgba(0,0,0,.85);color:#7CFC8A;font:11px/1.35 ui-monospace,Menlo,monospace;white-space:pre-wrap;pointer-events:none;border:1px solid #7CFC8A';
- document.body.appendChild(box);
- const f=n=>Math.round(n);
- function tick(){
-  const h=document.querySelector('.site-header'),nav=h&&h.querySelector('nav'),hc=h?getComputedStyle(h):null,ha=h?getComputedStyle(h,'::after'):null;
-  const art=[...document.querySelectorAll('#home .hero-art,.site-page-heading>[class*="hero-art"]')].find(e=>e.offsetParent!==null);
-  const r=art&&art.getBoundingClientRect(),vv=window.visualViewport;
-  const at=document.elementFromPoint(innerWidth/2,h?h.offsetHeight-6:40);
-  box.textContent=['page '+location.hash+'  scrollY '+f(scrollY)+'  scroller '+f(document.scrollingElement.scrollTop)+'  vv.top '+(vv?f(vv.offsetTop)+'/'+f(vv.pageTop):'-'),
-   'header .'+(h?h.className.replace(/\s+/g,'.'):'-')+'  h '+(h?h.offsetHeight:'-')+'  pos '+(hc?hc.position:'-'),
-   'header bg '+(hc?hc.backgroundColor+' '+hc.backgroundImage.slice(0,40):'-'),
-   '::after opacity '+(ha?ha.opacity:'-')+'  html .'+document.documentElement.className.replace(/\s+/g,'.'),
-   'nav '+(nav?getComputedStyle(nav).display+' vis '+getComputedStyle(nav).visibility+' op '+getComputedStyle(nav).opacity:'-'),
-   'art '+(art?art.className+' top '+f(r.top)+' bottom '+f(r.bottom):'none'),
-   'at header bottom: '+(at?at.tagName.toLowerCase()+'.'+String(at.className||'').split(' ')[0]:'-'),
-   'errors '+(errs.length?errs.slice(-2).join(' | '):'none')].join('\n');
- }
- setInterval(tick,250);tick();
-})();
