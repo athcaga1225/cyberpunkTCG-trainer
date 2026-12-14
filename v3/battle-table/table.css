@@ -5,7 +5,7 @@ html,body{margin:0;background:#0b0b0d;color:var(--ink);font-family:"PingFang TC"
 *,*::before,*::after{box-sizing:border-box}
 button{font-family:inherit}
 
-.bt-app{height:100dvh;min-height:620px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:radial-gradient(ellipse 70% 60% at 50% 55%,#1a1a1d 0%,#0b0b0d 75%);overflow:clip}
+.bt-app{height:100dvh;min-height:620px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 4px),radial-gradient(ellipse 70% 60% at 50% 55%,#1a1a1d 0%,#0b0b0d 75%);overflow:clip} /* same 4px scan lines as the site background */
 
 /* ---------- buttons: site chip + primary ---------- */
 .bt-chip{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;background:#0f0e10;border:1px solid #3d3739;border-radius:0;color:#cfc8c5;font:600 14px/1 "Chakra Petch","PingFang TC","Noto Sans TC",sans-serif;letter-spacing:.56px;text-decoration:none;cursor:pointer}
