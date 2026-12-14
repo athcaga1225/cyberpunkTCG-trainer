@@ -2318,3 +2318,7 @@ body:not(.battle-wide) #home .site-hero .site-eyebrow {text-shadow:0 1px 2px rgb
   body:not(.battle-wide) .site-header.nav-open nav button {opacity:0;transform:translateX(-18px)}
  }
 }
+/* phones: 官方網站 link sits at the right under the disclaimer */
+@media(max-width:800px) {
+ body:not(.battle-wide) .site-footer>div {align-self:flex-end}
+}
