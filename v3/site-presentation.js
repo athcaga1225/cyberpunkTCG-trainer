@@ -470,7 +470,7 @@ document.body.dataset.loadingScreen=window.NCT_FEATURES?.loadingScreen?'on':'off
  const spans=document.querySelectorAll('#home .hero-facts>span');if(spans.length!==3||spans[0].querySelector('.hf-icon'))return;
  const P=['<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',
   '<rect x="8" y="3" width="11" height="15" rx="1.5"/><path d="M5 6.5V19a1.5 1.5 0 0 0 1.5 1.5H15"/>',
-  '<path d="M7.5 2.5v1.8M3 5.5h9M10.6 5.5C9.7 9 7.2 11.6 3.4 13M4.4 5.5c.9 3.5 3.4 6.1 7.2 7.5M12.5 21l4-9.5 4 9.5M14 18h5"/>']; /* 繁中: a 文/A language mark */
+  '<path d="M7.5 2.5v1.8M3 5.5h9M10.6 5.5C9.7 9 7.2 11.6 3.4 13M4.4 5.5c.9 3.5 3.4 6.1 7.2 7.5M12.5 19l4-9.5 4 9.5M14 16h5"/>']; /* 繁中: a 文/A language mark */
  spans.forEach((s,i)=>{const t=document.createElement('template');t.innerHTML='<svg class="hf-icon" viewBox="0 0 24 24" aria-hidden="true">'+P[i]+'</svg>';s.prepend(t.content.firstElementChild)});
 })();
 // Catalogue updates keep the list visible; only newly loaded artwork fades in.
@@ -775,3 +775,20 @@ document.body.dataset.loadingScreen=window.NCT_FEATURES?.loadingScreen?'on':'off
  queueChapterRail();
 })();
 
+
+/* temporary diagnostics for page switches on phones (open the site with ?navdebug=1): logs every scroll position change after a menu tap */
+(function(){
+ 'use strict';
+ if(!/[?&]navdebug=1/.test(location.search))return;
+ const box=document.createElement('pre');box.style.cssText='position:fixed;left:6px;right:6px;bottom:6px;z-index:2147483647;margin:0;padding:8px;max-height:46vh;overflow:hidden;background:rgba(0,0,0,.88);color:#7CFC8A;font:11px/1.35 ui-monospace,Menlo,monospace;white-space:pre-wrap;pointer-events:none;border:1px solid #7CFC8A';
+ document.body.appendChild(box);
+ let t0=performance.now(),lines=[],last=-1;
+ const log=m=>{lines.push(Math.round(performance.now()-t0)+'ms '+m);lines=lines.slice(-22);box.textContent=lines.join('\n')};
+ const st=window.scrollTo.bind(window);window.scrollTo=function(...a){log('scrollTo('+a.map(x=>typeof x==='object'?JSON.stringify(x):x).join(',')+') from '+Math.round(scrollY)+' html.'+document.documentElement.className);return st(...a)};
+ const sb=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(...a){log('scrollIntoView '+(this.id||this.className||this.tagName)+' '+JSON.stringify(a[0]||''));return sb.apply(this,a)};
+ const fo=HTMLElement.prototype.focus;HTMLElement.prototype.focus=function(o){log('focus '+(this.id||this.className||this.tagName)+(o&&o.preventScroll?' (noscroll)':''));return fo.call(this,o)};
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-page],[data-go],.nav-toggle');if(b){t0=performance.now();lines=[];log('click '+(b.dataset.page||b.dataset.go||'toggle')+' at scrollY '+Math.round(scrollY))}},true);
+ addEventListener('hashchange',()=>log('hashchange '+location.hash));
+ addEventListener('scroll',()=>{const y=Math.round(scrollY);if(y!==last){last=y;log('scroll '+y)}},{passive:true});
+ (function poll(){const y=Math.round(scrollY);if(y!==last){last=y;log('poll '+y)}requestAnimationFrame(poll)})();
+})();
