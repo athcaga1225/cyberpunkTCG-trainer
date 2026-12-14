@@ -96,7 +96,10 @@ document.body.dataset.loadingScreen=window.NCT_FEATURES?.loadingScreen?'on':'off
   toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'關閉選單':'開啟選單');
   if(open){saved=scrollY;header.classList.remove('nav-closing');header.classList.add('nav-open');document.documentElement.classList.add('nav-locked');return}
   header.classList.remove('nav-open');header.classList.add('nav-closing');
-  const done=()=>{header.classList.remove('nav-closing');document.documentElement.classList.remove('nav-locked');scrollTo(0,restore?saved:0); /* a page switch lands at the top: iOS ignores the page's own scrollTo while the menu holds overflow:hidden */requestAnimationFrame(()=>window.dispatchEvent(new Event('scroll')))};
+  const done=()=>{header.classList.remove('nav-closing');document.documentElement.classList.remove('nav-locked');
+   /* a page switch lands at the top. iOS Safari ignores scrollTo while the menu's overflow:hidden is still applied (the class removal is not laid out yet), so repeat it after the next frames */
+   const y=restore?saved:0,go=()=>{scrollTo(0,y);window.dispatchEvent(new Event('scroll'))};
+   go();requestAnimationFrame(()=>requestAnimationFrame(go));if(!restore){setTimeout(go,80);setTimeout(go,240)}};
   if(instant||matchMedia('(prefers-reduced-motion: reduce)').matches){header.classList.add('nav-instant');done();requestAnimationFrame(()=>requestAnimationFrame(()=>header.classList.remove('nav-instant')))}else closing=setTimeout(done,240);
  }
  toggle.addEventListener('click',()=>set(!header.classList.contains('nav-open')));
