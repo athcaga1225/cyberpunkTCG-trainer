@@ -110,14 +110,7 @@ document.body.dataset.loadingScreen=window.NCT_FEATURES?.loadingScreen?'on':'off
    const y=restore?saved:0,go=()=>{scrollTo(0,y);window.dispatchEvent(new Event('scroll'))};
    go();requestAnimationFrame(()=>requestAnimationFrame(go));
    if(!restore){setTimeout(go,80);setTimeout(go,240);
-    /* iOS: jumping to the top re-expands Safari's toolbar; it shifts the page ~33px while scrollY keeps reading 0, so a plain scrollTo(0,0) does nothing.
-       Once the toolbar has settled, nudge to 1px and back to 0 so Safari really moves to the top. Skipped if the visitor has started scrolling. */
-    let touched=false;const off=()=>{touched=true};addEventListener('touchstart',off,{once:true,passive:true});addEventListener('wheel',off,{once:true,passive:true});
-    /* the 1px nudge was not enough (debug log: DOM positions identical, Safari still drew the page ~32px high).
-       Finish with a short smooth scroll up, which Safari handles like a finger pulling to the top. */
-    let nudged=false;const nudge=()=>{if(touched||nudged||scrollY>2)return;nudged=true;scrollTo(0,40);requestAnimationFrame(()=>scrollTo({top:0,behavior:'smooth'}))};
-    setTimeout(nudge,450);
-    if(window.visualViewport){const vv=window.visualViewport,onR=()=>{};vv.addEventListener('resize',onR);setTimeout(()=>vv.removeEventListener('resize',onR),1200)}}};
+}};
   if(instant||matchMedia('(prefers-reduced-motion: reduce)').matches){header.classList.add('nav-instant');done();requestAnimationFrame(()=>requestAnimationFrame(()=>header.classList.remove('nav-instant')))}else closing=setTimeout(done,240);
  }
  toggle.addEventListener('click',()=>set(!header.classList.contains('nav-open')));
@@ -785,21 +778,3 @@ document.body.dataset.loadingScreen=window.NCT_FEATURES?.loadingScreen?'on':'off
 })();
 
 
-/* temporary diagnostics for page switches on phones (open the site with ?navdebug=1): logs every scroll position change after a menu tap */
-(function(){
- 'use strict';
- if(!/[?&]navdebug=1/.test(location.search))return;
- const box=document.createElement('pre');box.style.cssText='position:fixed;left:6px;right:6px;bottom:6px;z-index:2147483647;margin:0;padding:8px;max-height:46vh;overflow:hidden;background:rgba(0,0,0,.88);color:#7CFC8A;font:11px/1.35 ui-monospace,Menlo,monospace;white-space:pre-wrap;pointer-events:none;border:1px solid #7CFC8A';
- document.body.appendChild(box);
- let t0=performance.now(),lines=[],last=-1;
- const now=()=>{const vv=window.visualViewport,r=e=>{const x=document.querySelector(e);return x?Math.round(x.getBoundingClientRect().top):'-'};return 'NOW y '+Math.round(scrollY)+' vv '+(vv?Math.round(vv.offsetTop)+'/'+Math.round(vv.pageTop)+'/'+Math.round(vv.height):'-')+' ih '+innerHeight+' html '+Math.round(document.documentElement.getBoundingClientRect().top)+' main '+r('main')+' eyebrow '+r('main>section:not(.hide) .site-eyebrow')+' header '+r('.site-header')};
- const log=m=>{lines.push(Math.round(performance.now()-t0)+'ms '+m);lines=lines.slice(-18);box.textContent=now()+'\n'+lines.join('\n')};
- setInterval(()=>{box.textContent=now()+'\n'+lines.join('\n')},200);
- const st=window.scrollTo.bind(window);window.scrollTo=function(...a){log('scrollTo('+a.map(x=>typeof x==='object'?JSON.stringify(x):x).join(',')+') from '+Math.round(scrollY)+' html.'+document.documentElement.className);return st(...a)};
- const sb=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(...a){log('scrollIntoView '+(this.id||this.className||this.tagName)+' '+JSON.stringify(a[0]||''));return sb.apply(this,a)};
- const fo=HTMLElement.prototype.focus;HTMLElement.prototype.focus=function(o){log('focus '+(this.id||this.className||this.tagName)+(o&&o.preventScroll?' (noscroll)':''));return fo.call(this,o)};
- document.addEventListener('click',e=>{const b=e.target.closest('[data-page],[data-go],.nav-toggle');if(b){t0=performance.now();lines=[];log('click '+(b.dataset.page||b.dataset.go||'toggle')+' at scrollY '+Math.round(scrollY))}},true);
- addEventListener('hashchange',()=>log('hashchange '+location.hash));
- addEventListener('scroll',()=>{const y=Math.round(scrollY);if(y!==last){last=y;log('scroll '+y)}},{passive:true});
- (function poll(){const y=Math.round(scrollY);if(y!==last){last=y;log('poll '+y)}requestAnimationFrame(poll)})();
-})();
