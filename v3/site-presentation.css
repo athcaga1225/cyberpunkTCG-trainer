@@ -1636,10 +1636,10 @@ body:not(.battle-wide) #home .hero-facts>span:last-child strong {font-size:32px;
  body:not(.battle-wide) #home .hero-facts>span {column-gap:8px}
  body:not(.battle-wide) #home .hero-facts>span:last-child strong {font-size:24px;line-height:29px}
 }
-/* phones: icon above value and caption */
+/* phones: icon on the left of value and caption, like desktop */
 @media(max-width:700px) {
- body:not(.battle-wide) #home .hero-facts>span {display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
- body:not(.battle-wide) #home .hero-facts .hf-icon {width:28px;height:28px;margin-bottom:2px}
+ body:not(.battle-wide) #home .hero-facts>span {column-gap:7px;row-gap:3px}
+ body:not(.battle-wide) #home .hero-facts .hf-icon {width:26px;height:26px}
 }
 /* Keep the catalogue visible during updates; new artwork fades over its placeholder. */
 body:not(.battle-wide) #decks #betaResults .beta-tile:nth-child(n) {animation:none}
@@ -2305,4 +2305,7 @@ body:not(.battle-wide) #home .site-hero .site-eyebrow {text-shadow:0 1px 2px rgb
 /* desktop menu: all items white; the red underline alone marks the current page */
 @media(min-width:801px) {
  body:not(.battle-wide) .site-header nav button {color:#f4f2ef}
+}
+@media(max-width:800px) {
+ body:not(.battle-wide) #home .hero-actions {gap:18px}
 }
