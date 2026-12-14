@@ -458,7 +458,7 @@ document.body.dataset.loadingScreen=window.NCT_FEATURES?.loadingScreen?'on':'off
  const spans=document.querySelectorAll('#home .hero-facts>span');if(spans.length!==3||spans[0].querySelector('.hf-icon'))return;
  const P=['<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',
   '<rect x="8" y="3" width="11" height="15" rx="1.5"/><path d="M5 6.5V19a1.5 1.5 0 0 0 1.5 1.5H15"/>',
-  '<path d="M4 5h7M9 3v2c0 4.4-2.2 8-5 8M5 9c0 2.1 3 3.9 6.7 4M12 20l4-9 4 9M19.1 18h-6.2"/>']; /* 繁中: a 文/A language mark */
+  '<path d="M7.5 2.5v1.8M3 5.5h9M10.6 5.5C9.7 9 7.2 11.6 3.4 13M4.4 5.5c.9 3.5 3.4 6.1 7.2 7.5M12.5 21l4-9.5 4 9.5M14 18h5"/>']; /* 繁中: a 文/A language mark */
  spans.forEach((s,i)=>{const t=document.createElement('template');t.innerHTML='<svg class="hf-icon" viewBox="0 0 24 24" aria-hidden="true">'+P[i]+'</svg>';s.prepend(t.content.firstElementChild)});
 })();
 // Catalogue updates keep the list visible; only newly loaded artwork fades in.
