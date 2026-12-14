@@ -2296,3 +2296,9 @@ body:not(.battle-wide) #home .site-hero .site-eyebrow {text-shadow:0 1px 2px rgb
 @media(max-width:800px) {
  body:not(.battle-wide) #home .hero-art::after {background:linear-gradient(0deg,var(--site-bg) 0%,rgba(11,11,13,.85) 28%,rgba(11,11,13,.62) 52%,rgba(11,11,13,.3) 70%,transparent 84%),linear-gradient(180deg,rgba(11,11,13,.45) 0%,transparent 18%)}
 }
+/* desktop: like the home page and phones, every page's header floats see-through over its hero art and turns solid only once the art has scrolled away */
+@media(min-width:801px) {
+ body:not(.battle-wide) .site-header,body:not(.battle-wide):has(#home:not(.hide)) .site-header,body:not(.battle-wide) .site-header.is-scrolled,body:not(.battle-wide):has(#home:not(.hide)) .site-header.is-scrolled {position:fixed;top:0;left:0;right:0;background:linear-gradient(180deg,rgba(11,11,13,.85) 0%,rgba(11,11,13,.45) 60%,rgba(11,11,13,0) 100%) border-box no-repeat;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:1px solid transparent;transition:background-color .2s,border-color .2s}
+ body:not(.battle-wide) .site-header.is-over-content,body:not(.battle-wide):has(#home:not(.hide)) .site-header.is-over-content {background:rgb(11 11 13 / 94%);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:#252223}
+ body:not(.battle-wide) :is(#learn,#rules,#decks) .site-page-heading {padding-top:212px}
+}
