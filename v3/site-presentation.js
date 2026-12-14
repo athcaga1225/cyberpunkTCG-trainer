@@ -113,9 +113,11 @@ document.body.dataset.loadingScreen=window.NCT_FEATURES?.loadingScreen?'on':'off
     /* iOS: jumping to the top re-expands Safari's toolbar; it shifts the page ~33px while scrollY keeps reading 0, so a plain scrollTo(0,0) does nothing.
        Once the toolbar has settled, nudge to 1px and back to 0 so Safari really moves to the top. Skipped if the visitor has started scrolling. */
     let touched=false;const off=()=>{touched=true};addEventListener('touchstart',off,{once:true,passive:true});addEventListener('wheel',off,{once:true,passive:true});
-    const nudge=()=>{if(touched||scrollY>2)return;scrollTo(0,1);requestAnimationFrame(()=>scrollTo(0,0))};
-    setTimeout(nudge,420);setTimeout(nudge,800);
-    if(window.visualViewport){const vv=window.visualViewport,onR=()=>{if(!touched)requestAnimationFrame(nudge)};vv.addEventListener('resize',onR);setTimeout(()=>vv.removeEventListener('resize',onR),1200)}}};
+    /* the 1px nudge was not enough (debug log: DOM positions identical, Safari still drew the page ~32px high).
+       Finish with a short smooth scroll up, which Safari handles like a finger pulling to the top. */
+    let nudged=false;const nudge=()=>{if(touched||nudged||scrollY>2)return;nudged=true;scrollTo(0,40);requestAnimationFrame(()=>scrollTo({top:0,behavior:'smooth'}))};
+    setTimeout(nudge,450);
+    if(window.visualViewport){const vv=window.visualViewport,onR=()=>{};vv.addEventListener('resize',onR);setTimeout(()=>vv.removeEventListener('resize',onR),1200)}}};
   if(instant||matchMedia('(prefers-reduced-motion: reduce)').matches){header.classList.add('nav-instant');done();requestAnimationFrame(()=>requestAnimationFrame(()=>header.classList.remove('nav-instant')))}else closing=setTimeout(done,240);
  }
  toggle.addEventListener('click',()=>set(!header.classList.contains('nav-open')));
