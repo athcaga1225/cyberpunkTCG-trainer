@@ -81,7 +81,16 @@ document.body.dataset.loadingScreen=window.NCT_FEATURES?.loadingScreen?'on':'off
  const settle=()=>{if(scrollY<8)header.classList.remove('is-over-content');[0,120,300,600,1000,1600,2500].forEach(t=>setTimeout(update,t))};
  window.addEventListener('hashchange',settle);
  const mo=new MutationObserver(settle);document.querySelectorAll('main>section,body>section,[data-page-section]').forEach(sec=>mo.observe(sec,{attributes:true,attributeFilter:['class','hidden']}));
- window.addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(update)},{passive:true});
+ const queue=()=>{if(!frame)frame=requestAnimationFrame(update)};
+ window.addEventListener('scroll',queue,{passive:true});
+ /* iOS Safari can move the page (fragment jump, scroll restore, menu unlock) without a usable scroll event: watching the hero art and a marker at the very top of the page re-checks whenever either crosses the header line */
+ if(window.IntersectionObserver){
+  const mark=document.createElement('div');mark.setAttribute('aria-hidden','true');mark.style.cssText='position:absolute;top:0;left:0;width:1px;height:8px;pointer-events:none';document.body.prepend(mark);
+  const io=new IntersectionObserver(queue,{rootMargin:'-60px 0px 0px 0px',threshold:[0,1]});
+  io.observe(mark);document.querySelectorAll('#home .hero-art,.site-page-heading>[class*="hero-art"]').forEach(a=>io.observe(a));
+  const io2=new IntersectionObserver(queue,{threshold:[0,1]});io2.observe(mark);
+ }
+ window.addEventListener('pageshow',settle);
  update();
 })();
 
