@@ -2,7 +2,7 @@
 (function(root,factory){const api=factory(typeof module!=='undefined'&&module.exports?require('./battle-actions.js'):root.NCTV3Actions,typeof module!=='undefined'&&module.exports?require('./mirror-combat.js'):root.NCTV3Combat);if(typeof module!=='undefined'&&module.exports)module.exports=api;if(root)root.NCTV3Guide=api;})(typeof globalThis!=='undefined'?globalThis:this,(A,C)=>{
  'use strict';
  const sources=s=>[...s.player.eddies.filter(c=>c.ready).map(c=>({kind:'eddie',id:c.id,label:'Eddie '+(s.player.eddies.indexOf(c)+1)})),...s.player.legends.filter(c=>c.ready&&(!c.faceUp||c.sellTag)).map(c=>({kind:'legend',id:c.id,label:c.name}))];
- const canAttack=u=>!u.cannotAttack&&u.ready&&(!u.lag||u.goSolo)&&!u.deferredEffect&&!u.unimplementedEffect;
+ const canAttack=u=>!u.cannotAttack&&u.ready&&(!u.lag||u.goSolo||u.adrenaline)&&!u.deferredEffect&&!u.unimplementedEffect;
  function targets(s,u){
   if(s.ai.practiceBot?.kind==='mirror-the-heist')return C.targets(s,'player',u?.id);
   if(!u||!canAttack(u))return {units:[],gigs:false};

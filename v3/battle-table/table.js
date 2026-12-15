@@ -10,7 +10,8 @@ const $=id=>document.getElementById(id);
 const P=window.NCTV3TurnPractice,E=window.NCTV3Effects,C=window.NCTV3Combat,G=window.NCTV3Guide,SM=window.NCTV3StarterMatch;
 const REF=window.NCTV3CardReference||{},L=window.NCTLocale;
 if(!P||!E||!C||!G||!SM){$('hint').textContent='對戰引擎沒有載入，請重新整理頁面。';return;}
-const zh=n=>(L&&L.cardName(n))||n;
+const EXTRA=window.NCTExtraCards;
+const zh=n=>EXTRA.get(n)?.nameZh||(L&&L.cardName(n))||n;
 const TYPE={Unit:'單位',Gear:'裝備',Program:'程式',Legend:'傳奇'};
 const SHAPE={4:'20,4 37,35 3,35',6:'6,6 34,6 34,34 6,34',8:'20,2 38,20 20,38 2,20',10:'20,2 37,16 20,38 3,16',12:'20,2 38,15 31,37 9,37 2,15',20:'20,2 37,11 37,29 20,38 3,29 3,11'};
 const rnd=n=>1+Math.floor(Math.random()*n);
@@ -31,7 +32,7 @@ const pickAi=()=>DECK.ai==='random'?(Math.random()<.5?'theHeist':'embracingPower
 const HP=window.NCTV3Heist,EPD=window.NCTV3Embracing,PT=window.NCTV3TurnPractice;
 const CUSTOM_KEY='nct-bt-custom';
 const loadCustom=()=>{try{return JSON.parse(localStorage.getItem(CUSTOM_KEY)||'null');}catch(e){return null;}};
-const mainSpec=n=>HP.byName.get(n)||EPD.byName.get(n);
+const mainSpec=n=>HP.byName.get(n)||EPD.byName.get(n)||EXTRA.get(n);
 const LEGEND_POOL=()=>[...['viktor','v','jackie'].map(k=>(PT.legendSpecs||{})[k]).filter(Boolean),...EPD.legends];
 function applyCustom(st,c){
   const p=st.player,cards=[];
@@ -84,9 +85,9 @@ function run(fn,{keepSel=false}={}){
 /* ---------- card facts ---------- */
 function facts(card){
   const name=typeof card==='string'?card:card.name;const c=typeof card==='string'?{}:card;
-  const r=RETAIL[name]||{},ref=REF[name]||{};
+  const r=RETAIL[name]||{},ref=REF[name]||r;
   return {name,zh:zh(name),type:c.type||r.type||ref.type,cost:c.cost??r.retailCost??ref.cost??null,power:c.power??r.retailPower??ref.power??null,ram:r.retailRam??null,
-    sellTag:c.sellTag??false,img:r.retailImageUrl?'art/'+r.retailImageUrl.split('/').pop():'',full:r.retailImageUrl?'../'+r.retailImageUrl.replace(/^v3\//,''):'',
+    sellTag:c.sellTag??r.sellTag??false,img:EXTRA.has(name)?'../'+r.retailImageUrl.slice(3):r.retailImageUrl?'art/'+r.retailImageUrl.split('/').pop():'',full:r.retailImageUrl?'../'+r.retailImageUrl.replace(/^v3\//,''):'',
     text:ref.abilityZh||'',textEn:r.officialRulesEnglish||ref.abilityEnglish||'',betaText:!!r.printedRulesDifferFromBeta};
 }
 function cardImg(f,full){const img=new Image();img.alt='';img.decoding='async';img.draggable=false;img.src=full?(f.full||f.img):f.img;img.onerror=()=>img.remove();return img;}
@@ -195,7 +196,7 @@ function clickMyUnit(u){
   if(!myMain())return;
   const t=C.targets(s,'player',u.id);
   if(!t.gigs&&!t.units.length){
-    return say(u.lag&&!u.goSolo?'這個單位剛登場（Lag），這回合不能攻擊':!u.ready?'這個單位已橫置，不能攻擊':'現在沒有合法的攻擊目標（對手單位必須是橫置的）');
+    return say(u.lag&&!u.goSolo&&!u.adrenaline?'這個單位剛登場（Lag），這回合不能攻擊':!u.ready?'這個單位已橫置，不能攻擊':'現在沒有合法的攻擊目標（對手單位必須是橫置的）');
   }
   UI.legend=null;UI.attacker=UI.attacker===u.id?null:u.id;render();
 }
@@ -259,10 +260,10 @@ function unitNode(u,mine){
   const f=facts(u),w=el('div','bt-unit');w.dataset.id=u.id;w.classList.toggle('is-spent',!u.ready);
   const c=el('figure','bt-card');c.tabIndex=0;c.append(el('figcaption',null,f.zh),cardImg(f));
   c.append(el('i','bt-power',String(C.power(u))));
-  if(u.lag&&!u.goSolo)c.append(el('i','bt-lag','LAG'));
+  if(u.lag&&!u.goSolo&&!u.adrenaline)c.append(el('i','bt-lag','LAG'));
   previewOn(c,u);w.append(c);
   (u.gear||[]).forEach((g,gi)=>{const t=el('button','bt-gear',facts(g).zh);t.type='button';t.style.setProperty('--gi',-gi);previewOn(t,g);w.append(t);});
-  if(mine){w.dataset.drop='myUnit';c.setAttribute('role','button');c.setAttribute('aria-label',f.zh+'，戰力 '+C.power(u)+(u.ready?'，就緒':'，已橫置')+(u.lag?'，Lag':''));
+  if(mine){w.dataset.drop='myUnit';c.setAttribute('role','button');c.setAttribute('aria-label',f.zh+'，戰力 '+C.power(u)+(u.ready?'，就緒':'，已橫置')+(u.lag&&!u.adrenaline?'，Lag':''));
     w.addEventListener('click',e=>{if(e.target.closest('.bt-gear'))return;clickMyUnit(u);});c.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clickMyUnit(u);}});}
   else{w.dataset.drop='rivalUnit';w.addEventListener('click',()=>actOnTarget('rivalUnit',u.id));}
   return w;
@@ -895,6 +896,7 @@ addEventListener('resize',()=>{fit();placeSpot();});
 /* ---------- boot ---------- */
 fetch('../retail-starters.json?v=1').then(r=>r.ok?r.json():Promise.reject(r.status)).catch(()=>({cards:[]})).then(m=>{
   (m.cards||[]).forEach(c=>{if(!RETAIL[c.name])RETAIL[c.name]=c;});
+  EXTRA.forEach(c=>{RETAIL[c.name]={...c,retailCost:c.cost,retailRam:c.ram,retailPower:c.power};});
   startNew();
   render();fit();if(document.fonts)document.fonts.ready.then(fit);
   openDialog();

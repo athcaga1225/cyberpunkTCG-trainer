@@ -19,7 +19,7 @@
  function targets(s,who,id){
   if(!['player','ai'].includes(who)||s.finished||s.pendingAttack||E.pending(s)||s.turn!==who||s.phase!=='main'||restriction(s))return {units:[],gigs:false};
   const u=s[who].units.find(u=>u.id===id);
-  if(!u||u.cannotAttack||!u.ready||(u.lag&&!u.goSolo)||!supported(u))return {units:[],gigs:false};
+  if(!u||u.cannotAttack||!u.ready||(u.lag&&!u.goSolo&&!u.adrenaline)||!supported(u))return {units:[],gigs:false};
   return {units:s[other(who)].units.filter(d=>!d.ready&&supported(d)).map(d=>d.id),gigs:!u.unitTargetsOnly&&s[other(who)].gigs.length>0};
  }
  function begin(s,who,id,target){

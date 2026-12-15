@@ -80,6 +80,7 @@
  }
  function onPlay(s,who,card){
   if(!active(s))return;
+  if(card.entryEffect==="draw-two")queue(s,who,"draw",{source:card.name,count:2});
   if(card.entryEffect==='chrome')queue(s,who,'chrome',{source:card.name});
   if(card.entryEffect==='even-draw')queue(s,who,'evenDraw',{source:card.name});
   if(card.entryEffect==='minotaur')queue(s,who,'defeatUnit',{source:card.name,powerMax:5,targetSides:[other(who)],higherCred:true});
@@ -92,6 +93,7 @@
   if(!u.ready)return false;
   u.ready=false;
   if(active(s))for(const g of u.gear||[]){
+   if(g.spendEffect==="draw-one")queue(s,who,"draw",{source:g.name,count:1});
    if(g.spendEffect==='faceplate')queue(s,who,'adjust',{source:g.name,min:-1,max:1,drawOnDistinct:3});
    if(g.spendEffect==='rippler')queue(s,who,'rippler',{source:g.name});
    if(g.spendEffect==='radioport')queue(s,who,'radioport',{source:g.name});
@@ -118,6 +120,7 @@
  function endTurn(s,who){
   for(const host of [...s[who].units,...s[who].legends.filter(l=>l.faceUp)])for(const g of host.gear||[])if(g.endReadyHost)queue(s,who,'readyHost',{source:g.name,unitId:host.id});
   for(const u of s[who].units){
+   if(u.endReadyIfBehind&&cred(s,who)<cred(s,other(who)))queue(s,who,"readyHost",{source:u.name,unitId:u.id});
    if(u.endReadyEddie&&u.stoleGigThisTurn)queue(s,who,'readyEddies',{source:u.name,count:1});
    if((u.name==='V'||u.name.startsWith('V: ')))for(const g of u.gear||[])if(g.attackEffect==='dying-night')queue(s,who,'readyEddies',{source:g.name,count:2});
   }
