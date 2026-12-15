@@ -50,7 +50,7 @@
   next.pendingAttack={attackingSide:who,defendingSide:rival,attackerId:id,target:target.kind==='gig'?{kind:'gig'}:{kind:'unit',defenderId:target.defenderId},preferredGigIds:target.gigIds};
   E.attack(next,who,u);
   const events=[];E.pump(next,events);
-  return ok(next,[u.name+' 宣告攻擊 '+(target.kind==='gig'?'委託區':next[rival].units.find(d=>d.id===target.defenderId).name),...events,...(!next.finished?['先完成待結算能力，再處理防守反應']:[])]);
+  return ok(next,[u.name+' 宣告攻擊 '+(target.kind==='gig'?'委託區':s[rival].units.find(d=>d.id===target.defenderId).name),...events,...(next.pendingAttack?['先完成待結算能力，再處理防守反應']:[])]);
  }
  function context(s){
   const p=s.pendingAttack;
@@ -142,7 +142,7 @@
    E.stealDice(next,attack.attackingSide,attacker,ids,events);
 
   }
-  if(!next.finished){delete attacker.attackPowerModifier;next.pendingAttack=null;next.phase='main';next.step='actions';E.pump(next,events);}
+  if(!next.finished){next.pendingAttack=null;next.phase='main';next.step='actions';E.pump(next,events);}
   return ok(next,events);
  }
  function plan(s,who){

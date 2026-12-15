@@ -137,7 +137,7 @@ jobs:
         run: V3_OPPONENT_DECK=embracingPower node tests/v3-full-match.test.js
       - name: Verify 100 Embracing Power vs Heist matches
         run: V3_TEST_DECK=embracingPower V3_OPPONENT_DECK=theHeist node tests/v3-full-match.test.js
-      - name: Verify 100 retail matches against both starter decks
+      - name: Verify 200 retail matches against both starter decks
         run: V3_TEST_DECK=retail node tests/v3-full-match.test.js
 
       - name: Verify battle table assets, script syntax and element ids

@@ -1182,3 +1182,136 @@ for(const intrinsic of [true,false]){
  assert.equal(r.state.player.hand.length,s.player.hand.length+2);
  assert.equal(E.pending(r.state)?.type,'adjust');
 }
+
+// CR 9.21–24: Overwatch can end an attack during the reaction window.
+for(const protectedByGear of [false,true]){
+ const s=setup11();s.turn='ai';s.player.units[0].gear=[unit('093')];
+ s.ai.units[0]={...target('enemy',4),cost:1,gear:protectedByGear?[unit('024')]:[]};
+ const attack=C.begin(s,'ai','enemy',{kind:'gig'});assert(attack.ok,attack.reason);
+ const spent=fire11(attack.state,'a','overwatch',1);
+ const n=pick11(pick11(spent,'overwatch',unit('069').name),'snipe');
+ assert.equal(n.player.gigs.length,1);
+ assert.equal(n.phase,protectedByGear?'react':'main');
+ assert.equal(!!n.pendingAttack,protectedByGear);
+ assert.equal(C.end(n,'player').ok,protectedByGear);
+ if(protectedByGear)assert.equal(n.ai.units[0].gear.length,0);
+}
+// 089's attacking power must still count for 126 when 042 delays transfer.
+for(const prevent of [false,true]){
+ const s=setup11();s.turn='ai';s.player.units.push(unit('042'));
+ s.player.gigs[0].value=5;s.player.hand=[unit('063')];
+ s.ai.units=[target('enemy',4),unit('089'),unit('126')];
+ s.ai.eddies=[{id:'cash',ready:false}];
+ const a=C.begin(s,'ai','enemy',{kind:'gig'});assert(a.ok,a.reason);
+ const pending=C.end(a.state,'player').state;
+ assert.equal(E.pending(pending)?.mode,'prevent');
+ assert.equal(C.power(pending.ai.units[0]),6);
+ const done=prevent?pick11(pending,'prevent'):resolve(pending,{skip:true});
+ assert.equal(done.ai.eddies[0].ready,!prevent);
+ assert.equal(done.player.gigs.length,prevent?1:0);
+ assert.equal(C.power(done.ai.units[0]),4);
+}
+
+// 123 removes its own target during the attack. Finish the other triggers,
+// then resume main without offering a reaction or fighting a missing Unit.
+{
+ const s=setup11();s.player.units=[unit('123'),unit('089')];
+ s.player.units[0].gear=[unit('129')];s.ai.units[0].gear=[unit('024')];
+ const a=C.begin(s,'player','123',{kind:'unit',defenderId:'enemy'});assert(a.ok,a.reason);
+ const first=a.state.pendingEffects.find(e=>e.type==='discardPrograms');
+ const n=resolve(a.state,{effectId:first.id});
+ const pending=resolve(n,{cardIds:[unit('069').name]});
+ const done=resolve(pending,{unitId:'enemy'});
+ assert.equal(done.pendingAttack,null);assert.equal(done.phase,'main');
+ assert.equal(done.player.hand.length,s.player.hand.length);
+ assert.deepEqual(done.ai.deck.slice(0,2).map(c=>c.id).sort(),['024','enemy']);
+ assert.equal(done.player.units[0].attackPowerModifier,undefined);
+ assert(!C.end(done,'ai').ok);
+}
+
+// CR 11.5.1.5–7: decide prevention for both dice before simultaneous transfer.
+// In overtime the seventh die ends the game before any steal trigger resolves.
+for(const count of [0,1,2]){
+ const s=setup11();s.turn='ai';s.overtime=true;
+ s.player.units=[unit('042')];s.player.hand=[unit('069'),unit('069','other')];
+ s.player.gigs=[4,6,8,10,12,20].map(sides=>({id:'p'+sides,sides,value:2}));
+ s.ai.gigs=s.player.gigs.map(g=>({...g,id:'a'+g.sides}));
+ s.player.fixer=[];s.ai.fixer=[];s.ai.units=[target('enemy',10),unit('006')];
+ const a=C.begin(s,'ai','enemy',{kind:'gig'});assert(a.ok,a.reason);
+ let n=C.end(a.state,'player',['p4','p6']).state;
+ for(let i=0;i<2;i++){
+  assert.equal(n.ai.gigs.length,6);assert(!n.finished);
+  n=i<count?pick11(n,'prevent'):resolve(n,{skip:true});
+ }
+ assert.equal(n.ai.gigs.length,8-count);
+ assert.equal(n.player.gigs.length,4+count);
+ assert.equal(n.player.hand.length,2-count);
+ assert(!E.pending(n));
+ if(count<2){
+  assert.equal(n.winner,'ai');assert.equal(n.outcome.reason,'overtime-seven');
+  assert(!n.pendingAttack);assert(!P.pass(n).ok);
+ }else assert(!n.finished);
+}
+
+// Extra steal is already resolving. Its prevention must finish before the
+// unrelated d6 adjustment can change the value of the selected die.
+{
+ const s=setup11();s.player.units=[target('a',3),unit('006')];
+ s.player.units[0].gear=[unit('060')];s.ai.units=[unit('042')];
+ s.ai.hand=[];s.ai.gigs.push({id:'second',sides:8,value:4});
+ const n=steal(s);
+ const extra=n.pendingEffects.find(e=>e.type==='extraSteal');
+ const choose=resolve(n,{effectId:extra.id});
+ const after=resolve(choose,{gigId:'second'});
+ assert.equal(E.pending(after)?.type,'adjust');
+ assert.equal(after.ai.gigs.length,0);
+ assert.equal(after.player.gigs.length,3);
+}
+
+// Drawing the last card is legal. Only the next attempt loses, including
+// mid-Program, where the pending resolution and both hands must be accounted for.
+for(const size of [4,5]){
+ const s=setup11();s.player.deck=Array.from({length:size},(_,i)=>unit('059','deck'+i));
+ s.ai.deck=[];s.player.hand=[{...require('../v3/embracing-practice').byName.get('Shattered Memories'),id:'mem'}];s.ai.hand=[];
+ const played=P.program(s,'mem',sources(4));assert(played.ok,played.reason);
+ const done=resolve(played.state,{draw:true});
+ assert.equal(done.player.deck.length,0);assert.equal(done.player.hand.length,size);
+ assert.equal(done.resolvingPrograms.length,0);
+ assert.equal(done.player.trash.filter(c=>c.id==='mem').length,1);
+ assert(!E.pending(done));
+ if(size===4){
+  assert.equal(done.outcome.reason,'empty-deck');assert.equal(done.winner,'ai');
+  assert(!P.resolveEffect(done,{draw:false}).ok);
+ }else assert(!done.finished);
+}
+
+// When the last attacker disappears, the table's public command must resume
+// the bot and hand control back, without a second defense command.
+{
+ const s=setup11();s.turn='ai';s.opponentNotes=[];s.opponentMainStep='attack';
+ s.ai.units=[{...target('enemy',4),cost:1}];s.player.units[0].gear=[unit('093')];
+ const a=C.begin(s,'ai','enemy',{kind:'gig'});
+ const discard=fire11(a.state,'a','overwatch',1);
+ const aim=pick11(discard,'overwatch',unit('069').name);
+ const r=P.resolveEffect(aim,{id:E.options(aim,E.pending(aim))[0].id});
+ assert(r.ok,r.reason);assert.equal(r.state.phase,'start');assert.equal(r.state.turn,'player');
+ assert(!r.state.pendingAttack);assert.equal(r.state.player.gigs.length,1);
+}
+
+// 120 returns at end of turn, 067 defeats it. Resolve either first without
+// moving the host twice or following it with already discarded Gear.
+for(const first of ['defeatWinner','returnUnit']){
+ const s=setup11();s.player.units=[{...unit('120'),gear:[unit('024')]}];
+ const boosted=resolve(use(s,'067'),{side:'player',unitId:'120'});
+ const a=C.begin(boosted,'player','120',{kind:'gig'});assert(a.ok,a.reason);
+ const n=C.end(a.state,'ai').state;
+ const end=P.pass(n);assert(end.ok,end.reason);
+ const e=end.state.pendingEffects.find(x=>x.type===first);assert(e,first);
+ const r=P.resolveEffect(end.state,{effectId:e.id});assert(r.ok,r.reason);
+ const p=r.state.player;
+ assert.equal(r.state.turn,'ai');assert.equal(p.units.length,0);
+ assert.equal(p.hand.filter(x=>x.id==='120').length,1);
+ assert(!p.hand.find(x=>x.id==='120').cyberBoost);
+ assert.equal(p.hand.filter(x=>x.id==='024').length,Number(first==='returnUnit'));
+ assert.equal(p.trash.filter(x=>x.id==='024').length,Number(first==='defeatWinner'));
+}
