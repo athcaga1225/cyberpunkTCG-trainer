@@ -296,6 +296,281 @@
     "abilityZh": "使一個委託骰的數值降低最多 3。若你控制點數為 1 的委託骰，抽一張牌。",
     "officialRulesEnglish": "Decrease a Gig by up to 3. Then, if you control a min Gig, draw 1.",
     "retailImageUrl": "v3/retail-art/139.webp"
+  },
+  {
+    "name": "La Llorona: Ghost of the Past",
+    "nameZh": "拉・尤羅娜：昔日亡魂",
+    "type": "Unit",
+    "color": "Red",
+    "tags": [
+      "GANGER",
+      "VALENTINO"
+    ],
+    "cost": 3,
+    "power": 3,
+    "ram": 1,
+    "sellTag": false,
+    "blocker": true,
+    "blockEffect": "increase",
+    "abilityZh": "【攔截（Blocker）】你可以將此單位橫置，改由它承受對手單位的攻擊。每當此單位使用【攔截（Blocker）】，使一顆委託骰的點數最多提高 3。",
+    "officialRulesEnglish": "{Blocker} (You may spend this Unit to redirect a rival Unit's attack to it instead.) When this Unit uses {Blocker}, increase a Gig by up to 3.",
+    "retailImageUrl": "v3/retail-art/013.webp"
+  },
+  {
+    "name": "Royce: Don't Call Me Simon",
+    "nameZh": "羅伊斯：別叫我賽門",
+    "type": "Unit",
+    "color": "Red",
+    "tags": [
+      "GANGER",
+      "MAELSTROM"
+    ],
+    "cost": 5,
+    "power": 4,
+    "ram": 2,
+    "sellTag": false,
+    "entryEffect": "defeat-small",
+    "abilityZh": "【打出（Play）】擊敗一個戰力 2 以下的對手單位。如果你的街頭聲望高於對手，改為擊敗一個戰力 3 以下的對手單位。",
+    "officialRulesEnglish": "{Play} Defeat a rival Unit with power 2 or less. If you have more ☆ (Street Cred) than a Rival, defeat a rival Unit with power 3 or less instead.",
+    "retailImageUrl": "v3/retail-art/016.webp"
+  },
+  {
+    "name": "Screw: Lovelorn Fool",
+    "nameZh": "史克魯：為愛所困的傻瓜",
+    "type": "Unit",
+    "color": "Red",
+    "tags": [
+      "GANGER",
+      "MAELSTROM"
+    ],
+    "cost": 5,
+    "power": 7,
+    "ram": 2,
+    "sellTag": false,
+    "defeatEffect": "recover-unit",
+    "abilityZh": "【被擊敗（Defeated）】從自己的棄牌區選擇另一張單位牌加入手牌。",
+    "officialRulesEnglish": "{Defeated} Add another Unit from your trash to your hand.",
+    "retailImageUrl": "v3/retail-art/018.webp"
+  },
+  {
+    "name": "Augmented Negotiators",
+    "nameZh": "義體強化談判員",
+    "type": "Unit",
+    "color": "Yellow",
+    "tags": [
+      "ARASAKA",
+      "CORPO"
+    ],
+    "cost": 3,
+    "power": 2,
+    "ram": 1,
+    "sellTag": false,
+    "blocker": true,
+    "blockEffect": "discard",
+    "abilityZh": "【攔截（Blocker）】你可以橫置此單位，改由其承受對手單位的攻擊。每當此單位使用【攔截（Blocker）】，一名對手棄 1 張牌。",
+    "officialRulesEnglish": "{Blocker} (You may spend this Unit to redirect a rival Unit's attack to it instead.) When this Unit uses {Blocker}, a Rival discards 1.",
+    "retailImageUrl": "v3/retail-art/043.webp"
+  },
+  {
+    "name": "Jackie Welles: Ride or Die Choom",
+    "nameZh": "阿傑・威爾斯：生死與共的兄弟",
+    "type": "Unit",
+    "color": "Yellow",
+    "tags": [
+      "MERC",
+      "VALENTINO"
+    ],
+    "cost": 6,
+    "power": 8,
+    "ram": 2,
+    "sellTag": false,
+    "attackEffect": "even-power",
+    "defeatEffect": "odd-draw",
+    "abilityZh": "【攻擊（Attack）】你每控制一顆點數為偶數的友方委託骰，本回合此單位戰力便 +2。【被擊敗（Defeated）】你每控制一顆點數為奇數的友方委託骰，抽 1 張牌。",
+    "officialRulesEnglish": "{Attack} Give this Unit +2 power this turn for each friendly Gig with an even value. {Defeated} Draw 1 for each friendly Gig with an odd value.",
+    "retailImageUrl": "v3/retail-art/048.webp"
+  },
+  {
+    "name": "MaxTac Suppression Team",
+    "nameZh": "鎮靜特勤組鎮壓小隊",
+    "type": "Unit",
+    "color": "Yellow",
+    "tags": [
+      "NCPD"
+    ],
+    "cost": 5,
+    "power": 7,
+    "ram": 1,
+    "sellTag": false,
+    "suppressEarlyAttack": true,
+    "abilityZh": "對手單位不能在打出的當回合攻擊。",
+    "officialRulesEnglish": "Rival Units can't attack the turn they're played.",
+    "retailImageUrl": "v3/retail-art/050.webp"
+  },
+  {
+    "name": "Sketchy Ripper",
+    "nameZh": "可疑神機醫",
+    "type": "Unit",
+    "color": "Yellow",
+    "tags": [
+      "GANGER",
+      "RIPPERDOC",
+      "SCAVENGER"
+    ],
+    "cost": 2,
+    "power": 0,
+    "ram": 2,
+    "sellTag": false,
+    "attackEffect": "gear-search",
+    "abilityZh": "【攻擊（Attack）】查看牌庫頂的 3 張牌，展示其中一張裝備牌並加入手牌。其餘置於牌庫底。（戰力為 0 的單位無法奪取委託骰。）",
+    "officialRulesEnglish": "{Attack} Search the top 3 cards of your deck. Reveal a Gear and add it to your hand. Bottom-deck the rest. (Units with power 0 don't steal Gigs.)",
+    "retailImageUrl": "v3/retail-art/054.webp"
+  },
+  {
+    "name": "Maelstrom Zealots",
+    "nameZh": "漩戰幫狂信徒",
+    "type": "Unit",
+    "color": "Green",
+    "tags": [
+      "GANGER",
+      "MAELSTROM"
+    ],
+    "cost": 4,
+    "power": 0,
+    "ram": 1,
+    "sellTag": false,
+    "defeatWinner": true,
+    "abilityZh": "每當此單位在戰鬥中落敗時，擊敗與它交戰的對手單位。（戰力為 0 的單位無法奪取委託骰。）",
+    "officialRulesEnglish": "When this Unit loses a fight, defeat the opposing rival Unit. (Units with power 0 don't steal Gigs.)",
+    "retailImageUrl": "v3/retail-art/079.webp"
+  },
+  {
+    "name": "MaxTac Squadron",
+    "nameZh": "鎮靜特勤組小隊",
+    "type": "Unit",
+    "color": "Green",
+    "tags": [
+      "NCPD"
+    ],
+    "cost": 3,
+    "power": 4,
+    "ram": 3,
+    "sellTag": false,
+    "endReadyLegend": true,
+    "abilityZh": "在你的回合結束時，若此單位處於已橫置狀態，重置 1 名友方正面朝上的傳奇角色。",
+    "officialRulesEnglish": "At the end of your turn, if this Unit is spent, ready a friendly face-up Legend.",
+    "retailImageUrl": "v3/retail-art/082.webp"
+  },
+  {
+    "name": "Tyger's Whisper",
+    "nameZh": "虎鉤眾的低語",
+    "type": "Unit",
+    "color": "Green",
+    "tags": [
+      "FIXER",
+      "TYGER CLAWS"
+    ],
+    "cost": 2,
+    "power": 0,
+    "ram": 1,
+    "sellTag": false,
+    "entryEffect": "free-call",
+    "abilityZh": "【打出（Play）】你可以免費呼叫 1 名傳奇角色。（每回合只能呼叫 1 次傳奇角色。）（戰力為 0 的單位無法奪取委託骰。）",
+    "officialRulesEnglish": "{Play} You may Call a Legend for free. (You can only Call a Legend once per turn.) (Units with power 0 don't steal Gigs.)",
+    "retailImageUrl": "v3/retail-art/090.webp"
+  },
+  {
+    "name": "Valentino Street Racer",
+    "nameZh": "瓦倫提諾街頭車手",
+    "type": "Unit",
+    "color": "Green",
+    "tags": [
+      "VALENTINO",
+      "VEHICLE"
+    ],
+    "cost": 3,
+    "power": 3,
+    "ram": 2,
+    "sellTag": false,
+    "entryEffect": "give-adrenaline",
+    "abilityZh": "【打出（Play）】本回合使另一個費用為 5 或以下的友方單位獲得【腎上腺素（Adrenaline）】。（具有【腎上腺素（Adrenaline）】的單位在打出的當回合便可攻擊。）",
+    "officialRulesEnglish": "{Play} Give another friendly Unit with cost 5 or less {Adrenaline} this turn. (A Unit with Adrenaline can attack the turn it's played.)",
+    "retailImageUrl": "v3/retail-art/091.webp"
+  },
+  {
+    "name": "Wraith Marauders",
+    "nameZh": "魑魅掠奪者",
+    "type": "Unit",
+    "color": "Green",
+    "tags": [
+      "GANGER",
+      "NOMAD",
+      "RAFFEN SHIV"
+    ],
+    "cost": 5,
+    "power": 4,
+    "ram": 2,
+    "sellTag": false,
+    "readyOnStealMatch": true,
+    "abilityZh": "當此單位奪取委託骰時，重置另一個戰力等於該委託骰數值的友方單位。",
+    "officialRulesEnglish": "When this Unit steals a Gig, ready another friendly Unit with power equal to the Gig's value.",
+    "retailImageUrl": "v3/retail-art/092.webp"
+  },
+  {
+    "name": "Jacked-In Voodoo Boy",
+    "nameZh": "連線中的巫毒仔",
+    "type": "Unit",
+    "color": "Blue",
+    "tags": [
+      "NETRUNNER",
+      "VOODOO BOYS"
+    ],
+    "cost": 2,
+    "power": 2,
+    "ram": 2,
+    "sellTag": false,
+    "requiresProgram": true,
+    "abilityZh": "除非你在本回合打出過程式，否則此單位無法攻擊。",
+    "officialRulesEnglish": "This Unit can't attack unless you played a Program this turn.",
+    "retailImageUrl": "v3/retail-art/115.webp"
+  },
+  {
+    "name": "Modded Kusanagi",
+    "nameZh": "改造草薙",
+    "type": "Unit",
+    "color": "Blue",
+    "tags": [
+      "TYGER CLAWS",
+      "VEHICLE"
+    ],
+    "cost": 6,
+    "power": 8,
+    "ram": 2,
+    "sellTag": false,
+    "adrenaline": true,
+    "endReturn": true,
+    "abilityZh": "【腎上腺素（Adrenaline）】此單位在打出的當回合便可攻擊。回合結束時將其返回持有者手牌。",
+    "officialRulesEnglish": "{Adrenaline} (This Unit can attack the turn it's played.) At the end of your turn, return this Unit to its owner's hand.",
+    "retailImageUrl": "v3/retail-art/120.webp"
+  },
+  {
+    "name": "Rita Wheeler: No Stupid Questions",
+    "nameZh": "麗塔・惠勒：沒有蠢問題",
+    "type": "Unit",
+    "color": "Blue",
+    "tags": [
+      "GANGER",
+      "MOX"
+    ],
+    "cost": 4,
+    "power": 4,
+    "ram": 2,
+    "sellTag": false,
+    "blocker": true,
+    "spendEffect": "first-loot",
+    "abilityZh": "【攔截（Blocker）】可以橫置此單位，將對手單位的攻擊轉向此單位。每回合第一次橫置此單位時，抽一張牌，再棄一張牌。",
+    "officialRulesEnglish": "{Blocker} (You may spend this Unit to redirect a rival Unit's attack to it instead.) The first time this Unit is spent each turn, draw 1, then discard 1.",
+    "retailImageUrl": "v3/retail-art/125.webp"
   }
 ];
   const byName = new Map(cards.map(card=>[card.name,card]));

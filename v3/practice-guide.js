@@ -2,7 +2,7 @@
 (function(root,factory){const api=factory(typeof module!=='undefined'&&module.exports?require('./battle-actions.js'):root.NCTV3Actions,typeof module!=='undefined'&&module.exports?require('./mirror-combat.js'):root.NCTV3Combat);if(typeof module!=='undefined'&&module.exports)module.exports=api;if(root)root.NCTV3Guide=api;})(typeof globalThis!=='undefined'?globalThis:this,(A,C)=>{
  'use strict';
  const sources=s=>[...s.player.eddies.filter(c=>c.ready).map(c=>({kind:'eddie',id:c.id,label:'Eddie '+(s.player.eddies.indexOf(c)+1)})),...s.player.legends.filter(c=>c.ready&&(!c.faceUp||c.sellTag)).map(c=>({kind:'legend',id:c.id,label:c.name}))];
- const canAttack=u=>!u.cannotAttack&&u.ready&&(!u.lag||u.goSolo||u.adrenaline)&&!u.deferredEffect&&!u.unimplementedEffect;
+ const canAttack=u=>!u.cannotAttack&&u.ready&&(!u.lag||u.goSolo||u.adrenaline||u.tempAdrenaline)&&!u.deferredEffect&&!u.unimplementedEffect;
  function targets(s,u){
   if(s.ai.practiceBot?.kind==='mirror-the-heist')return C.targets(s,'player',u?.id);
   if(!u||!canAttack(u))return {units:[],gigs:false};
@@ -35,6 +35,8 @@
    return hint(4,'play',card.type==='Gear'?(paymentAction==='gear-target'?'直接點選高亮的友方單位或正面傳奇，確認裝備。':'支付已選好，按「選擇裝備目標」，再點選友方單位或正面傳奇。'):'支付已選好，確認卡牌旁的目標後，點「'+(card.type==='Unit'?'打出單位':'使用')+'」。');
   }
   const attacker=s.player.units.find(u=>u.id===attackUnitId);
+  if(attacker?.requiresProgram&&!s.player.playedProgram)return hint(4,'unavailable','本回合須先打出程式卡。');
+  if(attacker?.lag&&s.ai.units.some(u=>u.suppressEarlyAttack))return hint(4,'unavailable','對手的鎮壓小隊使單位無法在登場回合攻擊。');
   if(attacker?.earlyGigAttackBehind&&attacker.lag&&targets(s,attacker).gigs)return hint(5,'target','對手的委託骰較多，登場回合可以攻擊對手的委託區。');
   if(attacker?.attackReadyBlockersAhead&&s.ai.units.some(u=>u.ready&&targets(s,attacker).units.includes(u.id)))return hint(5,'target','你的街頭聲望較高，也能攻擊就緒的攔截單位。');
   if(attacker&&!canAttack(attacker))return hint(4,'unavailable','此單位目前無法攻擊：'+(attacker.cannotAttack?'卡文規定不能攻擊。':attacker.lag?'仍有 Lag。':!attacker.ready?'本回合已使用。':'攻擊能力尚未支援。')+'可改選其他單位或結束回合。');

@@ -16,13 +16,19 @@
   if(['player','ai'].some(w=>s[w].units.some(u=>!supported(u))||s[w].legends.some(l=>l.faceUp&&!E.knownLegend(l))))return '場上含尚未支援的能力（如橫置裝備觸發），暫不結算鏡像戰鬥';
   return null;
  }
+ function lagBlocks(s,who,u){
+  if(!u.lag)return false;
+  const rival=s[other(who)];
+  if(rival.units.some(d=>d.suppressEarlyAttack))return true;
+  return !(u.goSolo||u.adrenaline||u.tempAdrenaline||(u.earlyGigAttackBehind&&rival.gigs.length>s[who].gigs.length));
+ }
  function targets(s,who,id){
   if(!['player','ai'].includes(who)||s.finished||s.pendingAttack||E.pending(s)||s.turn!==who||s.phase!=='main'||restriction(s))return {units:[],gigs:false};
   const u=s[who].units.find(u=>u.id===id);
-  if(!u||u.cannotAttack||!u.ready||!supported(u))return {units:[],gigs:false};
+  if(!u||u.cannotAttack||!u.ready||!supported(u)||lagBlocks(s,who,u)||(u.requiresProgram&&!s[who].playedProgram))return {units:[],gigs:false};
   const rival=other(who),defense=s[rival];
   const gigs=!u.unitTargetsOnly&&defense.gigs.length>0;
-  if(u.lag&&!u.goSolo&&!u.adrenaline)
+  if(u.lag&&!u.goSolo&&!u.adrenaline&&!u.tempAdrenaline)
    return {units:[],gigs:gigs&&!!u.earlyGigAttackBehind&&defense.gigs.length>s[who].gigs.length};
   const challenge=u.attackReadyBlockersAhead&&E.cred(s,who)>E.cred(s,rival);
   const units=defense.units.filter(d=>supported(d)&&(!d.ready||(challenge&&A.unitStats(d).blocker)));
@@ -59,6 +65,8 @@
   if(action?.kind==='block'){
    const b=blockers(s).find(u=>u.id===action.blockerId);if(!b)return fail('只能使用就緒、沒有 Lag 且效果已支援的 Blocker');
    const next=clone(s);E.spend(next,who,next[who].units.find(u=>u.id===b.id));next.pendingAttack.target={kind:'unit',defenderId:b.id};
+   if(b.blockEffect==='increase')E.queue(next,who,'adjust',{source:b.name,min:0,max:3});
+   if(b.blockEffect==='discard')E.queue(next,p.attackingSide,'discard',{source:b.name});
    const events=['Blocker：'+b.name+' 已橫置，攻擊轉向它；你仍可繼續使用 Quick 或其他攔截'];E.pump(next,events);return ok(next,events);
   }
   if(action?.kind!=='quick')return fail('請選擇 Quick、Blocker，或結束反應');
@@ -66,7 +74,7 @@
   const target=action.rivalUnitId||p.attackerId;
   if(card.name==='Floor It'&&!s[p.attackingSide].units.some(u=>u.id===target))return fail('Floor It 必須指定一張對手單位');
   const payment=A.pay(s,who,card.cost,action.sources);if(!payment.ok)return payment;
-  const next=payment.state,q=next[who];q.hand.splice(q.hand.findIndex(c=>c.id===card.id),1);q.trash=q.trash||[];q.trash.push(card);
+  const next=payment.state,q=next[who];q.hand.splice(q.hand.findIndex(c=>c.id===card.id),1);q.trash=q.trash||[];q.trash.push(card);q.playedProgram=true;
   if(card.name==='Floor It'){
    const u=next[p.attackingSide].units.find(u=>u.id===target);u.tempPowerModifier=(u.tempPowerModifier||0)-1;
    if(!q.deck.length){E.finish(next,other(who),'empty-deck',payment.events);return ok(next,[...payment.events,'Floor It 抽牌時牌庫已空，遊戲結束']);}
@@ -89,6 +97,8 @@
     // 11.4.2: fight triggers become pending, losers are defeated, then all
     // pending effects resolve (11.4.3 / 10.13). Do not draw before defeats.
     if(ap>dp)E.wonFight(next,attack.attackingSide,attacker);else if(dp>ap)E.wonFight(next,who,defender);
+    if(ap<dp&&attacker.defeatWinner)E.queue(next,attack.attackingSide,'defeatWinner',{source:attacker.name,side:who,unitId:defender.id});
+    if(dp<ap&&defender.defeatWinner)E.queue(next,who,'defeatWinner',{source:defender.name,side:attack.attackingSide,unitId:attacker.id});
     if(ap<=dp&&dp>0&&!protectAttacker)defeat(attack.attackingSide,attacker);
     if(dp<=ap&&ap>0&&!protectDefender)defeat(who,defender);
     if(protectAttacker||protectDefender)events.push('Reboot Optics 保護已套用並消耗；勝負仍依戰力比較');
@@ -102,6 +112,7 @@
     if(die.sides===6)for(const unit of owner.units){
      if(unit.friendlyD6Boost)E.queue(next,attack.attackingSide,'adjust',{source:unit.name,min:0,max:6});
     }
+    if(attacker.readyOnStealMatch)E.queue(next,attack.attackingSide,'readyMatch',{source:attacker.name,unitId:attacker.id,value:die.value});
     if(attacker.equippedStealDiscard&&attacker.gear?.length)
      E.queue(next,who,'discard',{source:attacker.name});
    }
@@ -153,5 +164,5 @@
   }
   const resolved=end(current,'ai',ids);return resolved.ok?ok(resolved.state,[...events,...resolved.events]):resolved;
  }
- return {targets,begin,react,end,blockers,quicks,plan,autoDefense,restriction,power};
+ return {lagBlocks,targets,begin,react,end,blockers,quicks,plan,autoDefense,restriction,power};
 });
