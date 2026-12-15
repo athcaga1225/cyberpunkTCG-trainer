@@ -999,20 +999,40 @@ function renderBuilder(){
   $('bdCaps').replaceChildren(...Object.keys(COLORS).map(c=>{const t=el('span','bt-cap is-'+c.toLowerCase()+((chk.cap[c]||0)?'':' is-zero'));t.append(el('i'),document.createTextNode(COLORS[c]+' RAM ≤ '+(chk.cap[c]||0)));return t;}));
   // legends: collapsed shows the 3 picks (and empty slots); expanded lists every Legend
   const allLeg=LEGEND_POOL(),open=B.legOpen||d.legends.length<3&&B.legOpen!==false;
-  const legTile=l=>{const on=d.legends.includes(l.name),f=facts(l);
-    /* same as main cards: tapping the card only shows it, the +/− chip picks or drops it */
-    const b=el('div','bt-bd-leg'+(on?' is-on':'')),pic=el('button','bt-bd-legpic'),tg=el('button','bt-chip bt-sm',on?'−':'+');pic.type=tg.type='button';
-    pic.append(cardImg(f),el('span',null,f.zh));pic.dataset.peek=l.name;pic.setAttribute('aria-label','查看 '+f.zh);
-    pic.addEventListener('click',()=>{B.peek=B.peek===l.name?null:l.name;peekRefresh();});
-    tg.setAttribute('aria-pressed',String(on));tg.setAttribute('aria-label',(on?'取消 ':'選用 ')+f.zh);
-    tg.addEventListener('click',()=>{B.legOpen=on?true:open;if(on)d.legends=d.legends.filter(n=>n!==l.name);else{if(d.legends.some(n=>legendName(n)===legendName(l.name)))return bsay('同名傳奇卡只能選一張，請先取消原本的版本。');if(d.legends.length>=3)return bsay('傳奇卡最多 3 張，先取消一張');d.legends.push(l.name);}renderBuilder();});
-    b.append(pic,tg);return b;};
+  const toggleLeg=(name,on)=>{B.legOpen=on?true:open;if(on)d.legends=d.legends.filter(n=>n!==name);else{if(d.legends.some(n=>legendName(n)===legendName(name)))return bsay('同名傳奇卡只能選一張，請先取消原本的版本。');if(d.legends.length>=3)return bsay('傳奇卡最多 3 張，先取消一張');d.legends.push(name);}renderBuilder();};
+  const split=zh=>{const i=zh.indexOf('：');return i<0?[zh,'']:[zh.slice(0,i),zh.slice(i+1)];};
+  const colorOf=l=>(RETAIL[l.name]||{}).color||l.color||'';
+  // a picked Legend in one of the three slots: art, character name over the card title, a quiet remove button
+  const slotTile=l=>{const f=facts(l),[who,title]=split(f.zh),b=el('div','bt-bd-slot is-'+(colorOf(l)||'none').toLowerCase());
+    const pic=el('button','bt-bd-slotpic');pic.type='button';pic.dataset.peek=l.name;pic.setAttribute('aria-label','查看 '+f.zh);
+    const txt=el('span','bt-bd-slottxt');txt.append(el('b',null,who),el('small',null,title));pic.append(cardImg(f),txt);
+    pic.addEventListener('click',()=>{if(open&&innerWidth>760){B.legView=l.name;renderBuilder();return;}B.peek=B.peek===l.name?null:l.name;peekRefresh();});
+    const x=el('button','bt-bd-slotx','×');x.type='button';x.setAttribute('aria-label','取消 '+f.zh);x.addEventListener('click',()=>toggleLeg(l.name,true));
+    b.append(pic,x);return b;};
   const picked=d.legends.map(n=>allLeg.find(l=>l.name===n)).filter(Boolean);
-  // the three slots never move; the full list opens below them in a fixed order, picks marked in place
-  const slots=el('div','bt-bd-legslots');slots.append(...picked.map(legTile),...Array.from({length:3-picked.length},()=>{const e=el('button','bt-bd-leg is-empty','＋ 選擇傳奇');e.type='button';e.addEventListener('click',()=>{B.legOpen=true;renderBuilder();});return e;}));
+  // the three slots never move; the list opens below them, with the chosen Legend's details beside it
+  const slots=el('div','bt-bd-legslots');slots.append(...picked.map(slotTile),...Array.from({length:3-picked.length},()=>{const e=el('button','bt-bd-slot is-empty','＋ 選擇傳奇');e.type='button';e.addEventListener('click',()=>{B.legOpen=true;renderBuilder();});return e;}));
   const kids=[slots];
-  if(open){const pool=el('div','bt-bd-legpool'+(d.legends.length>=3?' is-full':''));pool.append(...allLeg.map(legTile));
-    if(d.legends.length>=3)pool.prepend(el('p','bt-bd-legnote','已選滿 3 張，要換的話先在上面取消一張'));kids.push(pool);
+  if(open){const full=d.legends.length>=3,pool=el('div','bt-bd-legpool'+(full?' is-full':''));
+    if(!B.legView||!allLeg.some(l=>l.name===B.legView))B.legView=(picked[0]||allLeg[0]||{}).name;
+    const list=el('div','bt-bd-leglist');list.setAttribute('role','list');
+    list.append(...allLeg.map(l=>{const f=facts(l),on=d.legends.includes(l.name),[who,title]=split(f.zh),row=el('div','bt-bd-legitem'+(on?' is-on':'')+(B.legView===l.name?' is-view':''));row.setAttribute('role','listitem');
+      const pic=el('button','bt-bd-legline');pic.type='button';pic.dataset.peek=l.name;pic.setAttribute('aria-label','查看 '+f.zh);
+      const txt=el('span','bt-bd-slottxt');txt.append(el('b',null,who),el('small',null,title));
+      pic.append(el('i','bt-dot is-'+(colorOf(l)||'none').toLowerCase()),cardImg(f),txt);
+      pic.addEventListener('click',()=>{if(innerWidth>760){B.legView=l.name;renderBuilder();}else{B.peek=B.peek===l.name?null:l.name;peekRefresh();}});
+      const tg=el('button','bt-chip bt-sm',on?'−':'+');tg.type='button';tg.disabled=!on&&full;tg.setAttribute('aria-pressed',String(on));tg.setAttribute('aria-label',(on?'取消 ':'選用 ')+f.zh);
+      tg.addEventListener('click',()=>{B.legView=l.name;toggleLeg(l.name,on);});
+      row.append(pic,tg);return row;}));
+    const vl=allLeg.find(l=>l.name===B.legView),det=el('div','bt-bd-legdetail');
+    if(vl){const f=facts(vl),on=d.legends.includes(vl.name),pic=el('div','bt-bd-legdpic');pic.append(cardImg(f,true));
+      const info=el('div','bt-bd-legdinfo'),stats=el('div','bt-pv-stats');
+      [['費用',f.cost],['戰力',f.power],['RAM',f.ram]].forEach(([k,v])=>{if(v==null||v==='')return;const box=el('div','bt-pv-stat');box.append(el('span',null,k),el('b',null,String(v)));stats.append(box);});
+      const act=el('button',on?'bt-chip bt-sm':'bt-primary bt-sm',on?'取消選用':full?'已選滿 3 張':'選用這張傳奇');act.type='button';act.disabled=!on&&full;act.addEventListener('click',()=>toggleLeg(vl.name,on));
+      info.append(el('h3',null,f.zh),el('p','bt-pv-en',f.name),stats,el('p','bt-pv-text',f.text||f.textEn||''),act);det.append(pic,info);}
+    if(full)pool.append(el('p','bt-bd-legnote','已選滿 3 張，要換的話先在上面取消一張'));
+    pool.append(list,det);kids.push(pool);
+    const keep=$('bdLegends').querySelector('.bt-bd-leglist')?.scrollTop||0;queueMicrotask(()=>{list.scrollTop=keep;});
     if(!B.legWasOpen&&!calm())pool.animate([{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:180,easing:'ease-out'});}
   B.legWasOpen=open;
   $('bdLegends').replaceChildren(...kids);
