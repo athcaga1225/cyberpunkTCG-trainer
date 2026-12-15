@@ -722,7 +722,11 @@ function rollIn(before,rects,moved){
       const gigBox=node.closest('.bt-gig');
       setTimeout(()=>{clearInterval(spin);spin=0;face.textContent=String(g.value);d.classList.add('is-landed');sfx(stolen?'steal':'land');burst(tx,ty,side==='ai',g.sides===20);
         if(gigBox){gigBox.classList.remove('is-landing');void gigBox.offsetWidth;gigBox.classList.add('is-landing');setTimeout(()=>gigBox.classList.remove('is-landing'),700);}},1075);
-      a.finished.catch(()=>{}).then(()=>setTimeout(()=>{if(spin)clearInterval(spin);layer.remove();node.style.visibility='';},180));
+      // settle into the gig slot: shrink to the table die's size and glow down, then cross-fade to the die on the table
+      a.finished.catch(()=>{}).then(()=>{if(spin)clearInterval(spin);const k=to.width/(d.offsetWidth||64);
+        d.animate([{transform:'rotate(1080deg) scale(1)',filter:getComputedStyle(d).filter},{transform:'rotate(1080deg) scale('+k+')',filter:'drop-shadow(0 3px 3px rgba(0,0,0,.75))'}],{duration:300,delay:120,easing:'cubic-bezier(.3,.7,.3,1)',fill:'forwards'}).finished
+          .then(()=>{node.style.visibility='';node.classList.add('is-fresh');setTimeout(()=>node.classList.remove('is-fresh'),1300);return d.animate([{opacity:1},{opacity:0}],{duration:160,easing:'ease-out',fill:'forwards'}).finished;})
+          .catch(()=>{}).then(()=>{layer.remove();node.style.visibility='';});});
     });
   });
 }

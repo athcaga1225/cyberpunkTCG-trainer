@@ -639,3 +639,8 @@ body:has(#dialog:not([hidden])) :is(.bt-ghost,.bt-fly,.bt-roll-layer,.bt-burst){
 .bt-report{flex-wrap:wrap}
 .bt-report-btns{display:flex;gap:6px;margin-left:auto}
 .bt-report-msg{margin:4px 0 0;font-size:12px;line-height:1.5;color:var(--mute)}
+
+/* a die that just landed keeps its glow for a moment, then cools into the table */
+.bt-die.is-fresh svg{animation:btDieFresh 1.2s ease-out}
+@keyframes btDieFresh{0%{filter:drop-shadow(0 0 9px currentColor) drop-shadow(0 6px 10px rgba(0,0,0,.6))}100%{filter:drop-shadow(0 3px 3px rgba(0,0,0,.75))}}
+@media (prefers-reduced-motion:reduce){.bt-die.is-fresh svg{animation:none}}
