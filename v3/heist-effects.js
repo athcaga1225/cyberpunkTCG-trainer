@@ -830,7 +830,13 @@
    const cards=options(s,e);
    if(e.type==='ability'){
     if(cards.length&&e.who==='player')break;
-    const pick=cards[0];
+    const die=e.mode==='reroll'&&p.gigs.find(g=>g.id===e.gigId);
+    let pick=die&&(die.value===1||die.value>die.sides/2)?null:cards[0];
+    if(s.opponentDeckKey==='custom'&&s.pendingAttack&&e.who==='ai'){
+     const a=s.player.units.find(u=>u.id===s.pendingAttack.attackerId);
+     if(a&&e.mode==='overwatch')pick=cards.filter(o=>o.card.cost>=a.cost).sort((x,y)=>x.card.cost-y.card.cost)[0]||pick;
+     if(a&&['snipe','queen'].includes(e.mode))pick=cards.find(o=>o.card.id===a.id)||pick;
+    }
     const error=settleAbility(s,e,pick?{id:pick.id}:{skip:true},events);
     if(error)throw Error(error);
     s.pendingEffects.shift();continue;
@@ -935,11 +941,18 @@
    if(e.type==='adjust'&&e.drawOnAtLeast){const g=p.gigs.find(g=>g.value<g.sides);choice=g?{side:e.who,gigId:g.id,delta:Math.min(e.max,g.sides-g.value)}:{delta:0};}
    if(e.type==='adjust'&&e.source?.startsWith('Dexter DeShawn:')){const g=p.gigs.find(g=>g.value<g.sides);if(g)choice={side:e.who,gigId:g.id,delta:1};}
    if(e.type==='callChoice')choice={draw:true};
-   if(e.type==='legendTarget')choice={unitId:cards[0].id};
+   if(e.type==='legendTarget'){
+    const id=e.mode==='control'?s.pendingAttack?.attackerId:e.mode==='synapse'?s.pendingAttack?.target.defenderId:null;
+    choice={unitId:(cards.find(c=>c.id===id)||cards[0]).id};
+   }
    if(e.type==='extraSteal')choice={gigId:cards[0].id};
    if(e.type==='judyTake')choice={take:true};
    if(e.type==='adjust'&&e.exact){
     const g=cards[0];choice={side:g.side,gigId:g.id,delta:g.value<g.sides?1:-1};
+   }
+   if(e.type==='adjust'&&e.who==='ai'&&s.opponentDeckKey==='custom'&&!e.drawOnAtLeast){
+    const g=cards.find(g=>g.side==='ai'&&e.max>0&&g.value<g.sides)||cards.find(g=>g.side==='player'&&e.min<0&&g.value>1);
+    if(g)choice={side:g.side,gigId:g.id,delta:g.side==='ai'?Math.min(e.max,g.sides-g.value):Math.max(e.min,1-g.value)};
    }
    if(e.type==='copyGig'&&e.cross){
     const [a,b]=[p.gigs[0],s[other(e.who)].gigs[0]],x=e.who+':'+a.id,y=other(e.who)+':'+b.id;

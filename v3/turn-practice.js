@@ -191,9 +191,14 @@
    p.fixer.splice(p.fixer.indexOf(side),1);
    p.gigs.push({id:'mirror-gig-'+p.practiceBot.turnsTaken,sides:side,value:dieValue});
    notes.push('擲出 d'+side+'（'+dieValue+'）');
+   if(s.opponentDeckKey==='custom'&&effects.hasLegend(p,'kerry')){
+    effects.ask(s,'ai','reroll',effects.legendSpecs.kerry,{gigId:p.gigs.at(-1).id,sides:side});
+    effects.pump(s,notes);
+    if(s.finished)return ok(s,notes.join('；'));
+   }
   }
   s.phase='main';s.step='actions';
-  const sale=p.hand.filter(c=>c.sellTag&&c.id!=='training-quick-floor-it').sort((a,b)=>p.practiceBot.strategy==='active'?Number(a.type!=='Program')-Number(b.type!=='Program'):0)[0];
+  const sale=p.hand.filter(c=>c.sellTag&&c.id!=='training-quick-floor-it'&&(s.opponentDeckKey!=='custom'||!c.quick||p.hand.filter(x=>x.name===c.name).length>1)).sort((a,b)=>p.practiceBot.strategy==='active'?Number(a.type!=='Program')-Number(b.type!=='Program'):0)[0];
   if(sale){
    const sold=actions.sell(s,'ai',sale.id);
    if(sold.ok){Object.assign(s,sold.state);notes.push(...sold.events)}
@@ -215,9 +220,10 @@
   return continueOpponent(s);
  }
  // Only own hand and public battlefield data inform these bounded decisions.
- function botSources(s,cost){
+ function botSources(s,cost,exclude){
   const p=s.ai;
-  return [...p.eddies.filter(c=>c.ready).map(c=>({kind:'eddie',id:c.id})),...p.legends.filter(c=>c.ready&&(!c.faceUp||c.sellTag)).map(c=>({kind:'legend',id:c.id}))].slice(0,cost);
+  return [...p.eddies.filter(c=>c.ready).map(c=>({kind:'eddie',id:c.id})),...p.legends.filter(c=>c.ready&&c.id!==exclude&&(!c.faceUp||c.sellTag))
+   .sort((a,b)=>s.opponentDeckKey==='custom'?Number(a.faceUp)-Number(b.faceUp):0).map(c=>({kind:'legend',id:c.id}))].slice(0,cost);
  }
  function botUnitOptions(s,card){
   const opts={delta:0};
@@ -228,7 +234,8 @@
  }
  function botProgramChoices(s){
   const choices=[];
-  for(const card of s.ai.hand.filter(c=>c.type==='Program'&&!c.unimplementedEffect&&!c.deferredEffect&&botSources(s,c.cost).length===c.cost)){
+  for(const card of s.ai.hand.filter(c=>c.type==='Program'&&!c.unimplementedEffect&&!c.deferredEffect&&botSources(s,actions.playCost(s,'ai',c)).length===actions.playCost(s,'ai',c))){
+   if(s.opponentDeckKey==='custom'&&card.quick)continue;
    if(card.programEffect){
     const useful=card.programEffect==='industrial'?s.ai.gigs.length>0:card.programEffect==='surveillance'?s.player.units.some(u=>u.ready&&Number.isFinite(u.cost)&&u.cost<=4):card.programEffect==='over-edge'?s.ai.gigs.some(g=>g.sides===20&&s.player.units.some(u=>combat.power(u)<=g.value)):s.ai.hand.length<=3&&s.ai.deck.length>=5;
     if(useful)choices.push({card,opts:{},rank:3});continue;
@@ -251,7 +258,8 @@
  }
  function advanceOpponentMain(state,notes){
   let s=state;
-  const steps=['call','solo','unit','gear','program','attack'];
+  const custom=s.opponentDeckKey==='custom';
+  const steps=custom?['call','solo','unit','gear','ability','program','spend','attack']:['call','solo','unit','gear','program','attack'];
   while(!s.finished&&!effects.pending(s)&&s.opponentMainStep!=='attack'){
    const stage=s.opponentMainStep;s.opponentMainStep=steps[steps.indexOf(stage)+1]||'attack';
    let r=null;
@@ -275,8 +283,30 @@
      const cards=s.ai.hand.filter(c=>c.type==='Gear'&&!c.deferredEffect&&!c.unimplementedEffect&&!c.requiresTarget&&!c.playRestriction&&botSources(s,actions.playCost(s,'ai',c)).length===actions.playCost(s,'ai',c)).sort((a,b)=>rank(b)-rank(a));
      for(const c of cards){r=actions.playGear(s,'ai',c.id,botSources(s,actions.playCost(s,'ai',c)),host.id);if(r.ok){effects.onPlay(r.state,'ai',c);break;}}
     }
+   }else if(stage==='ability'){
+    const p=s.ai;
+    for(const a of effects.abilityList(s,'ai')){
+     if(['guard','queen','overwatch'].includes(a.mode))continue;
+     if(a.mode==='kerryDraw'){
+      if(p.deck.length<2||!p.gigs.some(g=>g.value>=8))continue;
+     }else if(a.mode==='minDiscount'){
+      if(!p.gigs.some(g=>g.value===1)||!p.hand.some(c=>c.type==='Program'&&!c.quick&&c.cost>0))continue;
+     }else if(a.mode==='judyTop'){
+      if(!p.deck.length)continue;
+     }else if(!effects.options(s,{...a,type:'ability',who:'ai'}).length)continue;
+     r=effects.activate(s,'ai',a.id,a.mode,botSources(s,a.cost,a.id));
+     if(r.ok)break;
+    }
+   }else if(stage==='spend'){
+    for(const l of s.ai.legends){
+     if(!l.faceUp||!l.ready)continue;
+     if(l.spendGig&&!s.ai.gigs.length&&!s.player.gigs.length)continue;
+     if((l.spendCopy||l.spendSwap)&&(!s.ai.gigs.length||!s.player.gigs.length))continue;
+     if(l.legendEffect==='judy'&&s.ai.deck.length<2)continue;
+     if(effects.activateLegend(s,'ai',l)){notes.push('對手發動橫置能力：'+l.name);break;}
+    }
    }else if(stage==='program'){
-    for(const c of botProgramChoices(s)){r=actions.playProgram(s,'ai',c.card.id,botSources(s,c.card.cost),c.opts);if(r.ok){r.events.unshift('對手使用程式：'+c.card.name);break;}}
+    for(const c of botProgramChoices(s)){r=actions.playProgram(s,'ai',c.card.id,botSources(s,actions.playCost(s,'ai',c.card)),c.opts);if(r.ok){r.events.unshift('對手使用程式：'+c.card.name);break;}}
    }
    if(r?.ok){s=r.state;notes.push(...r.events);}
    if(!s.finished)s.opponentNotes=notes;

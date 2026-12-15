@@ -11,12 +11,12 @@ const core = require('../v3/battle-table/report-core');
 const commands = new Set(('rollForOrder chooseOrder openingHand beginOpening ready draw roll sell play gear program pass reactAttack opponentTurn defend callLegend spendLegend goSolo activate resolveEffect concede canSpendLegend').split(' '));
 const retail = Object.fromEntries(require('../v3/retail-starters.json').cards.map(c=>[c.name,c]));
 
-function initial(decks) {
+function initial(decks,opponentDeck) {
   const {playerDeckKey:me,opponentDeckKey:ai,choice,customDeck} = decks;
-  if (!Object.hasOwn(SM.names,ai) || !(me==='custom'||Object.hasOwn(SM.names,me))) throw Error('未知牌組');
+  if (!(ai==='custom'&&opponentDeck||Object.hasOwn(SM.names,ai)) || !(me==='custom'||Object.hasOwn(SM.names,me))) throw Error('未知牌組');
   // The v1 table calls pickAi twice for random opponents.
   if (choice?.ai==='random') { Math.random(); Math.random(); }
-  const s=SM.fresh(me==='custom'?'theHeist':me,{scenario:'random',opponentDeckKey:ai,preGame:true,aiMode:'mirror',randomizeLegends:true});
+  const s=SM.fresh(me==='custom'?'theHeist':me,{scenario:'random',opponentDeckKey:ai,opponentDeck,preGame:true,aiMode:'mirror',randomizeLegends:true});
   if(me!=='custom')return s;
   if(!customDeck)throw Error('缺少自訂牌組');
   const legends=[P.legendSpecs.viktor,P.legendSpecs.v,P.legendSpecs.jackie,...EP.legends,...[...X.values()].filter(c=>c.isLegend)];
@@ -40,7 +40,7 @@ function difference(expected,actual,path='state'){
 function attempt(report,skip,at){
   const rng=core.generator(report.seed);
   Math.random=rng.random;
-  let s=initial(report.decks), step=0, snapshot=at===0?s:undefined;
+  let s=initial(report.decks,report.decks.opponentDeckKey==='custom'?report.state.ai?.practiceBot?.customDeck:undefined), step=0, snapshot=at===0?s:undefined;
   const rejected=[];
   for(const a of report.actions){
     step++;

@@ -5,9 +5,10 @@ const P = require('../v3/turn-practice');
 const E = require('../v3/heist-effects');
 const C = require('../v3/mirror-combat');
 
+const customAI=process.env.V3_OPPONENT_DECK==='custom';
 const retail = process.env.V3_TEST_DECK === 'retail';
 function retailMatch(seed) {
- const s = require('../v3/starter-match').fresh('theHeist', {opponentDeckKey: seed%4<2?'theHeist':'embracingPower'});
+ const s = require('../v3/starter-match').fresh('theHeist', customAI?{opponentDeck:require('./v3-custom-ai-deck.cjs').deck}:{opponentDeckKey: seed%4<2?'theHeist':'embracingPower'});
  const cards = new Map([...require('../v3/battle-table/extra-cards').values()].map(c=>[c.retailImageUrl.slice(-8,-5),c]));
  const ids = '052 048 050 114 115 120 121 125 122 127 129 131 139 134'.split(' ');
  s.player.deck = Array.from({length:40},(_,i)=>({...cards.get(ids[i%ids.length]),id:'retail-'+i}));
@@ -136,6 +137,10 @@ try {
     use('play', unit.id, sources(unit.cost), opts); continue;
    }
    let attack;
+   if(customAI){
+    const forced=C.plan(s,'player');
+    if(forced&&s.player.units.some(u=>u.id===forced.attackerId&&u.mustAttack==='now')){use('reactAttack',forced.attackerId,forced.target);continue;}
+   }
    for (const u of s.player.units) {
     if(defendField && u.blocker && s.player.gigs.length)continue;
     const legal = C.targets(s, 'player', u.id);
@@ -160,5 +165,5 @@ if(retail){
  for(const side of ['player','ai'])assert(results[side+':seven-at-start']>0,side);
 }
 if(!retail&&!process.env.V3_OPPONENT_DECK&&process.env.V3_TEST_DECK!=='embracingPower')for (const key of ['player:seven-at-start', 'ai:seven-at-start', 'ai:overtime-seven']) assert(results[key] > 0, key);
-for (const key of ['sell', 'play', 'reactAttack', 'defend', 'resolveEffect', 'ai-call', 'ai-go-solo', 'ai-gear']) assert(coverage.has(key), key);
+for (const key of ['sell', 'play', 'reactAttack', 'defend', 'resolveEffect', 'ai-call', ...(customAI?[]:['ai-go-solo']), 'ai-gear']) assert(coverage.has(key), key);
 console.log('PASS '+matches+' seeded complete random-opening matches, both first players, keep/Mulligan, exact inventory/dice conservation after every action, immutable commands, automatic AI/effect resumption, normal and Overtime outcomes, and terminal action guards:', JSON.stringify(results));

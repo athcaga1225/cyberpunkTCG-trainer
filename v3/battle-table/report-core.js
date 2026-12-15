@@ -21,14 +21,15 @@
     return (hash >>> 0).toString(16);
   }
 
-  function applyCustom(st, deck, mainSpec, legends, retail) {
+  function applyCustom(st, deck, mainSpec, legends, retail, side='player') {
+    const prefix=side==='ai'?'ai-cu-':'cu-';
     const cards = [];
     for (const [name, count] of Object.entries(deck.cards)) {
       const spec = mainSpec(name);
       if (!spec || !Number.isInteger(count) || count < 0 || count > 3) throw Error('自訂牌組卡名或數量無效');
       for (let i = 0; i < count; i++) cards.push({...spec,
         tags: spec.tags || retail[name]?.tags?.map(t => t.toUpperCase()),
-        id: 'cu-' + name.replace(/[^a-z0-9]/gi, '-') + '-' + i});
+        id: prefix + name.replace(/[^a-z0-9]/gi, '-') + '-' + i});
     }
     const legs = deck.legends.map(name => legends.find(l => l.name === name));
     if (legs.length !== 3 || legs.some(l => !l) || cards.length < 40 || cards.length > 50)
@@ -37,10 +38,10 @@
       const j = Math.floor(Math.random() * (i + 1));
       [legs[i], legs[j]] = [legs[j], legs[i]];
     }
-    st.player.hand = [];
-    st.player.deck = cards;
-    st.player.legends = legs.map((l, i) => ({...l, id:'cu-legend-'+i, ready:true, faceUp:false}));
-    st.deckKey = 'custom';
+    st[side].hand = [];
+    st[side].deck = cards;
+    st[side].legends = legs.map((l, i) => ({...l, id:prefix+'legend-'+i, ready:true, faceUp:false}));
+    st[side==='ai'?'opponentDeckKey':'deckKey'] = 'custom';
     return st;
   }
 
