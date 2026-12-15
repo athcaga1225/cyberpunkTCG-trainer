@@ -63,7 +63,14 @@ for(const value of [7,8]){
  const s=board('Kerry');
  s.player.gigs[0].value=value;
  const attack=C.begin(s,'player','a',{kind:'gig'});
- assert.equal(attack.state.player.hand.length,s.player.hand.length+(value===8?2:0));
+ assert.equal(attack.state.player.hand.length,s.player.hand.length);
+ const activated=P.activate(s,'a','kerryDraw',[]);
+ assert(activated.ok,activated.reason);
+ assert.equal(activated.state.player.hand.length,s.player.hand.length+(value===8?2:0));
+ assert(!activated.state.player.units[0].ready);
+ assert(!P.activate(activated.state,'a','kerryDraw',[]).ok);
+ s.player.units[0].lag=true;
+ assert(!P.activate(s,'a','kerryDraw',[]).ok);
 }
 {
  const s=board('Valentino');
@@ -871,6 +878,7 @@ function fire11(s,id,mode,n=0){
  assert.equal(C.power(buff.player.units[0]),C.power(s.player.units[0])+1);
 }
 {
+ assert(!E.abilityList(setup11('037'),'player').some(a=>a.mode==='kerryDraw'));
  const s=setup11('037');s.phase='start';s.step='roll';s.player.fixer=[20];
  const n=resolve(P.roll(s,20,20).state,{skip:true});
  assert.equal(n.player.hand.length,s.player.hand.length+3);
@@ -1104,4 +1112,45 @@ for(const skip of [true,false]){
  assert.equal(saved.player.removed.length,1);
  assert.equal(saved.player.trash.filter(c=>c.id==='second').length,1);
  assert(!E.pending(saved));
+}
+
+// Safety Override and the losing Unit can independently defeat the winner.
+for(const intrinsic of [true,false]){
+ const s=setup11();s.player.units=[intrinsic?unit('079'):target('small',1)];
+ s.ai.units=[{...target('big',9,false),gear:[unit('024')]}];
+ let n=use(s,'069');
+ if(!intrinsic){
+  n.player.hand.push(unit('069','second'));
+  const r=P.program(n,'second',sources(4).slice(2),{});assert(r.ok,r.reason);n=r.state;
+ }
+ const done=fight8(n);
+ assert(!E.pending(done));
+ assert.equal(done.ai.units.length,0);
+ assert.equal(done.ai.trash.filter(x=>x.id==='024').length,1);
+ assert(!done.player.safety);
+}
+
+// Check printed keywords independently of the browser probe's offered modes.
+{
+ const starters=require('../v3/retail-starters.json').cards;
+ const heist=require('../v3/heist-practice'),power=require('../v3/embracing-practice');
+ for(const printed of [...starters,...extra.values()]){
+  const name=printed.name,text=printed.officialRulesEnglish||'';
+  const c=extra.get(name)||heist.byName.get(name)||power.byName.get(name)||printed;
+  if(printed.type==='Program'){
+   const s=setup11();s.turn='ai';s.ai.units[0].ready=true;
+   s.player.hand=[{...c,id:'test'}];
+   const attack=C.begin(s,'ai','enemy',{kind:'gig'});
+   assert(attack.ok,attack.reason);
+   assert.equal(!!c.quick,text.includes('{Quick}'),name);
+   assert.equal(C.quicks(attack.state).length,text.includes('{Quick}')?1:0,name);
+  }
+  if(!text.includes('{Spend}'))continue;
+  const s=setup11(),host={...c,id:'test',faceUp:true,ready:true,lag:false,gear:[]};
+  if(c.isLegend)s.player.legends=[host];
+  else if(c.type==='Gear')s.player.units[0].gear=[host];
+  else s.player.units=[host];
+  const offered=E.abilityList(s,'player').filter(a=>a.source===name);
+  assert.equal(offered.length+Number(P.canSpendLegend(s,'test')),text.match(/\{Spend\}/g).length,name);
+ }
 }

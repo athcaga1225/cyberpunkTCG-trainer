@@ -126,6 +126,7 @@
     case 'cavalry':add('cavalry',2,'移動裝備並重置');break;
     case 'soul':add('minDiscount',0,'降低下一張程式費用');add('soul',1,'從棄牌區打出程式');break;
     case 'evelynP':add('mox',1,'指定下回合攻擊');break;
+    case 'kerryDraw':add('kerryDraw',0,'有 8 點以上委託骰時抽 2 張');break;
     case 'judyTop':add('judyTop',1,'展示牌庫頂');break;
     case 'queen':add('queen',2,'降低對手戰力',true);break;
    }
@@ -139,7 +140,9 @@
   const result=actions.pay(s,who,a.cost,sources);if(!result.ok)return result;
   const n=result.state,p=n[who],h=hosts(p).find(x=>x.id===id);
   spend(n,who,h);
-  if(mode==='minDiscount')p.minDiscount=(p.minDiscount||0)+p.gigs.filter(g=>g.value===1).length;
+  if(mode==='kerryDraw'){
+   if(p.gigs.some(g=>g.value>=8))draw(n,who,2,result.events);
+  }else if(mode==='minDiscount')p.minDiscount=(p.minDiscount||0)+p.gigs.filter(g=>g.value===1).length;
   else{
    queue(n,who,'ability',{mode,source:a.source,host:id,amount:cardPower(h),resolving:true});
    n.pendingEffects.unshift(n.pendingEffects.pop());
@@ -439,8 +442,6 @@
   if(active(s)&&u.spendEffect==='first-loot'&&!u.lootedThisTurn){
    u.lootedThisTurn=true;queue(s,who,'loot',{source:u.name});
   }
-  if(active(s)&&u.spendEffect==='draw-two-at-eight'&&s[who].gigs.some(g=>g.value>=8))
-   queue(s,who,'draw',{source:u.name,count:2});
   if(active(s))for(const g of u.gear||[]){
    if(g.spendEffect==="draw-one")queue(s,who,"draw",{source:g.name,count:1});
    if(g.spendEffect==='faceplate')queue(s,who,'adjust',{source:g.name,min:-1,max:1,drawOnDistinct:3});
@@ -815,7 +816,8 @@
     const owner=owners.includes(s.effectsOwner)?s.effectsOwner:owners.includes(s.turn)?s.turn:owners[0];s.effectsOwner=owner;
     const own=s.pendingEffects.filter(e=>e.who===owner);
     // Independent host resets commute. Keep every trigger and its lock check.
-    if(owner==='player'&&own.length>1&&!own.every(e=>e.type==='readyHost')){s.pendingEffects.unshift({id:'order-'+own[0].id,who:owner,type:'order',source:'多個待結算能力：選擇順序'});break;}
+    const sameDefeat=own.every(e=>e.type==='defeatWinner'&&e.side===own[0].side&&e.unitId===own[0].unitId);
+    if(owner==='player'&&own.length>1&&!sameDefeat&&!own.every(e=>e.type==='readyHost')){s.pendingEffects.unshift({id:'order-'+own[0].id,who:owner,type:'order',source:'多個待結算能力：選擇順序'});break;}
     const index=s.pendingEffects.findIndex(e=>e.who===owner),[chosen]=s.pendingEffects.splice(index,1);chosen.resolving=true;s.pendingEffects.unshift(chosen);
    }
    const e=pending(s),p=s[e.who];

@@ -188,7 +188,7 @@
     if(card.programEffect==='memory'&&E.cred(next,who)%2===0)E.queue(next,who,'draw',{...detail,count:1});
    }
    if(card.programEffect==='appetite')q.appetite=(q.appetite||0)+1;
-   if(card.programEffect==='safety')q.safety=true;
+   if(card.programEffect==='safety')q.safety=(q.safety||0)+1;
    if(card.programEffect==='bootleg'){
     const top=q.deck.pop();
     if(top)q.eddies.push({id:'eddie-'+top.id,ready:true,faceUp:false});

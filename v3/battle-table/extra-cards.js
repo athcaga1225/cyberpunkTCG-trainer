@@ -118,7 +118,7 @@
     "power": 5,
     "ram": 1,
     "sellTag": false,
-    "spendEffect": "draw-two-at-eight",
+    "abilityKey": "kerryDraw",
     "abilityZh": "【橫置（Spend）】如果你控制至少一顆點數為 8 以上的委託骰，抽 2 張牌。",
     "officialRulesEnglish": "{Spend} If you control a Gig with 8+ value, draw 2.",
     "retailImageUrl": "v3/retail-art/012.webp"
