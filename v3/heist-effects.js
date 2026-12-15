@@ -806,9 +806,9 @@
  function pump(s,events=[]){
   checkVictory(s,null,events);
   while(!s.finished&&pending(s)){
-   // CR 10.25: settle the replacement before the interrupted Program
+   // CR 10.25 and 11.5.1.5: settle the replacement before the interrupted Program
    // completes or either player resolves triggered abilities.
-   const replacement=s.pendingEffects.findIndex(e=>e.type==='ability'&&e.mode==='save');
+   const replacement=s.pendingEffects.findIndex(e=>e.type==='ability'&&(e.mode==='save'||e.mode==='prevent'));
    if(replacement>0)s.pendingEffects.unshift(...s.pendingEffects.splice(replacement,1));
    if(pending(s).type==='order')break;
    if(!pending(s).resolving){
@@ -947,7 +947,18 @@
    }
    const error=apply(s,e,choice,events);if(error)throw Error(error);s.pendingEffects.shift();
   }
-  if(!pending(s))delete s.effectsOwner;
+  if(!pending(s)){
+   delete s.effectsOwner;
+   // CR 9.21–24: finish pending choices before leaving combat. A replacement
+   // may have kept the attacker or its target on the field.
+   const a=s.pendingAttack;
+   if(a&&(!s[a.attackingSide].units.some(u=>u.id===a.attackerId)||
+      (a.target.kind==='unit'&&!s[a.defendingSide].units.some(u=>u.id===a.target.defenderId)))){
+    s.pendingAttack=null;s.phase='main';s.step='actions';
+    events.push('攻擊者或目標已離場，攻擊結束');
+   }
+   if(!s.pendingAttack)for(const side of ['player','ai'])for(const u of s[side].units)delete u.attackPowerModifier;
+  }
   return s;
  }
  function resolve(s,who,choice){

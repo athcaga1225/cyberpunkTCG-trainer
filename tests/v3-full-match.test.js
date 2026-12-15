@@ -66,9 +66,13 @@ function choice(s, e) {
   default: throw Error('Uncovered effect: ' + e.type);
  }
 }
+const matches=retail?200:100;
 const savedRandom = Math.random, results = {}, coverage = new Set();
 try {
- for (let seed = 1; seed <= 100; seed++) {
+ for (let seed = 1; seed <= matches; seed++) {
+  // Keep the first 100 retail seeds unchanged. Then prioritize the field
+  // and hold a Blocker for the opponent's attack.
+  const defendField=retail && seed>100;
   Math.random = random(seed);
   let s = retail ? retailMatch(seed) : process.env.V3_OPPONENT_DECK?require('../v3/starter-match').fresh(process.env.V3_TEST_DECK||'theHeist',{opponentDeckKey:process.env.V3_OPPONENT_DECK}):H.fresh('random', {aiMode: 'mirror', preGame: true});
   function use(action, ...args) {
@@ -93,7 +97,14 @@ try {
   while (!s.finished && actions++ < 500) {
    const e = E.pending(s);
    if (e) { coverage.add('effect-' + e.type); use('resolveEffect', choice(s, e)); continue; }
-   if (s.phase === 'react') { use('defend', {kind: 'end'}); continue; }
+   if (s.phase === 'react') {
+    const blocker=defendField && s.pendingAttack.target.kind==='gig' && C.blockers(s)[0];
+    if(blocker){
+     use('defend',{kind:'block',blockerId:blocker.id});
+     coverage.add('block');
+    }else use('defend', {kind: 'end'});
+    continue;
+   }
    if (s.turn === 'ai') {
     const d = s.ai.fixer.find(d => d !== 20) ?? s.ai.fixer[0];
     use('opponentTurn', d ? Math.floor(Math.random() * d) + 1 : null); continue;
@@ -109,7 +120,9 @@ try {
     const sale = (retail && s.player.hand.find(c=>c.sellTag && c.type==="Program")) || s.player.hand.find(c => c.sellTag);
     if (sale) { use('sell', sale.id); continue; }
    }
-   if (retail) {
+   const unit = s.player.hand.filter(c => c.type === 'Unit' && c.cost <= sources(Infinity).length)
+    .sort((a, b) => b.power - a.power)[0];
+   if (retail && !(defendField && unit)) {
     const hidden=s.player.legends.find(l=>!l.faceUp);
     if(hidden && !s.player.calledThisTurn && sources(1).length){use('callLegend',hidden.id,sources(1));continue;}
     const ready=s.player.legends.find(l=>P.canSpendLegend(s,l.id));
@@ -117,8 +130,6 @@ try {
     const gear=s.player.hand.find(c=>c.type==='Gear' && c.cost<=sources(Infinity).length);
     if(gear && s.player.units.length){use('gear',gear.id,sources(gear.cost),s.player.units[0].id);continue;}
    }
-   const unit = s.player.hand.filter(c => c.type === 'Unit' && c.cost <= sources(Infinity).length)
-    .sort((a, b) => b.power - a.power)[0];
    if (unit) {
     const opts = {delta: 0};
     if (unit.onPlaySpendRival) opts.rivalUnitId = s.ai.units.find(c => c.ready)?.id;
@@ -126,6 +137,7 @@ try {
    }
    let attack;
    for (const u of s.player.units) {
+    if(defendField && u.blocker && s.player.gigs.length)continue;
     const legal = C.targets(s, 'player', u.id);
     const defender = s.ai.units.find(d => legal.units.includes(d.id) && C.power(u) > C.power(d));
     if (defender) { attack = {id: u.id, target: {kind: 'unit', defenderId: defender.id}}; break; }
@@ -143,7 +155,10 @@ try {
   const key = s.winner + ':' + s.outcome.reason; results[key] = (results[key] || 0) + 1;
  }
 } finally { Math.random = savedRandom; }
-if(retail)for(const key of ['callLegend','spendLegend','gear'])assert(coverage.has(key),key);
+if(retail){
+ for(const key of ['callLegend','spendLegend','gear','block','overtime'])assert(coverage.has(key),key);
+ for(const side of ['player','ai'])assert(results[side+':seven-at-start']>0,side);
+}
 if(!retail&&!process.env.V3_OPPONENT_DECK&&process.env.V3_TEST_DECK!=='embracingPower')for (const key of ['player:seven-at-start', 'ai:seven-at-start', 'ai:overtime-seven']) assert(results[key] > 0, key);
 for (const key of ['sell', 'play', 'reactAttack', 'defend', 'resolveEffect', 'ai-call', 'ai-go-solo', 'ai-gear']) assert(coverage.has(key), key);
-console.log('PASS 100 seeded complete random-opening matches, both first players, keep/Mulligan, exact inventory/dice conservation after every action, immutable commands, automatic AI/effect resumption, normal and Overtime outcomes, and terminal action guards:', JSON.stringify(results));
+console.log('PASS '+matches+' seeded complete random-opening matches, both first players, keep/Mulligan, exact inventory/dice conservation after every action, immutable commands, automatic AI/effect resumption, normal and Overtime outcomes, and terminal action guards:', JSON.stringify(results));
