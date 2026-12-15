@@ -65,7 +65,14 @@ const mainSpec=n=>HP.byName.get(n)||EPD.byName.get(n)||(EXTRA.get(n)?.isLegend?n
 const LEGEND_POOL=()=>[...['viktor','v','jackie'].map(k=>(PT.legendSpecs||{})[k]).filter(Boolean),...EPD.legends,...[...EXTRA.values()].filter(c=>c.isLegend)];
 const legendName=name=>name.split(':')[0];
 const applyCustom=(st,c)=>reportCore.applyCustom(st,c,mainSpec,LEGEND_POOL(),RETAIL);
-const newGame=()=>{const custom=DECK.me==='custom'&&loadCustom();const opp=DECKS[pickAi()]?pickAi():'theHeist';
+const newGame=()=>{
+  // the rival can play your saved custom deck too (engine validates it by card name, colour and RAM)
+  if(DECK.ai==='custom'){const deck=loadCustom();
+    if(deck&&deckCheck(deck).ok){try{const meCustom=DECK.me==='custom';
+      const st=SM.fresh(meCustom||!DECKS[DECK.me]?'theHeist':DECK.me,{scenario:'random',opponentDeck:{legends:deck.legends,cards:deck.cards},retail:RETAIL,preGame:true,aiMode:'mirror',randomizeLegends:true});
+      return meCustom?applyCustom(st,deck):st;}catch(e){say('對手的自訂牌組無法使用：'+e.message);}}
+    else say('還沒有可用的自訂牌組，對手改用 The Heist');}
+  const custom=DECK.me==='custom'&&loadCustom();const opp=DECK.ai==='custom'?'theHeist':DECKS[pickAi()]?pickAi():'theHeist';
   if(custom&&deckCheck(custom).ok)return applyCustom(SM.fresh('theHeist',{scenario:'random',opponentDeckKey:opp,preGame:true,aiMode:'mirror',randomizeLegends:true}),custom);
   return SM.fresh(DECKS[DECK.me]?DECK.me:'theHeist',{scenario:'random',opponentDeckKey:opp,preGame:true,aiMode:'mirror',randomizeLegends:true});};
 const deckName=k=>k==='custom'?'自訂牌組':(DECKS[k]||{}).name||k;
@@ -74,11 +81,13 @@ function deckPicker(){
   const wrap=el('div','bt-decks');
   const row=(label,key,opts)=>{const r=el('div','bt-deck-row');r.append(el('span','bt-deck-lbl',label));const g=el('div','bt-deck-opts');
     opts.forEach(k=>{const b=el('button','bt-deck-opt');b.type='button';b.setAttribute('aria-pressed',String(DECK[key]===k));
-      if(DECKS[k]){const im=new Image();im.src=DECKS[k].art;im.alt='';b.append(im);}else b.append(el('i','bt-deck-rand',k==='custom'?'+':'?'));
-      b.append(el('span',null,DECKS[k]?DECKS[k].name:k==='custom'?(loadCustom()?'自訂牌組（編輯）':'建立自訂牌組'):'隨機'));
-      b.addEventListener('click',()=>{if(k==='custom')return openBuilder();if(DECK[key]===k)return;DECK[key]=k;try{localStorage.setItem('nct-bt-decks',JSON.stringify(DECK));}catch(e){}startNew();render();openDialog();});g.append(b);});
+      const saved=loadCustom(),usable=!!saved&&deckCheck(saved).ok,lead=k==='custom'&&saved&&LEGEND_POOL().find(l=>l.name===saved.legends[0]);
+      if(DECKS[k]){const im=new Image();im.src=DECKS[k].art;im.alt='';b.append(im);}else if(lead)b.append(cardImg(facts(lead)));else b.append(el('i','bt-deck-rand',k==='custom'?'+':'?'));
+      b.append(el('span',null,DECKS[k]?DECKS[k].name:k==='custom'?(key==='ai'?(usable?'你的自訂牌組':'自訂（尚未建立）'):saved?'自訂牌組（編輯）':'建立自訂牌組'):'隨機'));
+      if(key==='ai'&&k==='custom'&&!usable)b.disabled=true;
+      b.addEventListener('click',()=>{if(k==='custom'&&key==='me')return openBuilder();if(DECK[key]===k)return;DECK[key]=k;try{localStorage.setItem('nct-bt-decks',JSON.stringify(DECK));}catch(e){}startNew();render();openDialog();});g.append(b);});
     r.append(g);return r;};
-  wrap.append(row('你的牌組','me',['theHeist','embracingPower','custom']),row('對手牌組','ai',['theHeist','embracingPower','random']));
+  wrap.append(row('你的牌組','me',['theHeist','embracingPower','custom']),row('對手牌組','ai',['theHeist','embracingPower','custom','random']));
 
   return wrap;
 }

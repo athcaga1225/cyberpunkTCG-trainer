@@ -771,3 +771,12 @@ body:has(#dialog:not([hidden])) :is(.bt-ghost,.bt-fly,.bt-roll-layer,.bt-burst){
 #bdFilter{padding-left:0;border-left:0}
 .bt-bd-usable[aria-pressed="true"]{background:none;border-left-color:#2c2a2e}
 @media (max-width:760px){.bt-bd-tools2::after{display:none}.bt-bd-tools2 .bt-bd-usable{order:4}.bt-bd-tools2 .bt-bd-tip{order:5}}
+
+.bt-deck-opt:disabled{opacity:.45;cursor:not-allowed}
+.bt-deck-opt:disabled:hover{border-color:#3d3739}
+/* the rival row has four choices now */
+.bt-dialog:has(.bt-decks){width:min(820px,calc(100vw - 32px))}
+.bt-deck-opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.bt-deck-row:first-child .bt-deck-opts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bt-deck-opt span{overflow:hidden;text-overflow:ellipsis}
+@media (max-width:760px){.bt-deck-opts,.bt-deck-row:first-child .bt-deck-opts{grid-template-columns:repeat(2,minmax(0,1fr))}.bt-dialog:has(.bt-decks) .bt-deck-opt span{white-space:normal}}
