@@ -8,7 +8,7 @@
 <link rel="icon" href="../assets/icons/favicon.svg?v=4" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="table.css?v=53">
+<link rel="stylesheet" href="table.css?v=54">
 <link rel="preload" href="../retail-starters.json?v=1" as="fetch" crossorigin>
 </head>
 <body>
@@ -134,10 +134,10 @@
     <div class="bt-bd-poolwrap">
       <div class="bt-bd-tools2">
         <input class="bt-bd-search" id="bdSearch" type="search" placeholder="搜尋卡名（中文或英文）" aria-label="搜尋卡名" autocomplete="off">
-        <div class="bt-bd-filter" id="bdFilter" role="group" aria-label="顏色"><button type="button" data-f="all">全部顏色</button><button type="button" data-f="Red"><i class="is-red"></i>紅</button><button type="button" data-f="Green"><i class="is-green"></i>綠</button><button type="button" data-f="Blue"><i class="is-blue"></i>藍</button><button type="button" data-f="Yellow"><i class="is-yellow"></i>黃</button></div>
-        <div class="bt-bd-filter" id="bdType" role="group" aria-label="類型"><button type="button" data-t="all">全部類型</button><button type="button" data-t="Unit">單位</button><button type="button" data-t="Gear">裝備</button><button type="button" data-t="Program">程式</button></div>
-        <div class="bt-bd-filter" id="bdCost" role="group" aria-label="費用"><button type="button" data-c="all">全部費用</button><button type="button" data-c="1">1</button><button type="button" data-c="2">2</button><button type="button" data-c="3">3</button><button type="button" data-c="4">4</button><button type="button" data-c="5">5</button><button type="button" data-c="6">6+</button></div>
-        <button class="bt-chip bt-sm bt-bd-usable" type="button" id="bdUsable" aria-pressed="false">只看 RAM 可用</button>
+        <div class="bt-bd-filter" id="bdFilter" role="group" aria-label="顏色"><span class="bt-bd-flbl" aria-hidden="true">顏色</span><button type="button" data-f="all">全部</button><button type="button" data-f="Red"><i class="is-red"></i>紅</button><button type="button" data-f="Green"><i class="is-green"></i>綠</button><button type="button" data-f="Blue"><i class="is-blue"></i>藍</button><button type="button" data-f="Yellow"><i class="is-yellow"></i>黃</button></div>
+        <div class="bt-bd-filter" id="bdType" role="group" aria-label="類型"><span class="bt-bd-flbl" aria-hidden="true">類型</span><button type="button" data-t="all">全部</button><button type="button" data-t="Unit">單位</button><button type="button" data-t="Gear">裝備</button><button type="button" data-t="Program">程式</button></div>
+        <div class="bt-bd-filter" id="bdCost" role="group" aria-label="費用"><span class="bt-bd-flbl" aria-hidden="true">費用</span><button type="button" data-c="all">全部</button><button type="button" data-c="1">1</button><button type="button" data-c="2">2</button><button type="button" data-c="3">3</button><button type="button" data-c="4">4</button><button type="button" data-c="5">5</button><button type="button" data-c="6">6+</button></div>
+        <button class="bt-bd-usable" type="button" id="bdUsable" aria-pressed="false" role="switch"><i aria-hidden="true"></i>只看 RAM 可用</button>
         <span class="bt-bd-tip" id="bdShown"></span>
       </div>
       <div class="bt-bd-pool" id="bdPool"></div>
