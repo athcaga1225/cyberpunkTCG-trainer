@@ -613,3 +613,21 @@ body.is-building.is-hand-preview .bt-builder::after{content:"";position:fixed;in
 .bt-dialog .bt-choice:disabled{opacity:.4;cursor:not-allowed}
 .bt-dialog .bt-choice:disabled img{filter:grayscale(1)}
 body:has(#dialog:not([hidden])) :is(.bt-ghost,.bt-fly,.bt-roll-layer,.bt-burst){z-index:26}
+
+/* ---------- depth: a lamp over the mat, recessed zones, cards that sit on (or lift off) the table ---------- */
+.bt-mat{position:relative;
+  background:radial-gradient(ellipse 58% 52% at 50% 50%,rgba(255,240,200,.15),rgba(255,240,200,.04) 55%,transparent 75%),
+    linear-gradient(180deg,rgba(0,0,0,.5),transparent 26%,transparent 70%,rgba(0,0,0,.55)),
+    linear-gradient(90deg,rgba(0,0,0,.45),transparent 18%,transparent 82%,rgba(0,0,0,.45)),
+    #18181b radial-gradient(rgba(255,255,255,.04) 1px,transparent 1.2px) 0 0/5px 5px}
+.bt-zone{background:linear-gradient(180deg,rgba(0,0,0,.4),rgba(0,0,0,.08) 45%,rgba(255,255,255,.015)),rgba(14,14,16,.82);border-color:#0b0b0d;
+  box-shadow:inset 0 4px 12px rgba(0,0,0,.85),inset 0 -1px 0 rgba(255,255,255,.07),0 1px 0 rgba(255,255,255,.06)}
+.bt-field{background:linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,.05) 40%,rgba(255,255,255,.02)),rgba(26,26,29,.78)}
+.bt-z-eddies{background:linear-gradient(180deg,rgba(0,0,0,.4),rgba(0,0,0,.08) 45%),rgba(20,19,22,.82)}
+/* ready cards stand off the mat; spent ones lie flat */
+.bt-unit .bt-card,.bt-z-legends .bt-card,.bt-back,.bt-eddie{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 4px 6px rgba(0,0,0,.55),0 16px 22px -6px rgba(0,0,0,.85)}
+.bt-unit.is-spent .bt-card,.bt-card.is-spent,.bt-back.is-spent,.bt-eddie.is-spent{box-shadow:0 1px 2px rgba(0,0,0,.6)}
+.bt-unit:not(.is-spent) .bt-card{transition:transform .18s ease,box-shadow .18s ease}
+.bt-unit:not(.is-spent):hover .bt-card{transform:translateY(-4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 8px 10px rgba(0,0,0,.6),0 26px 32px -8px rgba(0,0,0,.9)}
+/* dice catch the same light from above */
+.bt-die svg{filter:drop-shadow(0 3px 3px rgba(0,0,0,.75))}
