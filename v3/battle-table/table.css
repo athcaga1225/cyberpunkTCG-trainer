@@ -601,3 +601,15 @@ body.is-building.is-hand-preview .bt-builder::after{content:"";position:fixed;in
   .bt-bd-tools2 .bt-bd-filter button{flex:1 1 auto;padding:0 4px;white-space:nowrap;font-size:12px}
   .bt-bd-usable{width:100%}
 }
+
+/* ---------- effect dialogs: source card on top, clearer actions; table FX stay under an open dialog ---------- */
+.bt-eff-src{display:flex;gap:12px;align-items:flex-start;margin:0 0 14px;padding:10px;background:#141416;border:1px solid #2a2729;border-left:3px solid var(--y)}
+.bt-eff-src img{width:46px;height:64px;flex:none;object-fit:cover;object-position:top;border-radius:3px}
+.bt-eff-src div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.bt-eff-src b{font-size:14px;color:#f4f2ef}
+.bt-eff-src span{font-size:12px;line-height:1.5;color:#b9b2ae;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bt-dialog .bt-tour-nav .bt-primary{min-width:132px}
+.bt-dialog .bt-tour-nav .bt-primary:disabled{opacity:.35;filter:grayscale(1);cursor:not-allowed}
+.bt-dialog .bt-choice:disabled{opacity:.4;cursor:not-allowed}
+.bt-dialog .bt-choice:disabled img{filter:grayscale(1)}
+body:has(#dialog:not([hidden])) :is(.bt-ghost,.bt-fly,.bt-roll-layer,.bt-burst){z-index:26}

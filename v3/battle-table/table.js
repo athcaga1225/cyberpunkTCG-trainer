@@ -429,7 +429,7 @@ function dlg(kicker,title,bodyNodes,buttons,{soft=false}={}){
   $('dialogNav').replaceChildren(...buttons.map(([label,fn,opts={}])=>{const b=el('button',opts.primary?'bt-primary':'bt-chip',label);b.type='button';b.disabled=!!opts.disabled;b.addEventListener('click',fn);return b;}));
   const wasHidden=$('dialog').hidden;$('dialog').hidden=false;if(wasHidden)$('dialogTitle').focus();
 }
-const para=t=>el('p',null,t);
+const para=t=>el('p',null,t);window.__btDlg=dlg;
 function choiceGrid(items,{multi=false,max=1,key='sel'}={}){
   const grid=el('div','bt-choices');const picked=UI.choice[key]||(UI.choice[key]=[]);
   items.forEach(it=>{const b=el('button','bt-choice');b.type='button';b.setAttribute('aria-pressed',String(picked.includes(it.id)));b.disabled=!!it.disabled;
@@ -498,6 +498,10 @@ function effectDialog(e){
   if(UI.choice.effectId!==e.id)UI.choice={effectId:e.id};
   const opts=E.options(s,e),title=EFFECT_TITLE[e.type]||('待結算：'+(e.source||e.type)),kick='EFFECT'+(e.source?' · '+zh(e.source):'');
   const send=choice=>run(()=>P.resolveEffect(s,choice));
+  /* the card whose ability this is, shown at the top of every effect dialog */
+  const srcF=e.source&&RETAIL[e.source]?facts(e.source):null;
+  const srcNode=srcF?(()=>{const n=el('div','bt-eff-src');if(srcF.img)n.append(cardImg(srcF));const t=el('div');t.append(el('b',null,srcF.zh),el('span',null,srcF.text||srcF.textEn||''));n.append(t);previewOn(n,e.source);return n;})():null;
+  const dlg=(k,t,nodes,btns,o)=>window.__btDlg(k,t,[srcNode,...nodes],btns,o);
   const legendItems=()=>opts.map(l=>({id:l.id,label:l.knownToOwner||l.faceUp?zh(l.name):'第 '+(s.player.legends.indexOf(l)+1)+' 張傳奇',card:l.knownToOwner?l:null}));
   const unitItems=()=>opts.map(u=>({id:(u.side||'')+':'+u.id,label:(u.side==='ai'||(!u.side&&s.ai.units.includes(u))?'對手 ':'我方 ')+zh(u.name)+'（'+C.power(u)+' PWR）',card:u}));
   const gigItems=list=>list.map(g=>({id:(g.side||'')+':'+g.id,label:(g.side==='ai'?'對手':'我方')+' d'+g.sides+'：'+g.value}));
@@ -550,7 +554,17 @@ function effectDialog(e){
       if(from)body.push(el('h3',null,'將下列骰子改為 '+from.value+' 點'),choiceGrid(gigItems(targets),{key:'to'}));
       return dlg(kick,title,body,[...(e.cross?[]:[['不調整',()=>send({skip:true})]]),['複製',()=>send({from:picks('from')[0],to:picks('to')[0]}),{primary:true,disabled:!picks('to').length}]]);
     }
-    case 'gearSearch':case 'recoverUnit':case 'trashPick':return dlg(kick,title,[choiceGrid(opts.map(c=>({id:c.id,label:zh(c.name),card:c})))],[['加入手牌',()=>send({cardId:picks('sel')[0]}),{primary:true,disabled:!picks('sel').length}]]);
+    case 'trashPick':{
+      /* show every card that was trashed; only the ones the ability allows can be picked */
+      const milled=(e.ids||[]).map(id=>(s.player.trash||[]).find(c=>c.id===id)).filter(Boolean),okIds=new Set(opts.map(c=>c.id));
+      const kind=TYPE[e.pickType]||e.pickType;
+      if(e.trashTag){const shown=el('div','bt-choices is-static');milled.forEach(c=>{const x=el('div','bt-choice');const f=facts(c);if(f.img)x.append(cardImg(f));x.append(el('span',null,zh(c.name)));shown.append(x);});
+        return dlg(kick,title,[para('棄置了牌庫頂 '+milled.length+' 張：'),shown,para('從棄牌區選 1 張 '+e.trashTag+' '+kind+' 加入手牌：'),opts.length?choiceGrid(opts.map(c=>({id:c.id,label:zh(c.name),card:c}))):para('棄牌區沒有符合的'+kind+'。')],
+          [['加入手牌',()=>send({cardId:picks('sel')[0]}),{primary:true,disabled:!picks('sel').length}]]);}
+      return dlg(kick,title,[para('棄置了牌庫頂 '+milled.length+' 張，可以從中選 1 張'+kind+'加入手牌：'),choiceGrid(milled.map(c=>({id:c.id,label:zh(c.name)+(okIds.has(c.id)?'':'（不是'+kind+'）'),card:c,disabled:!okIds.has(c.id)})))],
+        [['加入手牌',()=>send({cardId:picks('sel')[0]}),{primary:true,disabled:!picks('sel').length}]]);
+    }
+    case 'gearSearch':case 'recoverUnit':return dlg(kick,title,[choiceGrid(opts.map(c=>({id:c.id,label:zh(c.name),card:c})))],[['加入手牌',()=>send({cardId:picks('sel')[0]}),{primary:true,disabled:!picks('sel').length}]]);
     case 'readyLegend':case 'readyMatch':case 'grantSpeed':
       return dlg(kick,title,[choiceGrid(opts.map(c=>({id:c.id,label:zh(c.name),card:c})))],[[e.type==='grantSpeed'?'獲得腎上腺素':'重置',()=>send({unitId:picks('sel')[0]}),{primary:true,disabled:!picks('sel').length}]]);
     case 'bottomLowest':case 'boostFriendly':return dlg(kick,title,[choiceGrid(unitItems())],[[e.type==='bottomLowest'?'放回牌庫底':'戰力 +2',()=>send({unitId:split(picks('sel')[0])[1]}),{primary:true,disabled:!picks('sel').length}]]);
