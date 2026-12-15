@@ -787,3 +787,5 @@ body:has(#dialog:not([hidden])) :is(.bt-ghost,.bt-fly,.bt-roll-layer,.bt-burst){
 .bt-bd-card.is-jump .bt-bd-pic{animation:btJump 1.5s ease-out}
 @keyframes btJump{0%,30%{box-shadow:0 0 0 3px var(--y),0 0 24px rgba(247,224,23,.55)}100%{box-shadow:0 0 0 0 transparent}}
 @media (prefers-reduced-motion:reduce){.bt-bd-card.is-jump .bt-bd-pic{animation:none;outline:2px solid var(--y)}}
+/* deck list: the scrollbar rides in the builder's right margin instead of beside the ×N */
+@media (min-width:761px){.bt-bd-list{margin-right:-14px;padding-right:10px}}
