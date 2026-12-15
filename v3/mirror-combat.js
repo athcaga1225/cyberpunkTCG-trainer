@@ -157,7 +157,10 @@
    const rival=s[other(who)],legal=targets(s,who,u.id);
    // Spend an attack on the strongest defeatable public threat, not field order.
    // Do not inspect the rival's hidden hand, deck or face-down Legend identities.
-   const weak=rival.units.filter(d=>legal.units.includes(d.id)&&(power(d)<power(u)||(s[who].pendingRebootOptics>0&&power(d)===power(u)))).sort((a,b)=>power(b)-power(a))[0];
+   const custom=who==='ai'&&s.opponentDeckKey==='custom';
+   if(custom&&legal.gigs&&s.ai.gigs.length>=6&&rival.gigs.some(g=>E.canSteal(rival,u,g)))return {attackerId:u.id,target:{kind:'gig'}};
+   const margin=d=>custom?fightPower(s,who,u,d)-fightPower(s,other(who),d,u):power(u)-power(d);
+   const weak=rival.units.filter(d=>legal.units.includes(d.id)&&(margin(d)>0||(s[who].pendingRebootOptics>0&&margin(d)===0))).sort((a,b)=>power(b)-power(a))[0];
    if(weak)return {attackerId:u.id,target:{kind:'unit',defenderId:weak.id}};
    if(legal.gigs&&rival.gigs.some(g=>E.canSteal(rival,u,g)))return {attackerId:u.id,target:{kind:'gig'}};
   }
@@ -166,22 +169,58 @@
  function autoDefense(s,preferredGigIds){
   const p=context(s);if(!p||p.defendingSide!=='ai')return fail('目前不是鏡像對手的防守時機');
   let current=s,events=[];
-  const sources=cost=>[...current.ai.eddies.filter(c=>c.ready).map(c=>({kind:'eddie',id:c.id})),...current.ai.legends.filter(c=>c.ready&&(!c.faceUp||c.sellTag)).map(c=>({kind:'legend',id:c.id}))].slice(0,cost);
+  const custom=s.opponentDeckKey==='custom';
+  const sources=(cost,exclude)=>[...current.ai.eddies.filter(c=>c.ready).map(c=>({kind:'eddie',id:c.id})),...current.ai.legends.filter(c=>c.id!==exclude&&c.ready&&(!c.faceUp||c.sellTag)).map(c=>({kind:'legend',id:c.id}))].slice(0,cost);
   if(current.ai.practiceBot?.strategy==='active'&&!current.ai.calledThisTurn){
    const l=current.ai.legends.find(l=>!l.faceUp),paid=l&&E.knownLegend(l)?A.pay(current,'ai',1,sources(1)):null;
    if(paid?.ok){
     E.reveal(paid.state,'ai',l.id,paid.events);current=paid.state;events.push('對手防守時呼叫傳奇',...paid.events);E.pump(current,events);
-    if(current.finished||E.pending(current))return ok(current,events);
+    if(current.finished||E.pending(current)||!current.pendingAttack)return ok(current,events);
    }
   }
-  for(const c of quicks(current).filter(c=>c.name==='Floor It')){
+  function quick(card){
+   if(!card)return;
+   const r=react(current,'ai',{kind:'quick',cardId:card.id,sources:sources(card.cost)});
+   if(r.ok){current=r.state;events.push(...r.events);}
+  }
+  const interrupted=()=>current.finished||E.pending(current)||!current.pendingAttack;
+  if(custom){
+   if(p.target.kind==='gig'&&current.ai.gigs.length){
+    quick(quicks(current).find(c=>c.programEffect==='control'));
+    if(interrupted())return ok(current,events);
+   }
+   for(const a of E.abilityList(current,'ai')){
+    if(!['guard','queen','overwatch'].includes(a.mode))continue;
+    if(a.mode==='overwatch'&&!current.ai.hand.some(c=>c.cost>=current.player.units.find(u=>u.id===p.attackerId)?.cost))continue;
+    if(a.mode==='guard'&&blockers(current).length)continue;
+    if(!E.options(current,{...a,type:'ability',who:'ai'}).length)continue;
+    const r=E.activate(current,'ai',a.id,a.mode,sources(a.cost,a.id));
+    if(!r.ok)continue;
+    current=r.state;events.push(...r.events);E.pump(current,events);
+    if(interrupted())return ok(current,events);
+    break;
+   }
+  }
+  for(const c of quicks(current).filter(c=>c.name==='Floor It'&&(!custom||current.ai.deck.length))){
    if(power(current.player.units.find(u=>u.id===p.attackerId))<=0)break;
    const r=react(current,'ai',{kind:'quick',cardId:c.id,sources:sources(c.cost)});if(r.ok){current=r.state;events.push(...r.events);}if(current.finished||E.pending(current))return ok(current,events);
   }
   const attacker=current.player.units.find(u=>u.id===p.attackerId),available=blockers(current).sort((a,b)=>power(a)-power(b));
-  const b=available.find(b=>power(b)>power(attacker)||(current.ai.pendingRebootOptics>0&&power(b)===power(attacker)))||available[0];
+  const original=current.ai.units.find(u=>u.id===current.pendingAttack.target.defenderId);
+  const wins=u=>fightPower(current,'ai',u,attacker)>fightPower(current,'player',attacker,u);
+  const b=custom?(original&&wins(original)?null:available.find(wins)||(!original&&current.player.gigs.length>=6?available[0]:null)):available.find(b=>power(b)>power(attacker)||(current.ai.pendingRebootOptics>0&&power(b)===power(attacker)))||available[0];
   if(b){const r=react(current,'ai',{kind:'block',blockerId:b.id});current=r.state;events.push(...r.events);if(current.finished||E.pending(current))return ok(current,events);}
   if(current.pendingAttack.target.kind==='unit'){
+   if(custom){
+    const d=current.ai.units.find(u=>u.id===current.pendingAttack.target.defenderId);
+    if(d&&!wins(d)){
+     const a=current.player.units.find(u=>u.id===p.attackerId);
+     const gap=fightPower(current,'player',a,d)-fightPower(current,'ai',d,a);
+     const effect=current.ai.legends.filter(l=>l.faceUp).length>gap?'synapse':gap>0?'safety':null;
+     if(effect)quick(quicks(current).find(c=>c.programEffect===effect));
+     if(interrupted())return ok(current,events);
+    }
+   }
    const c=quicks(current).find(c=>c.name==='Reboot Optics');
    const defender=current.ai.units.find(u=>u.id===current.pendingAttack.target.defenderId),attacker=current.player.units.find(u=>u.id===p.attackerId);
    if(c&&defender&&power(attacker)>0&&power(attacker)>=power(defender)&&!current.ai.pendingRebootOptics){const r=react(current,'ai',{kind:'quick',cardId:c.id,sources:sources(c.cost)});if(r.ok){current=r.state;events.push(...r.events);if(current.finished||E.pending(current))return ok(current,events);}}

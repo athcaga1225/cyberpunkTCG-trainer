@@ -37,6 +37,19 @@ const custom={legends:cards.filter(c=>c.isLegend).map(c=>c.name),
    assert(result.ok,JSON.stringify(result));
    assert.deepEqual(result.rejected,[]);
    console.log('PASS',me,ai,width,result.steps);
+   if(me==='theHeist'){
+    const state=await p.evaluate(async deck=>{
+     const retail=Object.fromEntries((await (await fetch('../retail-starters.json')).json()).cards.map(c=>[c.name,c]));
+     const saved=Math.random;
+     try{
+      Math.random=NCTReportCore.generator(777).random;
+      return JSON.parse(JSON.stringify(NCTV3StarterMatch.fresh('theHeist',{opponentDeck:deck,retail,randomizeLegends:true})));
+     }finally{Math.random=saved;}
+    },custom);
+    const check=replay({kind:'nct-battle-report',version:1,seed:777,decks:{playerDeckKey:me,opponentDeckKey:'custom'},state,actions:[]});
+    assert(check.ok,JSON.stringify(check));
+    console.log('PASS custom AI browser setup replay');
+   }
    await p.close();
   }
  }finally{await browser.close();}
