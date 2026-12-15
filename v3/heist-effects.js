@@ -920,7 +920,13 @@
    if(e.type==='nocturne')choice={mode:'draw'};
    if(e.type==='fool')choice={trash:true};
    if(e.type==='recoverAny')choice={cardId:cards[0].id};
-   if(e.type==='cyber'||e.type==='nocturneLock'){const u=cards.find(c=>c.side===other(e.who))||cards[0];choice={unitId:u.id,side:u.side};}
+   if(e.type==='cyber'||e.type==='nocturneLock'){
+    const friendly=e.type==='cyber'&&e.who==='ai'&&s.opponentDeckKey==='custom';
+    const side=friendly?e.who:other(e.who);
+    const u=(friendly&&cards.find(c=>c.side===side&&c.id===s.pendingAttack?.target.defenderId))||
+     cards.find(c=>c.side===side)||cards[0];
+    choice={unitId:u.id,side:u.side};
+   }
    if(e.type==='soloDiscount')choice={legendId:cards[0].id};
    if(e.type==='guessType')choice={type:'Unit'};
    if(e.type==='spendGroup'||e.type==='readyUnits'||e.type==='defeatGroup')choice={unitIds:cards.slice(0,e.max).map(c=>c.id)};
@@ -935,7 +941,12 @@
    if(e.type==='defeatUnit'){const u=cards.sort((a,b)=>Number(a.side===e.who)-Number(b.side===e.who)||cardPower(b)-cardPower(a))[0];choice={unitId:u.id,side:u.side};}
    if(e.type==='spendUnit')choice={unitId:cards.find(c=>c.ready)?.id||cards[0].id};
    if(e.type==='offduty')choice={unitId:cards[0].id};
-   if(e.type==='defeatGear'){const g=cards.filter(c=>c.side!==e.who).sort((a,b)=>(b.power||0)-(a.power||0))[0];choice=g?{gearId:g.id,side:g.side}:{skip:true};}
+   if(e.type==='defeatGear'){
+    const attacker=e.detonate&&e.who==='ai'&&s.opponentDeckKey==='custom'&&s.player.units.find(u=>u.id===s.pendingAttack?.attackerId);
+    const targets=cards.filter(c=>c.side!==e.who).sort((a,b)=>(b.power||0)-(a.power||0));
+    const g=targets.find(c=>attacker?.gear?.some(x=>x.id===c.id))||targets[0];
+    choice=g?{gearId:g.id,side:g.side}:{skip:true};
+   }
    if(e.type==='swapGigs'){const own=p.gigs.slice().sort((a,b)=>a.value-b.value)[0],rival=s[other(e.who)].gigs.slice().sort((a,b)=>b.value-a.value)[0];choice=e.mandatory||rival.value>own.value?{friendlyGigId:own.id,rivalGigId:rival.id}:{skip:true};}
    if(e.type==='shatteredDraw')choice={draw:p.deck.length>=5};
    if(e.type==='adjust'&&e.drawOnAtLeast){const g=p.gigs.find(g=>g.value<g.sides);choice=g?{side:e.who,gigId:g.id,delta:Math.min(e.max,g.sides-g.value)}:{delta:0};}

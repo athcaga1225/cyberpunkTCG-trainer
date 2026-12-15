@@ -56,3 +56,39 @@ function fight(){
  assert.deepEqual(r.state.player.units.map(c=>c.id),['other']);
 }
 console.log('PASS custom AI validation, Legend spend, targeted Quick, Overwatch and defense');
+
+function equipmentFight(id,weapon,armor,defense,cash=5){
+ const s=fight();
+ const gear=(id,power)=>({id,name:id,type:'Gear',power});
+ s.player.units[0].gear=[gear('decoy',2)];
+ s.player.units[1].gear=[gear('weapon',weapon)];
+ s.ai.hand=[{...pool.get(id),id:'reaction'}];
+ s.ai.eddies.length=cash;
+ s.ai.units=[{...unit('other ally',1),gear:[gear('decoy ally',1)]},
+  {...unit('defender',defense),ready:false,gear:armor?[gear('armor',armor)]:[]}];
+ const before=C.begin(s,'player','attacker',{kind:'unit',defenderId:'defender'}).state;
+ const r=C.autoDefense(before);
+ assert(r.ok,r.message);
+ assert.equal(before.ai.hand.length,1);
+ assert.equal(r.state.pendingAttack,null);
+ return r.state;
+}
+{
+ const s=equipmentFight('031',2,0,6);
+ assert.deepEqual(s.player.units.map(u=>u.id),['other']);
+ assert.equal(s.player.units[0].gear[0].id,'decoy');
+ assert.equal(s.ai.units.length,2);
+ assert.equal(s.ai.eddies.filter(c=>!c.ready).length,1);
+}
+{
+ const s=equipmentFight('067',1,1,3);
+ assert.deepEqual(s.player.units.map(u=>u.id),['other']);
+ assert.equal(s.ai.units.find(u=>u.id==='defender').cyberDoom,true);
+ assert.equal(s.ai.eddies.filter(c=>!c.ready).length,3);
+}
+for(const args of [['031',3,0,6],['031',2,0,4],['067',1,0,4],['067',1,1,3,2],['067',1,1,6],['067',2,1,1]]){
+ const s=equipmentFight(...args);
+ assert.equal(s.ai.hand.length,1);
+ assert(s.ai.eddies.every(c=>c.ready));
+}
+console.log('PASS targeted Detonate and Cyberpsychosis, legal targets and resource conservation');
