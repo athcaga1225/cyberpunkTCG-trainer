@@ -534,6 +534,35 @@ body.is-building.is-hand-preview .bt-builder::after{content:"";position:fixed;in
 .bt-dialog:has(.bt-decks){width:min(650px,calc(100vw - 32px))}
 @media (min-width:761px){.bt-dialog:has(.bt-decks) .bt-deck-opt span{white-space:nowrap}}
 
+
+/* ---------- deck builder: collapsible Legends, search + filters, bigger cards, grouped list ---------- */
+.bt-bd-legrow{align-items:center}
+.bt-bd-lbl{display:flex;flex-direction:column;gap:2px;width:80px;font-size:13px;color:#cfc8c5}
+.bt-bd-lbl small{font:600 13px "Chakra Petch",sans-serif;color:var(--y)}
+.bt-bd-legends{flex:1;min-width:0}
+.bt-bd-leg.is-empty{justify-content:center;min-width:180px;min-height:52px;border-style:dashed;color:var(--mute);font:500 12px "PingFang TC","Noto Sans TC",sans-serif;cursor:pointer}
+.bt-bd-leg.is-empty:hover{color:var(--y);border-color:var(--y)}
+.bt-bd-legmore{flex:none;align-self:center}
+.bt-bd-tools2{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.bt-bd-search{flex:1 1 200px;max-width:280px;min-height:30px;padding:0 10px;background:#0d0c0e;border:1px solid #3d3739;color:#f4f2ef;font:500 13px "PingFang TC","Noto Sans TC",sans-serif}
+.bt-bd-search:focus{outline:none;border-color:var(--y)}
+.bt-bd-filter button{padding:0 11px}
+.bt-bd-filter button i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px}
+.bt-bd-filter i.is-red{background:#e2524a}.bt-bd-filter i.is-green{background:#4fbf6a}.bt-bd-filter i.is-blue{background:#42acda}.bt-bd-filter i.is-yellow{background:#f2e21a}
+.bt-bd-usable[aria-pressed="true"]{border-color:var(--y);color:var(--y);background:rgba(247,224,23,.1)}
+.bt-bd-tools2 .bt-bd-tip{margin-left:auto}
+.bt-bd-pool{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:14px 12px}
+.bt-bd-ctl span{font-size:12px;color:#e6e1de}
+.bt-bd-none{grid-column:1/-1;margin:30px 0;text-align:center;color:var(--mute);font-size:13px}
+.bt-bd-main{grid-template-columns:minmax(0,1fr) 280px}
+.bt-bd-list li.bt-bd-grp{display:flex;justify-content:space-between;margin-top:10px;padding:4px 2px;border:0;border-bottom:1px solid var(--line);cursor:default;font-size:12px;letter-spacing:.06em;color:var(--mute)}
+.bt-bd-list li.bt-bd-grp:first-child{margin-top:0}
+.bt-bd-list li.bt-bd-grp em{font:700 13px "Chakra Petch",sans-serif;color:#f4f2ef}
+.bt-bd-list li:not(.bt-bd-grp){grid-template-columns:24px minmax(0,1fr) auto;padding:6px 8px}
+.bt-bd-list li:not(.bt-bd-grp) b{display:grid;place-items:center;width:22px;height:22px;background:rgba(247,224,23,.12);border:1px solid rgba(247,224,23,.4);font-size:12px}
+.bt-bd-list li:not(.bt-bd-grp) em{font-size:13px;color:#cfc8c5}
+.bt-bd-list li:not(.bt-bd-grp):hover{background:rgba(255,255,255,.04)}
+
 /* ---------- deck builder on phones: one scrolling column, save bar pinned at the bottom ---------- */
 @media (max-width:760px){
   .bt-builder{inset:0;padding:14px 14px calc(76px + env(safe-area-inset-bottom));gap:12px;overflow-y:auto;overscroll-behavior:contain;border:0;border-top:2px solid var(--y)}
@@ -558,4 +587,17 @@ body.is-building.is-hand-preview .bt-builder::after{content:"";position:fixed;in
   .bt-bd-list{flex:none;overflow:visible}
   .bt-bd-nav{position:fixed;left:0;right:0;bottom:0;z-index:4;margin:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#0f0e10;border-top:1px solid var(--line)}
   .bt-bd-nav>*{flex:1}
+}
+@media (max-width:760px){
+  .bt-bd-search{max-width:none;flex-basis:100%}
+  .bt-bd-tools2 .bt-bd-tip{margin-left:0;flex-basis:100%}
+  .bt-bd-legmore{align-self:stretch}
+  .bt-bd-leg.is-empty{min-width:0}
+  .bt-bd-pool{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px}
+  .bt-bd-ctl span{font-size:11px}
+}
+@media (max-width:760px){
+  .bt-bd-tools2 .bt-bd-filter{width:100%;flex-wrap:nowrap}
+  .bt-bd-tools2 .bt-bd-filter button{flex:1 1 auto;padding:0 4px;white-space:nowrap;font-size:12px}
+  .bt-bd-usable{width:100%}
 }
