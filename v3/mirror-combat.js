@@ -25,7 +25,7 @@
  function targets(s,who,id){
   if(!['player','ai'].includes(who)||s.finished||s.pendingAttack||E.pending(s)||s.turn!==who||s.phase!=='main'||restriction(s))return {units:[],gigs:false};
   const u=s[who].units.find(u=>u.id===id);
-  if(!u||u.cannotAttack||!u.ready||!supported(u)||lagBlocks(s,who,u)||(u.requiresProgram&&!s[who].playedProgram))return {units:[],gigs:false};
+  if(!u||u.cannotAttack||u.attackLockedBy||!u.ready||!supported(u)||lagBlocks(s,who,u)||(u.requiresProgram&&!s[who].playedProgram))return {units:[],gigs:false};
   const rival=other(who),defense=s[rival];
   const gigs=!u.unitTargetsOnly&&defense.gigs.length>0;
   if(u.lag&&!u.goSolo&&!u.adrenaline&&!u.tempAdrenaline)
@@ -38,6 +38,8 @@
   const legal=targets(s,who,id);
   if(!target||!['gig','unit'].includes(target.kind)||(target.kind==='gig'&&!legal.gigs)||(target.kind==='unit'&&!legal.units.includes(target.defenderId)))return fail(restriction(s)||'攻擊者或目標目前不合法，請確認就緒狀態與卡牌的攻擊限制');
   const next=clone(s),rival=other(who),u=next[who].units.find(u=>u.id===id);
+  const aura=next[who].units.reduce((n,d)=>n+(d===u?0:d.attackAura||0),0);
+  if(aura)u.attackPowerModifier=(u.attackPowerModifier||0)+aura;
   if((u.tags||[]).includes('ARASAKA')&&next[who].legends.some(l=>l.faceUp&&l.legendEffect==='saburo'))u.attackPowerModifier=(u.attackPowerModifier||0)+1;
   E.spend(next,who,u);next.phase='react';next.step='defense';
   next.pendingAttack={attackingSide:who,defendingSide:rival,attackerId:id,target:target.kind==='gig'?{kind:'gig'}:{kind:'unit',defenderId:target.defenderId},preferredGigIds:target.gigIds};
@@ -112,6 +114,7 @@
     if(die.sides===6)for(const unit of owner.units){
      if(unit.friendlyD6Boost)E.queue(next,attack.attackingSide,'adjust',{source:unit.name,min:0,max:6});
     }
+    if(attacker.boostStolen)E.queue(next,attack.attackingSide,'adjust',{source:attacker.name,min:0,max:5,friendlyOnly:true,onlyDie:die.id});
     if(attacker.readyOnStealMatch)E.queue(next,attack.attackingSide,'readyMatch',{source:attacker.name,unitId:attacker.id,value:die.value});
     if(attacker.equippedStealDiscard&&attacker.gear?.length)
      E.queue(next,who,'discard',{source:attacker.name});

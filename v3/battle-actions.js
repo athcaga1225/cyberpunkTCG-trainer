@@ -19,6 +19,7 @@
   const p=state[who],rival=state[who==='player'?'ai':'player'];
   let discount=0;
   switch(card.discount){
+   case 'highGigs':discount=p.gigs.filter(g=>g.value>=8).length;break;
    case 'trashUnits':discount=(p.trash||[]).filter(c=>c.type==='Unit').length;break;
    case 'rivalUnits':discount=rival.units.length;break;
    case 'legends':discount=p.legends.filter(l=>l.faceUp).length;break;
@@ -154,12 +155,28 @@
   if(!card||card.type!=="Program")return fail("找不到程式卡");
   if(card.unimplementedEffect)return fail("此程式的效果尚未支援");
   if(card.programEffect){
-   if(!['industrial','surveillance','over-edge','shattered','trash-unit','spend-all-defeat','defeat-spent','bottom-lowest','lower-three','copy-gig','min-search','bottom-pair'].includes(card.programEffect))return fail('此程式的效果尚未支援');
-   const paid=pay(state,who,card.cost,sources);if(!paid.ok)return paid;const next=paid.state,q=next[who],events=paid.events;
+   if(!['industrial','surveillance','over-edge','shattered','trash-unit','spend-all-defeat','defeat-spent','bottom-lowest','lower-three','copy-gig','min-search','bottom-pair','defeat-four','defeat-weaker','lock-attack','pyramid','towerfall'].includes(card.programEffect))return fail('此程式的效果尚未支援');
+   const paid=pay(state,who,playCost(state,who,card),sources);if(!paid.ok)return paid;const next=paid.state,q=next[who],events=paid.events;
    q.hand.splice(q.hand.findIndex(c=>c.id===cardId),1);
    (next.resolvingPrograms??=[]).push({who,card});
    const before=next.pendingEffects?.length||0;
    const detail={source:card.name,resolving:true};
+   const rival=who==='player'?'ai':'player';
+   if(card.programEffect==='defeat-four')E.queue(next,who,'defeatGroup',{...detail,max:next[rival].gigs.length>=q.gigs.length+2?2:1});
+   if(card.programEffect==='defeat-weaker')E.queue(next,who,'defeatUnit',{...detail,targetSides:[rival],powerMax:Math.max(0,...q.units.map(E.cardPower))-1});
+   if(card.programEffect==='lock-attack'){
+    E.queue(next,who,'lockAttack',detail);
+    if(q.gigs.some(g=>g.value===1))E.queue(next,who,'freeCall',detail);
+   }
+   if(['pyramid','towerfall'].includes(card.programEffect)){
+    const all=card.programEffect==='towerfall';
+    const both=all?E.cred(next,who)<E.cred(next,rival):q.gigs.some(g=>g.sides===4&&g.value===1);
+    if(!both)E.queue(next,who,'chooseDebuff',{...detail,all});
+    else{
+     E.queue(next,who,'reducePower',{...detail,all});
+     E.queue(next,who,'bottomUnit',{...detail,mode:'zero',all});
+    }
+   }
    if(card.programEffect==='copy-gig')E.queue(next,who,'copyGig',detail);
    if(card.programEffect==='min-search')E.queue(next,who,'selectTop',{...detail,depth:3,min:1,max:1+q.gigs.filter(g=>g.value===1).length});
    if(card.programEffect==='bottom-pair')E.queue(next,who,'bottomUnit',{...detail,mode:'friendlyReady'});

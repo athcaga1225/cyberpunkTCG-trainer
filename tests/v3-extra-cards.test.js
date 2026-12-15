@@ -1,12 +1,12 @@
 const assert=require('node:assert/strict');
 const extra=require('../v3/battle-table/extra-cards');
 const P=require('../v3/turn-practice'), E=require('../v3/heist-effects'), C=require('../v3/mirror-combat');
-const cards=[...extra.values()].map(c=>({...c,id:c.name}));
+const cards=[...extra.values()].filter(c=>!c.isLegend).map(c=>({...c,id:c.name}));
 const sources=n=>Array.from({length:n},(_,i)=>({kind:'eddie',id:String(i)}));
 function fresh(){
  const s=require('../v3/starter-match').fresh();
  s.turn='player';s.phase='main';
- s.player.hand=cards;s.player.eddies=sources(10).map(x=>({...x,ready:true}));
+ s.player.hand=cards.slice();s.player.eddies=sources(10).map(x=>({...x,ready:true}));
  s.player.gigs=[{value:1}];s.ai.gigs=[{value:2}];
  return s;
 }
@@ -38,7 +38,7 @@ for(const c of cards){
 const fs=require('node:fs'),path=require('node:path');
 for(const card of extra.values()){
  const original=path.resolve(__dirname,'..',card.retailImageUrl);
- const thumb=path.resolve(__dirname,'../v3/battle-table/art',path.basename(original));
+ const thumb=path.resolve(__dirname,'../v3/battle-table/art',path.basename(original).replace(/\.jpg$/,'.webp'));
  const bytes=fs.statSync(thumb).size;
  assert(bytes>0 && bytes<fs.statSync(original).size,card.name+' needs a smaller thumbnail');
 }
@@ -372,4 +372,101 @@ for(const id of ['118','123']){
  const done=resolve(next,{unitId:'048'});
  assert.equal(done.ai.deck[0].id,'048');assert.equal(done.player.trash.at(-1).name,unit('140').name);
  assert(!E.pending(use(fresh(),'140')));
+}
+
+// Batch 6: use the battle table's retail Legend specs through CALL and Go Solo.
+function legendBoard(effect){
+ const s=fresh(),card=[...extra.values()].find(c=>c.legendEffect===effect);
+ assert(card.isLegend&&E.knownLegend(card));
+ s.player.legends=[{...card,id:'legend',faceUp:false,ready:true}];
+ return s;
+}
+{
+ const s=legendBoard('streetkid');
+ s.player.trash=[unit('029')];s.player.deck=[unit('007'),unit('020'),unit('119')];
+ const r=P.callLegend(s,'legend',sources(1));assert(r.ok,r.reason);
+ assert.equal(r.state.player.deck.length,0);
+ assert.equal(resolve(r.state,{cardId:'029'}).player.hand.at(-1).id,'029');
+}
+{
+ const s=legendBoard('smasher');s.ai.units=[target('boss',15)];
+ s.player.legends[0].faceUp=true;
+ const r=P.goSolo(s,'legend',sources(9));assert(r.ok,r.reason);
+ const next=resolve(r.state,{side:'ai',unitId:'boss'});
+ assert.equal(next.ai.units.length,0);
+ E.defeatUnit(next,'player','legend');assert.equal(next.player.removed.at(-1).id,'legend');
+}
+{
+ const s=legendBoard('sasha');s.player.legends[0].faceUp=true;
+ s.player.deck=[unit('007')];s.ai.hand=[unit('013')];
+ const solo=P.goSolo(s,'legend',sources(5)).state;
+ const next=C.begin(solo,'player','legend',{kind:'gig'}).state;
+ assert.equal(C.power(next.player.units[0]),6);
+ assert.equal(next.player.hand.at(-1).id,'007');
+ E.defeatUnit(next,'player','legend');E.pump(next);
+ assert(!next.ai.hand.length);
+}
+{
+ const s=fresh();s.player.gigs=[8,9,10].map(value=>({value}));
+ assert.equal(A.playCost(s,'player',unit('015')),4);
+ assert.equal(A.playCost(s,'player',unit('030')),3);
+ s.player.units=[unit('007')];s.ai.units=[target('low',9),target('equal',10)];
+ const r=P.program(s,unit('030').name,sources(3));
+ assert(r.ok,r.reason);assert.deepEqual(E.options(r.state,E.pending(r.state)).map(u=>u.id),['low']);
+}
+{
+ const s=board('V: Roamer');s.ai.gigs[0].value=2;
+ const next=steal(s);
+ assert(!E.resolve(next,'player',{side:'player',gigId:'p',delta:1}).ok);
+ assert.equal(resolve(next,{side:'player',gigId:'r',delta:4}).player.gigs[1].value,6);
+ s.player.gigs=[{value:8},{value:8}];E.endTurn(s,'player');E.pump(s);
+ assert.equal(s.player.hand.length,cards.length+1);
+}
+{
+ const s=fresh();s.ai.units=[target('a',4),target('b',3),target('c',5)];
+ assert(!E.resolve(use(s,'029'),'player',{unitIds:['a','b']}).ok);
+ s.ai.gigs.push({value:3},{value:4});
+ const next=use(s,'029');
+ assert(!E.resolve(next,'player',{unitIds:['a','c']}).ok);
+ assert.equal(resolve(next,{unitIds:['a','b']}).ai.units[0].id,'c');
+}
+{
+ const s=fresh();s.ai.units=[unit('010'),unit('013')];s.ai.hand=[unit('029'),unit('007')];
+ s.player.gigs=[{value:3}];
+ const next=resolve(use(s,'044'),{side:'ai',unitId:'010'});
+ E.defeatUnit(next,'player',unit('044').name);E.pump(next);
+ assert.equal(next.ai.hand.length,0);
+}
+{
+ const s=fresh();s.player.units=[unit('089'),unit('007')];
+ const next=C.begin(s,'player','007',{kind:'gig'}).state;
+ assert.equal(C.power(next.player.units[1]),12);
+ s.player.units[1].ready=false;E.endTurn(s,'player');E.pump(s);
+ assert(resolve(s,{unitIds:['007']}).player.units[1].ready);
+}
+{
+ const s=fresh();s.player.units=[unit('119')];s.player.deck=[unit('007')];s.player.eddies[0].ready=false;
+ assert(!C.targets(s,'player','119').gigs);
+ E.endTurn(s,'player');E.pump(s);
+ assert.equal(resolve(s,{type:'Gear'}).player.trash.at(-1).id,'007');
+ const next=resolve(s,{type:'Unit'});
+ assert(resolve(next,{eddieIds:['0']}).player.eddies[0].ready);
+}
+{
+ const s=fresh();s.ai.units=[unit('007')];
+ const next=resolve(use(s,'131'),{unitId:'007'});
+ assert.equal(E.pending(next).type,'freeCall');
+ const done=resolve(next,{});done.turn='ai';
+ assert(!C.targets(done,'ai','007').gigs);
+ E.beginTurn(done,'player');assert(C.targets(done,'ai','007').gigs);
+}
+for(const id of ['135','138']){
+ const s=fresh();s.player.gigs=[{sides:4,value:1}];s.ai.units=[target('small',4),target('large',6)];
+ const next=use(s,id);
+ const result=id==='135'?resolve(resolve(next,{unitId:'small'}),{unitId:'small'}):next;
+ assert.equal(result.ai.deck[0].id,'small');
+ assert.equal(C.power(result.ai.units[0]),id==='135'?6:1);
+ s.player.gigs[0].value=3;
+ const single=use(s,id);assert.equal(E.pending(single).type,'chooseDebuff');
+ assert.equal(resolve(single,{mode:'bottomUnit'}).ai.units.length,2);
 }

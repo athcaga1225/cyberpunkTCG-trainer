@@ -771,6 +771,267 @@
     "abilityZh": "將一個就緒狀態的友方單位放到其牌庫底部。若如此做，將一個已橫置的對手單位放到其牌庫底部。",
     "officialRulesEnglish": "Bottom-deck a ready friendly Unit. If you do, bottom-deck a spent rival Unit.",
     "retailImageUrl": "v3/retail-art/140.webp"
+  },
+  {
+    "name": "Adam Smasher: Ender of Legends",
+    "nameZh": "亞當・碎骨：傳奇終結者",
+    "type": "Legend",
+    "color": "Red",
+    "tags": [
+      "ARASAKA",
+      "MERC"
+    ],
+    "cost": 9,
+    "power": 9,
+    "ram": 2,
+    "sellTag": true,
+    "isLegend": true,
+    "goSolo": true,
+    "legendEffect": "smasher",
+    "entryEffect": "defeat-any",
+    "abilityZh": "【獨武俠（Go Solo）】支付這張傳奇角色的費用，將其以重置狀態作為單位打出。本回合可以攻擊；離開戰場時，將其移出遊戲。【打出（Play）】擊敗一個對手單位。",
+    "officialRulesEnglish": "{Go Solo} (Pay this Legend's cost to play it as a ready Unit. It can attack this turn. If it leaves the field, remove it from the game.) {Play} Defeat a rival Unit.",
+    "retailImageUrl": "v3/retail-art/001.webp"
+  },
+  {
+    "name": "V: Streetkid",
+    "nameZh": "V：街頭小子",
+    "type": "Legend",
+    "color": "Red",
+    "tags": [
+      "MERC"
+    ],
+    "cost": 5,
+    "power": 6,
+    "ram": 2,
+    "sellTag": true,
+    "isLegend": true,
+    "goSolo": true,
+    "legendEffect": "streetkid",
+    "abilityZh": "【呼叫（Call）】將牌庫頂的 3 張牌置入棄牌區，然後從自己的棄牌區選擇 1 張具有「幻舞（BRAINDANCE）」類別的程式牌加入手牌。【獨武俠（Go Solo）】支付這張傳奇角色的費用，將其以重置狀態作為單位打出。本回合可以攻擊；離開戰場時，將其移出遊戲。",
+    "officialRulesEnglish": "{Call} Trash 3. Then, add 1 BRAINDANCE Program from your trash to your hand. {Go Solo} (Pay this Legend's cost to play it as a ready Unit. It can attack this turn. If it leaves the field, remove it from the game.)",
+    "retailImageUrl": "v3/retail-art/005A.jpg"
+  },
+  {
+    "name": "Animals Wrecker",
+    "nameZh": "蠻獸派破壞者",
+    "type": "Unit",
+    "color": "Red",
+    "tags": [
+      "ANIMAL",
+      "GANGER"
+    ],
+    "cost": 6,
+    "power": 10,
+    "ram": 3,
+    "sellTag": false,
+    "abilityZh": "無額外卡牌能力。（風味文字：要像他們一樣粉碎骨頭，可得消耗不少能量。）",
+    "officialRulesEnglish": "[Flavour Text] Takes a lot of juice to break bones like they do.",
+    "retailImageUrl": "v3/retail-art/007.webp"
+  },
+  {
+    "name": "Octant",
+    "nameZh": "八旋翼無人機",
+    "type": "Unit",
+    "color": "Red",
+    "tags": [
+      "DRONE",
+      "MILITECH",
+      "ZETATECH"
+    ],
+    "cost": 7,
+    "power": 8,
+    "ram": 4,
+    "sellTag": false,
+    "discount": "highGigs",
+    "abilityZh": "你每控制一顆點數為 8 以上的友方委託骰，打出此單位的費用便減少 1 歐元，最低為 1 歐元。",
+    "officialRulesEnglish": "Play this Unit for -1 €$ for each friendly Gig with 8+ value, to a minimum of 1 €$.",
+    "retailImageUrl": "v3/retail-art/015.webp"
+  },
+  {
+    "name": "V: Roamer of the Badlands",
+    "nameZh": "V：惡地漫遊者",
+    "type": "Unit",
+    "color": "Red",
+    "tags": [
+      "MERC",
+      "NOMAD"
+    ],
+    "cost": 5,
+    "power": 6,
+    "ram": 2,
+    "sellTag": false,
+    "boostStolen": true,
+    "endHighDraw": true,
+    "abilityZh": "每當此單位奪取一顆委託骰時，使該委託骰點數最多提高 5。在你的回合結束時，如果你控制至少兩顆點數為 8 以上的委託骰，抽 1 張牌。",
+    "officialRulesEnglish": "When this Unit steals a Gig, increase it by up to 5. At the end of your turn, if you control 2 or more Gigs with 8+ value, draw 1.",
+    "retailImageUrl": "v3/retail-art/020.webp"
+  },
+  {
+    "name": "Bonnie and Clyde",
+    "nameZh": "雌雄大盜",
+    "type": "Program",
+    "color": "Red",
+    "tags": [
+      "BRAINDANCE"
+    ],
+    "cost": 3,
+    "power": null,
+    "ram": 3,
+    "sellTag": true,
+    "programEffect": "defeat-four",
+    "abilityZh": "擊敗一個戰力 4 以下的對手單位。如果對手控制的委託骰數量比你至少多 2 顆，你可以改為擊敗兩個符合條件的單位。",
+    "officialRulesEnglish": "Defeat a rival Unit with power 4 or less. You may defeat 2 instead if a Rival controls at least 2 Gigs more than you.",
+    "retailImageUrl": "v3/retail-art/029.webp"
+  },
+  {
+    "name": "Carnage at the Colosseum",
+    "nameZh": "競技場大屠殺",
+    "type": "Program",
+    "color": "Red",
+    "tags": [
+      "BRAINDANCE",
+      "EXTREME"
+    ],
+    "cost": 6,
+    "power": null,
+    "ram": 3,
+    "sellTag": true,
+    "discount": "highGigs",
+    "programEffect": "defeat-weaker",
+    "abilityZh": "你每控制一顆點數為 8 以上的友方委託骰，打出此程式牌的費用便減少 1 歐元，最低為 1 歐元。擊敗一個戰力低於某個友方單位的對手單位。",
+    "officialRulesEnglish": "Play this Program for -1 €$ for each friendly Gig with 8+ value, to a minimum of 1 €$. Defeat a rival Unit with less power than a friendly Unit.",
+    "retailImageUrl": "v3/retail-art/030.webp"
+  },
+  {
+    "name": "Caliber: Totentanz's Top Dog",
+    "nameZh": "卡利柏：死之舞的頭號打手",
+    "type": "Unit",
+    "color": "Yellow",
+    "tags": [
+      "GANGER",
+      "MAELSTROM"
+    ],
+    "cost": 5,
+    "power": 5,
+    "ram": 2,
+    "sellTag": false,
+    "entryEffect": "defeat-cheap",
+    "defeatEffect": "matching-discard",
+    "abilityZh": "【打出（Play）】擊敗一個費用為 2 以下的對手單位。【被擊敗（Defeated）】一名對手棄 1 張牌。如果棄掉的牌費用等於某顆友方委託骰的點數，該對手再棄 1 張牌。",
+    "officialRulesEnglish": "{Play} Defeat a rival Unit with cost 2 or less. {Defeated} A Rival discards 1. If the card's cost equals the value of a friendly Gig, that Rival discards 1 more.",
+    "retailImageUrl": "v3/retail-art/044.webp"
+  },
+  {
+    "name": "Saul Bright: Stormrider",
+    "nameZh": "索爾・布萊特：風暴騎士",
+    "type": "Unit",
+    "color": "Green",
+    "tags": [
+      "ALDECALDO",
+      "NOMAD"
+    ],
+    "cost": 8,
+    "power": 14,
+    "ram": 2,
+    "sellTag": false,
+    "attackAura": 2,
+    "endReadyThree": true,
+    "abilityZh": "其他友方單位攻擊時，戰力 +2。在你的回合結束時，重置最多 3 個友方單位。",
+    "officialRulesEnglish": "Other friendly Units have +2 power while attacking. At the end of your turn, ready up to 3 friendly Units.",
+    "retailImageUrl": "v3/retail-art/089.webp"
+  },
+  {
+    "name": "Sasha Yakovleva: Won't Let You Down",
+    "nameZh": "莎夏・雅科夫列娃：絕不讓你失望",
+    "type": "Legend",
+    "color": "Blue",
+    "tags": [
+      "MAINE'S CREW",
+      "MERC",
+      "NETRUNNER"
+    ],
+    "cost": 5,
+    "power": 0,
+    "ram": 2,
+    "sellTag": true,
+    "isLegend": true,
+    "goSolo": true,
+    "legendEffect": "sasha",
+    "attackEffect": "reveal-power",
+    "defeatEffect": "rival-discard",
+    "abilityZh": "【獨武俠（Go Solo）】【攻擊（Attack）】展示牌庫頂端的 1 張牌，並將其加入手牌。本回合此單位獲得等同該牌費用的戰力加成。\n【被擊敗（Defeated）】對手棄掉 1 張手牌。",
+    "officialRulesEnglish": "{Go Solo} {Attack} Reveal the top card of your deck and add it to your hand. This Unit gains power equal to that card's cost this turn. {Defeated} A Rival discards 1.",
+    "retailImageUrl": "v3/retail-art/109.webp"
+  },
+  {
+    "name": "Misty Olszewski: Mender of Broken Spirits",
+    "nameZh": "迷霧・奧爾謝夫斯基：療癒破碎心靈",
+    "type": "Unit",
+    "color": "Blue",
+    "tags": [
+      "MYSTIC"
+    ],
+    "cost": 3,
+    "power": 0,
+    "ram": 2,
+    "sellTag": false,
+    "cannotAttack": true,
+    "endGuess": true,
+    "abilityZh": "此單位無法攻擊。在你的回合結束時，選擇一種卡牌類型，然後展示牌庫頂端的 1 張牌。若該牌屬於所選類型，將其加入手牌並重置 1 枚歐元籌碼；否則將其棄置。（單位、裝備與程式皆為卡牌類型。）",
+    "officialRulesEnglish": "This Unit can't attack. At the end of your turn, choose a card type. Then, reveal the top card of your deck. If it's the chosen type, add it to your hand and ready 1 Eddie. Otherwise, trash it. (Unit, Gear, and Program are card types.)",
+    "retailImageUrl": "v3/retail-art/119.webp"
+  },
+  {
+    "name": "Chrome Reverie",
+    "nameZh": "鉻金綺夢",
+    "type": "Program",
+    "color": "Blue",
+    "tags": [
+      "BRAINDANCE"
+    ],
+    "cost": 3,
+    "power": null,
+    "ram": 1,
+    "sellTag": true,
+    "programEffect": "lock-attack",
+    "abilityZh": "一個對手單位直到你的下個回合前都無法攻擊。若你控制點數為 1 的委託骰，可以免費呼叫一名傳奇角色。（每回合只能呼叫一次。）",
+    "officialRulesEnglish": "A rival Unit can't attack until your next turn. If you control a min Gig, you may Call a Legend for free. (You can only Call a Legend once per turn.)",
+    "retailImageUrl": "v3/retail-art/131.webp"
+  },
+  {
+    "name": "Pyramid Song",
+    "nameZh": "金字塔之歌",
+    "type": "Program",
+    "color": "Blue",
+    "tags": [
+      "BRAINDANCE"
+    ],
+    "cost": 3,
+    "power": null,
+    "ram": 3,
+    "sellTag": true,
+    "programEffect": "pyramid",
+    "abilityZh": "選擇一項；若友方四面骰是點數為 1 的委託骰，改為兩項都選：本回合一個對手單位戰力 -4；或將一個戰力為 0 的對手單位放到其牌庫底部。",
+    "officialRulesEnglish": "Choose one effect. If a friendly d4 is a min Gig, choose both instead. Give a rival Unit -4 power this turn. // Bottom-deck a rival Unit with power 0.",
+    "retailImageUrl": "v3/retail-art/135.webp"
+  },
+  {
+    "name": "Towerfall",
+    "nameZh": "高塔崩塌",
+    "type": "Program",
+    "color": "Blue",
+    "tags": [
+      "BRAINDANCE"
+    ],
+    "cost": 6,
+    "power": null,
+    "ram": 4,
+    "sellTag": true,
+    "programEffect": "towerfall",
+    "abilityZh": "選擇一項；若你的街頭聲望低於對手，改為兩項都選：本回合所有對手單位戰力 -5；或將所有戰力為 0 的對手單位放到其牌庫底部。",
+    "officialRulesEnglish": "Choose one effect. If you have less ☆ (Street Cred) than a Rival, choose both instead. Give all rival Units -5 power this turn. // Bottom-deck all rival Units with power 0.",
+    "retailImageUrl": "v3/retail-art/138.webp"
   }
 ];
   const byName = new Map(cards.map(card=>[card.name,card]));
