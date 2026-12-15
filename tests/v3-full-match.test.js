@@ -5,6 +5,15 @@ const P = require('../v3/turn-practice');
 const E = require('../v3/heist-effects');
 const C = require('../v3/mirror-combat');
 
+const retail = process.env.V3_TEST_DECK === 'retail';
+function retailMatch(seed) {
+ const s = require('../v3/starter-match').fresh('theHeist', {opponentDeckKey: seed%4<2?'theHeist':'embracingPower'});
+ const cards = new Map([...require('../v3/battle-table/extra-cards').values()].map(c=>[c.retailImageUrl.slice(-8,-5),c]));
+ const ids = '052 048 050 114 115 120 121 125 122 127 129 131 139 134'.split(' ');
+ s.player.deck = Array.from({length:40},(_,i)=>({...cards.get(ids[i%ids.length]),id:'retail-'+i}));
+ s.player.legends = ['038','108','110'].map(id=>({...cards.get(id),id,ready:true,faceUp:false,gear:[]}));
+ return s;
+}
 function random(seed) {
  let n = seed;
  return () => { n = (Math.imul(n, 1664525) + 1013904223) >>> 0; return n / 4294967296; };
@@ -38,7 +47,15 @@ function choice(s, e) {
   case 'freeCall': return {};
   case 'discard': return {cardId: cards[0].id};
   case 'readyEddies': return {eddieIds: cards.slice(0, e.count).map(c => c.id)};
-  case 'adjust': return {delta: 0};
+  case 'ability': return {id:cards[0].id};
+  case 'trashPick': return {cardId:cards[0].id};
+  case 'callChoice': return {draw:true};
+  case 'judyTake': return {take:true};
+  case 'legendTarget': return {unitId:cards[0].id};
+  case 'adjust': {
+   const g=cards[0];
+   return e.exact ? {side:g.side,gigId:g.id,delta:g.value===g.sides?-1:1} : {delta:0};
+  }
   case 'radioport': return {skip: true};
   case 'swapGigs': return {skip: true};
   case 'defeatUnit': return {side: cards[0].side, unitId: cards[0].id};
@@ -53,7 +70,7 @@ const savedRandom = Math.random, results = {}, coverage = new Set();
 try {
  for (let seed = 1; seed <= 100; seed++) {
   Math.random = random(seed);
-  let s = process.env.V3_OPPONENT_DECK?require('../v3/starter-match').fresh(process.env.V3_TEST_DECK||'theHeist',{opponentDeckKey:process.env.V3_OPPONENT_DECK}):H.fresh('random', {aiMode: 'mirror', preGame: true});
+  let s = retail ? retailMatch(seed) : process.env.V3_OPPONENT_DECK?require('../v3/starter-match').fresh(process.env.V3_TEST_DECK||'theHeist',{opponentDeckKey:process.env.V3_OPPONENT_DECK}):H.fresh('random', {aiMode: 'mirror', preGame: true});
   function use(action, ...args) {
    const previous = JSON.stringify(s), r = P[action](s, ...args);
    assert.equal(JSON.stringify(s), previous, action + ': input snapshot remains immutable');
@@ -89,8 +106,16 @@ try {
    }
    assert.equal(s.phase, 'main');
    if (!s.player.soldThisTurn) {
-    const sale = s.player.hand.find(c => c.sellTag);
+    const sale = (retail && s.player.hand.find(c=>c.sellTag && c.type==="Program")) || s.player.hand.find(c => c.sellTag);
     if (sale) { use('sell', sale.id); continue; }
+   }
+   if (retail) {
+    const hidden=s.player.legends.find(l=>!l.faceUp);
+    if(hidden && !s.player.calledThisTurn && sources(1).length){use('callLegend',hidden.id,sources(1));continue;}
+    const ready=s.player.legends.find(l=>P.canSpendLegend(s,l.id));
+    if(ready){use('spendLegend',ready.id);continue;}
+    const gear=s.player.hand.find(c=>c.type==='Gear' && c.cost<=sources(Infinity).length);
+    if(gear && s.player.units.length){use('gear',gear.id,sources(gear.cost),s.player.units[0].id);continue;}
    }
    const unit = s.player.hand.filter(c => c.type === 'Unit' && c.cost <= sources(Infinity).length)
     .sort((a, b) => b.power - a.power)[0];
@@ -118,6 +143,7 @@ try {
   const key = s.winner + ':' + s.outcome.reason; results[key] = (results[key] || 0) + 1;
  }
 } finally { Math.random = savedRandom; }
-if(!process.env.V3_OPPONENT_DECK&&process.env.V3_TEST_DECK!=='embracingPower')for (const key of ['player:seven-at-start', 'ai:seven-at-start', 'ai:overtime-seven']) assert(results[key] > 0, key);
+if(retail)for(const key of ['callLegend','spendLegend','gear'])assert(coverage.has(key),key);
+if(!retail&&!process.env.V3_OPPONENT_DECK&&process.env.V3_TEST_DECK!=='embracingPower')for (const key of ['player:seven-at-start', 'ai:seven-at-start', 'ai:overtime-seven']) assert(results[key] > 0, key);
 for (const key of ['sell', 'play', 'reactAttack', 'defend', 'resolveEffect', 'ai-call', 'ai-go-solo', 'ai-gear']) assert(coverage.has(key), key);
 console.log('PASS 100 seeded complete random-opening matches, both first players, keep/Mulligan, exact inventory/dice conservation after every action, immutable commands, automatic AI/effect resumption, normal and Overtime outcomes, and terminal action guards:', JSON.stringify(results));

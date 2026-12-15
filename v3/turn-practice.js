@@ -418,7 +418,7 @@
  function spendLegend(state,id){
   if(!canSpendLegend(state,id))return fail('請在自己的主要階段完成其他結算後，選擇已翻開、就緒且具有橫置能力的傳奇卡');
   const s=copy(state),legend=s.player.legends.find(l=>l.id===id);
-  effects.spend(s,'player',legend);
+  if(!effects.activateLegend(s,'player',legend))return fail('無法發動橫置能力');
   return progress(s,['發動橫置能力：'+legend.name]);
  }
  function soloAction(state,who,id,sources){

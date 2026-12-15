@@ -153,8 +153,8 @@ for(const id of ['098','105']){
  assert.deepEqual(E.options(next,E.pending(next)).map(u=>u.id),['weak','tied']);
  assert(!E.resolve(next,'player',{unitId:'high'}).ok);
  const result=E.resolve(next,'player',{unitId:'tied'}).state;
- assert.equal(result.ai.deck[0].id,'tied');
- assert.equal(result.ai.trash.at(-1).name,'gear');
+ assert.deepEqual(result.ai.deck.slice(0,2).map(c=>c.id||c.name).sort(),['gear','tied']);
+ assert(!(result.ai.trash||[]).some(c=>c.name==='gear'));
  assert(!E.pending(use(fresh(),'133')));
 }
 for(const [value,delta,draw] of [[4,-3,1],[4,-2,0],[1,0,1]]){
@@ -231,7 +231,8 @@ for(const value of [1,3]){
  s.player.units[0].gear=[{id:'g'}];
  E.endTurn(s,'player');E.pump(s);
  assert.equal(s.player.units.length,0);
- assert.equal(s.player.trash.at(-1).id,'g');
+ assert.equal(s.player.hand.at(-2).id,'g');
+ assert(!(s.player.trash||[]).some(c=>c.id==='g'));
  assert.equal(s.player.hand.at(-1).id,'120');
  assert(!('lag' in s.player.hand.at(-1)));
 }
@@ -472,7 +473,7 @@ for(const id of ['135','138']){
 }
 
 // Batch 7 — a hidden Legend paid as a resource has no Spend ability.
-const spendLegend=s=>{
+const payWithLegend=s=>{
  const paid=A.pay(s,'player',1,[{kind:'legend',id:'legend'}]);
  assert(paid.ok,paid.reason);E.pump(paid.state);return paid.state;
 };
@@ -481,17 +482,17 @@ for(const effect of ['dexter-grid','muamar','padre','wakako']){
  s.player.units=[target('friend',4)];s.ai.units=[target('rival',5)];
  s.player.gigs=[{id:'a',sides:6,value:2},{id:'b',sides:8,value:2}];
  s.ai.gigs=[{id:'c',sides:4,value:3}];
- assert(!E.pending(spendLegend(s)));
+ assert(!E.pending(payWithLegend(s)));
  const called=P.callLegend(s,'legend',sources(1)).state;
  const draw=resolve(called,{draw:true});
  assert.equal(draw.player.hand.length,s.player.hand.length+1);
  const selection=resolve(called,{draw:false});
  const next=resolve(selection,{unitId:['padre','wakako'].includes(effect)?'rival':'friend'});
- const spent=spendLegend(next);
+ assert(!E.pending(payWithLegend(next)));
  assert(P.canSpendLegend(next,'legend'));
  const activated=P.spendLegend(next,'legend');
  assert(activated.ok,activated.reason);
- assert.deepEqual(E.pending(activated.state),E.pending(spent));
+ const spent=activated.state;
  assert(!activated.state.player.legends[0].ready);
  assert(next.player.legends[0].ready);
  assert.deepEqual(activated.state.player.eddies,next.player.eddies);
@@ -538,7 +539,8 @@ for(const effect of ['dexter-grid','muamar','padre','wakako']){
  const s=legendBoard('judy');
  s.player.legends[0].faceUp=true;
  s.player.deck=[unit('029')];
- const pending=spendLegend(s);
+ const paid=payWithLegend(s);
+ assert(!E.pending(paid));assert.equal(paid.player.deck.length,1);
  const activated=P.spendLegend({...s,player:{...s.player,eddies:[]}},'legend');
  assert(activated.ok);
  assert.equal(E.pending(activated.state).type,'judyTake');
@@ -546,7 +548,7 @@ for(const effect of ['dexter-grid','muamar','padre','wakako']){
  assert(done.ok);
  assert.equal(done.state.player.hand.at(-1).id,'029');
  assert(!P.spendLegend(done.state,'legend').ok);
- assert.equal(E.pending(pending).type,'judyTake');
+ const pending=activated.state;
  assert.equal(resolve(pending,{take:false}).player.trash.at(-1).id,'029');
  assert.equal(resolve(pending,{take:true}).player.hand.at(-1).id,'029');
  s.player.units=[target('friend',2)];
@@ -997,4 +999,39 @@ function fire11(s,id,mode,n=0){
  const attack=C.begin(s,'ai','enemy',{kind:'gig'});
  const equipped=pick11(pick11(fire11(attack.state,'039','river'),'river'),'equip','a');
  assert.equal(equipped.turn,'ai');assert.equal(equipped.phase,'react');assert(C.end(equipped,'player').ok);
+}
+
+// Mandatory protection applies before an optional save.
+{
+ const s=setup11('073');s.player.units[0].gear=[unit('024')];
+ E.defeatUnit(s,'player','a');E.pump(s);
+ assert(!E.pending(s));assert.equal(s.player.trash[0].id,'024');
+ assert.equal(s.player.units.length,1);
+ E.defeatUnit(s,'player','a');E.pump(s);
+ assert.equal(E.pending(s).mode,'save');
+}
+{
+ const s=setup11('038');s.player.legends[0].gear=[unit('129')];
+ const paid=A.pay(s,'player',1,[{kind:'legend',id:'038'}]);
+ assert(paid.ok,paid.reason);E.pump(paid.state);
+ assert(!E.pending(paid.state));assert.equal(paid.state.player.hand.length,s.player.hand.length+1);
+ const activated=P.spendLegend(s,'038');assert(activated.ok,activated.reason);
+ assert.equal(E.pending(activated.state).type,'adjust');
+ assert.equal(activated.state.player.hand.length,s.player.hand.length);
+ const done=resolve(activated.state,{side:'player',gigId:'p',delta:1});
+ assert.equal(done.player.hand.length,s.player.hand.length+1);
+}
+{
+ const s=setup11('038');s.player.legends[0].gear=[unit('129')];
+ s.turn='ai';s.ai.units[0].ready=true;
+ const a=C.begin(s,'ai','enemy',{kind:'gig'});assert(a.ok,a.reason);
+ const r=P.defend(a.state,{kind:'quick',cardId:unit('102').name,sources:[{kind:'legend',id:'038'}]});
+ assert(r.ok,r.reason);assert.equal(E.pending(r.state).type,'legendTarget');
+ assert(!C.end(r.state,'player').ok);
+ assert.equal(r.state.player.hand.length,s.player.hand.length-1);
+ assert.equal(resolve(r.state,{unitId:'a'}).player.hand.length,s.player.hand.length);
+}
+{
+ const s=setup11();s.player.units=[unit('116')];s.player.units[0].lag=true;
+ assert(!P.activate(s,'116','judyTop',sources(1)).ok);
 }

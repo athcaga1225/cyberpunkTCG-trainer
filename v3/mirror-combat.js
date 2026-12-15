@@ -83,16 +83,21 @@
   if(card.name==='Floor It'&&!s[p.attackingSide].units.some(u=>u.id===target))return fail('Floor It 必須指定一張對手單位');
   const payment=A.pay(s,who,card.cost,action.sources);if(!payment.ok)return payment;
   const next=payment.state,q=next[who];q.hand.splice(q.hand.findIndex(c=>c.id===card.id),1);q.trash=q.trash||[];q.trash.push(card);E.programPlayed(next,who,card);
+  // Resolve the Quick before triggered abilities from paying its cost.
+  const resolveQuick=()=>{
+   next.pendingEffects.unshift(next.pendingEffects.pop());
+   E.pump(next,payment.events);
+   return ok(next,[...payment.events,'Quick：'+card.name]);
+  };
   if(card.name==='Floor It'){
    const u=next[p.attackingSide].units.find(u=>u.id===target);u.tempPowerModifier=(u.tempPowerModifier||0)-1;
    if(!q.deck.length){E.finish(next,other(who),'empty-deck',payment.events);return ok(next,[...payment.events,'Floor It 抽牌時牌庫已空，遊戲結束']);}
    q.hand.push(q.deck.pop());
   }else if(['detonate','cyber'].includes(card.programEffect)){
-   E.queueEquipmentProgram(next,who,card);E.pump(next,payment.events);
-   return ok(next,[...payment.events,'Quick：'+card.name]);
+   E.queueEquipmentProgram(next,who,card);return resolveQuick();
   }else if(['control','synapse'].includes(card.programEffect)){
    E.queue(next,who,'legendTarget',{source:card.name,mode:card.programEffect,resolving:true});
-   E.pump(next,payment.events);return ok(next,[...payment.events,'Quick：'+card.name]);
+   return resolveQuick();
   }else if(card.programEffect==='safety')q.safety=true;
   else q.pendingRebootOptics=(q.pendingRebootOptics||0)+1;
   E.pump(next,payment.events);return ok(next,[...payment.events,'Quick：'+card.name+(card.programEffect==='safety'?'，下次交戰落敗時擊敗對方單位':card.name==='Floor It'?'，指定對手單位本回合戰力 -1，抽 1 張':'，本回合下一次對手單位交戰時保護己方單位'),...(!next.finished?['防守反應尚未結束']:[])]);
