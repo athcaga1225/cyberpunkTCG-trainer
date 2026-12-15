@@ -79,6 +79,7 @@ button{font-family:inherit}
 .bt-field-rival{grid-area:rf}
 .bt-field-me{grid-area:mf}
 .bt-empty{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:#6d675f}
+.bt-empty[hidden]{display:none}
 
 /* dice: polygon per die type, coloured by side */
 .bt-dice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
@@ -316,7 +317,9 @@ button.bt-die{cursor:default}
   .bt-preview{left:12px;right:12px;top:auto;bottom:calc(210px + env(safe-area-inset-bottom));width:auto;max-height:45vh}
   .bt-preview.has-pic{width:auto;grid-template-columns:110px minmax(0,1fr);gap:12px}
   .bt-pv-pic{width:110px}
-  .bt-units{position:static;padding-top:4px;overflow-x:auto}
+  .bt-units{position:static;padding-top:22px;overflow-x:auto}
+  /* the field row has no fixed height on phones, so cards take their size from --ch instead of the row */
+  .bt-unit .bt-card{height:var(--ch)}
 }
 @media (max-width:760px){.bt-tour{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:auto}}
 #tourNext{min-width:112px}
