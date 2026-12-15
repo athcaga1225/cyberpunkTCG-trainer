@@ -798,9 +798,14 @@ function renderBuilder(){
   $('bdCount').textContent=chk.total;$('bdCount').parentNode.classList.toggle('is-bad',chk.total<40||chk.total>50);
   $('bdCaps').replaceChildren(...Object.keys(COLORS).map(c=>{const t=el('span','bt-cap is-'+c.toLowerCase()+((chk.cap[c]||0)?'':' is-zero'));t.append(el('i'),document.createTextNode(COLORS[c]+' RAM ≤ '+(chk.cap[c]||0)));return t;}));
   // legends
-  $('bdLegends').replaceChildren(...LEGEND_POOL().map(l=>{const on=d.legends.includes(l.name),b=el('button','bt-bd-leg');b.type='button';b.setAttribute('aria-pressed',String(on));
-    const f=facts(l);b.append(cardImg(f),el('span',null,f.zh));b.dataset.peek=l.name;
-    b.addEventListener('click',()=>{if(on)d.legends=d.legends.filter(n=>n!==l.name);else{if(d.legends.length>=3){B.peek=l.name;renderBuilder();return bsay('傳奇卡最多 3 張，先取消一張');}d.legends.push(l.name);}B.peek=l.name;renderBuilder();});return b;}));
+  $('bdLegends').replaceChildren(...LEGEND_POOL().map(l=>{const on=d.legends.includes(l.name),f=facts(l);
+    /* same as main cards: tapping the card only shows it, the +/− chip picks or drops it */
+    const b=el('div','bt-bd-leg'+(on?' is-on':'')),pic=el('button','bt-bd-legpic'),tg=el('button','bt-chip bt-sm',on?'−':'+');pic.type=tg.type='button';
+    pic.append(cardImg(f),el('span',null,f.zh));pic.dataset.peek=l.name;pic.setAttribute('aria-label','查看 '+f.zh);
+    pic.addEventListener('click',()=>{B.peek=B.peek===l.name?null:l.name;peekRefresh();});
+    tg.setAttribute('aria-pressed',String(on));tg.setAttribute('aria-label',(on?'取消 ':'選用 ')+f.zh);
+    tg.addEventListener('click',()=>{if(on)d.legends=d.legends.filter(n=>n!==l.name);else{if(d.legends.length>=3)return bsay('傳奇卡最多 3 張，先取消一張');d.legends.push(l.name);}renderBuilder();});
+    b.append(pic,tg);return b;}));
   // pool
   const pool=Object.values(RETAIL).filter(r=>!r.isLegend&&mainSpec(r.name)).sort((a,b)=>(a.retailCost??0)-(b.retailCost??0)||a.name.localeCompare(b.name));
   document.querySelectorAll('#bdFilter button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.f===B.filter)));
@@ -823,7 +828,7 @@ function peekRefresh(){
   document.querySelectorAll('#builder .is-peek').forEach(n=>n.classList.remove('is-peek'));
   const name=B&&B.peek,node=name&&[...document.querySelectorAll('#builder [data-peek]')].find(n=>n.dataset.peek===name);
   if(!node){clearTimeout(pvTimer);pv.hidden=true;document.body.classList.remove('is-hand-preview');if(B)B.peek=null;return;}
-  node.classList.add('is-peek');node.closest('.bt-bd-card')?.classList.add('is-peek');node.closest('.bt-bd-legrow')?.classList.add('is-peek');showPreview(LEGEND_POOL().find(l=>l.name===name)||name);document.body.classList.add('is-hand-preview');
+  node.classList.add('is-peek');node.closest('.bt-bd-card')?.classList.add('is-peek');node.closest('.bt-bd-leg')?.classList.add('is-peek');node.closest('.bt-bd-legrow')?.classList.add('is-peek');showPreview(LEGEND_POOL().find(l=>l.name===name)||name);document.body.classList.add('is-hand-preview');
   const r=node.getBoundingClientRect(),row=$('bdLegends').getBoundingClientRect(),w=pv.offsetWidth,h=pv.offsetHeight,M=24;
   let x,y;
   if(node.closest('.bt-bd-legrow')){x=r.left;y=row.bottom+10;}

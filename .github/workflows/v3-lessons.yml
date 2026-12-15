@@ -35,6 +35,8 @@ on:
       - 'v3/embracing-reference.js'
       - 'tests/v3-embracing.test.js'
       - 'v3/index.html'
+      - 'v3/battle-table/**'
+      - 'tests/v3-battle-table.test.js'
       - 'rules-core.js'
       - 'localization.js'
       - 'official-cards.js'
@@ -135,5 +137,7 @@ jobs:
       - name: Verify 100 Embracing Power vs Heist matches
         run: V3_TEST_DECK=embracingPower V3_OPPONENT_DECK=theHeist node tests/v3-full-match.test.js
 
+      - name: Verify battle table assets, script syntax and element ids
+        run: node tests/v3-battle-table.test.js
       - name: Verify V3 shared typography and CSS priority policy
         run: node tests/v3-design-system.test.js

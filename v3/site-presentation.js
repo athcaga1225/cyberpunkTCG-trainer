@@ -73,7 +73,7 @@ document.body.dataset.loadingScreen=window.NCT_FEATURES?.loadingScreen?'on':'off
   if(scrollY<8){header.classList.remove('is-over-content');return} // every page starts with its hero art under the header
   if(header.matches('.nav-open,.nav-closing'))return; // menu open/closing: keep the current state
   const art=[...document.querySelectorAll('#home .hero-art,.site-page-heading>[class*="hero-art"]')].find(e=>e.offsetParent!==null&&e.getBoundingClientRect().height>0);
-  if(!art){if(scrollY<8)header.classList.remove('is-over-content');return} // between pages (or a page still loading): at the top the header must stay see-through
+  if(!art)return; // between pages (or a page still loading)
   // solid once the art has gone, or (desktop) as soon as the hero's own text would slide under the header
   const host=art.closest('.site-hero,.site-page-heading')||art.parentElement,copy=matchMedia('(min-width:801px)').matches&&host&&host.querySelector('.site-eyebrow,h1'); /* desktop only: phones keep their existing timing */
   header.classList.toggle('is-over-content',art.getBoundingClientRect().bottom<header.offsetHeight+40||!!(copy&&copy.getBoundingClientRect().top<header.offsetHeight+8))}
@@ -88,7 +88,6 @@ document.body.dataset.loadingScreen=window.NCT_FEATURES?.loadingScreen?'on':'off
   const mark=document.createElement('div');mark.setAttribute('aria-hidden','true');mark.style.cssText='position:absolute;top:0;left:0;width:1px;height:8px;pointer-events:none';document.body.prepend(mark);
   const io=new IntersectionObserver(queue,{rootMargin:'-60px 0px 0px 0px',threshold:[0,1]});
   io.observe(mark);document.querySelectorAll('#home .hero-art,.site-page-heading>[class*="hero-art"]').forEach(a=>io.observe(a));
-  const io2=new IntersectionObserver(queue,{threshold:[0,1]});io2.observe(mark);
  }
  window.addEventListener('pageshow',settle);
  update();
@@ -106,11 +105,9 @@ document.body.dataset.loadingScreen=window.NCT_FEATURES?.loadingScreen?'on':'off
   if(open){saved=scrollY;header.classList.remove('nav-closing');header.classList.add('nav-open');document.documentElement.classList.add('nav-locked');return}
   header.classList.remove('nav-open');header.classList.add('nav-closing');
   const done=()=>{header.classList.remove('nav-closing');document.documentElement.classList.remove('nav-locked');
-   /* a page switch lands at the top. iOS Safari ignores scrollTo while the menu's overflow:hidden is still applied (the class removal is not laid out yet), so repeat it after the next frames */
+   /* iOS Safari ignores scrollTo while the menu's overflow:hidden is still applied (the class removal is not laid out yet), so repeat it after the next frames. Phone page picks reload the page instead (index.html), so this only restores the reading position */
    const y=restore?saved:0,go=()=>{scrollTo(0,y);window.dispatchEvent(new Event('scroll'))};
-   go();requestAnimationFrame(()=>requestAnimationFrame(go));
-   if(!restore){setTimeout(go,80);setTimeout(go,240);
-}};
+   go();requestAnimationFrame(()=>requestAnimationFrame(go))};
   if(instant||matchMedia('(prefers-reduced-motion: reduce)').matches){header.classList.add('nav-instant');done();requestAnimationFrame(()=>requestAnimationFrame(()=>header.classList.remove('nav-instant')))}else closing=setTimeout(done,240);
  }
  toggle.addEventListener('click',()=>set(!header.classList.contains('nav-open')));

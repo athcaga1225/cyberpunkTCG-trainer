@@ -488,10 +488,14 @@ body.is-building .bt-preview{z-index:30}
 .bt-bd-legrow{display:flex;align-items:center;gap:12px}
 .bt-bd-lbl{width:96px;flex:none;font-size:13px;color:var(--mute)}
 .bt-bd-legends{display:flex;gap:8px;flex-wrap:wrap}
-.bt-bd-leg{display:flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;background:#141416;border:1px solid #3d3739;color:#cfc8c5;font:500 12px "PingFang TC","Noto Sans TC",sans-serif;text-align:left;cursor:pointer;max-width:190px}
+.bt-bd-leg{display:flex;align-items:center;gap:6px;padding:4px 5px 4px 4px;background:#141416;border:1px solid #3d3739}
+.bt-bd-legpic{display:flex;align-items:center;gap:8px;min-width:0;padding:0;background:none;border:0;color:#cfc8c5;font:500 12px "PingFang TC","Noto Sans TC",sans-serif;text-align:left;cursor:pointer}
+.bt-bd-legpic:focus-visible{outline:1px solid var(--y);outline-offset:2px}
 .bt-bd-leg img{width:30px;height:42px;object-fit:cover;object-position:top;border-radius:3px;flex:none}
-.bt-bd-leg span{line-height:1.25}
-.bt-bd-leg[aria-pressed="true"]{border-color:var(--y);background:rgba(247,224,23,.1);color:var(--y)}
+.bt-bd-leg span{line-height:1.25;max-width:96px}
+.bt-bd-leg .bt-chip{flex:none;min-height:26px;min-width:26px;padding:0;font-size:15px}
+.bt-bd-leg.is-on{border-color:var(--y);background:rgba(247,224,23,.1)}
+.bt-bd-leg.is-on .bt-bd-legpic{color:var(--y)}
 .bt-bd-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:14px}
 .bt-bd-poolwrap{min-height:0;display:flex;flex-direction:column;gap:8px}
 .bt-bd-filter{display:flex;align-items:center;gap:0}
@@ -523,7 +527,7 @@ body.is-building .bt-preview{z-index:30}
 .bt-bd-nav{display:flex;gap:8px;justify-content:flex-end}
 .bt-deck-edit{margin-top:2px;justify-self:start}
 body.is-building.is-hand-preview .bt-builder::after{content:"";position:fixed;inset:0;background:rgba(4,4,6,.68);z-index:5;cursor:pointer}
-.bt-bd-card.is-peek,.bt-bd-pic.is-peek,.bt-bd-leg.is-peek,.bt-bd-list li.is-peek{position:relative;z-index:6}
+.bt-bd-card.is-peek,.bt-bd-pic.is-peek,.bt-bd-leg.is-peek,.bt-bd-legpic.is-peek,.bt-bd-list li.is-peek{position:relative;z-index:6}
 .bt-bd-pic.is-peek{border-color:var(--y);box-shadow:0 0 0 2px var(--y)}
 .bt-bd-list li{cursor:pointer}
 .bt-bd-legrow.is-peek{position:relative;z-index:6}
