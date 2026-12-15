@@ -59,7 +59,7 @@ const newGame=()=>{const custom=DECK.me==='custom'&&loadCustom();const opp=DECKS
   if(custom&&deckCheck(custom).ok)return applyCustom(SM.fresh('theHeist',{scenario:'random',opponentDeckKey:opp,preGame:true,aiMode:'mirror',randomizeLegends:true}),custom);
   return SM.fresh(DECKS[DECK.me]?DECK.me:'theHeist',{scenario:'random',opponentDeckKey:opp,preGame:true,aiMode:'mirror',randomizeLegends:true});};
 const deckName=k=>k==='custom'?'自訂牌組':(DECKS[k]||{}).name||k;
-function startNew(){seedRandom(freshSeed());ACTIONS.length=0;s=newGame();logLines=[];addLog('新的一局：'+deckName(s.deckKey)+' 對 '+deckName(s.opponentDeckKey)+(DECK.ai==='random'?'（隨機）':''),'sys');reset();UI.handShown=false;UI.tie=null;}
+function startNew(){seedRandom(freshSeed());ACTIONS.length=0;UI.choice={};s=newGame();logLines=[];addLog('新的一局：'+deckName(s.deckKey)+' 對 '+deckName(s.opponentDeckKey)+(DECK.ai==='random'?'（隨機）':''),'sys');reset();UI.handShown=false;UI.tie=null;}
 function deckPicker(){
   const wrap=el('div','bt-decks');
   const row=(label,key,opts)=>{const r=el('div','bt-deck-row');r.append(el('span','bt-deck-lbl',label));const g=el('div','bt-deck-opts');
@@ -457,6 +457,8 @@ function dlg(kicker,title,bodyNodes,buttons,{soft=false}={}){
 const para=t=>el('p',null,t);window.__btDlg=dlg;
 function choiceGrid(items,{multi=false,max=1,key='sel'}={}){
   const grid=el('div','bt-choices');const picked=UI.choice[key]||(UI.choice[key]=[]);
+  /* drop picks that are not offered any more (effect ids restart each game, so an old selection could otherwise linger) */
+  for(let i=picked.length-1;i>=0;i--)if(!items.some(it=>it.id===picked[i]&&!it.disabled))picked.splice(i,1);
   items.forEach(it=>{const b=el('button','bt-choice');b.type='button';b.setAttribute('aria-pressed',String(picked.includes(it.id)));b.disabled=!!it.disabled;
     if(it.card){const f=facts(it.card);if(f.img)b.append(cardImg(f));previewOn(b,it.card);}
     b.append(el('span',null,it.label));
