@@ -5,3 +5,8 @@ const deck={
  cards:Object.fromEntries(ids.map((id,i)=>[pool.get(id).name,i===13?1:3]))
 };
 module.exports={deck,pool};
+// Three colors, with two defensive Quick programs.
+module.exports.quickDeck={
+ legends:['038','108','072'].map(id=>pool.get(id).name),
+ cards:Object.fromEntries([...ids.slice(0,12),'103','102'].map((id,i)=>[pool.get(id).name,i===13?1:3]))
+};

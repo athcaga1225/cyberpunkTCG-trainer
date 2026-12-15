@@ -8,7 +8,7 @@ const C = require('../v3/mirror-combat');
 const customAI=process.env.V3_OPPONENT_DECK==='custom';
 const retail = process.env.V3_TEST_DECK === 'retail';
 function retailMatch(seed) {
- const s = require('../v3/starter-match').fresh('theHeist', customAI?{opponentDeck:require('./v3-custom-ai-deck.cjs').deck}:{opponentDeckKey: seed%4<2?'theHeist':'embracingPower'});
+ const s = require('../v3/starter-match').fresh('theHeist', customAI?{opponentDeck:require('./v3-custom-ai-deck.cjs')[seed>200?'quickDeck':'deck']}:{opponentDeckKey: seed%4<2?'theHeist':'embracingPower'});
  const cards = new Map([...require('../v3/battle-table/extra-cards').values()].map(c=>[c.retailImageUrl.slice(-8,-5),c]));
  const ids = '052 048 050 114 115 120 121 125 122 127 129 131 139 134'.split(' ');
  s.player.deck = Array.from({length:40},(_,i)=>({...cards.get(ids[i%ids.length]),id:'retail-'+i}));
@@ -67,13 +67,13 @@ function choice(s, e) {
   default: throw Error('Uncovered effect: ' + e.type);
  }
 }
-const matches=retail?200:100;
+const matches=customAI&&retail?400:retail?200:100;
 const savedRandom = Math.random, results = {}, coverage = new Set();
 try {
  for (let seed = 1; seed <= matches; seed++) {
   // Keep the first 100 retail seeds unchanged. Then prioritize the field
   // and hold a Blocker for the opponent's attack.
-  const defendField=retail && seed>100;
+  const defendField=retail && (seed-1)%200>=100;
   Math.random = random(seed);
   let s = retail ? retailMatch(seed) : process.env.V3_OPPONENT_DECK?require('../v3/starter-match').fresh(process.env.V3_TEST_DECK||'theHeist',{opponentDeckKey:process.env.V3_OPPONENT_DECK}):H.fresh('random', {aiMode: 'mirror', preGame: true});
   function use(action, ...args) {

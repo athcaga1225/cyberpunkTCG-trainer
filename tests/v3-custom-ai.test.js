@@ -56,3 +56,53 @@ function fight(){
  assert.deepEqual(r.state.player.units.map(c=>c.id),['other']);
 }
 console.log('PASS custom AI validation, Legend spend, targeted Quick, Overwatch and defense');
+
+function mainTurn({hand=[],units=[],rivals=[],cash=0,legends=[],own=0,theirs=0}){
+ const s=fresh();
+ const dice=(side,n)=>Array.from({length:n},(_,i)=>({id:side+i,sides:6,value:2}));
+ Object.assign(s,{turn:'ai',phase:'opponent',step:'pendingBot'});
+ Object.assign(s.ai,{units,hand,legends,deck:[{...unit('draw',1),cost:99}],fixer:[6],gigs:dice('ai',own),
+  eddies:Array.from({length:cash},(_,i)=>({id:'cash'+i,ready:true}))});
+ Object.assign(s.player,{units:rivals,gigs:dice('player',theirs)});
+ const r=P.opponentTurn(s,3);
+ assert(r.ok,r.reason);
+ return r.state;
+}
+{
+ const last={...unit('last',3),cost:1,sellTag:true};
+ const copies=['a','b'].map(id=>({...pool.get('103'),id}));
+ const s=mainTurn({hand:[last,...copies]});
+ assert.equal(s.ai.units[0].id,'last');
+ assert.equal(s.ai.hand.filter(c=>c.quick).length,1);
+}
+{
+ const hand=[{...pool.get('103'),id:'control'},{...unit('costly',4),cost:3},{...unit('cheap',2),cost:1}];
+ const units=[unit('ally',1)];
+ const s=mainTurn({hand,units,cash:3,rivals:[unit('threat',3)]});
+ assert.equal(s.ai.eddies.filter(c=>c.ready).length,2);
+ assert(s.ai.units.some(u=>u.id==='cheap'));
+ assert(mainTurn({hand,units,cash:3}).ai.units.some(u=>u.id==='costly'));
+}
+{
+ const s=mainTurn({cash:6,hand:[{...pool.get('085'),id:'panam'}],
+  legends:[{...pool.get('072'),id:'hidden',faceUp:false,ready:false}]});
+ assert(s.ai.units.some(u=>u.id==='panam'));
+ assert(s.ai.legends[0].faceUp);
+}
+{
+ const guard={...unit('guard',5),blocker:true};
+ const rivals=[unit('threat',3)];
+ const held=mainTurn({units:[guard],rivals,theirs:6});
+ assert(!held.pendingAttack&&held.ai.units[0].ready);
+ const attack=mainTurn({units:[guard,unit('other',2)],rivals,theirs:6});
+ assert.equal(attack.pendingAttack.attackerId,'other');
+ const finish=mainTurn({units:[unit('strong',10)],own:4,theirs:2,rivals:[{...unit('spent',3),ready:false}]});
+ assert.equal(finish.pendingAttack.target.kind,'gig');
+}
+console.log('PASS custom AI sale, response budget, free CALL, last blocker and multi-die attack');
+{
+ const s=mainTurn({cash:2,hand:[{...pool.get('103'),id:'control'},{...unit('first',3),cost:2}],
+  rivals:[unit('threat',4)],legends:[{...pool.get('072'),id:'hidden',faceUp:false,ready:false}]});
+ assert(s.ai.units.some(u=>u.id==='first'));
+ assert(!s.ai.legends[0].faceUp);
+}
