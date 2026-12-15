@@ -87,7 +87,7 @@ function facts(card){
   const name=typeof card==='string'?card:card.name;const c=typeof card==='string'?{}:card;
   const r=RETAIL[name]||{},ref=REF[name]||r;
   return {name,zh:zh(name),type:c.type||r.type||ref.type,cost:c.cost??r.retailCost??ref.cost??null,power:c.power??r.retailPower??ref.power??null,ram:r.retailRam??null,
-    sellTag:c.sellTag??r.sellTag??false,img:EXTRA.has(name)?'../'+r.retailImageUrl.slice(3):r.retailImageUrl?'art/'+r.retailImageUrl.split('/').pop():'',full:r.retailImageUrl?'../'+r.retailImageUrl.replace(/^v3\//,''):'',
+    sellTag:c.sellTag??r.sellTag??false,img:r.retailImageUrl?'art/'+r.retailImageUrl.split('/').pop():'',full:r.retailImageUrl?'../'+r.retailImageUrl.replace(/^v3\//,''):'',
     text:ref.abilityZh||'',textEn:r.officialRulesEnglish||ref.abilityEnglish||'',betaText:!!r.printedRulesDifferFromBeta};
 }
 function cardImg(f,full){const img=new Image();img.alt='';img.decoding='async';img.draggable=false;img.src=full?(f.full||f.img):f.img;img.onerror=()=>img.remove();return img;}
@@ -544,7 +544,7 @@ function showPreview(card){
 const FULL_OK=new Set();
 function preloadFull(){
   if(!s)return;const names=new Set([...s.player.hand,...s.player.units,...s.ai.units,...s.player.legends.filter(l=>l.faceUp||l.knownToOwner),...s.ai.legends.filter(l=>l.faceUp)].map(c=>c.name));
-  const todo=[...names].map(n=>facts(n).full).filter(u=>u&&!FULL_OK.has(u));
+  const todo=[...names].filter(n=>!EXTRA.has(n)).map(n=>facts(n).full).filter(u=>u&&!FULL_OK.has(u));
   const next=()=>{const u=todo.shift();if(!u)return;const im=new Image();im.onload=()=>{FULL_OK.add(u);idle(next);};im.onerror=()=>idle(next);im.src=u;};
   idle(next);
 }
@@ -791,7 +791,7 @@ function openBuilder(){
   if(!Object.keys(RETAIL).length)return say('卡片資料還在載入，請稍等一下再試');
   const saved=loadCustom();B={draft:saved?JSON.parse(JSON.stringify(saved)):starterDeck('theHeist'),filter:'all'};
   closeDialog();$('builder').hidden=false;document.body.classList.add('is-building');renderBuilder();$('builderTitle').focus();
-  {const todo=[...Object.values(RETAIL).map(r=>facts(r.name).full)].filter(u=>u&&!FULL_OK.has(u));const next=()=>{const u=todo.shift();if(!u||!B)return;const im=new Image();im.src=u;(im.decode?im.decode():Promise.resolve()).then(()=>{FULL_OK.add(u);idle(next);},()=>idle(next));};idle(next);}
+  {const todo=[...Object.values(RETAIL).filter(r=>!EXTRA.has(r.name)).map(r=>facts(r.name).full)].filter(u=>u&&!FULL_OK.has(u));const next=()=>{const u=todo.shift();if(!u||!B)return;const im=new Image();im.src=u;(im.decode?im.decode():Promise.resolve()).then(()=>{FULL_OK.add(u);idle(next);},()=>idle(next));};idle(next);}
 }
 function closeBuilder(){pv.style.top=pv.style.left=pv.style.right='';B=null;$('builder').hidden=true;document.body.classList.remove('is-building');hidePreview();openDialog();}
 function renderBuilder(){

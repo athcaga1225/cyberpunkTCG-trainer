@@ -33,3 +33,11 @@ for(const c of cards){
  u.ready=false;next.player.gigs[0].value=2;E.endTurn(next,'player');E.pump(next,[]);
  assert.equal(u.ready,false);
 }
+
+const fs=require('node:fs'),path=require('node:path');
+for(const card of extra.values()){
+ const original=path.resolve(__dirname,'..',card.retailImageUrl);
+ const thumb=path.resolve(__dirname,'../v3/battle-table/art',path.basename(original));
+ const bytes=fs.statSync(thumb).size;
+ assert(bytes>0 && bytes<fs.statSync(original).size,card.name+' needs a smaller thumbnail');
+}
