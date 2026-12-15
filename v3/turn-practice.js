@@ -198,7 +198,8 @@
    }
   }
   s.phase='main';s.step='actions';
-  const sale=p.hand.filter(c=>c.sellTag&&c.id!=='training-quick-floor-it'&&(s.opponentDeckKey!=='custom'||!c.quick||p.hand.filter(x=>x.name===c.name).length>1)).sort((a,b)=>p.practiceBot.strategy==='active'?Number(a.type!=='Program')-Number(b.type!=='Program'):0)[0];
+  const sale=s.opponentDeckKey==='custom'?customSale(s):p.hand.filter(c=>c.sellTag&&c.id!=='training-quick-floor-it')
+   .sort((a,b)=>p.practiceBot.strategy==='active'?Number(a.type!=='Program')-Number(b.type!=='Program'):0)[0];
   if(sale){
    const sold=actions.sell(s,'ai',sale.id);
    if(sold.ok){Object.assign(s,sold.state);notes.push(...sold.events)}
@@ -220,10 +221,46 @@
   return continueOpponent(s);
  }
  // Only own hand and public battlefield data inform these bounded decisions.
- function botSources(s,cost,exclude){
+ function customSale(s){
+  const p=s.ai,hand=p.hand;
+  const duplicate=c=>hand.some(x=>x!==c&&x.name===c.name);
+  const funds=botSources(s,Infinity,null,false).length;
+  const onlyUnit=hand.filter(c=>c.type==='Unit').length===1;
+  const candidates=hand.filter(c=>{
+   if(!c.sellTag||c.id==='training-quick-floor-it')return false;
+   if(duplicate(c))return true;
+   if(c.quick)return false;
+   return !(onlyUnit&&c.type==='Unit'&&actions.playCost(s,'ai',c)<=funds+1);
+  });
+  const rank=c=>Number(duplicate(c))*10+Number(c.type==='Gear'&&!p.units.length)*3+
+   Number(actions.playCost(s,'ai',c)>funds+1)*2+Number(c.type==='Program');
+  return candidates.sort((a,b)=>rank(b)-rank(a))[0];
+ }
+ // Reserve only when an exposed target exists. Do not stall the first deployment.
+ function responseBudget(s,funds){
   const p=s.ai;
-  return [...p.eddies.filter(c=>c.ready).map(c=>({kind:'eddie',id:c.id})),...p.legends.filter(c=>c.ready&&c.id!==exclude&&(!c.faceUp||c.sellTag))
-   .sort((a,b)=>s.opponentDeckKey==='custom'?Number(a.faceUp)-Number(b.faceUp):0).map(c=>({kind:'legend',id:c.id}))].slice(0,cost);
+  if(!p.units.length||!s.player.units.some(u=>!u.cannotAttack&&!u.attackLockedBy))return 0;
+  const costs=p.hand.filter(c=>{
+   if(!c.quick||c.type!=='Program'||c.cost>funds)return false;
+   if(c.programEffect==='control')return p.gigs.length>0;
+   if(c.programEffect==='synapse')return p.legends.some(l=>l.faceUp);
+   if(c.name==='Floor It')return p.deck.length>0;
+   return c.name==='Reboot Optics'||c.programEffect==='safety';
+  }).map(c=>c.cost);
+  return costs.length?Math.min(...costs):0;
+ }
+ function botSources(s,cost,exclude,reserve=true){
+  const p=s.ai;
+  const sources=[...p.eddies.filter(c=>c.ready).map(c=>({kind:'eddie',id:c.id})),...p.legends.filter(c=>c.ready&&c.id!==exclude&&(!c.faceUp||c.sellTag))
+   .sort((a,b)=>s.opponentDeckKey==='custom'?Number(a.faceUp)-Number(b.faceUp):0).map(c=>({kind:'legend',id:c.id}))];
+  const keep=reserve&&s.opponentDeckKey==='custom'?responseBudget(s,sources.length):0;
+  return sources.slice(0,Math.min(cost,sources.length-keep));
+ }
+ function deployScore(s,c){
+  const p=s.ai;
+  const combo=c.cyberDiscount&&p.hand.some(g=>g.type==='Gear'&&g.tags?.includes('CYBERWARE')&&
+   actions.playCost(s,'ai',c)+Math.max(1,g.cost-c.cyberDiscount)<=botSources(s,Infinity).length);
+  return c.cost+(combo?4:0)+(c.adrenaline&&s.player.gigs.length?3:0)+(c.blocker&&s.player.gigs.length>=5?3:0);
  }
  function botUnitOptions(s,card){
   const opts={delta:0};
@@ -261,20 +298,34 @@
   const custom=s.opponentDeckKey==='custom';
   const steps=custom?['call','solo','unit','gear','ability','program','spend','attack']:['call','solo','unit','gear','program','attack'];
   while(!s.finished&&!effects.pending(s)&&s.opponentMainStep!=='attack'){
-   const stage=s.opponentMainStep;s.opponentMainStep=steps[steps.indexOf(stage)+1]||'attack';
+   const stage=s.opponentMainStep;
+   // Play the free-CALL aura first. The distinct stage survives pending choices.
+   const aura=custom&&stage==='call'&&!s.ai.calledThisTurn&&s.ai.legends.some(l=>!l.faceUp)&&
+    !s.ai.units.some(u=>u.freeCallAura)&&s.ai.hand.find(c=>c.type==='Unit'&&c.freeCallAura&&actions.playCost(s,'ai',c)<=botSources(s,Infinity).length);
+   if(aura){
+    const played=actions.playUnit(s,'ai',aura.id,botSources(s,actions.playCost(s,'ai',aura)),botUnitOptions(s,aura));
+    if(played.ok){
+     s=played.state;s.opponentMainStep='freeCall';notes.push(...played.events);s.opponentNotes=notes;
+     effects.onPlay(s,'ai',aura);effects.pump(s,notes);continue;
+    }
+   }
+   s.opponentMainStep=stage==='freeCall'?'soloAfterUnit':stage==='soloAfterUnit'?'gear':steps[steps.indexOf(stage)+1]||'attack';
    let r=null;
-   if(stage==='call'&&!s.ai.calledThisTurn){
+   if((stage==='call'||stage==='freeCall')&&!s.ai.calledThisTurn){
     // The first face-down position is chosen blindly, never by its hidden name.
     const l=s.ai.legends.find(l=>!l.faceUp),cost=s.ai.units.some(u=>u.freeCallAura)?0:1,sources=cost?botSources(s,1):[];
-    if(l&&sources.length===cost&&effects.knownLegend(l)){
+    const funds=custom&&cost&&!s.ai.units.length?botSources(s,Infinity).length:0;
+    const deployFirst=funds>0&&s.ai.hand.some(c=>c.type==='Unit'&&!c.playRestriction&&!c.requiresTarget&&actions.playCost(s,'ai',c)===funds)&&
+     !s.ai.hand.some(c=>c.type==='Unit'&&!c.playRestriction&&!c.requiresTarget&&actions.playCost(s,'ai',c)<funds);
+    if(l&&!deployFirst&&sources.length===cost&&effects.knownLegend(l)){
      r=actions.pay(s,'ai',cost,sources);
      if(r.ok){effects.reveal(r.state,'ai',l.id,r.events);r.events.unshift('對手呼叫傳奇');}
     }
-   }else if(stage==='solo'){
+   }else if(stage==='solo'||stage==='soloAfterUnit'){
     const l=s.ai.legends.find(l=>l.faceUp&&l.goSolo&&effects.knownLegend(l)&&!(l.gear||[]).some(g=>g.deferredEffect||g.unimplementedEffect));
     if(l){const cost=actions.soloCost(s,'ai',l);if(botSources(s,cost).length===cost)r=soloAction(s,'ai',l.id,botSources(s,cost));}
    }else if(stage==='unit'){
-    const candidates=s.ai.hand.filter(c=>c.type==='Unit'&&!c.deferredEffect&&!c.unimplementedEffect&&!c.requiresTarget&&!c.playRestriction&&botSources(s,actions.playCost(s,'ai',c)).length===actions.playCost(s,'ai',c)).sort((a,b)=>b.cost-a.cost);
+    const candidates=s.ai.hand.filter(c=>c.type==='Unit'&&!c.deferredEffect&&!c.unimplementedEffect&&!c.requiresTarget&&!c.playRestriction&&botSources(s,actions.playCost(s,'ai',c)).length===actions.playCost(s,'ai',c)).sort((a,b)=>custom?deployScore(s,b)-deployScore(s,a):b.cost-a.cost);
     for(const c of candidates){r=actions.playUnit(s,'ai',c.id,botSources(s,actions.playCost(s,'ai',c)),botUnitOptions(s,c));if(r.ok){effects.onPlay(r.state,'ai',c);break;}}
    }else if(stage==='gear'){
     const host=s.ai.units.filter(u=>!u.unimplementedEffect).sort((a,b)=>combat.power(b)-combat.power(a))[0]||s.ai.legends.find(l=>l.faceUp&&effects.knownLegend(l));
@@ -300,6 +351,7 @@
    }else if(stage==='spend'){
     for(const l of s.ai.legends){
      if(!l.faceUp||!l.ready)continue;
+     if(l.sellTag&&!botSources(s,1).length)continue;
      if(l.spendGig&&!s.ai.gigs.length&&!s.player.gigs.length)continue;
      if((l.spendCopy||l.spendSwap)&&(!s.ai.gigs.length||!s.player.gigs.length))continue;
      if(l.legendEffect==='judy'&&s.ai.deck.length<2)continue;
@@ -314,6 +366,25 @@
   }
   return s;
  }
+ function customAttack(s){
+  const p=s.ai,r=s.player;
+  const plan=combat.plan(s,'ai');
+  if(!plan||p.units.some(u=>u.mustAttack==='now'))return plan;
+  const count=u=>Math.max(0,Math.floor(combat.power(u)/10)+1-(u.stealPenalty||0));
+  const canFinish=u=>combat.power(u)>0&&p.gigs.length+count(u)>=7&&
+   combat.targets(s,'ai',u.id).gigs&&p.gigs.length+r.gigs.filter(g=>effects.canSteal(r,u,g)).length>=7;
+  const finisher=p.units.find(canFinish);
+  if(finisher)return {attackerId:finisher.id,target:{kind:'gig'}};
+  if(plan.target.kind!=='gig'||p.gigs.length>=7)return plan;
+  const guards=p.units.filter(u=>u.ready&&!u.lag&&actions.unitStats(u).blocker);
+  if(guards.length!==1||guards[0].id!==plan.attackerId)return plan;
+  const threatened=r.units.some(u=>!u.cannotAttack&&!u.attackLockedBy&&!u.unitTargetsOnly&&combat.power(u)>0&&
+   r.gigs.length+Math.min(count(u),p.gigs.filter(g=>effects.canSteal(p,u,g)).length)>=7);
+  if(!threatened)return plan;
+  // Plan on a temporary view. The actual blocker stays ready in the match.
+  const units=p.units.map(u=>u===guards[0]?{...u,ready:false}:u);
+  return combat.plan({...s,ai:{...p,units}},'ai');
+ }
  function continueOpponent(state){
   let s=copy(state);const notes=s.opponentNotes||[];
   if(s.finished)return ok(s,notes.join('；'));
@@ -321,7 +392,7 @@
    s=advanceOpponentMain(s,notes);
    if(s.finished||effects.pending(s))return ok(s,notes.join('；'));
   }
-  const planned=combat.plan(s,'ai');
+  const planned=s.opponentDeckKey==='custom'?customAttack(s):combat.plan(s,'ai');
   if(planned){
    const attack=combat.begin(s,'ai',planned.attackerId,planned.target);
    if(attack.ok)return progress(attack.state,[...notes,...attack.events]);
