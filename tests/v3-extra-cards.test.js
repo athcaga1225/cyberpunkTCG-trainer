@@ -6,7 +6,7 @@ const sources=n=>Array.from({length:n},(_,i)=>({kind:'eddie',id:String(i)}));
 function fresh(){
  const s=require('../v3/starter-match').fresh();
  s.turn='player';s.phase='main';
- s.player.hand=cards;s.player.eddies=sources(7).map(x=>({...x,ready:true}));
+ s.player.hand=cards;s.player.eddies=sources(10).map(x=>({...x,ready:true}));
  s.player.gigs=[{value:1}];s.ai.gigs=[{value:2}];
  return s;
 }
@@ -19,9 +19,9 @@ for(const c of cards){
   const r=P.gear(s,c.id,sources(c.cost),'host');
   assert(r.ok,r.reason);
   const u=r.state.player.units[0];
-  assert.equal(C.power(u),5);
+  assert.equal(C.power(u),3+c.power);
   E.spend(r.state,'player',u);E.spend(r.state,'player',u);E.pump(r.state,[]);
-  assert.equal(r.state.player.hand.length,cards.length);
+  assert.equal(r.state.player.hand.length,cards.length-(c.spendEffect==='draw-one'?0:1));
   continue;
  }
  const r=P.play(s,c.id,sources(c.cost));
@@ -286,4 +286,90 @@ for(const attacking of [false,true]){
  const next=use(s,'105');
  assert(C.targets(next,'player','115').gigs);
  E.resetTurn(next);assert(!C.targets(next,'player','115').gigs);
+}
+
+// Batch 5: paid cost does not change the printed cost.
+const A=require('../v3/battle-actions');
+for(const id of ['056','081']){
+ const s=fresh(),c=unit(id);
+ if(id==='056')s.player.trash=[unit('013'),unit('018'),unit('094')];
+ else s.ai.units=[unit('013'),unit('018')];
+ assert.equal(A.playCost(s,'player',c),c.cost-2);
+ assert(!P.play(s,c.name,sources(c.cost)).ok);
+ const r=P.play(s,c.name,sources(c.cost-2));
+ assert(r.ok,r.reason);assert.equal(r.state.player.units[0].cost,c.cost);
+ (id==='056'?s.player.trash:s.ai.units).push(...Array(8).fill(unit('013')));
+ assert.equal(A.playCost(s,'player',c),1);
+}
+{
+ const s=fresh(),host=unit('018'),shield=unit('094'),gear=unit('096');
+ s.player.units=[host];s.player.legends[0].faceUp=true;
+ assert(P.gear(s,gear.name,sources(gear.cost-1),host.id).ok);
+ const equipped=P.gear(s,shield.name,sources(2),host.id).state;
+ assert(A.unitStats(equipped.player.units[0]).blocker);
+ const l=s.player.legends.find(l=>l.goSolo);
+ l.faceUp=true;s.ai.units=[{...unit('013'),gear:[shield]}];
+ assert(!P.goSolo(s,l.id,sources(l.cost)).ok);
+ assert(P.goSolo(s,l.id,sources(l.cost+2)).ok);
+}
+{
+ const s=fresh();s.player.units=[{...unit('018'),gear:[unit('094')]}];
+ s.ai.units=[unit('013'),unit('016')];
+ const pending=use(s,'045');
+ assert.equal(resolve(pending,{skip:true}).player.units[0].gear.length,1);
+ const next=resolve(pending,{gearId:'094'});
+ assert.equal(next.player.trash.at(-1).id,'094');
+ assert(!E.resolve(next,'player',{side:'ai',unitId:'016'}).ok);
+ assert.equal(resolve(next,{side:'ai',unitId:'013'}).ai.units.length,1);
+}
+for(const id of ['046','137']){
+ const s=fresh();s.player.gigs=[{value:1},{value:3}];
+ s.player.deck=[unit('016'),unit('048'),unit('013'),unit('018'),unit('043')];
+ const next=use(s,id);
+ assert(!E.resolve(next,'player',{cardIds:['013','013']}).ok);
+ if(id==='046'){
+  assert(!E.resolve(next,'player',{cardIds:['018']}).ok);
+  assert.equal(resolve(next,{cardIds:[]}).player.deck.at(-1).id,'016');
+ }else{
+  assert(!E.resolve(next,'player',{cardIds:[]}).ok);
+  assert(!E.resolve(next,'player',{cardIds:['013','018','043']}).ok);
+ }
+ const result=resolve(next,{cardIds:['013','043']});
+ assert.equal(result.player.deck.length,3);
+ assert.equal(result.player.hand.length,cards.length+1);
+}
+{
+ const s=fresh();s.player.gigs=[{id:'a',value:2,sides:4},{id:'b',value:5,sides:6}];
+ const next=use(s,'101');
+ assert(!E.resolve(next,'player',{from:'player:b',to:'player:a'}).ok);
+ const done=resolve(next,{from:'player:a',to:'player:b'});
+ assert.equal(done.player.gigs[1].value,2);
+ assert.equal(done.player.hand.length,cards.length);
+ assert.equal(resolve(next,{skip:true}).player.hand.length,cards.length-1);
+}
+for(const id of ['118','123']){
+ const s=fresh();s.ai.units=[unit('013'),{...unit('048'),gear:[unit('094')]}];
+ const pending=use(s,id);
+ const ids=[unit('027').name,unit('105').name].slice(0,id==='118'?2:1);
+ assert(!E.resolve(pending,'player',{cardIds:[unit('013').name]}).ok);
+ const next=resolve(pending,{cardIds:ids});
+ assert.equal(next.player.trash.length,ids.length);
+ if(id==='118')assert(!E.resolve(next,'player',{unitId:'048'}).ok);
+ const done=resolve(next,{unitId:'013'});
+ assert.equal(done.ai.deck[0].id,'013');
+ if(id==='123'){
+  done.player.units[0].lag=false;
+  const r=C.begin(done,'player',unit('123').name,{kind:'gig'});
+  assert.equal(E.pending(r.state).type,'discardPrograms');
+  assert(!E.pending(resolve(r.state,{skip:true})));
+ }
+}
+{
+ const s=fresh();s.player.units=[unit('013')];s.ai.units=[unit('016'),{...unit('048'),ready:false}];
+ const next=resolve(use(s,'140'),{unitId:'013'});
+ assert.equal(next.player.deck[0].id,'013');
+ assert(!E.resolve(next,'player',{unitId:'016'}).ok);
+ const done=resolve(next,{unitId:'048'});
+ assert.equal(done.ai.deck[0].id,'048');assert.equal(done.player.trash.at(-1).name,unit('140').name);
+ assert(!E.pending(use(fresh(),'140')));
 }

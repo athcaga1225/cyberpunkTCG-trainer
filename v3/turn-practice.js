@@ -256,16 +256,16 @@
     }
    }else if(stage==='solo'){
     const l=s.ai.legends.find(l=>l.faceUp&&l.goSolo&&effects.knownLegend(l)&&!(l.gear||[]).some(g=>g.deferredEffect||g.unimplementedEffect));
-    if(l&&botSources(s,l.cost).length===l.cost)r=soloAction(s,'ai',l.id,botSources(s,l.cost));
+    if(l){const cost=actions.soloCost(s,'ai',l);if(botSources(s,cost).length===cost)r=soloAction(s,'ai',l.id,botSources(s,cost));}
    }else if(stage==='unit'){
-    const candidates=s.ai.hand.filter(c=>c.type==='Unit'&&!c.deferredEffect&&!c.unimplementedEffect&&!c.requiresTarget&&!c.playRestriction&&botSources(s,c.cost).length===c.cost).sort((a,b)=>b.cost-a.cost);
-    for(const c of candidates){r=actions.playUnit(s,'ai',c.id,botSources(s,c.cost),botUnitOptions(s,c));if(r.ok){effects.onPlay(r.state,'ai',c);break;}}
+    const candidates=s.ai.hand.filter(c=>c.type==='Unit'&&!c.deferredEffect&&!c.unimplementedEffect&&!c.requiresTarget&&!c.playRestriction&&botSources(s,actions.playCost(s,'ai',c)).length===actions.playCost(s,'ai',c)).sort((a,b)=>b.cost-a.cost);
+    for(const c of candidates){r=actions.playUnit(s,'ai',c.id,botSources(s,actions.playCost(s,'ai',c)),botUnitOptions(s,c));if(r.ok){effects.onPlay(r.state,'ai',c);break;}}
    }else if(stage==='gear'){
     const host=s.ai.units.filter(u=>!u.unimplementedEffect).sort((a,b)=>combat.power(b)-combat.power(a))[0]||s.ai.legends.find(l=>l.faceUp&&effects.knownLegend(l));
     if(host){
      const rank=c=>(c.power||0)+(c.blocker?2:0)+(c.spendEffect||c.attackEffect?1:0)-c.cost*.2;
-     const cards=s.ai.hand.filter(c=>c.type==='Gear'&&!c.deferredEffect&&!c.unimplementedEffect&&!c.requiresTarget&&!c.playRestriction&&botSources(s,c.cost).length===c.cost).sort((a,b)=>rank(b)-rank(a));
-     for(const c of cards){r=actions.playGear(s,'ai',c.id,botSources(s,c.cost),host.id);if(r.ok){effects.onPlay(r.state,'ai',c);break;}}
+     const cards=s.ai.hand.filter(c=>c.type==='Gear'&&!c.deferredEffect&&!c.unimplementedEffect&&!c.requiresTarget&&!c.playRestriction&&botSources(s,actions.playCost(s,'ai',c)).length===actions.playCost(s,'ai',c)).sort((a,b)=>rank(b)-rank(a));
+     for(const c of cards){r=actions.playGear(s,'ai',c.id,botSources(s,actions.playCost(s,'ai',c)),host.id);if(r.ok){effects.onPlay(r.state,'ai',c);break;}}
     }
    }else if(stage==='program'){
     for(const c of botProgramChoices(s)){r=actions.playProgram(s,'ai',c.card.id,botSources(s,c.card.cost),c.opts);if(r.ok){r.events.unshift('對手使用程式：'+c.card.name);break;}}
@@ -400,7 +400,7 @@
   const l=state[who].legends.find(l=>l.id===id&&l.faceUp&&l.goSolo);
   if(!l||!effects.knownLegend(l))return fail('請先呼叫具有 Go Solo 的已驗證傳奇');
   if((l.gear||[]).some(g=>g.deferredEffect||g.unimplementedEffect))return fail('此傳奇裝有尚未支援的能力');
-  const paid=actions.pay(state,who,l.cost,sources);if(!paid.ok)return paid;
+  const paid=actions.pay(state,who,actions.soloCost(state,who,l),sources);if(!paid.ok)return paid;
   const p=paid.state[who],index=p.legends.findIndex(c=>c.id===id),[legend]=p.legends.splice(index,1);
   const entered={...legend,ready:true,lag:true,goSolo:true,faceUp:true,gear:legend.gear||[]};p.units.push(entered);effects.onPlay(paid.state,who,entered);
   return {ok:true,state:paid.state,events:[...paid.events,(who==='ai'?'對手 ':'')+'Go Solo：'+legend.name+' 以就緒單位登場，本回合可攻擊']};

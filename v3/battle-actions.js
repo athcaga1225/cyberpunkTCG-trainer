@@ -14,6 +14,23 @@
   q.hand.splice(i,1);q.eddies.push({id:"eddie-"+cardId,ready:true,faceUp:false});q.soldThisTurn=true;
   return success(s,["變賣 "+c.name+"，獲得 1 個就緒 Eddie"]);
  }
+ // Printed costs stay unchanged for searches, triggers and deck construction.
+ function playCost(state,who,card){
+  const p=state[who],rival=state[who==='player'?'ai':'player'];
+  let discount=0;
+  switch(card.discount){
+   case 'trashUnits':discount=(p.trash||[]).filter(c=>c.type==='Unit').length;break;
+   case 'rivalUnits':discount=rival.units.length;break;
+   case 'legends':discount=p.legends.filter(l=>l.faceUp).length;break;
+   default:return card.cost;
+  }
+  return Math.max(1,card.cost-discount);
+ }
+ function soloCost(state,who,legend){
+  const rival=state[who==='player'?'ai':'player'];
+  const hosts=[...rival.units,...rival.legends.filter(l=>l.faceUp)];
+  return hosts.flatMap(h=>h.gear||[]).reduce((cost,g)=>cost+(g.soloTax||0),legend.cost);
+ }
  function pay(state,who,cost,sources){
   if(state?.finished)return fail("本局已結束");
   const p=player(state,who);if(!p)return fail("玩家資料不完整");
@@ -71,7 +88,7 @@
     if((rivalTarget.gear||[]).some(g=>g.deferredEffect||g.unimplementedEffect||(!E.active(state)&&g.spendEffect)))return fail("對手單位有尚未支援的橫置觸發，不能略過結算");
    }else if(opts?.rivalUnitId)return fail("沒有可橫置的對手單位");
   }
-  const payment=pay(state,who,c.cost,sources);if(!payment.ok)return payment;
+  const payment=pay(state,who,playCost(state,who,c),sources);if(!payment.ok)return payment;
   const s=payment.state,q=s[who],i=q.hand.findIndex(x=>x.id===cardId);
   q.hand.splice(i,1);
   const entered={...c,ready:E.active(s)||!c.onPlaySpendRival,lag:true,gear:[]};
@@ -122,7 +139,7 @@
   const unit=p.units.find(u=>u.id===targetId);
   const legend=p.legends.find(l=>l.id===targetId&&l.faceUp===true);
   if(!unit&&!legend)return fail("裝備必須附加在友方單位或已翻開的傳奇卡");
-  const paid=pay(state,who,card.cost,sources);if(!paid.ok)return paid;
+  const paid=pay(state,who,playCost(state,who,card),sources);if(!paid.ok)return paid;
   const next=paid.state,q=next[who],gear=q.hand.find(c=>c.id===cardId);
   q.hand.splice(q.hand.indexOf(gear),1);
   const dest=q.units.find(u=>u.id===targetId)||q.legends.find(l=>l.id===targetId);
@@ -137,12 +154,15 @@
   if(!card||card.type!=="Program")return fail("找不到程式卡");
   if(card.unimplementedEffect)return fail("此程式的效果尚未支援");
   if(card.programEffect){
-   if(!['industrial','surveillance','over-edge','shattered','trash-unit','spend-all-defeat','defeat-spent','bottom-lowest','lower-three'].includes(card.programEffect))return fail('此程式的效果尚未支援');
+   if(!['industrial','surveillance','over-edge','shattered','trash-unit','spend-all-defeat','defeat-spent','bottom-lowest','lower-three','copy-gig','min-search','bottom-pair'].includes(card.programEffect))return fail('此程式的效果尚未支援');
    const paid=pay(state,who,card.cost,sources);if(!paid.ok)return paid;const next=paid.state,q=next[who],events=paid.events;
    q.hand.splice(q.hand.findIndex(c=>c.id===cardId),1);
    (next.resolvingPrograms??=[]).push({who,card});
    const before=next.pendingEffects?.length||0;
    const detail={source:card.name,resolving:true};
+   if(card.programEffect==='copy-gig')E.queue(next,who,'copyGig',detail);
+   if(card.programEffect==='min-search')E.queue(next,who,'selectTop',{...detail,depth:3,min:1,max:1+q.gigs.filter(g=>g.value===1).length});
+   if(card.programEffect==='bottom-pair')E.queue(next,who,'bottomUnit',{...detail,mode:'friendlyReady'});
    if(card.programEffect==='trash-unit')E.queue(next,who,'trashPick',{...detail,pickType:'Unit'});
    if(card.programEffect==='lower-three')E.queue(next,who,'adjust',{...detail,min:-3,max:0,drawIfFriendlyMin:true});
    if(card.programEffect==='bottom-lowest')E.queue(next,who,'bottomLowest',detail);
@@ -321,5 +341,5 @@
   const result=stealTrainingGigs(staged,who,attackerId,attack.gigIds,{reactionResolved:true});
   return result.ok?success(result.state,[...events,...result.events]):result;
  }
- return {sell,pay,playUnit,playGear,playProgram,unitStats,fightSpentUnit,stealTrainingGigs,resolveTrainingReaction};
+ return {sell,pay,playCost,soloCost,playUnit,playGear,playProgram,unitStats,fightSpentUnit,stealTrainingGigs,resolveTrainingReaction};
 });

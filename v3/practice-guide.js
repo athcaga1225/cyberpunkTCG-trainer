@@ -30,8 +30,9 @@
   if(card){
    if(card.unimplementedEffect)return hint(4,'unsupported','此卡能力尚未支援。請取消選取並改選其他手牌。');
    if(!s.player.soldThisTurn&&card.sellTag)return hint(3,'sell','點「變賣」將此卡變成 Eddie；也可以逐一選擇資源支付出牌。');
-   if(available.length<card.cost)return hint(3,'shortage','可用資源不足（'+available.length+'/'+card.cost+'）。'+(!s.player.soldThisTurn?'請改選有變賣標記的手牌變賣。':'本回合已變賣，可改選較低費用的牌或結束回合。'));
-   if(payments.length!==card.cost)return hint(3,'payment','直接點選桌上就緒的傳奇或 Eddies，支付 '+card.cost+' €$（已選 '+payments.length+'）。每張資源支付 1 €$，確認出牌前不會消耗。');
+   const price=A.playCost(s,'player',card);
+   if(available.length<price)return hint(3,'shortage','可用資源不足（'+available.length+'/'+price+'）。'+(!s.player.soldThisTurn?'請改選有變賣標記的手牌變賣。':'本回合已變賣，可改選較低費用的牌或結束回合。'));
+   if(payments.length!==price)return hint(3,'payment','直接點選桌上就緒的傳奇或 Eddies，支付 '+price+' €$（已選 '+payments.length+'）。每張資源支付 1 €$，確認出牌前不會消耗。');
    return hint(4,'play',card.type==='Gear'?(paymentAction==='gear-target'?'直接點選高亮的友方單位或正面傳奇，確認裝備。':'支付已選好，按「選擇裝備目標」，再點選友方單位或正面傳奇。'):'支付已選好，確認卡牌旁的目標後，點「'+(card.type==='Unit'?'打出單位':'使用')+'」。');
   }
   const attacker=s.player.units.find(u=>u.id===attackUnitId);
@@ -47,7 +48,7 @@
    return hint(6,'end','單位已進場。本回合無可用攻擊目標或單位仍有 Lag；點「結束回合」觀察對手，也可繼續出牌。');
   }
   if(!s.player.soldThisTurn&&s.player.hand.some(c=>c.sellTag))return hint(3,'select-sale','點選高亮的有變賣標記手牌，再點「變賣」取得 Eddie。');
-  if(s.player.hand.some(c=>c.type==='Unit'&&!c.unimplementedEffect&&c.cost<=available.length))return hint(4,'select-unit','點選高亮的可支付單位，再逐一指定支付資源。');
+  if(s.player.hand.some(c=>c.type==='Unit'&&!c.unimplementedEffect&&A.playCost(s,'player',c)<=available.length))return hint(4,'select-unit','點選高亮的可支付單位，再逐一指定支付資源。');
   return hint(6,'end','目前沒有可支付的單位。可選擇其他可用卡牌，或點「結束回合」。');
  }
  return {next,sources,canAttack,targets};

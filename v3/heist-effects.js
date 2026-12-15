@@ -81,6 +81,10 @@
  function onPlay(s,who,card){
   if(!active(s))return;
   if(card.entryEffect==="draw-two")queue(s,who,"draw",{source:card.name,count:2});
+  if(card.entryEffect==='trade-gear')queue(s,who,'tradeGear',{source:card.name});
+  if(card.entryEffect==='gig-search')queue(s,who,'selectTop',{source:card.name,depth:4,min:0,max:4,matchGig:true});
+  if(card.entryEffect==='discard-two-bottom')queue(s,who,'discardPrograms',{source:card.name,count:2});
+  if(card.entryEffect==='discard-bottom')queue(s,who,'discardPrograms',{source:card.name,count:1});
   if(card.entryEffect==='defeat-small')queue(s,who,'defeatUnit',{source:card.name,targetSides:[other(who)],scaleByCred:true});
   if(card.entryEffect==='free-call')queue(s,who,'freeCall',{source:card.name});
   if(card.entryEffect==='give-adrenaline')queue(s,who,'grantSpeed',{source:card.name,unitId:card.id});
@@ -113,6 +117,7 @@
  function attack(s,who,u){
   if(!active(s))return;
   if((u.tags||[]).includes('ARASAKA')){const first=!s[who].arasakaAttackedThisTurn;s[who].arasakaAttackedThisTurn=true;if(first&&s[who].legends.some(l=>l.faceUp&&l.legendEffect==='yorinobu'))queue(s,who,'yorinobu',{source:'Yorinobu Arasaka'});}
+  if(u.attackEffect==='discard-bottom')queue(s,who,'discardPrograms',{source:u.name,count:1});
   if(u.attackEffect==='even-power')queue(s,who,'evenPower',{source:u.name,unitId:u.id});
   if(u.attackEffect==='gear-search')queue(s,who,'gearSearch',{source:u.name});
   if(u.attackEffect==='goro')queue(s,who,'goroAttack',{source:u.name,unitId:u.id});
@@ -157,6 +162,14 @@
   if(e.type==='search')return p.deck.slice(-5).reverse();
   if(e.type==='rippler')return p.deck.slice(-1);
   if(['peekOne','tbug','freeCall','radioport'].includes(e.type))return p.legends.filter(l=>!l.faceUp&&(!e.allowedLegendIds||e.allowedLegendIds.includes(l.id)));
+  if(e.type==='selectTop')return p.deck.slice(-e.depth).reverse().map(c=>({...c,disabled:e.matchGig&&!p.gigs.some(g=>g.value===c.cost)}));
+  if(e.type==='discardPrograms')return p.hand.filter(c=>c.type==='Program');
+  if(e.type==='tradeGear')return [...p.units,...p.legends.filter(l=>l.faceUp)].flatMap(u=>u.gear||[]);
+  if(e.type==='copyGig')return options(s,{type:'adjust',who:e.who});
+  if(e.type==='bottomUnit'){
+   const side=e.mode==='friendlyReady'?e.who:other(e.who);
+   return s[side].units.filter(u=>e.mode==='friendlyReady'?u.ready:e.mode==='spent'?!u.ready:e.mode==='bare'?!u.gear?.length:true).map(u=>({...u,side}));
+  }
   if(e.type==='recoverUnit')return (p.trash||[]).filter(c=>c.type==='Unit'&&c.id!==e.unitId);
   if(e.type==='gearSearch')return p.deck.slice(-3).reverse().filter(c=>c.type==='Gear');
   if(e.type==='grantSpeed')return p.units.filter(u=>u.id!==e.unitId&&u.cost<=5);
@@ -168,7 +181,7 @@
    const units=s[other(e.who)].units,lowest=Math.min(...units.map(cardPower));
    return units.filter(u=>cardPower(u)===lowest);
   }
-  if(e.type==='defeatUnit')return (e.targetSides||['player','ai']).flatMap(side=>s[side].units.filter(u=>e.spentOnly?!u.ready:cardPower(u)<=e.powerMax).map(u=>({...u,side})));
+  if(e.type==='defeatUnit')return (e.targetSides||['player','ai']).flatMap(side=>s[side].units.filter(u=>e.spentOnly?!u.ready:e.costMax!=null?u.cost<=e.costMax:cardPower(u)<=e.powerMax).map(u=>({...u,side})));
   if(e.type==='spendUnit')return s[other(e.who)].units.filter(u=>Number.isFinite(u.cost)&&u.cost<=e.costMax);
   if(e.type==='offduty')return s[other(e.who)].units.filter(u=>u.ready);
   if(e.type==='defeatGear')return ['player','ai'].flatMap(side=>[...s[side].units,...s[side].legends.filter(l=>l.faceUp)].flatMap(host=>(host.gear||[]).map(g=>({...g,side}))));
@@ -179,9 +192,44 @@
   return [];
  }
  function shuffled(cards,random=Math.random){const next=cards.slice();for(let i=next.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[next[i],next[j]]=[next[j],next[i]];}return next;}
+ // Complete the second instruction before resolving other queued abilities.
+ function follow(s,e,type,detail){
+  s.pendingEffects.splice(1,0,{id:e.id+'-next',who:e.who,source:e.source,type,resolving:true,...detail});
+ }
  function apply(s,e,choice,events){
   const p=s[e.who],cards=options(s,e);
-  if(e.type==='gearSearch'){
+  if(e.type==='selectTop'||e.type==='discardPrograms'){
+   if(e.type==='discardPrograms'&&choice.skip)return null;
+   const ids=choice.cardIds;
+   if(!Array.isArray(ids)||ids.length<(e.count??e.min)||ids.length>(e.count??e.max)||new Set(ids).size!==ids.length||ids.some(id=>!cards.some(c=>c.id===id&&!c.disabled)))return '請選擇符合條件的卡牌與張數';
+   if(e.type==='selectTop'){
+    const top=p.deck.splice(-e.depth);
+    const selected=top.filter(c=>ids.includes(c.id)).reverse(),rest=top.filter(c=>!ids.includes(c.id));
+    p.deck.unshift(...shuffled(rest,choice.random));p.hand.push(...selected);
+    events.push(e.source+' 加入手牌 '+selected.length+' 張'+(e.matchGig?' '+selected.map(c=>c.name).join('、'):''));
+   }else{
+    const selected=cards.filter(c=>ids.includes(c.id));
+    p.hand=p.hand.filter(c=>!ids.includes(c.id));(p.trash??=[]).push(...selected);
+    events.push(e.source+' 棄置 '+selected.length+' 張程式');
+    follow(s,e,'bottomUnit',{mode:e.count===2?'bare':'any'});
+   }
+  }else if(e.type==='tradeGear'){
+   if(choice.skip)return null;
+   const gear=cards.find(g=>g.id===choice.gearId);if(!gear)return '請選擇友方裝備';
+   const host=[...p.units,...p.legends].find(u=>u.gear?.includes(gear));
+   host.gear.splice(host.gear.indexOf(gear),1);(p.trash??=[]).push(gear);
+   events.push('擊敗裝備 '+gear.name);
+   follow(s,e,'defeatUnit',{costMax:3,targetSides:[other(e.who)]});
+  }else if(e.type==='copyGig'){
+   if(!choice.skip){
+    const find=key=>cards.find(g=>g.side+':'+g.id===key);
+    const from=find(choice.from),to=find(choice.to);
+    if(!from||!to||from===to||from.value>to.sides)return '請選擇兩顆可複製點數的委託骰';
+    s[to.side].gigs.find(g=>g.id===to.id).value=from.value;
+    events.push(e.source+' 將 d'+to.sides+' 設為 '+from.value);
+   }
+   if(new Set(p.gigs.map(g=>g.value)).size<p.gigs.length)draw(s,e.who,1,events);
+  }else if(e.type==='gearSearch'){
    const gear=cards.find(c=>c.id===choice.cardId);
    if(cards.length&&!gear)return '請選擇一張裝備';
    const top=p.deck.splice(-3);
@@ -198,9 +246,11 @@
   }else if(e.type==='boostFriendly'){
    const unit=cards.find(u=>u.id===choice.unitId);if(!unit)return '請選擇友方單位';
    unit.tempPowerModifier=(unit.tempPowerModifier||0)+2;events.push(unit.name+' 本回合戰力 +2');
-  }else if(e.type==='bottomLowest'){
-   const owner=s[other(e.who)],unit=cards.find(u=>u.id===choice.unitId);
-   if(!unit)return '請選擇戰力最低的對手單位';
+  }else if(e.type==='bottomLowest'||e.type==='bottomUnit'){
+   const owner=s[e.mode==='friendlyReady'?e.who:other(e.who)];
+   const unit=owner.units.find(u=>u.id===choice.unitId);
+   if(!unit||!cards.some(c=>c.id===unit.id))return '請選擇合法的單位';
+   if(e.mode==='friendlyReady')follow(s,e,'bottomUnit',{mode:'spent'});
    owner.units.splice(owner.units.indexOf(unit),1);
    (owner.trash??=[]).push(...(unit.gear||[]));
    const printed=offField(unit);
@@ -293,6 +343,11 @@
    }
    if(e.scaleByCred)e.powerMax=cred(s,e.who)>cred(s,other(e.who))?3:2;
    const cards=options(s,e);
+   if(e.type==='selectTop'&&!cards.length){
+    if(!e.min)apply(s,e,{cardIds:[]},events);
+    s.pendingEffects.shift();continue;
+   }
+   if(e.type==='discardPrograms'&&cards.length<e.count){s.pendingEffects.shift();continue;}
    if(e.type==='gearSearch'&&!cards.length){apply(s,e,{},events);s.pendingEffects.shift();continue;}
    if(e.type==='loot'){
     s.pendingEffects.shift();draw(s,e.who,1,events);
@@ -331,10 +386,13 @@
     s.pendingEffects[0]=e.who==='player'&&cards.length?{...e,type:'peekResult',thenFreeCall:true,cards:cards.map(l=>({id:l.id,name:l.name,position:p.legends.indexOf(l)+1}))}:{...e,type:'freeCall'};
     events.push('T-Bug 查看全部友方蓋牌傳奇（不公開卡名）');continue;
    }
-   if((['grantSpeed','readyMatch','readyLegend','recoverUnit','boostFriendly','bottomLowest','trashPick','search','rippler','peekOne','radioport','defeatUnit','spendUnit','defeatGear','discard','readyEddies','adjust'].includes(e.type)&&!cards.length)||(e.type==='freeCall'&&(p.calledThisTurn||!cards.length))){s.pendingEffects.shift();continue;}
+   if((['tradeGear','bottomUnit','grantSpeed','readyMatch','readyLegend','recoverUnit','boostFriendly','bottomLowest','trashPick','search','rippler','peekOne','radioport','defeatUnit','spendUnit','defeatGear','discard','readyEddies','adjust'].includes(e.type)&&!cards.length)||(e.type==='freeCall'&&(p.calledThisTurn||!cards.length))){s.pendingEffects.shift();continue;}
    if(e.type==='swapGigs'&&(!p.gigs.length||!s[other(e.who)].gigs.length)){s.pendingEffects.shift();continue;}
    if(e.who==='player')break;
    let choice=e.type==='rippler'?{trash:false}:e.type==='search'?{cardIds:cards.filter(c=>c.type==='Gear'&&c.cost<=2).slice(0,2).map(c=>c.id)}:e.type==='peekOne'||e.type==='freeCall'?{legendId:cards[0]?.id}:e.type==='discard'?{cardId:cards[0]?.id}:e.type==='readyEddies'?{eddieIds:cards.slice(0,e.count).map(c=>c.id)}:{delta:0};
+   if(e.type==='selectTop')choice={cardIds:cards.filter(c=>!c.disabled).slice(0,e.max).map(c=>c.id)};
+   if(['discardPrograms','tradeGear','copyGig'].includes(e.type))choice={skip:true};
+   if(e.type==='bottomUnit')choice={unitId:cards[0].id};
    if(['gearSearch','recoverUnit','trashPick'].includes(e.type))choice={cardId:cards[0].id};
    if(['readyLegend','grantSpeed','readyMatch','boostFriendly','bottomLowest'].includes(e.type))choice={unitId:cards[0].id};
    if(e.type==='radioport')choice={legendId:cards[0]?.id};

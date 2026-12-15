@@ -571,6 +571,206 @@
     "abilityZh": "【攔截（Blocker）】可以橫置此單位，將對手單位的攻擊轉向此單位。每回合第一次橫置此單位時，抽一張牌，再棄一張牌。",
     "officialRulesEnglish": "{Blocker} (You may spend this Unit to redirect a rival Unit's attack to it instead.) The first time this Unit is spent each turn, draw 1, then discard 1.",
     "retailImageUrl": "v3/retail-art/125.webp"
+  },
+  {
+    "name": "Gilded Matón",
+    "nameZh": "鍍金打手",
+    "type": "Unit",
+    "color": "Yellow",
+    "tags": [
+      "GANGER",
+      "VALENTINO"
+    ],
+    "cost": 4,
+    "power": 3,
+    "ram": 2,
+    "sellTag": false,
+    "entryEffect": "trade-gear",
+    "abilityZh": "【打出（Play）】你可以擊敗一張友方裝備牌。若如此做，擊敗一個費用為 3 以下的對手單位。",
+    "officialRulesEnglish": "{Play} You may defeat a friendly Gear. If you do, defeat a rival Unit with cost 3 or less.",
+    "retailImageUrl": "v3/retail-art/045.webp"
+  },
+  {
+    "name": "Hanako Arasaka: In a Gilded Cage",
+    "nameZh": "荒坂華子：金籠之中",
+    "type": "Unit",
+    "color": "Yellow",
+    "tags": [
+      "ARASAKA",
+      "CORPO",
+      "NETRUNNER"
+    ],
+    "cost": 4,
+    "power": 1,
+    "ram": 2,
+    "sellTag": false,
+    "entryEffect": "gig-search",
+    "abilityZh": "【打出（Play）】查看牌庫頂的 4 張牌。你可以展示任意張費用等於某顆友方委託骰點數的牌，並將它們加入手牌。其餘置於牌庫底。",
+    "officialRulesEnglish": "{Play} Search the top 4 cards of your deck. Reveal any number of cards with cost equal to any friendly Gig values and add them to your hand. Bottom-deck the rest.",
+    "retailImageUrl": "v3/retail-art/046.webp"
+  },
+  {
+    "name": "Trauma Team Operatives",
+    "nameZh": "創傷小組隊員",
+    "type": "Unit",
+    "color": "Yellow",
+    "tags": [
+      "MEDTECH",
+      "TRAUMA TEAM"
+    ],
+    "cost": 6,
+    "power": 7,
+    "ram": 2,
+    "sellTag": false,
+    "discount": "trashUnits",
+    "abilityZh": "棄牌區中每有一張單位牌，打出此單位的費用便減少 1 €$，最低為 1 €$。",
+    "officialRulesEnglish": "Play this Unit for -1 €$ for each Unit in your trash, to a minimum of 1 €$.",
+    "retailImageUrl": "v3/retail-art/056.webp"
+  },
+  {
+    "name": "MaxTac Heavy",
+    "nameZh": "鎮靜特勤組重裝兵",
+    "type": "Unit",
+    "color": "Green",
+    "tags": [
+      "NCPD"
+    ],
+    "cost": 7,
+    "power": 8,
+    "ram": 3,
+    "sellTag": false,
+    "discount": "rivalUnits",
+    "abilityZh": "打出此單位時，對手每有 1 個單位，支付費用便減少 1 €$，但最低仍須支付 1 €$。",
+    "officialRulesEnglish": "Play this Unit for -1 €$ for each of a Rival’s Units, to a minimum of 1 €$.",
+    "retailImageUrl": "v3/retail-art/081.webp"
+  },
+  {
+    "name": "Riot Shield",
+    "nameZh": "防暴盾牌",
+    "type": "Gear",
+    "color": "Green",
+    "tags": [
+      "WEAPON"
+    ],
+    "cost": 2,
+    "power": 1,
+    "ram": 2,
+    "sellTag": true,
+    "blocker": true,
+    "soloTax": 2,
+    "abilityZh": "（裝備至友方單位或正面朝上的傳奇角色。）【攔截（Blocker）】（你可以橫置此單位，將對手單位的攻擊改為以此單位為目標。）對手使用【獨武俠（Go Solo）】時，必須額外支付 2 €$。",
+    "officialRulesEnglish": "(Equip to a friendly Unit or face-up Legend.) {Blocker} (You may spend this Unit to redirect a rival Unit's attack to it instead.) Rivals must pay +2 €$ to use {Go Solo}.",
+    "retailImageUrl": "v3/retail-art/094.webp"
+  },
+  {
+    "name": "Zetatech Berserk",
+    "nameZh": "ZETA科技狂暴系統",
+    "type": "Gear",
+    "color": "Green",
+    "tags": [
+      "CYBERWARE",
+      "ZETATECH"
+    ],
+    "cost": 6,
+    "power": 3,
+    "ram": 2,
+    "sellTag": true,
+    "discount": "legends",
+    "abilityZh": "打出此裝備時，你每控制 1 名正面朝上的傳奇角色，支付費用便減少 1 €$，但最低仍須支付 1 €$。",
+    "officialRulesEnglish": "Play this Gear for -1 €$ for each friendly face-up Legend, to a minimum of 1 €$.",
+    "retailImageUrl": "v3/retail-art/096.webp"
+  },
+  {
+    "name": "Peace Offering",
+    "nameZh": "和平獻禮",
+    "type": "Program",
+    "color": "Green",
+    "tags": [
+      "BRAINDANCE"
+    ],
+    "cost": 1,
+    "power": null,
+    "ram": 1,
+    "sellTag": true,
+    "programEffect": "copy-gig",
+    "abilityZh": "你可以將 1 個委託骰的數值設為與另一個委託骰相同。然後，若你控制一組數值相同的委託骰，抽 1 張牌。",
+    "officialRulesEnglish": "You may set a Gig's value to the value of another Gig. Then, if you control a value-pair, draw 1.",
+    "retailImageUrl": "v3/retail-art/101.webp"
+  },
+  {
+    "name": "Maman Brigitte: Spirit of Death",
+    "nameZh": "碧姬娘娘：死亡之靈",
+    "type": "Unit",
+    "color": "Blue",
+    "tags": [
+      "MYSTIC",
+      "NETRUNNER",
+      "VOODOO BOYS"
+    ],
+    "cost": 5,
+    "power": 3,
+    "ram": 4,
+    "sellTag": false,
+    "entryEffect": "discard-two-bottom",
+    "abilityZh": "【打出（Play）】你可以棄掉 2 張程式牌。若如此做，將 1 個未裝備任何裝備的對手單位放到其牌庫底部。",
+    "officialRulesEnglish": "{Play} You may discard 2 Programs. If you do, bottom-deck a rival unequipped Unit.",
+    "retailImageUrl": "v3/retail-art/118.webp"
+  },
+  {
+    "name": "Placide: Voodoo Sentinel",
+    "nameZh": "普拉西德：巫毒哨兵",
+    "type": "Unit",
+    "color": "Blue",
+    "tags": [
+      "GANGER",
+      "NETRUNNER",
+      "VOODOO BOYS"
+    ],
+    "cost": 8,
+    "power": 10,
+    "ram": 2,
+    "sellTag": false,
+    "entryEffect": "discard-bottom",
+    "attackEffect": "discard-bottom",
+    "abilityZh": "【打出（Play）】【攻擊（Attack）】可以棄掉一張程式。若如此做，將一個對手單位放到其牌庫底部。",
+    "officialRulesEnglish": "{Play} {Attack} You may discard 1 Program. If you do, bottom-deck a rival Unit.",
+    "retailImageUrl": "v3/retail-art/123.webp"
+  },
+  {
+    "name": "Three Mouths, One Desire",
+    "nameZh": "三張嘴，一個慾望",
+    "type": "Program",
+    "color": "Blue",
+    "tags": [
+      "BRAINDANCE",
+      "DOLL"
+    ],
+    "cost": 2,
+    "power": null,
+    "ram": 3,
+    "sellTag": true,
+    "programEffect": "min-search",
+    "abilityZh": "查看牌庫頂三張牌，將其中一張加入手牌。你每控制一個點數為 1 的委託骰，可以額外加入一張。其餘放到牌庫底部。",
+    "officialRulesEnglish": "Search the top 3 cards of your deck. Add 1 to your hand. You may add 1 more for each friendly min Gig. Bottom-deck the rest.",
+    "retailImageUrl": "v3/retail-art/137.webp"
+  },
+  {
+    "name": "Unlikely Bond",
+    "nameZh": "意想不到的羈絆",
+    "type": "Program",
+    "color": "Blue",
+    "tags": [
+      "MAELSTROM",
+      "MOX"
+    ],
+    "cost": 4,
+    "power": null,
+    "ram": 2,
+    "sellTag": true,
+    "programEffect": "bottom-pair",
+    "abilityZh": "將一個就緒狀態的友方單位放到其牌庫底部。若如此做，將一個已橫置的對手單位放到其牌庫底部。",
+    "officialRulesEnglish": "Bottom-deck a ready friendly Unit. If you do, bottom-deck a spent rival Unit.",
+    "retailImageUrl": "v3/retail-art/140.webp"
   }
 ];
   const byName = new Map(cards.map(card=>[card.name,card]));
