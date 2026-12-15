@@ -488,6 +488,13 @@ for(const effect of ['dexter-grid','muamar','padre','wakako']){
  const selection=resolve(called,{draw:false});
  const next=resolve(selection,{unitId:['padre','wakako'].includes(effect)?'rival':'friend'});
  const spent=spendLegend(next);
+ assert(P.canSpendLegend(next,'legend'));
+ const activated=P.spendLegend(next,'legend');
+ assert(activated.ok,activated.reason);
+ assert.deepEqual(E.pending(activated.state),E.pending(spent));
+ assert(!activated.state.player.legends[0].ready);
+ assert(next.player.legends[0].ready);
+ assert.deepEqual(activated.state.player.eddies,next.player.eddies);
  if(effect==='padre'){
   assert(!next.ai.units[0].ready);
   assert(!E.resolve(spent,'player',{skip:true}).ok);
@@ -532,6 +539,13 @@ for(const effect of ['dexter-grid','muamar','padre','wakako']){
  s.player.legends[0].faceUp=true;
  s.player.deck=[unit('029')];
  const pending=spendLegend(s);
+ const activated=P.spendLegend({...s,player:{...s.player,eddies:[]}},'legend');
+ assert(activated.ok);
+ assert.equal(E.pending(activated.state).type,'judyTake');
+ const done=P.resolveEffect(activated.state,{take:true});
+ assert(done.ok);
+ assert.equal(done.state.player.hand.at(-1).id,'029');
+ assert(!P.spendLegend(done.state,'legend').ok);
  assert.equal(E.pending(pending).type,'judyTake');
  assert.equal(resolve(pending,{take:false}).player.trash.at(-1).id,'029');
  assert.equal(resolve(pending,{take:true}).player.hand.at(-1).id,'029');
@@ -568,4 +582,28 @@ for(const value of [1,2]){
  const next=C.end(attack,'ai',['r']).state;
  assert.equal(next.ai.hand.length,value===1?0:1);
  assert.equal(next.player.hand.length,s.player.hand.length+(value===2?1:0));
+}
+
+{
+ const deny=(s,id='legend')=>{
+  const before=JSON.stringify(s);
+  assert.equal(P.canSpendLegend(s,id),false);
+  assert(!P.spendLegend(s,id).ok);
+  assert.equal(JSON.stringify(s),before);
+ };
+ const s=legendBoard('muamar');
+ deny(s);
+ s.player.legends[0].faceUp=true;
+ assert(P.canSpendLegend(s,'legend'));
+ deny(s,'unknown');
+ deny({...s,turn:'ai'});
+ deny({...s,phase:'react',pendingAttack:{defendingSide:'player'}});
+ deny({...s,phase:'draw'});
+ deny({...s,finished:true});
+ deny({...s,pendingAttack:{}});
+ E.queue(s,'player','adjust',{min:-1,max:1});
+ deny(s);
+ const passive=legendBoard('royce');
+ passive.player.legends[0].faceUp=true;
+ deny(passive);
 }

@@ -395,6 +395,20 @@
   const paid=actions.pay(state,'player',1,sources);if(!paid.ok)return paid;
   effects.reveal(paid.state,'player',id,paid.events);return progress(paid.state,paid.events);
  }
+ function canSpendLegend(state,id){
+  if(!effects.active(state)||state.finished||state.turn!=='player'||state.phase!=='main'||
+     state.pendingAttack||state.afterEffects||effects.pending(state))return false;
+  const l=state.player.legends.find(l=>l.id===id);
+  return !!(l&&l.type==='Legend'&&l.faceUp===true&&l.ready===true&&effects.knownLegend(l)&&
+   (l.spendGig||l.spendCopy||l.legendEffect==='judy')&&
+   !(l.gear||[]).some(g=>g.deferredEffect||g.unimplementedEffect));
+ }
+ function spendLegend(state,id){
+  if(!canSpendLegend(state,id))return fail('請在自己的主要階段完成其他結算後，選擇已翻開、就緒且具有橫置能力的傳奇卡');
+  const s=copy(state),legend=s.player.legends.find(l=>l.id===id);
+  effects.spend(s,'player',legend);
+  return progress(s,['發動橫置能力：'+legend.name]);
+ }
  function soloAction(state,who,id,sources){
   if(!effects.active(state)||state.finished||effects.pending(state)||state.turn!==who||state.phase!=='main')return fail('Go Solo 必須在自己的主要階段使用，且先處理能力');
   const l=state[who].legends.find(l=>l.id===id&&l.faceUp&&l.goSolo);
@@ -407,5 +421,5 @@
  }
  function goSolo(state,id,sources){const r=soloAction(state,'player',id,sources);return r.ok?progress(r.state,r.events):r;}
 
- return {concede,fresh,rollForOrder,chooseOrder,openingHand,beginOpening,ready,draw,roll,sell,play,gear,program,prepareTrainingTarget,fight,steal,addTrainingBlocker,addTrainingQuick,reactAttack,opponentTurn,defend,callLegend,goSolo,resolveEffect,legendSpecs:effects.legendSpecs,shuffleLegends:effects.shuffled,pass,next};
+ return {concede,fresh,rollForOrder,chooseOrder,openingHand,beginOpening,ready,draw,roll,sell,play,gear,program,prepareTrainingTarget,fight,steal,addTrainingBlocker,addTrainingQuick,reactAttack,opponentTurn,defend,callLegend,canSpendLegend,spendLegend,goSolo,resolveEffect,legendSpecs:effects.legendSpecs,shuffleLegends:effects.shuffled,pass,next};
 });
