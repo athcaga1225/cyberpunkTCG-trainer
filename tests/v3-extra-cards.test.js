@@ -809,3 +809,192 @@ for(const quick of [false,true]){
  assert(P.goSolo(solo,'v',sources(4).slice(1)).ok);
  E.resetTurn(solo);assert.equal(A.soloCost(solo,'player',solo.player.legends[0]),5);
 }
+
+// Final retail batch: use the same inputs as the battle table.
+const retail=id=>({...([...extra.values()].find(c=>c.retailImageUrl.endsWith('/'+id+'.webp'))),id,ready:true,faceUp:true,gear:[]});
+function setup11(...ids){
+ const s=board('Rockn');s.player.legends=ids.map(retail);s.ai.units=[target('enemy',4,false)];
+ return s;
+}
+function pick11(s,mode,id){
+ const e=E.pending(s);assert.equal(e?.mode,mode,e?.type);
+ const o=E.options(s,e).find(o=>!id||o.card?.id===id);
+ assert(o,mode+' '+id);return resolve(s,{id:o.id});
+}
+function fire11(s,id,mode,n=0){
+ const r=P.activate(s,id,mode,sources(n));assert(r.ok,r.reason);return r.state;
+}
+{
+ const s=setup11('003');s.player.gigs[0].value=9;s.player.units[0].lag=true;
+ assert(!P.activate(s,'003','johnny',[]).ok);
+ const n=pick11(fire11(s,'003','johnny',1),'johnny');
+ assert.equal(C.power(n.player.units[0]),10);
+ assert.deepEqual(C.targets(n,'player','a'),{units:['enemy'],gigs:false});
+ assert(!P.activate(n,'003','johnny',sources(1)).ok);
+}
+{
+ const s=setup11();s.player.units=[unit('009')];s.player.gigs[0].value=10;
+ const a=C.begin(s,'player','009',{kind:'gig'});
+ const n=pick11(a.state,'sombreron');assert.equal(C.power(n.player.units[0]),14);
+ assert.equal(n.player.eddies.filter(e=>!e.ready).length,2);
+}
+{
+ const s=setup11();s.player.trash=[unit('010')];
+ const played=pick11(use(s,'022'),'steel','010');
+ assert.equal(E.pending(played).type,'boostFriendly');const n=resolve(played,{unitId:'a'});
+ assert.equal(n.player.trash.length,0);assert(n.player.units.at(-1).earlyUntilEnd);
+ n.ai.units[0].tags=['ARASAKA'];const count=n.player.hand.length;
+ E.defeatUnit(n,'ai','enemy');E.pump(n);assert.equal(n.player.hand.length,count+1);
+}
+{
+ const s=setup11();s.ai.units[0].ready=true;
+ const n=pick11(use(s,'032'),'diplomacy');
+ assert.equal(C.power(n.player.units[0]),11);
+ assert.deepEqual(C.targets(n,'player','a').units,['enemy']);
+ s.ai.gigs[0].value=5;
+ const weak=pick11(use(s,'032'),'diplomacy');assert.equal(C.power(weak.player.units[0]),8);
+ assert(weak.player.units[0].aimReady);
+}
+{
+ const s=setup11('036');s.player.legends[0].faceUp=false;s.player.units[0].gear=[unit('059')];
+ const r=P.callLegend(s,'036',sources(1));assert(r.ok);
+ const n=pick11(r.state,'dumCall');assert.equal(n.player.hand.length,s.player.hand.length+2);
+ s.player.legends[0].faceUp=true;
+ const buff=pick11(fire11(s,'036','dum',1),'dum');
+ assert.equal(C.power(buff.player.units[0]),C.power(s.player.units[0])+1);
+}
+{
+ const s=setup11('037');s.phase='start';s.step='roll';s.player.fixer=[20];
+ const n=resolve(P.roll(s,20,20).state,{skip:true});
+ assert.equal(n.player.hand.length,s.player.hand.length+3);
+}
+{
+ const s=setup11('039');const n=pick11(pick11(fire11(s,'039','river'),'river',unit('059').name),'equip','a');
+ assert.equal(n.player.units[0].gear.length,1);
+ const count=n.player.deck.length;E.defeatUnit(n,'player','a');E.pump(n);
+ assert.equal(pick11(n,'riverTrash').player.deck.length,count-1);
+}
+{
+ const s=setup11();s.player.units.push(unit('042'));s.player.units[0].gear=[unit('059')];
+ E.spend(s,'player',s.player.units[0]);const count=s.player.hand.length;E.pump(s);assert.equal(s.player.hand.length,count+1);
+ s.turn='ai';s.ai.units[0].ready=true;
+ const a=C.begin(s,'ai','enemy',{kind:'gig'});
+ const n=pick11(C.end(a.state,'player').state,'prevent');
+ assert.equal(n.player.gigs.length,1);assert.equal(n.player.hand.length,count);
+}
+{
+ const s=setup11();s.player.trash=[unit('059')];
+ const n=pick11(pick11(use(s,'058'),'pinch'),'equip','a');
+ assert.equal(n.player.units[0].gear[0].id,'059');
+}
+{
+ const s=setup11();s.player.trash=[unit('010')];s.player.units[0].gear=[unit('063')];
+ E.defeatUnit(s,'player','a');E.pump(s);
+ const n=pick11(s,'relic','010');assert.equal(n.player.units[0].id,'010');assert.equal(n.player.deck[0].id,'a');
+}
+{
+ const s=setup11();s.player.deck=[unit('010'),unit('059'),unit('041'),unit('085')];
+ const n=use(s,'070');assert.equal(E.options(n,E.pending(n)).length,2);
+ const done=pick11(resolve(n,{id:'1'}),'equip','a');assert.equal(done.player.units[0].gear[0].id,'059');
+}
+{
+ const s=setup11('071');s.player.units=[unit('010')];s.player.gigs=pairs9(2);
+ s.turn='ai';s.ai.units[0].ready=true;
+ const attack=C.begin(s,'ai','enemy',{kind:'gig'});
+ const n=pick11(fire11(attack.state,'071','guard',1),'guard');
+ assert.equal(C.blockers(n).length,1);
+ const r=C.react(n,'player',{kind:'block',blockerId:'010'});assert(r.ok,r.reason);
+ assert.equal(pick11(r.state,'guardLoot').player.hand.length,n.player.hand.length);
+}
+{
+ const s=setup11('073');E.defeatUnit(s,'player','a');E.pump(s);
+ assert.equal(resolve(s,{skip:true}).player.units.length,0);
+ const n=pick11(s,'save');assert.equal(n.player.units.length,1);assert.equal(n.player.removed[0].id,'073');
+}
+{
+ const s=setup11('075');s.player.units[0].ready=false;s.player.legends[0].gear=[unit('059')];
+ const n=pick11(pick11(fire11(s,'075','cavalry',2),'cavalry'),'equip');
+ assert(n.player.units[0].ready);assert.equal(n.player.units[0].gear.length,1);
+}
+{
+ const s=setup11();s.ai.units[0].cost=1;s.player.units[0].gear=[unit('093')];
+ const n=pick11(pick11(fire11(s,'a','overwatch',1),'overwatch'),'snipe');
+ assert.equal(n.ai.units.length,0);
+}
+{
+ const s=setup11();s.ai.gigs=pairs9(3);s.player.trash=[unit('021'),unit('054')];
+ const r=P.program(s,unit('104').name,sources(3));assert(r.ok,r.reason);
+ const n=pick11(pick11(r.state,'together','021'),'together','054');
+ assert.equal(n.player.units.length,3);assert.equal(n.player.trash.length,1);
+}
+{
+ const s=setup11('106');s.player.gigs=pairs9(2).map(g=>({...g,value:1}));s.player.trash=[unit('069')];
+ const n=fire11(s,'106','minDiscount');assert.equal(A.playCost(n,'player',unit('069')),1);
+ const done=pick11(fire11(s,'106','soul',1),'soul');
+ assert.equal(done.player.deck[0].id,'069');assert.equal(done.player.eddies.filter(e=>!e.ready).length,3);
+}
+{
+ const s=setup11('107');s.player.units[0].tags=['GANGER'];s.player.eddies[0].ready=false;
+ const n=steal(s);assert.equal(E.pending(n).type,'readyEddies');
+ s.player.eddies[0].ready=true;
+ const coerced=pick11(fire11(s,'107','mox',1),'mox');assert.equal(coerced.ai.units[0].mustAttack,'next');
+}
+{
+ const s=setup11();s.player.units=[unit('116')];s.player.deck=[unit('010')];
+ const n=fire11(s,'116','judyTop',1);assert.equal(resolve(n,{id:'1'}).player.units.length,2);
+ assert.equal(resolve(n,{id:'0'}).player.hand.at(-1).id,'010');
+}
+{
+ const s=setup11();s.player.trash=[unit('069')];
+ const n=pick11(use(s,'117'),'lizzy','069');assert(n.player.safety);assert.equal(n.player.deck[0].id,'069');
+}
+{
+ const n=pick11(use(setup11(),'122'),'mox');n.turn='ai';n.ai.units[0].ready=true;
+ E.beginTurn(n,'ai');assert.equal(C.plan(n,'ai').attackerId,'enemy');
+}
+{
+ const s=setup11();s.player.units.push(unit('126'));s.player.eddies.slice(-2).forEach(e=>e.ready=false);
+ assert.equal(E.pending(steal(s)).count,2);
+ const n=pick11(fire11(s,'126','queen',2),'queen');
+ assert.equal(C.power(n.ai.units[0]),0);
+}
+{
+ const s=use(setup11(),'127');s.turn='ai';s.ai.units=[retail('073')];
+ const a=C.begin(s,'ai','073',{kind:'gig'});assert(a.ok,a.reason);
+ assert.equal(C.end(a.state,'player').state.player.gigs.length,1);
+ E.beginTurn(s,'player');assert(!s.player.westbrook);
+}
+{
+ const s=setup11();s.player.trash=[{id:'floor',name:'Floor It',type:'Program',cost:1}];
+ const n=pick11(use(s,'117'),'lizzy','floor');
+ const done=pick11(n,'programTarget','enemy');
+ assert.equal(C.power(done.ai.units[0]),3);
+ assert.equal(done.player.deck[0].id,'floor');
+}
+{
+ const s=setup11('106');s.player.trash=[{id:'party',name:"Afterparty at Lizzie's",type:'Program',cost:1}];
+ const n=pick11(fire11(s,'106','soul',1),'soul');
+ const done=resolve(n,{id:'1'});
+ assert.equal(done.player.gigs[0].value,1);assert.equal(done.player.deck[0].id,'party');
+}
+
+// Verify coverage against retail identities, excluding alternate illustrations.
+{
+ const names=new Set([...extra.keys(),...require('../v3/retail-starters.json').cards.map(c=>c.name)]);
+ assert.equal(names.size,150);
+ for(const c of require('../v3/retail-official-verification.json').entries)assert(names.has(c.name),c.name);
+ assert(names.has('Westbrook Netrunner'));
+}
+{
+ const s=setup11('075');s.player.units=[1,2,3,4].map(i=>target('host'+i,1,false));
+ for(const u of [...s.player.units,...s.player.legends]){u.ready=false;u.gear=[unit('059','gear'+u.id)];}
+ E.endTurn(s,'player');E.pump(s);
+ let next=s;while(E.pending(next)?.type==='order')next=resolve(next,{effectId:next.pendingEffects[1].id});
+ assert([...next.player.units,...next.player.legends].every(x=>x.ready));
+}
+{
+ const s=setup11('039');s.player.hand=[unit('059')];s.turn='ai';s.ai.units[0].ready=true;
+ const attack=C.begin(s,'ai','enemy',{kind:'gig'});
+ const equipped=pick11(pick11(fire11(attack.state,'039','river'),'river'),'equip','a');
+ assert.equal(equipped.turn,'ai');assert.equal(equipped.phase,'react');assert(C.end(equipped,'player').ok);
+}

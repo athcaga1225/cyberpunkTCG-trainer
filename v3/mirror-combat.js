@@ -25,18 +25,18 @@
   if(!u.lag)return false;
   const rival=s[other(who)];
   if(rival.units.some(d=>d.suppressEarlyAttack))return true;
-  return !(u.earlyUnitAttack||earlyAttack(s,who,u)||(u.earlyGigAttackBehind&&rival.gigs.length>s[who].gigs.length));
+  return !(u.earlyUntilEnd||u.earlyUnitAttack||earlyAttack(s,who,u)||(u.earlyGigAttackBehind&&rival.gigs.length>s[who].gigs.length));
  }
  function targets(s,who,id){
   if(!['player','ai'].includes(who)||s.finished||s.pendingAttack||E.pending(s)||s.turn!==who||s.phase!=='main'||restriction(s))return {units:[],gigs:false};
   const u=s[who].units.find(u=>u.id===id);
   if(!u||u.cannotAttack||u.attackLockedBy||!u.ready||!supported(u)||lagBlocks(s,who,u)||(u.requiresProgram&&!s[who].playedProgram))return {units:[],gigs:false};
   const rival=other(who),defense=s[rival];
-  const gigs=!(u.lag&&u.earlyUnitAttack&&!earlyAttack(s,who,u))&&!u.unitTargetsOnly&&defense.gigs.length>0;
-  if(u.lag&&!u.earlyUnitAttack&&!earlyAttack(s,who,u))
+  const gigs=!(u.lag&&(u.earlyUntilEnd||u.earlyUnitAttack)&&!earlyAttack(s,who,u))&&!u.unitTargetsOnly&&defense.gigs.length>0;
+  if(u.lag&&!u.earlyUntilEnd&&!u.earlyUnitAttack&&!earlyAttack(s,who,u))
    return {units:[],gigs:gigs&&!!u.earlyGigAttackBehind&&defense.gigs.length>s[who].gigs.length};
   const challenge=u.attackReadyBlockersAhead&&E.cred(s,who)>E.cred(s,rival);
-  const units=defense.units.filter(d=>supported(d)&&(!d.ready||(challenge&&A.unitStats(d).blocker)));
+  const units=defense.units.filter(d=>supported(d)&&(!d.ready||u.aimReady||(challenge&&A.unitStats(d).blocker)));
   return {units:units.map(d=>d.id),gigs};
  }
  function begin(s,who,id,target){
@@ -72,6 +72,7 @@
   if(action?.kind==='block'){
    const b=blockers(s).find(u=>u.id===action.blockerId);if(!b)return fail('只能使用就緒、沒有 Lag 且效果已支援的 Blocker');
    const next=clone(s);E.spend(next,who,next[who].units.find(u=>u.id===b.id));next.pendingAttack.target={kind:'unit',defenderId:b.id};
+   if(E.hasLegend(next[who],'guard'))E.ask(next,who,'guardLoot',E.legendSpecs.guard);
    if(b.blockEffect==='increase')E.queue(next,who,'adjust',{source:b.name,min:0,max:3});
    if(b.blockEffect==='discard')E.queue(next,p.attackingSide,'discard',{source:b.name});
    const events=['Blocker：'+b.name+' 已橫置，攻擊轉向它；你仍可繼續使用 Quick 或其他攔截'];E.pump(next,events);return ok(next,events);
@@ -126,12 +127,11 @@
     if(protectAttacker||protectDefender)events.push('交戰保護已套用；勝負仍依戰力比較');
    }
   }else{
-   const eligible=rival.gigs.filter(g=>!rival.chromeProtection||g.value<=power(attacker)),count=stealCount(attacker,eligible.length);
+   const eligible=rival.gigs.filter(g=>E.canSteal(rival,attacker,g)),count=stealCount(attacker,eligible.length);
    const ids=gigIds===undefined?eligible.slice().sort((a,b)=>b.value-a.value).slice(0,count).map(g=>g.id):gigIds;
    if(!Array.isArray(ids)||ids.length!==count||new Set(ids).size!==count||ids.some(id=>!eligible.some(g=>g.id===id)))return fail('反應結束後，請選擇正確數量且不重複的委託骰：'+count+' 顆');
-   const stolen=rival.gigs.filter(g=>ids.includes(g.id));rival.gigs=rival.gigs.filter(g=>!ids.includes(g.id));owner.gigs.push(...stolen);
-   E.onSteal(next,attack.attackingSide,attacker,stolen);
-   events.push(attacker.name+' 搶得 '+stolen.length+' 顆委託骰（點數保持不變）');E.checkVictory(next,null,events);
+   E.stealDice(next,attack.attackingSide,attacker,ids,events);
+
   }
   if(!next.finished){delete attacker.attackPowerModifier;next.pendingAttack=null;next.phase='main';next.step='actions';E.pump(next,events);}
   return ok(next,events);
@@ -139,13 +139,18 @@
  function plan(s,who){
   if(restriction(s))return null;
   for(const u of s[who].units.slice().sort((a,b)=>power(b)-power(a))){
+   if(u.mustAttack==='now'){
+    const legal=targets(s,who,u.id);
+    if(legal.units.length)return {attackerId:u.id,target:{kind:'unit',defenderId:legal.units[0]}};
+    if(legal.gigs)return {attackerId:u.id,target:{kind:'gig'}};
+   }
    if(power(u)<=0)continue;
    const rival=s[other(who)],legal=targets(s,who,u.id);
    // Spend an attack on the strongest defeatable public threat, not field order.
    // Do not inspect the rival's hidden hand, deck or face-down Legend identities.
    const weak=rival.units.filter(d=>legal.units.includes(d.id)&&(power(d)<power(u)||(s[who].pendingRebootOptics>0&&power(d)===power(u)))).sort((a,b)=>power(b)-power(a))[0];
    if(weak)return {attackerId:u.id,target:{kind:'unit',defenderId:weak.id}};
-   if(legal.gigs&&rival.gigs.some(g=>!rival.chromeProtection||g.value<=power(u)))return {attackerId:u.id,target:{kind:'gig'}};
+   if(legal.gigs&&rival.gigs.some(g=>E.canSteal(rival,u,g)))return {attackerId:u.id,target:{kind:'gig'}};
   }
   return null;
  }
@@ -174,7 +179,7 @@
   }
   let ids;
   if(current.pendingAttack.target.kind==='gig'){
-   const a=current.player.units.find(u=>u.id===p.attackerId),eligible=current.ai.gigs.filter(g=>!current.ai.chromeProtection||g.value<=power(a)),count=stealCount(a,eligible.length);
+   const a=current.player.units.find(u=>u.id===p.attackerId),eligible=current.ai.gigs.filter(g=>E.canSteal(current.ai,a,g)),count=stealCount(a,eligible.length);
    ids=[...new Set([...(preferredGigIds||[]),...current.ai.gigs.map(g=>g.id)])].filter(id=>eligible.some(g=>g.id===id)).slice(0,count);
   }
   const resolved=end(current,'ai',ids);return resolved.ok?ok(resolved.state,[...events,...resolved.events]):resolved;

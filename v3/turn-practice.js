@@ -119,6 +119,10 @@
   if(side===20&&p.fixer.length>1)return fail('d20 必須最後擲出');
   if(!Number.isInteger(value)||value<1||value>side)return fail('無效骰子點數');
   p.fixer.splice(p.fixer.indexOf(side),1);p.gigs.push({id:'gig-'+s.round,sides:side,value});s.phase='main';s.step='actions';
+  if(effects.hasLegend(p,'kerry')){
+   effects.ask(s,'player','reroll',effects.legendSpecs.kerry,{gigId:p.gigs.at(-1).id,sides:side});
+   return progress(s,['擲出 d'+side+'，點數 '+value]);
+  }
   return ok(s,'擲出 d'+side+'，點數 '+value+'；進入主要階段。');
  }
  function sell(state,id){
@@ -150,6 +154,10 @@
  function pass(state){
   if(effects.pending(state))return fail('請先處理待結算能力');
   if(state.turn!=='player'||state.phase!=='main'||state.finished)return fail('只能在自己的主要階段結束回合');
+  if(effects.active(state)&&state.player.units.some(u=>{
+   if(u.mustAttack!=='now')return false;
+   const legal=combat.targets(state,'player',u.id);return legal.gigs||legal.units.length;
+  }))return fail('請先用被指定的單位攻擊');
   const s=copy(state);if(effects.active(s)){effects.endTurn(s,'player');s.afterEffects='pass';s.phase='end';return progress(s,['進入回合結束效果']);}
   return finishPass(s);
  }
@@ -386,6 +394,9 @@
   if(state.finished||state.phase==='pregame')return fail('本局尚未開始或已結束');
   const s=copy(state),events=[];effects.finish(s,'ai','concede',events);return ok(s,events.join('；'));
  }
+ function activate(state,id,mode,sources){
+  const r=effects.activate(state,'player',id,mode,sources);return r.ok?progress(r.state,r.events):r;
+ }
  function resolveEffect(state,choice){const r=effects.resolve(state,'player',choice);return r.ok?progress(r.state,r.events):r;}
  function callLegend(state,id,sources){
   if(!effects.active(state)||state.finished||effects.pending(state))return fail('請先完成目前能力，並使用鏡像實戰模式');
@@ -422,5 +433,5 @@
  }
  function goSolo(state,id,sources){const r=soloAction(state,'player',id,sources);return r.ok?progress(r.state,r.events):r;}
 
- return {concede,fresh,rollForOrder,chooseOrder,openingHand,beginOpening,ready,draw,roll,sell,play,gear,program,prepareTrainingTarget,fight,steal,addTrainingBlocker,addTrainingQuick,reactAttack,opponentTurn,defend,callLegend,canSpendLegend,spendLegend,goSolo,resolveEffect,legendSpecs:effects.legendSpecs,shuffleLegends:effects.shuffled,pass,next};
+ return {activate,concede,fresh,rollForOrder,chooseOrder,openingHand,beginOpening,ready,draw,roll,sell,play,gear,program,prepareTrainingTarget,fight,steal,addTrainingBlocker,addTrainingQuick,reactAttack,opponentTurn,defend,callLegend,canSpendLegend,spendLegend,goSolo,resolveEffect,legendSpecs:effects.legendSpecs,shuffleLegends:effects.shuffled,pass,next};
 });

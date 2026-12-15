@@ -1,4 +1,4 @@
-// Retail stats and rules: retail-official-verification.json. Sell icons checked on retail-art.
+// 127: retail-art/127.webp and retail-172-audit.json. Other retail stats and rules: retail-official-verification.json. Sell icons checked on retail-art.
 (function(root){
   const cards = [
   {
@@ -1590,6 +1590,439 @@
     "programEffect": "nocturne",
     "sellTag": true,
     "retailImageUrl": "v3/retail-art/134.webp"
+  },
+  {
+    "nameZh": "銀手強尼：搖滾叛逆者",
+    "type": "Legend",
+    "color": "Red",
+    "tags": [
+      "MERC",
+      "ROCKER",
+      "SAMURAI"
+    ],
+    "abilityZh": "支付 2 歐元並【橫置（Spend）】：一個友方單位在打出的當回合，可以攻擊已橫置的對手單位。如果該單位具有「搖滾客（ROCKER）」類別，本回合戰力再 +2。你每控制一顆點數為 8 以上的友方委託骰，此能力的費用便減少 1 歐元。",
+    "name": "Johnny Silverhand: Rocking Renegade",
+    "cost": null,
+    "power": null,
+    "ram": 2,
+    "officialRulesEnglish": "2 €$, {Spend} A friendly Unit can attack spent rival Units the turn it's played. If it's a ROCKER Unit, also give it +2 power this turn. This effect costs -1 €$ for each friendly Gig with 8+ value.",
+    "abilityKey": "johnny",
+    "sellTag": true,
+    "retailImageUrl": "v3/retail-art/003.webp",
+    "isLegend": true,
+    "legendEffect": "johnny"
+  },
+  {
+    "nameZh": "El Sombrerón：緩慢的復仇",
+    "type": "Unit",
+    "color": "Red",
+    "tags": [
+      "GANGER",
+      "VALENTINO"
+    ],
+    "abilityZh": "【攻擊（Attack）】你可以支付 2 歐元。若如此做，本回合此單位獲得的額外戰力，等同於你控制的一顆已達面數上限的委託骰點數。",
+    "name": "El Sombrerón: La Venganza Lenta",
+    "cost": 5,
+    "power": 4,
+    "ram": 4,
+    "officialRulesEnglish": "{Attack} You may pay 2 €$. If you do, this Unit gains power equal to a friendly max Gig this turn.",
+    "abilityKey": "sombreron",
+    "sellTag": false,
+    "retailImageUrl": "v3/retail-art/009.webp"
+  },
+  {
+    "nameZh": "荒坂賴宣：鋼鐵之龍",
+    "type": "Unit",
+    "color": "Red",
+    "tags": [
+      "ARASAKA",
+      "CORPO"
+    ],
+    "abilityZh": "【打出（Play）】你可以從手牌或棄牌區免費打出一張費用 4 以下的單位牌；該單位本回合可以攻擊對手單位。每回合第一次有「荒坂（ARASAKA）」單位被擊敗時，抽 1 張牌。",
+    "name": "Yorinobu Arasaka: Steel Dragon",
+    "cost": 7,
+    "power": 9,
+    "ram": 3,
+    "officialRulesEnglish": "{Play} You may play a Unit with cost 4 or less from your hand or trash for free. It can attack rival Units this turn. The first time an ARASAKA Unit is defeated each turn, draw 1.",
+    "abilityKey": "steel",
+    "sellTag": false,
+    "retailImageUrl": "v3/retail-art/022.webp"
+  },
+  {
+    "nameZh": "槍口外交",
+    "type": "Program",
+    "color": "Red",
+    "tags": [
+      "GANGER",
+      "PLAN"
+    ],
+    "abilityZh": "讓一個友方單位獲得下列兩項效果。如果你的街頭聲望低於對手，則改由對手為你選擇其中一項：① 該單位本回合下一次攻擊時，可以攻擊處於重置狀態的單位；② 本回合該單位戰力 +3。",
+    "name": "Gunpoint Diplomacy",
+    "cost": 4,
+    "power": null,
+    "ram": 3,
+    "officialRulesEnglish": "Give a friendly Unit these effects. If you have less ☆ (Street Cred) than a Rival, they instead choose one effect for you. The next time this Unit attacks this turn, it may attack ready Units. // Give this Unit +3 power this turn.",
+    "abilityKey": "diplomacy",
+    "sellTag": true,
+    "retailImageUrl": "v3/retail-art/032.webp",
+    "programEffect": "diplomacy"
+  },
+  {
+    "nameZh": "傻傻：漩戰幫槍手",
+    "type": "Legend",
+    "color": "Yellow",
+    "tags": [
+      "GANGER",
+      "MAELSTROM"
+    ],
+    "abilityZh": "【呼叫（Call）】你可以擊敗一張友方裝備牌。若如此做，抽 2 張牌；否則抽 1 張牌。【快速反應（Quick）】支付 1 歐元並【橫置（Spend）】：本回合一個友方單位每裝備一張裝備牌，戰力便 +1。",
+    "name": "Dum Dum: Maelstrom Triggerman",
+    "cost": null,
+    "power": null,
+    "ram": 2,
+    "officialRulesEnglish": "{Call} You may defeat a friendly Gear. If you do, draw 2. Otherwise, draw 1. {Quick} 1 €$, {Spend} Give a friendly Unit +1 power this turn for each of its equipped Gear.",
+    "abilityKey": "dum",
+    "sellTag": true,
+    "retailImageUrl": "v3/retail-art/036.webp",
+    "isLegend": true,
+    "legendEffect": "dum"
+  },
+  {
+    "nameZh": "凱瑞・歐羅迪恩：吉他、態度、觀眾",
+    "type": "Legend",
+    "color": "Yellow",
+    "tags": [
+      "ROCKER",
+      "SAMURAI"
+    ],
+    "abilityZh": "每當你從合事佬區擲入一顆委託骰時，可以忽略結果並重新擲骰一次。每當你擲出一顆委託骰的最小或最大點數時，抽 1 張牌；如果那是二十面骰（d20），則改為抽 3 張。",
+    "name": "Kerry Eurodyne: Axe, Attitude, Audience",
+    "cost": null,
+    "power": null,
+    "ram": 2,
+    "officialRulesEnglish": "When you roll in a Gig from your fixer area, you may ignore the result and reroll it once. When you roll a min or max value on a Gig, draw 1. If it's a d20, draw 3 instead.",
+    "abilityKey": "kerry",
+    "sellTag": true,
+    "retailImageUrl": "v3/retail-art/037.webp",
+    "isLegend": true,
+    "legendEffect": "kerry"
+  },
+  {
+    "nameZh": "大河・瓦德：追查中的警探",
+    "type": "Legend",
+    "color": "Yellow",
+    "tags": [
+      "NCPD"
+    ],
+    "abilityZh": "【快速反應（Quick）】【橫置（Spend）】從手牌免費打出一張費用 2 以下的裝備牌。每當一個裝備了裝備牌的友方單位被擊敗時，查看牌庫頂的 2 張牌，並將其中 1 張置入棄牌區。",
+    "name": "River Ward: Detective on the Hunt",
+    "cost": null,
+    "power": null,
+    "ram": 2,
+    "officialRulesEnglish": "{Quick} {Spend} Play a Gear with cost 2 or less from your hand for free. When a friendly equipped Unit is defeated, search the top 2 cards of your deck and trash 1.",
+    "abilityKey": "river",
+    "sellTag": true,
+    "retailImageUrl": "v3/retail-art/039.webp",
+    "isLegend": true,
+    "legendEffect": "river"
+  },
+  {
+    "nameZh": "艾特・坎寧安：魔偶之母",
+    "type": "Unit",
+    "color": "Yellow",
+    "tags": [
+      "MERC",
+      "NETRUNNER"
+    ],
+    "abilityZh": "每當一個已裝備的友方單位或傳奇角色橫置時，抽 1 張牌。當對手單位即將奪取委託骰時，你可以棄掉 1 張費用等於該骰點數的牌。若如此做，該委託骰便不會被奪取。",
+    "name": "Alt Cunningham: Mother of Daemons",
+    "cost": 7,
+    "power": 8,
+    "ram": 3,
+    "officialRulesEnglish": "When a friendly equipped Unit or Legend is spent, draw 1. When a rival Unit would steal a Gig, you may discard 1 with cost equal to that Gig's value. If you do, the Gig isn't stolen.",
+    "abilityKey": "mother",
+    "sellTag": false,
+    "retailImageUrl": "v3/retail-art/042.webp"
+  },
+  {
+    "nameZh": "維克・威科特：可能會有點刺痛",
+    "type": "Unit",
+    "color": "Yellow",
+    "tags": [
+      "RIPPERDOC"
+    ],
+    "abilityZh": "【打出（Play）】從你的棄牌區免費打出一張費用為 2 以下的「義體（CYBERWARE）」裝備牌。該裝備只能裝備給另一個友方單位。",
+    "name": "Viktor Vektor: You Might Feel a Little Pinch",
+    "cost": 3,
+    "power": 3,
+    "ram": 2,
+    "officialRulesEnglish": "{Play} Play a CYBERWARE Gear with cost 2 or less from your trash for free. Equip it only to another friendly Unit.",
+    "abilityKey": "pinch",
+    "sellTag": false,
+    "retailImageUrl": "v3/retail-art/058.webp"
+  },
+  {
+    "nameZh": "聖物：實驗性生物晶片",
+    "type": "Gear",
+    "color": "Yellow",
+    "tags": [
+      "ARASAKA",
+      "CYBERWARE"
+    ],
+    "abilityZh": "【被擊敗（Defeated）】從你的棄牌區免費打出另一張費用為 9 以下的單位牌。然後，將此單位置於牌庫底。",
+    "name": "The Relic: Experimental Biochip",
+    "cost": 5,
+    "power": 3,
+    "ram": 4,
+    "officialRulesEnglish": "{Defeated} Play another Unit with cost 9 or less from your trash for free. Then, bottom-deck this Unit.",
+    "abilityKey": "relic",
+    "sellTag": true,
+    "retailImageUrl": "v3/retail-art/063.webp"
+  },
+  {
+    "nameZh": "大劫案",
+    "type": "Program",
+    "color": "Yellow",
+    "tags": [
+      "MERC"
+    ],
+    "abilityZh": "將牌庫頂的 4 張牌置入棄牌區。從這些牌中選一張裝備牌加入手牌。如果該裝備牌的費用等於某顆友方委託骰的點數，你可以改為免費打出該裝備牌。",
+    "name": "The Heist",
+    "cost": 2,
+    "power": null,
+    "ram": 2,
+    "officialRulesEnglish": "Trash 4. Add a Gear from among them to your hand. If that Gear's cost equals the value of a friendly Gig, you may play it for free instead.",
+    "abilityKey": "heist",
+    "sellTag": true,
+    "retailImageUrl": "v3/retail-art/070.webp",
+    "programEffect": "heist"
+  },
+  {
+    "nameZh": "武村吾郎：復仇保鑣",
+    "type": "Legend",
+    "color": "Green",
+    "tags": [
+      "ARASAKA",
+      "CORPO"
+    ],
+    "abilityZh": "【快速反應（Quick）】支付 1 €$ 並【橫置（Spend）】：使一個費用為 4 以下的友方單位在本回合獲得【攔截（Blocker）】。若你控制一對點數相同的委託骰，該單位本回合戰力也 +1。每當友方單位使用【攔截（Blocker）】時，你可以棄 1 張牌；若如此做，抽 1 張牌。",
+    "name": "Goro Takemura: Vengeful Bodyguard",
+    "cost": null,
+    "power": null,
+    "ram": 2,
+    "officialRulesEnglish": "{Quick} 1 €$, {Spend} Give a friendly Unit with cost 4 or less {Blocker} this turn. If you control a value-pair of Gigs, also give it +1 power this turn. When a friendly Unit uses {Blocker}, you may discard 1. If you do, draw 1.",
+    "abilityKey": "guard",
+    "sellTag": true,
+    "retailImageUrl": "v3/retail-art/071.webp",
+    "isLegend": true,
+    "legendEffect": "guard"
+  },
+  {
+    "nameZh": "阿傑・威爾斯：媽媽的心頭肉",
+    "type": "Legend",
+    "color": "Green",
+    "tags": [
+      "MERC"
+    ],
+    "abilityZh": "【獨武俠（Go Solo）】支付此傳奇角色的費用，將其作為重置狀態的單位打出。本回合可以攻擊；離開戰場時將其移出遊戲。當一個友方單位即將被擊敗時，你可以支付 1 €$，改為擊敗此傳奇角色。（將其移出遊戲。）",
+    "name": "Jackie Welles: Mama's Favorite",
+    "cost": 6,
+    "power": 8,
+    "ram": 2,
+    "officialRulesEnglish": "{Go Solo} (Pay this Legend's cost to play it as a ready Unit. It can attack this turn. If it leaves the field, remove it from the game.) If a friendly Unit would be defeated, you may pay 1 €$ to defeat this Legend instead. (Remove it from the game.)",
+    "abilityKey": "mama",
+    "sellTag": true,
+    "retailImageUrl": "v3/retail-art/073.webp",
+    "isLegend": true,
+    "legendEffect": "mama",
+    "goSolo": true
+  },
+  {
+    "nameZh": "帕娜・帕瑪：遊牧騎兵",
+    "type": "Legend",
+    "color": "Green",
+    "tags": [
+      "ALDECALDO",
+      "MERC",
+      "NOMAD"
+    ],
+    "abilityZh": "支付 2 €$ 並【橫置（Spend）】：將此傳奇角色上的一張裝備牌移至一個尚未裝備的友方單位。若如此做，重置該單位。在你的回合結束時，若至少 5 個友方單位或傳奇角色已裝備，重置這些已裝備的角色。",
+    "name": "Panam Palmer: Nomad Cavalry",
+    "cost": null,
+    "power": null,
+    "ram": 2,
+    "officialRulesEnglish": "2 €$, {Spend} Move a Gear from this Legend to an unequipped friendly Unit. If you do, ready that Unit. At the end of your turn, if 5 or more friendly Units and/or Legends are equipped, ready them.",
+    "abilityKey": "cavalry",
+    "sellTag": true,
+    "retailImageUrl": "v3/retail-art/075.webp",
+    "isLegend": true,
+    "legendEffect": "cavalry"
+  },
+  {
+    "nameZh": "守望：帕娜的贈禮",
+    "type": "Gear",
+    "color": "Green",
+    "tags": [
+      "WEAPON"
+    ],
+    "abilityZh": "（裝備至友方單位或正面朝上的傳奇角色。）【快速反應（Quick）】支付 1 €$ 並【橫置（Spend）】：棄掉 1 張手牌。擊敗 1 個已橫置、費用不高於該棄牌費用的對手單位。",
+    "name": "Overwatch: Panam's Gift",
+    "cost": 4,
+    "power": 4,
+    "ram": 4,
+    "officialRulesEnglish": "(Equip to a friendly Unit or face-up Legend.) {Quick} 1 €$, {Spend} Discard 1. Defeat a spent rival Unit with cost equal to or less than the discarded card's cost.",
+    "abilityKey": "overwatch",
+    "sellTag": true,
+    "retailImageUrl": "v3/retail-art/093.webp"
+  },
+  {
+    "nameZh": "我們必須團結一致",
+    "type": "Program",
+    "color": "Green",
+    "tags": [
+      "ALDECALDO",
+      "NOMAD"
+    ],
+    "abilityZh": "若對手控制的委託骰數量至少比你多 2 個，打出此程式只需支付 3 €$。從你的棄牌區免費打出最多 2 個費用為 3 或以下的單位。",
+    "name": "We Gotta Live Together",
+    "cost": 5,
+    "power": null,
+    "ram": 2,
+    "officialRulesEnglish": "If a Rival controls at least 2 more Gigs than you, play this Program for 3 €$. Play up to 2 Units with cost 3 or less from your trash for free.",
+    "abilityKey": "together",
+    "sellTag": true,
+    "retailImageUrl": "v3/retail-art/104.webp",
+    "programEffect": "together"
+  },
+  {
+    "nameZh": "艾特・坎寧安：弒魂者設計者",
+    "type": "Legend",
+    "color": "Blue",
+    "tags": [
+      "MERC",
+      "NETRUNNER"
+    ],
+    "abilityZh": "【橫置（Spend）】本回合你打出的下一張程式，你每控制 1 顆點數為 1 的委託骰，支付費用便減少 1 €$，但最低仍須支付 1 €$。\n支付 1 €$ 並【橫置（Spend）】：從棄牌區打出 1 張程式，結算後將其放到牌庫底部。（仍須支付該程式的費用。）",
+    "name": "Alt Cunningham: Soulkiller Architect",
+    "cost": null,
+    "power": null,
+    "ram": 2,
+    "officialRulesEnglish": "{Spend} Your next Program this turn plays for -1 €$ for each friendly min Gig, to a minimum of 1 €$. 1 €$, {Spend} Play a Program from your trash. Bottom-deck it after you play it. (You still pay its cost.)",
+    "abilityKey": "soul",
+    "sellTag": true,
+    "retailImageUrl": "v3/retail-art/106.webp",
+    "isLegend": true,
+    "legendEffect": "soul"
+  },
+  {
+    "nameZh": "伊芙琳・帕克：美麗謎團",
+    "type": "Legend",
+    "color": "Blue",
+    "tags": [
+      "DOLL"
+    ],
+    "abilityZh": "當友方企業或幫派成員單位奪取至少 1 個委託骰時，重置 1 枚歐元籌碼。\n支付 1 €$ 並【橫置（Spend）】：1 個對手單位在下回合若能攻擊，就必須攻擊。",
+    "name": "Evelyn Parker: Beautiful Enigma",
+    "cost": null,
+    "power": null,
+    "ram": 2,
+    "officialRulesEnglish": "When a friendly CORPO or GANGER Unit steals 1 or more Gigs, ready 1 Eddie. 1 €$, {Spend} A rival Unit must attack next turn if it can.",
+    "abilityKey": "evelynP",
+    "sellTag": true,
+    "retailImageUrl": "v3/retail-art/107.webp",
+    "isLegend": true,
+    "legendEffect": "evelynP"
+  },
+  {
+    "nameZh": "茱蒂・艾法瑞茲：無庸置疑",
+    "type": "Unit",
+    "color": "Blue",
+    "tags": [
+      "GANGER",
+      "MOX",
+      "TECHIE"
+    ],
+    "abilityZh": "支付 1 €$ 並【橫置（Spend）】：展示牌庫頂端的 1 張牌。你可以免費打出該牌；若不打出，則將其加入手牌。",
+    "name": "Judy Álvarez: Nothing to Doubt",
+    "cost": 6,
+    "power": 6,
+    "ram": 5,
+    "officialRulesEnglish": "1 €$, {Spend} Reveal the top card of your deck. You may play it for free. Otherwise, add it to your hand.",
+    "abilityKey": "judyTop",
+    "sellTag": false,
+    "retailImageUrl": "v3/retail-art/116.webp"
+  },
+  {
+    "nameZh": "莉姿・薇姿：精緻武器",
+    "type": "Unit",
+    "color": "Blue",
+    "tags": [
+      "ROCKER"
+    ],
+    "abilityZh": "【打出（Play）】你可以從手牌或棄牌區免費打出 1 張費用為 3 或以下的程式。打出該程式後，將其置於牌庫底部。\n【攔截（Blocker）】",
+    "name": "Lizzy Wizzy: Delicate Weapon",
+    "cost": 5,
+    "power": 2,
+    "ram": 2,
+    "officialRulesEnglish": "{Play} You may play a Program with cost 3 or less from your hand or trash for free. Bottom-deck it after you play it. {Blocker}",
+    "abilityKey": "lizzy",
+    "sellTag": false,
+    "retailImageUrl": "v3/retail-art/117.webp",
+    "blocker": true
+  },
+  {
+    "nameZh": "茉刺盟煽動者",
+    "type": "Unit",
+    "color": "Blue",
+    "tags": [
+      "GANGER",
+      "MOX"
+    ],
+    "abilityZh": "【打出（Play）】一個對手單位在下回合若能攻擊，就必須攻擊。【攔截（Blocker）】可以橫置此單位，將對手單位的攻擊轉向此單位。",
+    "name": "Mox Inciters",
+    "cost": 3,
+    "power": 2,
+    "ram": 2,
+    "officialRulesEnglish": "{Play} A rival Unit must attack next turn if it can. {Blocker} (You may spend this Unit to redirect a rival Unit's attack to it instead.)",
+    "abilityKey": "mox",
+    "sellTag": false,
+    "retailImageUrl": "v3/retail-art/122.webp",
+    "blocker": true
+  },
+  {
+    "nameZh": "若惡・阿曼迪亞蕾絲：來生女王",
+    "type": "Unit",
+    "color": "Blue",
+    "tags": [
+      "FIXER",
+      "MERC"
+    ],
+    "abilityZh": "每回合第一次有另一個友方單位奪取數值低於其戰力的委託骰時，重置兩枚歐元籌碼。【快速反應（Quick）】支付 2 €$ 並【橫置（Spend）】：本回合使一個對手單位的戰力減少等同此單位戰力的數值。",
+    "name": "Rogue Amendiares: Queen of the Afterlife",
+    "cost": 5,
+    "power": 4,
+    "ram": 2,
+    "officialRulesEnglish": "The first time another friendly Unit steals a Gig with value less than its power each turn, ready 2 Eddies. {Quick} 2 €$, {Spend} A rival Unit loses power equal to this Unit's power this turn.",
+    "abilityKey": "queen",
+    "sellTag": false,
+    "retailImageUrl": "v3/retail-art/126.webp"
+  },
+  {
+    "nameZh": "西流區竄網使",
+    "type": "Unit",
+    "color": "Blue",
+    "tags": [
+      "NETRUNNER"
+    ],
+    "abilityZh": "【打出（Play）】直到你的下個回合，對手傳奇角色無法奪取數值低於其戰力的友方委託骰。",
+    "name": "Westbrook Netrunner",
+    "cost": 4,
+    "power": 5,
+    "ram": 2,
+    "officialRulesEnglish": "{Play} Until your next turn, rival Legends can't steal friendly Gigs with value less than their power.",
+    "abilityKey": "westbrook",
+    "sellTag": false,
+    "retailImageUrl": "v3/retail-art/127.webp"
   }
 ];
   const byName = new Map(cards.map(card=>[card.name,card]));

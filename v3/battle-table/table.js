@@ -336,6 +336,17 @@ function renderActions(){
   const box=$('actions');box.replaceChildren();
   const btn=(label,fn,primaryStyle)=>{const b=el('button',primaryStyle?'bt-primary bt-sm':'bt-chip bt-sm',label);b.type='button';b.addEventListener('click',fn);box.append(b);return b;};
   if(UI.paying){box.append(el('span','bt-pay-count','付費 '+UI.paying.picked.length+' / '+UI.paying.n+' €$'));btn('取消',()=>{UI.paying=null;render();});return;}
+  const abilities=E.abilityList(s,'player').filter(a=>!UI.legend||a.id===UI.legend);
+  if(abilities.length&&!UI.sel&&!UI.attacker)btn('發動能力',()=>{
+    const list=el('div','bt-choices');
+    for(const a of abilities){
+      const b=el('button','bt-choice');b.type='button';
+      b.append(cardImg(facts(a.source)),el('span',null,zh(a.source)+' · '+a.label+'（'+a.cost+' €$）'));
+      b.onclick=()=>{closeDialog();UI.legend=null;pay(a.cost,a.id,src=>run(()=>P.activate(s,a.id,a.mode,src)));};
+      list.append(b);
+    }
+    dlg('SPEND','選擇要發動的能力',[list],[['取消',closeDialog]]);
+  },true);
   if(UI.legend){
     const l=s.player.legends.find(x=>x.id===UI.legend);
     if(l&&!l.faceUp&&myMain()&&!s.player.calledThisTurn&&s.player.units.some(u=>u.freeCallAura))
@@ -509,6 +520,14 @@ function effectDialog(e){
   const gigItems=list=>list.map(g=>({id:(g.side||'')+':'+g.id,label:(g.side==='ai'?'對手':'我方')+' d'+g.sides+'：'+g.value}));
   const split=v=>{const i=v.indexOf(':');return [v.slice(0,i),v.slice(i+1)];};
   switch(e.type){
+    case 'ability':{
+      const labels={programTarget:'選擇程式目標',johnny:'選擇可攻擊對手單位的友方單位',dum:'依裝備數增加戰力',guard:'賦予攔截',queen:'降低對手單位戰力',mox:'指定下回合必須攻擊的單位',diplomacy:'選擇友方單位',diplomat:'為對手選擇一個效果',dumCall:'要擊敗一件裝備嗎？',reroll:'目前 '+s.player.gigs.find(g=>g.id===e.gigId)?.value+' 點，要重擲嗎？',river:'免費打出一件裝備',riverTrash:'選擇一張牌棄置',pinch:'從棄牌區打出義體',cavalry:'移動哪一件裝備？',equip:'選擇裝備對象',steel:'免費打出單位',lizzy:'免費打出程式',relic:'從棄牌區打出單位',together:e.second?'選擇第二個單位':'從棄牌區打出最多兩個單位',heist:'選擇裝備的去向',soul:'支付費用打出程式',judyTop:'展示牌庫頂',overwatch:'棄置一張手牌',guardLoot:'棄一張牌再抽一張？',snipe:'擊敗已橫置的對手單位',sombreron:'支付費用增加戰力？',save:'要用阿傑代替被擊敗嗎？',prevent:'要棄牌保留委託骰嗎？'};
+      const buttons=E.optionalModes.includes(e.mode)?[[e.mode==='dumCall'?'抽 1 張':e.mode==='reroll'?'保留點數':'略過',()=>send({skip:true})]]:[];
+      const chosen=opts.find(o=>o.id===picks('sel')[0]);
+      const items=opts.map(o=>({id:o.id,card:o.card,label:[o.card&&zh(o.card.name),o.label].filter(Boolean).join(' · ')}));
+      buttons.push(['確認',()=>send({id:chosen.id}),{primary:true,disabled:!chosen}]);
+      return dlg(kick,labels[e.mode]||title,[choiceGrid(items)],buttons);
+    }
     case 'order':return dlg(kick,title,[para('同時觸發了多個能力，選一個先結算。'),choiceGrid(opts.map(c=>({id:c.id,label:zh(c.source||c.type)})))],[['結算這個',()=>send({effectId:picks('sel')[0]}),{primary:true,disabled:!picks('sel').length}]]);
     case 'radioport':return dlg(kick,title,[para('可以私下查看一張自己的蓋牌傳奇；符合條件時可以免費呼叫。'),choiceGrid(legendItems())],[['不查看',()=>send({skip:true})],['查看',()=>send({legendId:picks('sel')[0]}),{primary:true,disabled:!picks('sel').length}]]);
     case 'peekOne':return dlg(kick,title,[para('選一張自己的蓋牌傳奇私下查看（對手看不到）。'),choiceGrid(legendItems())],[['查看',()=>send({legendId:picks('sel')[0]}),{primary:true,disabled:!picks('sel').length}]]);
@@ -620,8 +639,8 @@ function afterpartyDialog(){
   const c=s.player.hand.find(x=>x.id===UI.afterparty?.cardId);if(!c){UI.afterparty=null;return closeDialog();}
   const gigs=[...s.player.gigs.map(g=>({...g,side:'player'})),...s.ai.gigs.map(g=>({...g,side:'ai'}))];
   dlg('PROGRAM','莉姿酒吧的續攤派對',[para('可以把任一顆委託骰的點數調整 ±1，或不調整。'),choiceGrid(gigs.map(g=>({id:g.side+':'+g.id,label:(g.side==='ai'?'對手':'我方')+' d'+g.sides+'：'+g.value}))),el('h3',null,'調整'),choiceGrid([{id:'-1',label:'-1'},{id:'1',label:'+1'}],{key:'delta'})],
-    [['取消',()=>{UI.afterparty=null;UI.choice={};closeDialog();}],['不調整，直接打出',()=>{UI.afterparty=null;UI.choice={};closeDialog();pay(c.cost,null,src=>run(()=>P.program(s,c.id,src,{side:'player',gigId:null,delta:0})));}],
-     ['打出並調整',()=>{const v=picks('sel')[0],i=v.indexOf(':'),side=v.slice(0,i),gigId=v.slice(i+1),delta=Number(picks('delta')[0]);UI.afterparty=null;UI.choice={};closeDialog();pay(c.cost,null,src=>run(()=>P.program(s,c.id,src,{side,gigId,delta})));},{primary:true,disabled:!(picks('sel').length&&picks('delta').length)}]]);
+    [['取消',()=>{UI.afterparty=null;UI.choice={};closeDialog();}],['不調整，直接打出',()=>{UI.afterparty=null;UI.choice={};closeDialog();pay(playCost(c),null,src=>run(()=>P.program(s,c.id,src,{side:'player',gigId:null,delta:0})));}],
+     ['打出並調整',()=>{const v=picks('sel')[0],i=v.indexOf(':'),side=v.slice(0,i),gigId=v.slice(i+1),delta=Number(picks('delta')[0]);UI.afterparty=null;UI.choice={};closeDialog();pay(playCost(c),null,src=>run(()=>P.program(s,c.id,src,{side,gigId,delta})));},{primary:true,disabled:!(picks('sel').length&&picks('delta').length)}]]);
 }
 $('concedeBtn').addEventListener('click',()=>{if(!s||s.finished||s.phase==='pregame')return;confirmConcede=true;openDialog();});
 

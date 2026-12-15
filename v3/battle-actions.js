@@ -16,11 +16,17 @@
  }
  // Printed costs stay unchanged for searches, triggers and deck construction.
  function playCost(state,who,card){
+  if(state.freePlayId!=null&&state.freePlayId===card.id)return 0;
+  const base=baseCost(state,who,card);
+  return card.type==='Program'&&state[who].minDiscount?Math.max(1,base-state[who].minDiscount):base;
+ }
+ function baseCost(state,who,card){
   const p=state[who],rival=state[who==='player'?'ai':'player'];
   if(card.type==='Gear'&&card.tags?.includes('CYBERWARE')&&!p.playedCyberware){
    const discount=p.units.reduce((n,u)=>n+(u.cyberDiscount||0),0);
    if(discount)return Math.max(1,card.cost-discount);
   }
+  if(card.programEffect==='together'&&rival.gigs.length>=p.gigs.length+2)return 3;
   if(card.programEffect==='nocturne'&&!p.fixer.length)return 1;
   let discount=0;
   switch(card.discount){
@@ -133,8 +139,8 @@
  function unitStats(unit){
   if(!unit||typeof unit!=="object")return {power:0,blocker:false};
   const gear=Array.isArray(unit.gear)?unit.gear:[];
-  return {power:(unit.cyberBoost||0)*gear.length+(unit.gearBonusActive?unit.ownGearBonus*gear.length:0)+(Number.isFinite(unit.power)?unit.power:0)+(Number.isFinite(unit.tempPowerModifier)?unit.tempPowerModifier:0)+(Number.isFinite(unit.attackPowerModifier)?unit.attackPowerModifier:0)+gear.reduce((n,g)=>n+(Number.isFinite(g.power)?g.power:0),0),
-   blocker:unit.blocker===true||gear.some(g=>g.blocker===true),
+  return {power:((unit.cyberBoost||0)+(unit.gearFightBonus||0))*gear.length+(unit.gearBonusActive?unit.ownGearBonus*gear.length:0)+(Number.isFinite(unit.power)?unit.power:0)+(Number.isFinite(unit.tempPowerModifier)?unit.tempPowerModifier:0)+(Number.isFinite(unit.attackPowerModifier)?unit.attackPowerModifier:0)+gear.reduce((n,g)=>n+(Number.isFinite(g.power)?g.power:0),0),
+   blocker:unit.tempBlocker===true||unit.blocker===true||gear.some(g=>g.blocker===true),
    cannotBeBlockedIfLowerCred:unit.cannotBeBlockedIfLowerCred===true};
  }
  function playGear(state,who,cardId,sources,targetId){
@@ -162,13 +168,19 @@
   if(!card||card.type!=="Program")return fail("找不到程式卡");
   if(card.unimplementedEffect)return fail("此程式的效果尚未支援");
   if(card.programEffect){
-   if(!['detonate','cyber','fool','nocturne','memory','synapse','control','appetite','safety','bootleg','aftermath','industrial','surveillance','over-edge','shattered','trash-unit','spend-all-defeat','defeat-spent','bottom-lowest','lower-three','copy-gig','min-search','bottom-pair','defeat-four','defeat-weaker','lock-attack','pyramid','towerfall'].includes(card.programEffect))return fail('此程式的效果尚未支援');
+   if(!['diplomacy','heist','together','detonate','cyber','fool','nocturne','memory','synapse','control','appetite','safety','bootleg','aftermath','industrial','surveillance','over-edge','shattered','trash-unit','spend-all-defeat','defeat-spent','bottom-lowest','lower-three','copy-gig','min-search','bottom-pair','defeat-four','defeat-weaker','lock-attack','pyramid','towerfall'].includes(card.programEffect))return fail('此程式的效果尚未支援');
    const paid=pay(state,who,playCost(state,who,card),sources);if(!paid.ok)return paid;const next=paid.state,q=next[who],events=paid.events;
    q.hand.splice(q.hand.findIndex(c=>c.id===cardId),1);
    (next.resolvingPrograms??=[]).push({who,card});
    const before=next.pendingEffects?.length||0;
    const detail={source:card.name,resolving:true};
    const rival=who==='player'?'ai':'player';
+   if(['diplomacy','heist','together'].includes(card.programEffect)){
+    if(card.programEffect==='heist'){
+     const milled=q.deck.splice(-4).reverse();(q.trash??=[]).push(...milled);detail.ids=milled.map(c=>c.id);
+    }
+    E.ask(next,who,card.programEffect,card,detail);
+   }
    if(['detonate','cyber'].includes(card.programEffect))E.queueEquipmentProgram(next,who,card);
    if(card.programEffect==='fool')E.queue(next,rival,'fool',{...detail,owner:who});
    if(card.programEffect==='nocturne')E.queue(next,who,'nocturne',detail);
@@ -228,7 +240,7 @@
   if(card.name==='Reboot Optics'){
    // The effect is recorded for the NEXT rival Unit fight this turn.
    // No fight exists in the bounded practice yet, so no combat resolution is claimed.
-   const paid=pay(state,who,card.cost,sources);if(!paid.ok)return paid;
+   const paid=pay(state,who,playCost(state,who,card),sources);if(!paid.ok)return paid;
    const next=paid.state,q=next[who];
    const index=q.hand.findIndex(x=>x.id===cardId);
    q.hand.splice(index,1);
@@ -243,7 +255,7 @@
    const rivals=state[rivalSide]?.units||[];
    const target=rivals.find(x=>x.id===opts?.rivalUnitId);
    if(rivals.length&&!target)return fail("請選擇一張對手單位作為 Floor It 目標");
-   const paid=pay(state,who,card.cost,sources);if(!paid.ok)return paid;
+   const paid=pay(state,who,playCost(state,who,card),sources);if(!paid.ok)return paid;
    const next=paid.state,q=next[who];
    if(target){
     const unit=next[rivalSide].units.find(x=>x.id===target.id);
@@ -266,7 +278,7 @@
   const targetPool=state[targetSide]?.gigs;
   const gig=delta===0?null:(Array.isArray(targetPool)?targetPool.find(g=>g.id===opts.gigId):null);
   if(delta!==0&&(!gig||!Number.isInteger(gig.value)||!Number.isInteger(gig.sides)||gig.value+delta<1||gig.value+delta>gig.sides))return fail("委託骰目標或點數調整無效");
-  const paid=pay(state,who,card.cost,sources);if(!paid.ok)return paid;
+  const paid=pay(state,who,playCost(state,who,card),sources);if(!paid.ok)return paid;
   const next=paid.state,q=next[who];
   if(delta!==0){const target=next[targetSide].gigs.find(g=>g.id===opts.gigId);target.value+=delta;if(targetSide!==who&&E.active(next))E.rivalGigChange(next,targetSide);}
   const distinct=new Set(q.gigs.map(g=>g.value));
@@ -381,5 +393,6 @@
   const result=stealTrainingGigs(staged,who,attackerId,attack.gigIds,{reactionResolved:true});
   return result.ok?success(result.state,[...events,...result.events]):result;
  }
+ E.bindActions({pay,playCost,playUnit,playProgram,playGear});
  return {sell,pay,playCost,soloCost,playUnit,playGear,playProgram,unitStats,fightSpentUnit,stealTrainingGigs,resolveTrainingReaction};
 });
