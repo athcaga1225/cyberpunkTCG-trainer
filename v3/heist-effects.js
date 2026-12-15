@@ -382,6 +382,14 @@
   const first=!s[who].bluePlayedThisTurn;s[who].bluePlayedThisTurn=true;
   if(first&&s[who].legends.some(l=>l.faceUp&&l.legendEffect==='jackie'))queue(s,who,'adjust',{source:'Jackie Welles',min:-2,max:0,friendlyOnly:true,drawOnMin:true});
  }
+ // CR 4.14.2, 10.14: finish the Program before payment or mid-effect triggers.
+ function queueProgramCompletion(s,who,card){
+  if(s.finished)return;
+  queue(s,who,'programComplete',{source:card.name,programId:card.id,resolving:true});
+  const effects=s.pendingEffects;
+  s.pendingEffects=effects.filter(e=>e.resolving).concat(effects.filter(e=>!e.resolving));
+  programPlayed(s,who,card);
+ }
  function programPlayed(s,who,card){
   const p=s[who];p.playedProgram=true;delete p.minDiscount;
   if((card.tags||[]).some(t=>t.toUpperCase()==='BRAINDANCE')||card.name==="Afterparty at Lizzie's"){
@@ -949,5 +957,5 @@
   const error=apply(next,pending(next),choice||{},events);if(error)return fail(error);
   if(!next.finished)next.pendingEffects.shift();pump(next,events);return ok(next,events);
  }
- return {bindActions:a=>{actions=a;},abilityList,activate,activateLegend,optionalModes,ask,hasLegend,stealDice,canSteal,rivalGigChange,queueEquipmentProgram,programPlayed,onSteal,cardPower,defeatUnit,wonFight,finish,checkVictory,beginTurn,completeTurn,resultSummary,legendSpecs,knownLegend,active,pending,queue,draw,reveal,onPlay,spend,attack,defeated,endTurn,resetTurn,options,shuffled,pump,resolve,cred};
+ return {bindActions:a=>{actions=a;},abilityList,activate,activateLegend,optionalModes,ask,hasLegend,stealDice,canSteal,rivalGigChange,queueEquipmentProgram,queueProgramCompletion,programPlayed,onSteal,cardPower,defeatUnit,wonFight,finish,checkVictory,beginTurn,completeTurn,resultSummary,legendSpecs,knownLegend,active,pending,queue,draw,reveal,onPlay,spend,attack,defeated,endTurn,resetTurn,options,shuffled,pump,resolve,cred};
 });

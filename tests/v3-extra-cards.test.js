@@ -752,9 +752,14 @@ for(const quick of [false,true]){
   const attack=C.begin(s,'ai','enemy',{kind:'gig'});
   next=P.defend(attack.state,{kind:'quick',cardId:unit('031').name,sources:sources(1)}).state;
  }else next=use(s,'031');
+ const program=unit('031').name;
+ assert(!next.player.trash?.some(c=>c.id===program));
+ assert.deepEqual(next.resolvingPrograms.map(x=>x.card.id),[program]);
  assert.deepEqual(E.options(next,E.pending(next)).map(g=>g.id),['g']);
  assert(!E.resolve(next,'player',{skip:true}).ok);
  const done=resolve(next,{side:'ai',gearId:'g'});
+ assert.equal(done.resolvingPrograms.length,0);
+ assert.equal(done.player.trash.filter(c=>c.id===program).length,1);
  assert.equal(done.ai.units[0].gear.length,1);
  assert.equal(done.player.hand.length,s.player.hand.length-1);
 }
@@ -1046,4 +1051,17 @@ function fire11(s,id,mode,n=0){
 {
  const s=setup11();s.player.units=[unit('116')];s.player.units[0].lag=true;
  assert(!P.activate(s,'116','judyTop',sources(1)).ok);
+}
+
+// CR 10.14: the spent host's Gear draws only after the entire Program.
+{
+ const s=setup11();s.ai.units=[{...target('enemy',4),gear:[unit('129')]}];
+ s.ai.deck=[unit('059')];s.ai.hand=[];
+ const next=use(s,'098');
+ assert.equal(E.pending(next)?.type,'defeatUnit');
+ assert.equal(next.ai.hand.length,0);
+ const done=resolve(next,{side:'ai',unitId:'enemy'});
+ assert.equal(done.ai.units.length,0);
+ assert.equal(done.ai.hand[0].id,'059');
+ assert.equal(done.player.trash.at(-1).id,unit('098').name);
 }
