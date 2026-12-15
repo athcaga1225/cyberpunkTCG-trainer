@@ -515,9 +515,21 @@ function effectDialog(e){
     case 'rippler':return dlg(kick,title,[para('你的牌庫頂是：'+(opts[0]?zh(opts[0].name):'（沒有牌）')+'。要棄置它還是留在牌庫頂？')],[['留著',()=>send({trash:false})],['棄置',()=>send({trash:true}),{primary:true}]]);
     case 'discard':return dlg(kick,title,[choiceGrid(opts.map(c=>({id:c.id,label:zh(c.name),card:c})))],[['棄置',()=>send({cardId:picks('sel')[0]}),{primary:true,disabled:!picks('sel').length}]]);
     case 'readyEddies':{const need=Math.min(e.count,opts.length);return dlg(kick,title,[para('選 '+need+' 張已使用的 Eddie 重置。'),choiceGrid(opts.map((c,i)=>({id:c.id,label:'Eddie '+(s.player.eddies.indexOf(c)+1)})),{multi:true,max:need})],[['重置',()=>send({eddieIds:picks('sel')}),{primary:true,disabled:picks('sel').length!==need}]]);}
-    case 'adjust':{const deltas=[];for(let d=e.min;d<=e.max;d++)deltas.push(d);
-      return dlg(kick,title,[para('選一顆委託骰調整點數，或不調整。'),choiceGrid(gigItems(opts)),el('h3',null,'調整'),choiceGrid(deltas.map(d=>({id:String(d),label:d>0?'+'+d:String(d)})),{key:'delta'})],
-        [['不調整',()=>send({delta:0})],['調整',()=>{const [side,gigId]=split(picks('sel')[0]);send({gigId,side,delta:Number(picks('delta')[0])});},{primary:true,disabled:!(picks('sel').length&&picks('delta').length)}]]);}
+    case 'adjust':{
+      const die=opts.find(g=>g.side+':'+g.id===picks('sel')[0]);
+      const deltas=[];
+      if(die){
+        const min=Math.max(e.min,1-die.value),max=Math.min(e.max,die.sides-die.value);
+        for(let d=min;d<=max;d++)if(d!==0)deltas.push(d);
+      }
+      if(!deltas.includes(Number(picks('delta')[0])))UI.choice.delta=[];
+      const body=[para('選一顆委託骰調整點數，或不調整。'),choiceGrid(gigItems(opts))];
+      if(deltas.length){
+        body.push(el('h3',null,'調整'),choiceGrid(deltas.map(d=>({id:String(d),label:d>0?'+'+d:String(d)})),{key:'delta'}));
+      }else if(die)body.push(para('這顆骰子已達調整上限或下限，請換一顆或選「不調整」。'));
+      return dlg(kick,title,body,[['不調整',()=>send({delta:0})],
+        ['調整',()=>send({gigId:die.id,side:die.side,delta:Number(picks('delta')[0])}),{primary:true,disabled:!die||!picks('delta').length}]]);
+    }
     default:return dlg(kick,title,[para('這個能力需要選擇，但新桌面還沒有對應的畫面。')],[['略過',()=>send({}),{primary:true}]]);
   }
 }
