@@ -100,7 +100,7 @@
   const s=copy(state),p=s.player,events=[];
   if(!s.turnStart||s.turnStart.who!=='player')effects.beginTurn(s,'player',events);
   if(effects.checkVictory(s,'player',events))return ok(s,events.join('；'));
-  if(s.round>1){for(const zone of ['eddies','legends','units'])for(const c of p[zone])c.ready=true;for(const u of p.units)u.lag=false;}
+  if(s.round>1){for(const zone of ['eddies','legends','units'])for(const c of p[zone])if(!c.readyLockedBy)c.ready=true;for(const u of p.units)u.lag=false;}
   s.step='draw';return ok(s,'準備階段：重置完成。');
  }
  function draw(state){
@@ -172,7 +172,7 @@
   if(!s.turnStart||s.turnStart.who!=='ai')effects.beginTurn(s,'ai',notes);
   if(effects.checkVictory(s,'ai',notes))return ok(s,notes.join('；'));
   if(p.practiceBot.turnsTaken>0){
-   for(const zone of ['eddies','legends','units'])for(const card of p[zone])card.ready=true;
+   for(const zone of ['eddies','legends','units'])for(const card of p[zone])if(!card.readyLockedBy)card.ready=true;
   }
   for(const unit of p.units)unit.lag=false;
   notes.push('對手重置可重置的卡牌');
@@ -400,7 +400,7 @@
      state.pendingAttack||state.afterEffects||effects.pending(state))return false;
   const l=state.player.legends.find(l=>l.id===id);
   return !!(l&&l.type==='Legend'&&l.faceUp===true&&l.ready===true&&effects.knownLegend(l)&&
-   (l.spendGig||l.spendCopy||l.legendEffect==='judy')&&
+   (l.spendSwap||l.spendGig||l.spendCopy||l.legendEffect==='judy')&&
    !(l.gear||[]).some(g=>g.deferredEffect||g.unimplementedEffect));
  }
  function spendLegend(state,id){

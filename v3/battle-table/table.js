@@ -331,7 +331,7 @@ function renderTargets(){requestAnimationFrame(drawAttack);
   $('myGig').classList.toggle('is-threat',!!pa&&pa.attackingSide==='ai'&&pa.target?.kind==='gig');
   document.querySelectorAll('#myUnits .bt-unit').forEach(u=>u.classList.toggle('is-attacker',!!pa&&pa.attackingSide==='player'&&pa.attackerId===u.dataset.id));
 }
-const SPEND_TEXT=l=>l.spendCopy?'把一顆委託骰改成另一方骰子的點數':l.legendEffect==='judy'?'棄置牌庫頂，若是程式可加入手牌':l.spendGig===1?'調整一顆委託骰 ±1':l.spendGig>0?'提高一顆委託骰最多 '+l.spendGig:'降低一顆委託骰最多 '+(-l.spendGig);
+const SPEND_TEXT=l=>l.spendSwap?"交換雙方各一顆委託骰":l.spendCopy?'把一顆委託骰改成另一方骰子的點數':l.legendEffect==='judy'?'棄置牌庫頂，若是程式可加入手牌':l.spendGig===1?'調整一顆委託骰 ±1':l.spendGig>0?'提高一顆委託骰最多 '+l.spendGig:'降低一顆委託骰最多 '+(-l.spendGig);
 function renderActions(){
   const box=$('actions');box.replaceChildren();
   const btn=(label,fn,primaryStyle)=>{const b=el('button',primaryStyle?'bt-primary bt-sm':'bt-chip bt-sm',label);b.type='button';b.addEventListener('click',fn);box.append(b);return b;};
@@ -340,7 +340,7 @@ function renderActions(){
     const l=s.player.legends.find(x=>x.id===UI.legend);
     if(l&&!l.faceUp){const b=btn('呼叫傳奇（1 €$）',()=>pay(1,l.id,src=>run(()=>P.callLegend(s,l.id,src)),'可用 €$ 不足：呼叫要 1 €$'),true);b.disabled=!!s.player.calledThisTurn;if(s.player.calledThisTurn)b.title='每回合只能呼叫一次';}
     /* a ready face-up Legend with a {Spend} ability: spend it to use that ability (engine checks the timing) */
-    if(l&&l.faceUp&&(l.spendGig||l.spendCopy||l.legendEffect==='judy')){const b=btn('橫置能力：'+SPEND_TEXT(l),()=>{UI.legend=null;run(()=>P.spendLegend(s,l.id));},true);
+    if(l&&l.faceUp&&(l.spendSwap||l.spendGig||l.spendCopy||l.legendEffect==='judy')){const b=btn('橫置能力：'+SPEND_TEXT(l),()=>{UI.legend=null;run(()=>P.spendLegend(s,l.id));},true);
       if(!P.canSpendLegend||!P.canSpendLegend(s,l.id)){b.disabled=true;b.title=l.ready?'只能在自己的主要階段、沒有待結算效果時使用':'這張傳奇已橫置，下回合重置後才能再用';}}
     if(l&&l.goSolo&&myMain()){const price=window.NCTV3Actions.soloCost(s,'player',l);btn('獨武俠 Go Solo（'+price+' €$）',()=>pay(price,l.id,src=>run(()=>P.goSolo(s,l.id,src))),true);}
     btn('取消',()=>{UI.legend=null;render();});
@@ -492,7 +492,7 @@ function startMatch(){
   if(!run(()=>P.beginOpening(s))){dealing=false;return;}
   (dealt?Promise.resolve():deal(s.player.hand.map((_,i)=>i))).then(()=>{dealing=false;if(!seenTour())openIntro();scheduleOpponent();});
 }
-const legendActions={boost:'友方單位戰力 +2',protect:'保護友方單位免於交戰中被擊敗',weaken:'對手單位戰力 −2',spend:'橫置對手單位',judy:'友方單位戰力 +1'};
+const legendActions={lockReady:'對手單位在你下回合前不能重置',memory:'橫置對手單位，在你下回合前不能重置',synapse:'選擇交戰時獲得戰力加成的友方單位',control:'選擇本回合少搶一顆委託骰的對手單位',boost:'友方單位戰力 +2',protect:'保護友方單位免於交戰中被擊敗',weaken:'對手單位戰力 −2',spend:'橫置對手單位',judy:'友方單位戰力 +1'};
 const EFFECT_TITLE={callChoice:'選擇呼叫效果',legendTarget:'選擇單位',extraSteal:'再搶一顆點數不同的委託骰',judyTake:'是否將程式加入手牌？',readyUnits:'重置最多 3 個友方單位',defeatGroup:'擊敗戰力 4 以下的對手單位',guessType:'猜牌庫頂的卡牌類型',chooseDebuff:'選擇一項效果',lockAttack:'選擇不能攻擊的對手單位',reducePower:'選擇戰力要降低的對手單位',selectTop:'從牌庫頂選牌',tradeGear:'擊敗一件友方裝備',discardPrograms:'選擇要棄置的程式',bottomUnit:'選擇要放回牌庫底的單位',copyGig:'複製委託骰點數',gearSearch:'從牌庫頂 3 張中選一張裝備',recoverUnit:'從棄牌區取回另一張單位卡',readyLegend:'重置一張正面朝上的傳奇卡',readyMatch:'重置戰力等於骰子點數的其他單位',grantSpeed:'另一個費用 5 以下的友方單位獲得腎上腺素',trashPick:'選一張牌加入手牌',boostFriendly:'友方單位本回合戰力 +2',bottomLowest:'選擇戰力最低的對手單位',order:'選擇結算順序',radioport:'Radioport：查看一張傳奇',peekOne:'查看一張蓋著的傳奇',peekResult:'傳奇內容',freeCall:'免費呼叫傳奇',defeatUnit:'選擇要擊敗的單位',defeatGear:'選擇要擊敗的裝備',offduty:'選擇要橫置的對手單位',spendUnit:'選擇要橫置的對手單位',swapGigs:'交換委託骰',shatteredDraw:'要抽 5 張嗎？',search:'Viktor：搜尋裝備',rippler:'Tetratronic Rippler：牌庫頂',discard:'選一張手牌棄置',readyEddies:'選擇要重置的 Eddie',adjust:'調整委託骰'};
 function effectDialog(e){
   if(UI.choice.effectId!==e.id)UI.choice={effectId:e.id};
@@ -516,7 +516,7 @@ function effectDialog(e){
       [['抽 1 張',()=>send({draw:true})],[legendActions[e.mode],()=>send({draw:false}),{primary:true,disabled:!opts.length}]]);
     case 'legendTarget':return dlg(kick,title,[para(legendActions[e.mode]),choiceGrid(unitItems())],
       [['確認',()=>send({unitId:split(picks('sel')[0])[1]}),{primary:true,disabled:!picks('sel').length}]]);
-    case 'extraSteal':return dlg(kick,title,[choiceGrid(gigItems(opts.map(g=>({...g,side:'ai'}))))],
+    case 'extraSteal':return dlg(kick,e.anyValue?'搶一顆委託骰':title,[choiceGrid(gigItems(opts.map(g=>({...g,side:'ai'}))))],
       [['搶骰',()=>send({gigId:split(picks('sel')[0])[1]}),{primary:true,disabled:!picks('sel').length}]]);
     case 'judyTake':return dlg(kick,title,[para(zh(e.name))],[['留在棄牌區',()=>send({take:false})],['加入手牌',()=>send({take:true}),{primary:true}]]);
     case 'guessType':return dlg(kick,title,[para('猜中後加入手牌並重置 1 個 Eddie，猜錯則棄置該牌。')],
@@ -525,11 +525,16 @@ function effectDialog(e){
       [[e.all?'戰力 −5':'戰力 −4',()=>send({mode:'reducePower'})],['戰力 0 放回牌庫底',()=>send({mode:'bottomUnit'})]]);
     case 'reducePower':case 'lockAttack':return dlg(kick,title,[choiceGrid(unitItems())],
       [[e.type==='reducePower'?'戰力 −4':'禁止攻擊',()=>send({unitId:split(picks('sel')[0])[1]}),{primary:true,disabled:!picks('sel').length}]]);
+    case 'spendGroup':{
+      const count=Math.min(opts.length,e.max);
+      return dlg(kick,'橫置 '+count+' 個對手單位',[choiceGrid(unitItems(),{multi:count>1,max:count})],
+        [['橫置',()=>send({unitIds:picks('sel').map(id=>split(id)[1])}),{primary:true,disabled:picks('sel').length!==count}]]);
+    }
     case 'readyUnits':case 'defeatGroup':{
       const ready=e.type==='readyUnits',max=Math.min(opts.length,e.max);
       const buttons=ready?[['略過',()=>send({unitIds:[]})]]:[];
       buttons.push([ready?'重置':'擊敗',()=>send({unitIds:picks('sel').map(id=>split(id)[1])}),{primary:true,disabled:!picks('sel').length}]);
-      return dlg(kick,title,[para('最多選 '+max+' 個單位。'),choiceGrid(unitItems(),{multi:max>1,max})],buttons);
+      return dlg(kick,e.merc?'重置傭兵傳奇':title,[para(e.merc?'最多選 2 張已翻開的傭兵傳奇。':'最多選 '+max+' 個單位。'),choiceGrid(unitItems(),{multi:max>1,max})],buttons);
     }
     case 'selectTop':case 'discardPrograms':{
       const discard=e.type==='discardPrograms',max=Math.min(e.count??e.max,opts.length);
@@ -568,12 +573,12 @@ function effectDialog(e){
     case 'readyLegend':case 'readyMatch':case 'grantSpeed':
       return dlg(kick,title,[choiceGrid(opts.map(c=>({id:c.id,label:zh(c.name),card:c})))],[[e.type==='grantSpeed'?'獲得腎上腺素':'重置',()=>send({unitId:picks('sel')[0]}),{primary:true,disabled:!picks('sel').length}]]);
     case 'bottomLowest':case 'boostFriendly':return dlg(kick,title,[choiceGrid(unitItems())],[[e.type==='bottomLowest'?'放回牌庫底':'戰力 +2',()=>send({unitId:split(picks('sel')[0])[1]}),{primary:true,disabled:!picks('sel').length}]]);
-    case 'defeatUnit':return dlg(kick,title,[para(e.anyPower?'擊敗一個對手單位。':e.costMax!=null?'擊敗一個費用 '+e.costMax+' 以下的對手單位。':e.spentOnly?'選一個已橫置的單位擊敗。':'選一個戰力 '+e.powerMax+' 以下的單位擊敗。'),choiceGrid(unitItems())],[['擊敗',()=>{const [side,unitId]=split(picks('sel')[0]);send({unitId,side});},{primary:true,disabled:!picks('sel').length}]]);
+    case 'defeatUnit':return dlg(kick,title,[para(e.ownOnly?'選擇一個自己的單位擊敗。':e.anyPower?'擊敗一個對手單位。':e.costMax!=null?'擊敗一個費用 '+e.costMax+' 以下的對手單位。':e.spentOnly?'選一個已橫置的單位擊敗。':'選一個戰力 '+e.powerMax+' 以下的單位擊敗。'),choiceGrid(unitItems())],[['擊敗',()=>{const [side,unitId]=split(picks('sel')[0]);send({unitId,side});},{primary:true,disabled:!picks('sel').length}]]);
     case 'defeatGear':return dlg(kick,title,[para('可以選一件場上的裝備擊敗。'),choiceGrid(opts.map(g=>({id:g.side+':'+g.id,label:(g.side==='ai'?'對手 ':'我方 ')+zh(g.name),card:g})))],[['不擊敗',()=>send({skip:true})],['擊敗',()=>{const [side,gearId]=split(picks('sel')[0]);send({gearId,side});},{primary:true,disabled:!picks('sel').length}]]);
     case 'offduty':case 'spendUnit':return dlg(kick,title,[opts.length?choiceGrid(opts.map(u=>({id:u.id,label:zh(u.name)+'（'+C.power(u)+' PWR）',card:u}))):para('沒有符合條件的對手單位。')],[[opts.length?'橫置':'繼續',()=>send(opts.length?{unitId:picks('sel')[0]}:{}),{primary:true,disabled:opts.length>0&&!picks('sel').length}]]);
     case 'swapGigs':{const mine=opts.filter(g=>g.side===e.who),theirs=opts.filter(g=>g.side!==e.who);
       return dlg(kick,title,[para('選自己一顆、對手一顆委託骰互換（保留原點數）。'),el('h3',null,'我方'),choiceGrid(gigItems(mine),{key:'mine'}),el('h3',null,'對手'),choiceGrid(gigItems(theirs),{key:'theirs'})],
-        [['不交換',()=>send({skip:true})],['交換',()=>send({friendlyGigId:split(picks('mine')[0])[1],rivalGigId:split(picks('theirs')[0])[1]}),{primary:true,disabled:!(picks('mine').length&&picks('theirs').length)}]]);}
+        [...(e.mandatory?[]:[['不交換',()=>send({skip:true})]]),['交換',()=>send({friendlyGigId:split(picks('mine')[0])[1],rivalGigId:split(picks('theirs')[0])[1]}),{primary:true,disabled:!(picks('mine').length&&picks('theirs').length)}]]);}
     case 'shatteredDraw':return dlg(kick,title,[para('可以選擇抽 5 張牌。')],[['不抽',()=>send({draw:false})],['抽 5 張',()=>send({draw:true}),{primary:true}]]);
     case 'search':return dlg(kick,title,[para('牌庫頂 5 張：最多選 2 張費用 2 以下的裝備加入手牌，其餘隨機放回牌庫底。'),choiceGrid(opts.map(c=>({id:c.id,label:zh(c.name)+'（'+(TYPE[c.type]||c.type)+'，'+c.cost+' €$）',card:c,disabled:!(c.type==='Gear'&&c.cost<=2)})),{multi:true,max:2})],[['確定（'+picks('sel').length+' 張）',()=>send({cardIds:picks('sel')}),{primary:true}]]);
     case 'rippler':return dlg(kick,title,[para('你的牌庫頂是：'+(opts[0]?zh(opts[0].name):'（沒有牌）')+'。要棄置它還是留在牌庫頂？')],[['留著',()=>send({trash:false})],['棄置',()=>send({trash:true}),{primary:true}]]);
@@ -931,6 +936,10 @@ function peekRefresh(){
   if(!node){clearTimeout(pvTimer);pv.hidden=true;document.body.classList.remove('is-hand-preview');if(B)B.peek=null;return;}
   node.classList.add('is-peek');node.closest('.bt-bd-card')?.classList.add('is-peek');node.closest('.bt-bd-leg')?.classList.add('is-peek');node.closest('.bt-bd-legrow')?.classList.add('is-peek');showPreview(LEGEND_POOL().find(l=>l.name===name)||name);document.body.classList.add('is-hand-preview');
   const r=node.getBoundingClientRect(),row=$('bdLegends').getBoundingClientRect(),w=pv.offsetWidth,h=pv.offsetHeight,M=24;
+  if(innerWidth<=760){
+    const top=r.top>=h+22?r.top-h-10:r.bottom+10;
+    pv.style.left="12px";pv.style.right="auto";pv.style.top=Math.max(12,Math.min(top,innerHeight-h-12))+"px";return;
+  }
   let x,y;
   if(node.closest('.bt-bd-legrow')){x=r.left;y=row.bottom+10;}
   else{x=r.left+r.width/2<innerWidth/2?r.right+12:r.left-12-w;y=r.top;}

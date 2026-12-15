@@ -607,3 +607,135 @@ for(const value of [1,2]){
  passive.player.legends[0].faceUp=true;
  deny(passive);
 }
+
+// Batch 8 — combat outcomes, program timing and the first Cyberware discount.
+function fight8(s){
+ const a=C.begin(s,'player',s.player.units[0].id,{kind:'unit',defenderId:s.ai.units[0].id});
+ assert(a.ok,a.reason);
+ const r=C.end(a.state,'ai');assert(r.ok,r.reason);return r.state;
+}
+{
+ const s=board('Johnny Silverhand');
+ s.ai.units=[{...target('corp',16,false),tags:['CORPO']},target('other',4,false)];
+ const first=fight8(s);assert(first.player.units[0].ready);
+ assert.equal(first.ai.units.length,1);
+ const second=fight8(first);assert(!second.player.units[0].ready);
+ E.resetTurn(second);assert(!second.player.units[0].wonThisTurn);
+}
+{
+ const s=board('Rockn');
+ s.ai.units=[target('rival',5),{...target('saved',1),gear:[unit('024')]}];
+ const next=use(s,'041');
+ assert.deepEqual(next.player.units.map(u=>u.power),[15]);
+ assert.deepEqual(next.ai.units.map(u=>u.id),['saved']);
+ assert.equal(next.ai.units[0].gear.length,0);
+}
+{
+ const s=board('Viktor Vektor: Drop');
+ const gears=s.player.hand.filter(c=>c.type==='Gear'&&c.tags.includes('CYBERWARE'));
+ const g=gears[0],cost=Math.max(1,g.cost-3);
+ assert.equal(A.playCost(s,'player',g),cost);
+ const r=P.gear(s,g.id,sources(cost),'a');assert(r.ok,r.reason);
+ assert.equal(A.playCost(r.state,'player',gears[1]),gears[1].cost);
+ E.resetTurn(r.state);assert.equal(A.playCost(r.state,'player',g),cost);
+}
+for(const odd of [false,true]){
+ const s=board('Rockn');s.player.soldThisTurn=true;
+ if(odd)s.player.gigs.push({value:3});
+ s.player.deck=[unit('011'),unit('041'),unit('057')];
+ const next=use(s,'066');
+ assert.equal(next.player.eddies.at(-1).id,'eddie-057');
+ assert.equal(next.player.deck.length,odd?0:2);
+ assert(next.player.soldThisTurn);
+}
+{
+ const s=board('Rockn');s.ai.units=[target('enemy',3)];
+ const next=use(s,'068');
+ assert(!E.resolve(next,'player',{side:'ai',unitId:'enemy'}).ok);
+ const done=resolve(next,{side:'player',unitId:'a'});
+ assert.equal(done.player.units.length+done.ai.units.length,0);
+}
+for(const margin of [2,3]){
+ const s=board('Rockn');s.ai.gigs[0].value=2;
+ s.ai.units=[target('enemy',8-margin,false)];
+ const next=fight8(use(s,'028'));
+ if(margin===2){assert(next.player.appetite);assert(!E.pending(next));}
+ else assert.equal(resolve(next,{gigId:'r'}).player.gigs.length,2);
+}
+{
+ const s=board('Rockn');s.turn='ai';s.ai.units=[target('enemy',12)];
+ s.player.units[0].ready=false;
+ const a=C.begin(s,'ai','enemy',{kind:'unit',defenderId:'a'});
+ const r=C.react(a.state,'player',{kind:'quick',cardId:unit('069').name,sources:sources(2)});
+ assert(r.ok,r.reason);
+ const next=C.end(r.state,'player').state;
+ assert.equal(next.ai.units.length+next.player.units.length,0);
+ assert(!next.player.safety);
+}
+
+// Batch 9: each Gig can only be part of one pair.
+const pairs9=n=>Array.from({length:n},(_,i)=>({id:'pair'+i,value:3,sides:6}));
+for(const n of [1,2,3,4]){
+ const s=legendBoard('hanako');s.player.legends[0].faceUp=true;
+ s.player.gigs=pairs9(n);s.ai.gigs=[{id:'r',value:2,sides:4}];
+ const before=s.player.hand.length;
+ E.beginTurn(s,'player');
+ assert.equal(s.player.hand.length,before+Math.floor(n/2));
+ const swap=P.spendLegend(s,'legend');assert(swap.ok,swap.reason);
+ assert(!E.resolve(swap.state,'player',{skip:true}).ok);
+ const done=resolve(swap.state,{friendlyGigId:'pair0',rivalGigId:'r'});
+ assert.equal(done.ai.gigs[0].id,'pair0');
+ assert.equal(done.player.gigs.at(-1).value,2);
+}
+{
+ const s=board('Pepe');s.player.gigs=pairs9(3);
+ for(const l of s.player.legends){l.ready=false;l.faceUp=true;}
+ s.player.legends.push({...unit('011'),id:'hidden',faceUp:false,ready:false});
+ const a=C.begin(s,'player','a',{kind:'gig'});assert(a.ok,a.reason);
+ const opts=E.options(a.state,E.pending(a.state));
+ assert.deepEqual(opts.map(l=>l.legendEffect).sort(),['jackie','v']);
+ assert(!E.resolve(a.state,'player',{unitIds:['hidden']}).ok);
+ const done=resolve(a.state,{unitIds:opts.map(l=>l.id)});
+ assert.equal(done.player.legends.filter(l=>l.ready).length,2);
+}
+{
+ const s=board('Rockn');s.player.gigs=pairs9(4);
+ s.ai.units=[target('a',2),target('b',4),target('c',2,false)];
+ const next=use(s,'088');
+ assert(!E.resolve(next,'player',{unitIds:['a']}).ok);
+ const done=resolve(next,{unitIds:['a','b']});
+ const legal=C.targets(done,'player',unit('088').name);
+ assert.deepEqual(legal.units,['a','b','c']);assert(!legal.gigs);
+}
+for(const id of ['084','100']){
+ const s=board('Rockn');s.ai.units=[target('x',4)];
+ const next=resolve(use(s,id),{unitId:'x'});
+ assert.equal(next.ai.units[0].ready,id==='084');
+ assert.equal(next.ai.units[0].readyLockedBy,'player');
+ if(id==='100')assert.equal(next.player.hand.length,s.player.hand.length);
+ next.ai.units[0].ready=false;E.beginTurn(next,'ai');
+ E.queue(next,'ai','readyHost',{unitId:'x'});E.pump(next);
+ assert(!next.ai.units[0].ready);
+ E.beginTurn(next,'player');assert(!next.ai.units[0].readyLockedBy);
+ s.player.gigs[0].value=3;
+ const odd=use(s,id);
+ if(id==='084')assert(!E.pending(odd));
+ else assert.equal(resolve(odd,{unitId:'x'}).player.hand.length,s.player.hand.length-1);
+}
+for(const id of ['102','103']){
+ const s=board('Rockn');s.turn='ai';
+ s.player.legends.forEach((l,i)=>l.faceUp=i<2);
+ s.player.units[0].ready=false;
+ s.ai.units=[{...target('enemy',9),tags:['DRONE']}];
+ const a=C.begin(s,'ai','enemy',id==='102'?{kind:'unit',defenderId:'a'}:{kind:'gig'});
+ const r=P.defend(a.state,{kind:'quick',cardId:unit(id).name,sources:sources(unit(id).cost)});
+ assert(r.ok,r.reason);
+ const selected=resolve(r.state,{unitId:id==='102'?'a':'enemy'});
+ if(id==='103')assert.equal(selected.player.hand.length,s.player.hand.length);
+ const done=C.end(selected,'player').state;
+ assert.equal(done.player.units.length,1);
+ assert.equal(done.ai.units.length,id==='102'?0:1);
+ assert.equal(done.player.gigs.length,1);
+ E.resetTurn(done);
+ assert(!done.player.units[0].fightBoost&&!done.ai.units[0]?.stealPenalty);
+}

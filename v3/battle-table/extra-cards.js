@@ -1228,6 +1228,257 @@
     "abilityZh": "【呼叫（Call）】選擇一項效果：本回合使 1 個對手單位戰力 -2；或抽 1 張牌。\n【橫置（Spend）】使 1 個委託骰的數值降低最多 2。",
     "officialRulesEnglish": "{Call} Choose one effect. Give a rival Unit -2 power this turn. // Draw 1. {Spend}: Decrease a Gig by up to 2.",
     "retailImageUrl": "v3/retail-art/110.webp"
+  },
+  {
+    "nameZh": "銀手強尼：戰鬥永不止息",
+    "type": "Unit",
+    "color": "Red",
+    "tags": [
+      "MERC",
+      "ROCKER",
+      "SAMURAI"
+    ],
+    "abilityZh": "每回合此單位第一次贏得戰鬥時，將其重置。此單位與具有「企業人員（CORPO）」類別的單位戰鬥時，必定獲勝。",
+    "name": "Johnny Silverhand: Never Stop Fighting",
+    "cost": 6,
+    "power": 8,
+    "ram": 2,
+    "officialRulesEnglish": "The first time this Unit wins a fight each turn, ready it. This Unit wins all fights against CORPO Units.",
+    "winsCorpo": true,
+    "readyFirstWin": true,
+    "sellTag": false,
+    "retailImageUrl": "v3/retail-art/011.webp"
+  },
+  {
+    "nameZh": "毀滅的慾望",
+    "type": "Program",
+    "color": "Red",
+    "tags": [
+      "GANGER"
+    ],
+    "abilityZh": "本回合下一次有友方單位以至少高出對手 3 點的戰力贏得戰鬥時，該單位也會奪取一顆委託骰。",
+    "name": "Appetite for Destruction",
+    "cost": 3,
+    "power": null,
+    "ram": 4,
+    "officialRulesEnglish": "The next time a friendly Unit wins a fight by 3+ power this turn, it also steals a Gig.",
+    "programEffect": "appetite",
+    "sellTag": true,
+    "retailImageUrl": "v3/retail-art/028.webp"
+  },
+  {
+    "nameZh": "亞當・碎骨：鋼鐵凌駕血肉",
+    "type": "Unit",
+    "color": "Yellow",
+    "tags": [
+      "ARASAKA",
+      "MERC"
+    ],
+    "abilityZh": "【打出（Play）】擊敗場上所有其他單位。",
+    "name": "Adam Smasher: Metal Over Meat",
+    "cost": 9,
+    "power": 15,
+    "ram": 6,
+    "officialRulesEnglish": "{Play} Defeat all other Units.",
+    "entryEffect": "wipe-others",
+    "sellTag": false,
+    "retailImageUrl": "v3/retail-art/041.webp"
+  },
+  {
+    "nameZh": "維克・威科特：拋開幻想",
+    "type": "Unit",
+    "color": "Yellow",
+    "tags": [
+      "RIPPERDOC"
+    ],
+    "abilityZh": "每回合你打出的第一張「義體（CYBERWARE）」裝備牌，費用減少 3 €$，最低為 1 €$。",
+    "name": "Viktor Vektor: Drop Your Illusions",
+    "cost": 5,
+    "power": 5,
+    "ram": 2,
+    "officialRulesEnglish": "Play your first CYBERWARE Gear each turn for -3 €$, to a minimum of 1 €$.",
+    "cyberDiscount": 3,
+    "sellTag": false,
+    "retailImageUrl": "v3/retail-art/057.webp"
+  },
+  {
+    "nameZh": "黑藍寶石秀場盜錄",
+    "type": "Program",
+    "color": "Yellow",
+    "tags": [
+      "BRAINDANCE"
+    ],
+    "abilityZh": "變賣你牌庫頂的一張牌。如果你同時控制一顆偶數點數與一顆奇數點數的委託骰，抽 2 張牌。",
+    "name": "Bootleg Black Sapphire Show",
+    "cost": 5,
+    "power": null,
+    "ram": 4,
+    "officialRulesEnglish": "Sell the top card of your deck. If you control a Gig with an even value and a Gig with an odd value, draw 2.",
+    "programEffect": "bootleg",
+    "sellTag": true,
+    "retailImageUrl": "v3/retail-art/066.webp"
+  },
+  {
+    "nameZh": "承受餘波",
+    "type": "Program",
+    "color": "Yellow",
+    "tags": [
+      "PLAN"
+    ],
+    "abilityZh": "每位玩家各自擊敗一個自己控制的單位。",
+    "name": "Live with the Aftermath",
+    "cost": 3,
+    "power": null,
+    "ram": 3,
+    "officialRulesEnglish": "Each player defeats one of their Units.",
+    "programEffect": "aftermath",
+    "sellTag": true,
+    "retailImageUrl": "v3/retail-art/068.webp"
+  },
+  {
+    "nameZh": "安全限制解除",
+    "type": "Program",
+    "color": "Yellow",
+    "tags": [
+      "QUICKHACK"
+    ],
+    "abilityZh": "【快速反應（Quick）】本回合下一次友方單位在戰鬥中落敗時，擊敗與它交戰的對手單位。",
+    "name": "Safety Override",
+    "cost": 2,
+    "power": null,
+    "ram": 3,
+    "officialRulesEnglish": "{Quick} The next time a friendly Unit loses a fight this turn, defeat the opposing rival Unit.",
+    "programEffect": "safety",
+    "quick": true,
+    "sellTag": true,
+    "retailImageUrl": "v3/retail-art/069.webp"
+  },
+  {
+    "nameZh": "荒坂華子：皇帝之女",
+    "type": "Legend",
+    "color": "Green",
+    "tags": [
+      "ARASAKA",
+      "CORPO",
+      "NETRUNNER"
+    ],
+    "abilityZh": "【橫置（Spend）】交換一顆友方委託骰與一顆對手委託骰。你的回合開始時，你每控制一對點數相同的友方委託骰，抽 1 張牌。",
+    "name": "Hanako Arasaka: Daughter of the Emperor",
+    "cost": null,
+    "power": null,
+    "ram": 2,
+    "officialRulesEnglish": "{Spend} Swap a friendly Gig with a rival Gig. At the start of your turn, draw 1 for each friendly value-pair of Gigs.",
+    "isLegend": true,
+    "legendEffect": "hanako",
+    "spendSwap": true,
+    "sellTag": true,
+    "retailImageUrl": "v3/retail-art/072.webp"
+  },
+  {
+    "nameZh": "太平洲竄網使",
+    "type": "Unit",
+    "color": "Green",
+    "tags": [
+      "NETRUNNER"
+    ],
+    "abilityZh": "【打出（Play）】若你的街頭聲望為偶數，選擇 1 個對手單位；該單位在你的下個回合前無法重置。",
+    "name": "Pacifica Netrunner",
+    "cost": 4,
+    "power": 1,
+    "ram": 2,
+    "officialRulesEnglish": "{Play} If your Street Cred is an even number, a rival Unit can't ready until your next turn.",
+    "entryEffect": "lock-ready",
+    "sellTag": false,
+    "retailImageUrl": "v3/retail-art/084.webp"
+  },
+  {
+    "nameZh": "佩佩・納哈羅：連上兩班",
+    "type": "Unit",
+    "color": "Green",
+    "tags": [
+      "VALENTINO"
+    ],
+    "abilityZh": "【攻擊（Attack）】若你控制一組數值相同的委託骰，可重置傳奇區中最多 2 名友方傭兵傳奇角色。",
+    "name": "Pepe Najarro: Working Doubles",
+    "cost": 4,
+    "power": 6,
+    "ram": 2,
+    "officialRulesEnglish": "{Attack} If you control a value-pair of Gigs, ready up to 2 MERC Legends in your Legends area.",
+    "attackEffect": "ready-merc",
+    "sellTag": false,
+    "retailImageUrl": "v3/retail-art/086.webp"
+  },
+  {
+    "nameZh": "小田三太夫：華子的護衛",
+    "type": "Unit",
+    "color": "Green",
+    "tags": [
+      "ARASAKA",
+      "CORPO"
+    ],
+    "abilityZh": "【打出（Play）】你每控制一組數值相同的委託骰，便橫置 1 個對手單位。此單位在打出的當回合便可攻擊對手單位。",
+    "name": "Sandayu Oda: Hanako's Guardian",
+    "cost": 7,
+    "power": 8,
+    "ram": 2,
+    "officialRulesEnglish": "{Play} Spend a rival Unit for each friendly value-pair of Gigs. This Unit can attack rival Units the turn it's played.",
+    "entryEffect": "pair-spend",
+    "earlyUnitAttack": true,
+    "sellTag": false,
+    "retailImageUrl": "v3/retail-art/088.webp"
+  },
+  {
+    "nameZh": "記憶復發",
+    "type": "Program",
+    "color": "Green",
+    "tags": [
+      "BRAINDANCE"
+    ],
+    "abilityZh": "橫置 1 個對手單位。該單位在你的下個回合前無法重置。若你的街頭聲望為偶數，抽 1 張牌。",
+    "name": "Memory Relapse",
+    "cost": 4,
+    "power": null,
+    "ram": 2,
+    "officialRulesEnglish": "Spend a rival Unit. It can't ready until your next turn. If your Street Cred is an even number, draw 1.",
+    "programEffect": "memory",
+    "sellTag": true,
+    "retailImageUrl": "v3/retail-art/100.webp"
+  },
+  {
+    "nameZh": "燒腦",
+    "type": "Program",
+    "color": "Green",
+    "tags": [
+      "QUICKHACK"
+    ],
+    "abilityZh": "【快速反應（Quick）】本回合中，1 個友方單位與對手單位戰鬥時，你每控制 1 名正面朝上的傳奇角色，該單位戰力便 +1。",
+    "name": "Synapse Burnout",
+    "cost": 1,
+    "power": null,
+    "ram": 1,
+    "officialRulesEnglish": "{Quick} A friendly Unit has +1 power for each friendly face-up Legend while fighting rival Units this turn.",
+    "programEffect": "synapse",
+    "quick": true,
+    "sellTag": true,
+    "retailImageUrl": "v3/retail-art/102.webp"
+  },
+  {
+    "nameZh": "取得控制權",
+    "type": "Program",
+    "color": "Green",
+    "tags": [
+      "QUICKHACK"
+    ],
+    "abilityZh": "【快速反應（Quick）】本回合 1 個對手單位奪取的委託骰數量減少 1。若該單位具有 AI、無人機或載具標籤，抽 1 張牌。",
+    "name": "Take Control",
+    "cost": 2,
+    "power": null,
+    "ram": 2,
+    "officialRulesEnglish": "{Quick} A rival Unit steals 1 fewer Gig this turn. If that Unit is an AI, DRONE, or VEHICLE, draw 1.",
+    "programEffect": "control",
+    "quick": true,
+    "sellTag": true,
+    "retailImageUrl": "v3/retail-art/103.webp"
   }
 ];
   const byName = new Map(cards.map(card=>[card.name,card]));

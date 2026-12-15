@@ -17,6 +17,10 @@
  // Printed costs stay unchanged for searches, triggers and deck construction.
  function playCost(state,who,card){
   const p=state[who],rival=state[who==='player'?'ai':'player'];
+  if(card.type==='Gear'&&card.tags?.includes('CYBERWARE')&&!p.playedCyberware){
+   const discount=p.units.reduce((n,u)=>n+(u.cyberDiscount||0),0);
+   if(discount)return Math.max(1,card.cost-discount);
+  }
   let discount=0;
   switch(card.discount){
    case 'highGigs':discount=p.gigs.filter(g=>g.value>=8).length;break;
@@ -146,6 +150,7 @@
   const dest=q.units.find(u=>u.id===targetId)||q.legends.find(l=>l.id===targetId);
   if(!Array.isArray(dest.gear))dest.gear=[];
   dest.gear.push(gear);
+  if(gear.tags?.includes('CYBERWARE'))q.playedCyberware=true;
   return success(next,[...paid.events,"裝備 "+card.name+" → "+dest.name]);
  }
  function playProgram(state,who,cardId,sources,opts={}){
@@ -155,13 +160,26 @@
   if(!card||card.type!=="Program")return fail("找不到程式卡");
   if(card.unimplementedEffect)return fail("此程式的效果尚未支援");
   if(card.programEffect){
-   if(!['industrial','surveillance','over-edge','shattered','trash-unit','spend-all-defeat','defeat-spent','bottom-lowest','lower-three','copy-gig','min-search','bottom-pair','defeat-four','defeat-weaker','lock-attack','pyramid','towerfall'].includes(card.programEffect))return fail('此程式的效果尚未支援');
+   if(!['memory','synapse','control','appetite','safety','bootleg','aftermath','industrial','surveillance','over-edge','shattered','trash-unit','spend-all-defeat','defeat-spent','bottom-lowest','lower-three','copy-gig','min-search','bottom-pair','defeat-four','defeat-weaker','lock-attack','pyramid','towerfall'].includes(card.programEffect))return fail('此程式的效果尚未支援');
    const paid=pay(state,who,playCost(state,who,card),sources);if(!paid.ok)return paid;const next=paid.state,q=next[who],events=paid.events;
    q.hand.splice(q.hand.findIndex(c=>c.id===cardId),1);
    (next.resolvingPrograms??=[]).push({who,card});
    const before=next.pendingEffects?.length||0;
    const detail={source:card.name,resolving:true};
    const rival=who==='player'?'ai':'player';
+   if(['memory','synapse','control'].includes(card.programEffect)){
+    E.queue(next,who,'legendTarget',{...detail,mode:card.programEffect});
+    if(card.programEffect==='memory'&&E.cred(next,who)%2===0)E.queue(next,who,'draw',{...detail,count:1});
+   }
+   if(card.programEffect==='appetite')q.appetite=(q.appetite||0)+1;
+   if(card.programEffect==='safety')q.safety=true;
+   if(card.programEffect==='bootleg'){
+    const top=q.deck.pop();
+    if(top)q.eddies.push({id:'eddie-'+top.id,ready:true,faceUp:false});
+    if(q.gigs.some(g=>g.value%2===0)&&q.gigs.some(g=>g.value%2===1))E.queue(next,who,'draw',{...detail,count:2});
+   }
+   if(card.programEffect==='aftermath')for(const side of [who,rival])
+    E.queue(next,side,'defeatUnit',{...detail,targetSides:[side],anyPower:true,ownOnly:true});
    if(card.programEffect==='defeat-four')E.queue(next,who,'defeatGroup',{...detail,max:next[rival].gigs.length>=q.gigs.length+2?2:1});
    if(card.programEffect==='defeat-weaker')E.queue(next,who,'defeatUnit',{...detail,targetSides:[rival],powerMax:Math.max(0,...q.units.map(E.cardPower))-1});
    if(card.programEffect==='lock-attack'){

@@ -11,6 +11,8 @@
  const mirror=s=>['the-heist','embracing-power'].includes(s.practiceKind)&&s.ai?.practiceBot?.kind==='mirror-the-heist';
  const supported=u=>!u.deferredEffect&&!u.unimplementedEffect&&!(u.gear||[]).some(g=>g.deferredEffect||g.unimplementedEffect);
  const power=u=>Math.max(0,A.unitStats(u).power);
+ const fightPower=(s,side,u)=>power(u)+(u.fightBoost||0)*s[side].legends.filter(l=>l.faceUp).length;
+ const stealCount=(u,n)=>power(u)<=0?0:Math.min(n,Math.max(0,Math.floor(power(u)/10)+1-(u.stealPenalty||0)));
  function restriction(s){
   if(!mirror(s))return '此戰鬥流程僅適用 The Heist 鏡像對手';
   if(['player','ai'].some(w=>s[w].units.some(u=>!supported(u))||s[w].legends.some(l=>l.faceUp&&!E.knownLegend(l))))return '場上含尚未支援的能力（如橫置裝備觸發），暫不結算鏡像戰鬥';
@@ -23,15 +25,15 @@
   if(!u.lag)return false;
   const rival=s[other(who)];
   if(rival.units.some(d=>d.suppressEarlyAttack))return true;
-  return !(earlyAttack(s,who,u)||(u.earlyGigAttackBehind&&rival.gigs.length>s[who].gigs.length));
+  return !(u.earlyUnitAttack||earlyAttack(s,who,u)||(u.earlyGigAttackBehind&&rival.gigs.length>s[who].gigs.length));
  }
  function targets(s,who,id){
   if(!['player','ai'].includes(who)||s.finished||s.pendingAttack||E.pending(s)||s.turn!==who||s.phase!=='main'||restriction(s))return {units:[],gigs:false};
   const u=s[who].units.find(u=>u.id===id);
   if(!u||u.cannotAttack||u.attackLockedBy||!u.ready||!supported(u)||lagBlocks(s,who,u)||(u.requiresProgram&&!s[who].playedProgram))return {units:[],gigs:false};
   const rival=other(who),defense=s[rival];
-  const gigs=!u.unitTargetsOnly&&defense.gigs.length>0;
-  if(u.lag&&!earlyAttack(s,who,u))
+  const gigs=!(u.lag&&u.earlyUnitAttack&&!earlyAttack(s,who,u))&&!u.unitTargetsOnly&&defense.gigs.length>0;
+  if(u.lag&&!u.earlyUnitAttack&&!earlyAttack(s,who,u))
    return {units:[],gigs:gigs&&!!u.earlyGigAttackBehind&&defense.gigs.length>s[who].gigs.length};
   const challenge=u.attackReadyBlockersAhead&&E.cred(s,who)>E.cred(s,rival);
   const units=defense.units.filter(d=>supported(d)&&(!d.ready||(challenge&&A.unitStats(d).blocker)));
@@ -62,7 +64,7 @@
  }
  function quicks(s){
   const p=context(s);if(!p)return [];
-  return s[p.defendingSide].hand.filter(c=>c.type==='Program'&&!c.unimplementedEffect&&['Floor It','Reboot Optics'].includes(c.name));
+  return s[p.defendingSide].hand.filter(c=>c.type==='Program'&&!c.unimplementedEffect&&(['Floor It','Reboot Optics','Safety Override'].includes(c.name)||['synapse','control'].includes(c.programEffect)));
  }
  function react(s,who,action){
   const p=context(s);if(!p||p.defendingSide!==who)return fail('目前不是你的防守反應時機');
@@ -84,8 +86,12 @@
    const u=next[p.attackingSide].units.find(u=>u.id===target);u.tempPowerModifier=(u.tempPowerModifier||0)-1;
    if(!q.deck.length){E.finish(next,other(who),'empty-deck',payment.events);return ok(next,[...payment.events,'Floor It 抽牌時牌庫已空，遊戲結束']);}
    q.hand.push(q.deck.pop());
-  }else q.pendingRebootOptics=(q.pendingRebootOptics||0)+1;
-  E.pump(next,payment.events);return ok(next,[...payment.events,'Quick：'+card.name+(card.name==='Floor It'?'，指定對手單位本回合戰力 -1，抽 1 張':'，本回合下一次對手單位交戰時保護己方單位'),...(!next.finished?['防守反應尚未結束']:[])]);
+  }else if(['control','synapse'].includes(card.programEffect)){
+   E.queue(next,who,'legendTarget',{source:card.name,mode:card.programEffect,resolving:true});
+   E.pump(next,payment.events);return ok(next,[...payment.events,'Quick：'+card.name]);
+  }else if(card.programEffect==='safety')q.safety=true;
+  else q.pendingRebootOptics=(q.pendingRebootOptics||0)+1;
+  E.pump(next,payment.events);return ok(next,[...payment.events,'Quick：'+card.name+(card.programEffect==='safety'?'，下次交戰落敗時擊敗對方單位':card.name==='Floor It'?'，指定對手單位本回合戰力 -1，抽 1 張':'，本回合下一次對手單位交戰時保護己方單位'),...(!next.finished?['防守反應尚未結束']:[])]);
  }
  function end(s,who,gigIds){
   const p=context(s);if(!p||p.defendingSide!==who)return fail('目前不是你的防守反應時機');
@@ -95,21 +101,28 @@
    const defender=rival.units.find(u=>u.id===attack.target.defenderId);
    if(!defender){events.push('防守單位已離場，攻擊結束');}
    else{
-    const ap=power(attacker),dp=power(defender),protectAttacker=owner.pendingRebootOptics>0||attacker.fightProtection,protectDefender=rival.pendingRebootOptics>0||defender.fightProtection;
+    const ap=fightPower(next,attack.attackingSide,attacker),dp=fightPower(next,who,defender),protectAttacker=owner.pendingRebootOptics>0||attacker.fightProtection,protectDefender=rival.pendingRebootOptics>0||defender.fightProtection;
     owner.pendingRebootOptics=0;rival.pendingRebootOptics=0;
     const defeat=(who,u)=>E.defeatUnit(next,who,u.id,events);
     events.push('單位交戰：'+attacker.name+' '+ap+' PWR vs '+defender.name+' '+dp+' PWR');
     // 11.4.2: fight triggers become pending, losers are defeated, then all
     // pending effects resolve (11.4.3 / 10.13). Do not draw before defeats.
-    if(ap>dp)E.wonFight(next,attack.attackingSide,attacker);else if(dp>ap)E.wonFight(next,who,defender);
-    if(ap<dp&&attacker.defeatWinner)E.queue(next,attack.attackingSide,'defeatWinner',{source:attacker.name,side:who,unitId:defender.id});
-    if(dp<ap&&defender.defeatWinner)E.queue(next,who,'defeatWinner',{source:defender.name,side:attack.attackingSide,unitId:attacker.id});
-    if(ap<=dp&&dp>0&&!protectAttacker)defeat(attack.attackingSide,attacker);
-    if(dp<=ap&&ap>0&&!protectDefender)defeat(who,defender);
+    const autoWin=(u,v)=>!!(u.winsCorpo&&v.tags?.includes('CORPO'));
+    const forced=Number(autoWin(attacker,defender))-Number(autoWin(defender,attacker));
+    const outcome=forced||ap-dp;
+    if(outcome){
+     const win=outcome>0?attack.attackingSide:who,lose=other(win);
+     const winner=outcome>0?attacker:defender,loser=outcome>0?defender:attacker;
+     E.wonFight(next,win,winner,outcome>0?ap-dp:dp-ap);
+     if(loser.defeatWinner||next[lose].safety)E.queue(next,lose,'defeatWinner',{source:loser.defeatWinner?loser.name:'Safety Override',side:win,unitId:winner.id});
+     delete next[lose].safety;
+    }
+    if(outcome<=0&&(dp>0||forced<0)&&!protectAttacker)defeat(attack.attackingSide,attacker);
+    if(outcome>=0&&(ap>0||forced>0)&&!protectDefender)defeat(who,defender);
     if(protectAttacker||protectDefender)events.push('交戰保護已套用；勝負仍依戰力比較');
    }
   }else{
-   const eligible=rival.gigs.filter(g=>!rival.chromeProtection||g.value<=power(attacker)),count=power(attacker)<=0?0:Math.min(eligible.length,Math.floor(power(attacker)/10)+1);
+   const eligible=rival.gigs.filter(g=>!rival.chromeProtection||g.value<=power(attacker)),count=stealCount(attacker,eligible.length);
    const ids=gigIds===undefined?eligible.slice().sort((a,b)=>b.value-a.value).slice(0,count).map(g=>g.id):gigIds;
    if(!Array.isArray(ids)||ids.length!==count||new Set(ids).size!==count||ids.some(id=>!eligible.some(g=>g.id===id)))return fail('反應結束後，請選擇正確數量且不重複的委託骰：'+count+' 顆');
    const stolen=rival.gigs.filter(g=>ids.includes(g.id));rival.gigs=rival.gigs.filter(g=>!ids.includes(g.id));owner.gigs.push(...stolen);
@@ -157,7 +170,7 @@
   }
   let ids;
   if(current.pendingAttack.target.kind==='gig'){
-   const a=current.player.units.find(u=>u.id===p.attackerId),eligible=current.ai.gigs.filter(g=>!current.ai.chromeProtection||g.value<=power(a)),count=power(a)<=0?0:Math.min(eligible.length,Math.floor(power(a)/10)+1);
+   const a=current.player.units.find(u=>u.id===p.attackerId),eligible=current.ai.gigs.filter(g=>!current.ai.chromeProtection||g.value<=power(a)),count=stealCount(a,eligible.length);
    ids=[...new Set([...(preferredGigIds||[]),...current.ai.gigs.map(g=>g.id)])].filter(id=>eligible.some(g=>g.id===id)).slice(0,count);
   }
   const resolved=end(current,'ai',ids);return resolved.ok?ok(resolved.state,[...events,...resolved.events]):resolved;
