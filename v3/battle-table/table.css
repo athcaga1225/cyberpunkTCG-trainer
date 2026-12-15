@@ -650,3 +650,42 @@ body:has(#dialog:not([hidden])) :is(.bt-ghost,.bt-fly,.bt-roll-layer,.bt-burst){
 
 /* your own cards preview on the right; the rival's stay on the left (the mulligan prompt owns the right side while it is open) */
 @media (min-width:761px){.bt-preview.is-right{left:auto;right:16px}body.is-soft-dialog .bt-preview.is-right,body.is-building .bt-preview.is-right{left:16px;right:auto}}
+
+/* ---------- deck builder: legend picker pop-up ---------- */
+.bt-legpop{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(4,4,6,.72)}
+.bt-legpop-box{display:flex;flex-direction:column;gap:12px;width:min(1080px,100%);max-height:100%;padding:18px 20px;background:#0f0e10;border:1px solid var(--line);border-top:2px solid var(--y);box-shadow:0 24px 60px rgba(0,0,0,.7)}
+.bt-legpop-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.bt-legpop-head>div:first-child{display:flex;align-items:baseline;gap:12px}
+.bt-legpop-head h3{margin:0;font-size:18px}
+.bt-legpop-count{margin:0;font:700 15px "Chakra Petch",sans-serif;color:var(--y)}
+.bt-legpop-caps{display:flex;gap:6px;flex-wrap:wrap}
+.bt-legpop-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bt-lp-slot{display:flex;align-items:center;gap:10px;min-height:58px;padding:5px 10px 5px 5px;border:1px solid #3d3739;background:#141416;color:#cfc8c5;font:500 13px "PingFang TC","Noto Sans TC",sans-serif;text-align:left}
+.bt-lp-slot img{width:34px;height:48px;object-fit:cover;object-position:top;border-radius:3px;flex:none}
+.bt-lp-slot span{flex:1;min-width:0;line-height:1.3}
+.bt-lp-slot b{flex:none;display:grid;place-items:center;width:26px;height:26px;border:1px solid currentColor;font-size:15px}
+.bt-lp-slot.is-on{border-color:var(--y);background:rgba(247,224,23,.1);color:var(--y);cursor:pointer}
+.bt-lp-slot.is-on:hover b{background:var(--y);color:#141402}
+.bt-lp-slot.is-empty{justify-content:center;border-style:dashed;color:var(--mute)}
+.bt-legpop-note{margin:0;font-size:12px;color:var(--y-soft)}
+.bt-legpop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;overflow-y:auto;min-height:0;padding:2px 4px 4px 2px}
+.bt-lp-card{position:relative}
+.bt-lp-pick{display:flex;flex-direction:column;gap:6px;width:100%;padding:5px;border:1px solid #3d3739;background:#141416;color:#cfc8c5;font:500 12px/1.3 "PingFang TC","Noto Sans TC",sans-serif;text-align:left;cursor:pointer}
+.bt-lp-pick img{width:100%;aspect-ratio:5 / 7;object-fit:cover;border-radius:4px}
+.bt-lp-pick:hover{border-color:#6d675f}
+.bt-lp-pick:focus-visible,.bt-lp-info:focus-visible{outline:1px solid var(--y);outline-offset:2px}
+.bt-lp-card.is-on .bt-lp-pick{border-color:var(--y);background:rgba(247,224,23,.1);color:var(--y);box-shadow:0 0 0 1px var(--y)}
+.bt-lp-card.is-on .bt-lp-pick::after{content:"✓";position:absolute;left:10px;top:10px;display:grid;place-items:center;width:24px;height:24px;background:var(--y);color:#141402;font-weight:800}
+.bt-legpop-grid.is-full .bt-lp-card:not(.is-on) .bt-lp-pick{opacity:.4;cursor:not-allowed}
+.bt-lp-info{position:absolute;right:10px;top:10px;width:24px;height:24px;padding:0;border:1px solid #6d675f;border-radius:50%;background:rgba(10,10,12,.85);color:#e8e2e0;font:700 12px/1 "Chakra Petch",sans-serif;cursor:pointer}
+.bt-lp-info:hover{border-color:var(--y);color:var(--y)}
+.bt-legpop-foot{display:flex;justify-content:flex-end}
+.bt-legpop-foot .bt-primary{min-width:120px}
+@media (max-width:760px){
+  .bt-legpop{padding:0;align-items:stretch}
+  .bt-legpop-box{padding:14px 12px calc(12px + env(safe-area-inset-bottom));border:0;border-top:2px solid var(--y)}
+  .bt-legpop-slots{grid-template-columns:1fr}
+  .bt-lp-slot{min-height:48px}
+  .bt-legpop-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .bt-legpop-foot .bt-primary{width:100%}
+}

@@ -980,7 +980,7 @@ const starterDeck=k=>{const P_=k==='theHeist'?HP:EPD,cards={};const d=k==='theHe
   const legs=Object.values(RETAIL).filter(r=>r.deck===d&&r.isLegend).map(r=>r.name);return {legends:legs,cards};};
 function openBuilder(){
   if(!Object.keys(RETAIL).length)return say('卡片資料還在載入，請稍等一下再試');
-  const saved=loadCustom();B={draft:saved?JSON.parse(JSON.stringify(saved)):starterDeck('theHeist'),filter:'all',type:'all',cost:'all',q:'',usable:false,legOpen:null};$('bdSearch').value='';
+  const saved=loadCustom();B={draft:saved?JSON.parse(JSON.stringify(saved)):starterDeck('theHeist'),filter:'all',type:'all',cost:'all',q:'',usable:false,legOpen:null,legPop:false};$('bdSearch').value='';
   closeDialog();$('builder').hidden=false;document.body.classList.add('is-building');renderBuilder();$('builderTitle').focus();
   {const todo=[...Object.values(RETAIL).filter(r=>!EXTRA.has(r.name)).map(r=>facts(r.name).full)].filter(u=>u&&!FULL_OK.has(u));const next=()=>{const u=todo.shift();if(!u||!B)return;const im=new Image();im.src=u;(im.decode?im.decode():Promise.resolve()).then(()=>{FULL_OK.add(u);idle(next);},()=>idle(next));};idle(next);}
 }
@@ -989,20 +989,46 @@ function renderBuilder(){
   if(!B)return;const d=B.draft,chk=deckCheck(d);
   $('bdCount').textContent=chk.total;$('bdCount').parentNode.classList.toggle('is-bad',chk.total<40||chk.total>50);
   $('bdCaps').replaceChildren(...Object.keys(COLORS).map(c=>{const t=el('span','bt-cap is-'+c.toLowerCase()+((chk.cap[c]||0)?'':' is-zero'));t.append(el('i'),document.createTextNode(COLORS[c]+' RAM ≤ '+(chk.cap[c]||0)));return t;}));
-  // legends: collapsed shows the 3 picks (and empty slots); expanded lists every Legend
-  const allLeg=LEGEND_POOL(),open=B.legOpen||d.legends.length<3&&B.legOpen!==false;
-  const legTile=l=>{const on=d.legends.includes(l.name),f=facts(l);
-    /* same as main cards: tapping the card only shows it, the +/− chip picks or drops it */
-    const b=el('div','bt-bd-leg'+(on?' is-on':'')),pic=el('button','bt-bd-legpic'),tg=el('button','bt-chip bt-sm',on?'−':'+');pic.type=tg.type='button';
+  // legends: the row always shows the 3 slots; picking happens in a pop-up with the whole list
+  const allLeg=LEGEND_POOL();
+  const toggleLeg=name=>{if(d.legends.includes(name))d.legends=d.legends.filter(n=>n!==name);else{if(d.legends.some(n=>legendName(n)===legendName(name)))return bsay('同名傳奇卡只能選一張，請先取消原本的版本。');if(d.legends.length>=3)return bsay('傳奇卡最多 3 張，先取消一張');d.legends.push(name);}renderBuilder();};
+  const openPop=()=>{B.legPop=true;B.peek=null;renderBuilder();};
+  const legTile=l=>{const f=facts(l);
+    /* same as main cards: tapping the card only shows it, the − chip drops it */
+    const b=el('div','bt-bd-leg is-on'),pic=el('button','bt-bd-legpic'),tg=el('button','bt-chip bt-sm','−');pic.type=tg.type='button';
     pic.append(cardImg(f),el('span',null,f.zh));pic.dataset.peek=l.name;pic.setAttribute('aria-label','查看 '+f.zh);
     pic.addEventListener('click',()=>{B.peek=B.peek===l.name?null:l.name;peekRefresh();});
-    tg.setAttribute('aria-pressed',String(on));tg.setAttribute('aria-label',(on?'取消 ':'選用 ')+f.zh);
-    tg.addEventListener('click',()=>{if(on)d.legends=d.legends.filter(n=>n!==l.name);else{if(d.legends.some(n=>legendName(n)===legendName(l.name)))return bsay('同名傳奇卡只能選一張，請先取消原本的版本。');if(d.legends.length>=3)return bsay('傳奇卡最多 3 張，先取消一張');d.legends.push(l.name);if(d.legends.length===3)B.legOpen=false;}renderBuilder();});
+    tg.setAttribute('aria-label','取消 '+f.zh);tg.addEventListener('click',()=>toggleLeg(l.name));
     b.append(pic,tg);return b;};
   const picked=d.legends.map(n=>allLeg.find(l=>l.name===n)).filter(Boolean);
-  $('bdLegends').replaceChildren(...(open?[...picked,...allLeg.filter(l=>!d.legends.includes(l.name))].map(legTile):[...picked.map(legTile),...Array.from({length:3-picked.length},()=>{const e=el('button','bt-bd-leg is-empty','＋ 選擇傳奇');e.type='button';e.addEventListener('click',()=>{B.legOpen=true;renderBuilder();});return e;})]));
+  const empty=()=>{const e=el('button','bt-bd-leg is-empty','＋ 選擇傳奇');e.type='button';e.addEventListener('click',openPop);return e;};
+  $('bdLegends').replaceChildren(...picked.map(legTile),...Array.from({length:3-picked.length},empty));
   $('bdLegCount').textContent=d.legends.length+' / 3';
-  const more=$('bdLegMore');more.textContent=open?'收合':'更換傳奇（共 '+allLeg.length+' 張）';more.setAttribute('aria-expanded',String(open));
+  const more=$('bdLegMore');more.textContent='更換傳奇（共 '+allLeg.length+' 張）';more.setAttribute('aria-expanded',String(!!B.legPop));
+  let pop=$('bdLegPop');
+  if(B.legPop){
+    const fresh=!pop;if(fresh){pop=el('div','bt-legpop');pop.id='bdLegPop';pop.setAttribute('role','dialog');pop.setAttribute('aria-modal','true');pop.setAttribute('aria-label','選擇傳奇');
+      pop.addEventListener('click',e=>{if(e.target===pop)closeLegPop();});$('builder').append(pop);}
+    const keep=pop.querySelector('.bt-legpop-grid')?.scrollTop||0;
+    const box=el('div','bt-legpop-box'),head=el('header','bt-legpop-head'),full=d.legends.length>=3;
+    const title=el('div');title.append(el('h3',null,'選擇傳奇'),el('p','bt-legpop-count',d.legends.length+' / 3'));
+    const caps=el('div','bt-legpop-caps');caps.append(...[...$('bdCaps').children].map(n=>n.cloneNode(true)));
+    head.append(title,caps);
+    const slots=el('div','bt-legpop-slots');
+    slots.append(...picked.map(l=>{const f=facts(l),t=el('button','bt-lp-slot is-on');t.type='button';t.append(cardImg(f),el('span',null,f.zh),el('b',null,'−'));t.setAttribute('aria-label','取消 '+f.zh);t.addEventListener('click',()=>toggleLeg(l.name));return t;}),
+      ...Array.from({length:3-picked.length},()=>el('div','bt-lp-slot is-empty','空位')));
+    const note=el('p','bt-legpop-note',full?'已選滿 3 張。要換的話，先點上面的一張取消。':'點卡片選用，再點一次取消；ⓘ 看能力。');
+    const grid=el('div','bt-legpop-grid'+(full?' is-full':''));
+    grid.append(...allLeg.map(l=>{const f=facts(l),on=d.legends.includes(l.name),c=el('div','bt-lp-card'+(on?' is-on':''));
+      const pick=el('button','bt-lp-pick');pick.type='button';pick.append(cardImg(f),el('span',null,f.zh));pick.setAttribute('aria-pressed',String(on));pick.setAttribute('aria-label',(on?'取消 ':'選用 ')+f.zh);
+      pick.addEventListener('click',()=>toggleLeg(l.name));
+      const info=el('button','bt-lp-info','i');info.type='button';info.dataset.peek=l.name;info.setAttribute('aria-label','查看 '+f.zh);info.addEventListener('click',e=>{e.stopPropagation();B.peek=B.peek===l.name?null:l.name;peekRefresh();});
+      c.append(pick,info);return c;}));
+    const foot=el('footer','bt-legpop-foot'),done=el('button','bt-primary bt-sm','完成');done.type='button';done.addEventListener('click',closeLegPop);foot.append(done);
+    box.append(head,slots,note,grid,foot);pop.replaceChildren(box);grid.scrollTop=keep;
+    if(fresh&&!calm())box.animate([{opacity:0,transform:'translateY(10px) scale(.98)'},{opacity:1,transform:'none'}],{duration:180,easing:'ease-out'});
+    if(fresh)done.focus();
+  }else if(pop)pop.remove();
   // pool
   const pool=Object.values(RETAIL).filter(r=>!r.isLegend&&mainSpec(r.name)).sort((a,b)=>(a.retailCost??0)-(b.retailCost??0)||a.name.localeCompare(b.name));
   document.querySelectorAll('#bdFilter button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.f===B.filter)));
@@ -1045,7 +1071,8 @@ function peekRefresh(){
   let x,y;
   if(node.closest('.bt-bd-legrow')){x=r.left;y=row.bottom+10;}
   else{x=r.left+r.width/2<innerWidth/2?r.right+12:r.left-12-w;y=r.top;}
-  x=Math.max(M,Math.min(x,innerWidth-w-M));y=Math.max(row.bottom+10,Math.min(y,innerHeight-h-M));
+  const minY=node.closest('.bt-legpop')?M:row.bottom+10;
+  x=Math.max(M,Math.min(x,innerWidth-w-M));y=Math.max(minY,Math.min(y,innerHeight-h-M));
   pv.style.left=Math.round(x)+'px';pv.style.top=Math.round(y)+'px';pv.style.right='auto';
 }
 function bsay(t){$('bdMsg').textContent=t;clearTimeout(bsay.t);bsay.t=setTimeout(()=>{$('bdMsg').textContent='';},3000);}
@@ -1056,14 +1083,15 @@ $('bdType').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 $('bdCost').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!B)return;B.cost=b.dataset.c;renderBuilder();});
 $('bdUsable').addEventListener('click',()=>{if(!B)return;B.usable=!B.usable;renderBuilder();});
 $('bdSearch').addEventListener('input',e=>{if(!B)return;B.q=e.target.value;renderBuilder();});
-$('bdLegMore').addEventListener('click',()=>{if(!B)return;const open=B.legOpen||B.draft.legends.length<3&&B.legOpen!==false;B.legOpen=!open;renderBuilder();});
+$('bdLegMore').addEventListener('click',()=>{if(!B)return;B.legPop=true;B.peek=null;renderBuilder();});
+function closeLegPop(){if(!B)return;B.legPop=false;B.peek=null;peekRefresh();renderBuilder();$('bdLegMore').focus();}
 $('bdFromHeist').addEventListener('click',()=>{B.draft=starterDeck('theHeist');renderBuilder();});
 $('bdFromPower').addEventListener('click',()=>{B.draft=starterDeck('embracingPower');renderBuilder();});
 $('bdClear').addEventListener('click',()=>{B.draft={legends:[],cards:{}};renderBuilder();});
 $('bdCancel').addEventListener('click',closeBuilder);
 $('bdSave').addEventListener('click',()=>{if(!deckCheck(B.draft).ok)return;try{localStorage.setItem(CUSTOM_KEY,JSON.stringify(B.draft));}catch(e){}
   DECK.me='custom';try{localStorage.setItem('nct-bt-decks',JSON.stringify(DECK));}catch(e){}pv.style.top=pv.style.left=pv.style.right='';B=null;$('builder').hidden=true;document.body.classList.remove('is-building');hidePreview();startNew();render();openDialog();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&B){e.stopImmediatePropagation();if(B.peek){B.peek=null;peekRefresh();}else closeBuilder();}},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&B){e.stopImmediatePropagation();if(B.peek){B.peek=null;peekRefresh();}else if(B.legPop)closeLegPop();else closeBuilder();}},true);
 $('builder').addEventListener('click',e=>{if(B&&B.peek&&e.target===$('builder')){B.peek=null;peekRefresh();}});
 
 /* ---------- sound + settings buttons ---------- */
