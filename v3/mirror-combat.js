@@ -98,7 +98,7 @@
   }else if(['control','synapse'].includes(card.programEffect)){
    E.queue(next,who,'legendTarget',{source:card.name,mode:card.programEffect,resolving:true});
    return resolveQuick();
-  }else if(card.programEffect==='safety')q.safety=true;
+  }else if(card.programEffect==='safety')q.safety=(q.safety||0)+1;
   else q.pendingRebootOptics=(q.pendingRebootOptics||0)+1;
   E.queueProgramCompletion(next,who,card);
   E.pump(next,payment.events);return ok(next,[...payment.events,'Quick：'+card.name+(card.programEffect==='safety'?'，下次交戰落敗時擊敗對方單位':card.name==='Floor It'?'，指定對手單位本回合戰力 -1，抽 1 張':'，本回合下一次對手單位交戰時保護己方單位'),...(!next.finished?['防守反應尚未結束']:[])]);
@@ -125,7 +125,10 @@
      const win=outcome>0?attack.attackingSide:who,lose=other(win);
      const winner=outcome>0?attacker:defender,loser=outcome>0?defender:attacker;
      E.wonFight(next,win,winner,outcome>0?ap-dp:dp-ap);
-     if(loser.defeatWinner||next[lose].safety)E.queue(next,lose,'defeatWinner',{source:loser.defeatWinner?loser.name:'Safety Override',side:win,unitId:winner.id});
+     // Each defeat can consume a separate replacement on the winner.
+     const defeatWinner=source=>E.queue(next,lose,'defeatWinner',{source,side:win,unitId:winner.id});
+     if(loser.defeatWinner)defeatWinner(loser.name);
+     for(let i=0;i<next[lose].safety;i++)defeatWinner('Safety Override');
      delete next[lose].safety;
     }
     if(outcome<=0&&(dp>0||forced<0)&&!protectAttacker)defeat(attack.attackingSide,attacker);
