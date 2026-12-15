@@ -37,6 +37,8 @@ on:
       - 'v3/index.html'
       - 'v3/battle-table/**'
       - 'tests/v3-battle-table.test.js'
+      - 'tests/v3-report-replay.test.js'
+      - 'scripts/replay-battle-report.cjs'
       - 'tests/v3-extra-cards.test.js'
       - 'rules-core.js'
       - 'localization.js'
@@ -142,6 +144,8 @@ jobs:
 
       - name: Verify battle table assets, script syntax and element ids
         run: node tests/v3-battle-table.test.js
+      - name: Verify offline battle report replay
+        run: node tests/v3-report-replay.test.js
       - name: Verify additional retail card effects and thumbnails
         run: node tests/v3-extra-cards.test.js
       - name: Verify V3 shared typography and CSS priority policy
