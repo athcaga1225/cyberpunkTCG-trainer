@@ -689,8 +689,10 @@ const idle=fn=>('requestIdleCallback' in window?requestIdleCallback(fn,{timeout:
 function hidePreview(){pvTimer=setTimeout(()=>{pv.hidden=true;document.body.classList.remove('is-hand-preview');},60);}
 function previewOn(node,card){
   const inHand=()=>!!node.closest('#hand,#builder');
+  // the rival's cards open their preview on the left, yours (hand, field, legends) on the right
+  const mine=()=>!!node.closest('#hand,#myUnits,#myLegends,#myField,#myDeck,#myTrash');
   const on=()=>{showPreview(card);document.body.classList.toggle('is-hand-preview',inHand());
-    pv.style.top=pv.style.left=pv.style.right='';};
+    pv.style.top=pv.style.left=pv.style.right='';pv.classList.toggle('is-right',mine());};
   node.addEventListener('mouseenter',on);node.addEventListener('mouseleave',hidePreview);
   node.addEventListener('focus',()=>{if(node.matches(':focus-visible'))on();});node.addEventListener('blur',hidePreview);
 }
@@ -982,7 +984,7 @@ function openBuilder(){
   closeDialog();$('builder').hidden=false;document.body.classList.add('is-building');renderBuilder();$('builderTitle').focus();
   {const todo=[...Object.values(RETAIL).filter(r=>!EXTRA.has(r.name)).map(r=>facts(r.name).full)].filter(u=>u&&!FULL_OK.has(u));const next=()=>{const u=todo.shift();if(!u||!B)return;const im=new Image();im.src=u;(im.decode?im.decode():Promise.resolve()).then(()=>{FULL_OK.add(u);idle(next);},()=>idle(next));};idle(next);}
 }
-function closeBuilder(){pv.style.top=pv.style.left=pv.style.right='';B=null;$('builder').hidden=true;document.body.classList.remove('is-building');hidePreview();openDialog();}
+function closeBuilder(){pv.style.top=pv.style.left=pv.style.right='';pv.classList.remove('is-right');B=null;$('builder').hidden=true;document.body.classList.remove('is-building');hidePreview();openDialog();}
 function renderBuilder(){
   if(!B)return;const d=B.draft,chk=deckCheck(d);
   $('bdCount').textContent=chk.total;$('bdCount').parentNode.classList.toggle('is-bad',chk.total<40||chk.total>50);
