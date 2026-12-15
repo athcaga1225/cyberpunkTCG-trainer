@@ -86,6 +86,96 @@
     "abilityZh": "（裝備至友方單位或正面朝上的傳奇角色。）裝備此卡的單位或傳奇角色被橫置時，抽一張牌。",
     "officialRulesEnglish": "(Equip to a friendly Unit or face-up Legend.) When this Unit or Legend is spent, draw 1.",
     "retailImageUrl": "v3/retail-art/129.webp"
+  },
+  {
+    "name": "6th Street Recruits",
+    "nameZh": "六街遊俠新兵",
+    "type": "Unit",
+    "color": "Red",
+    "tags": [
+      "6TH STREET",
+      "GANGER"
+    ],
+    "cost": 4,
+    "power": 6,
+    "ram": 1,
+    "sellTag": false,
+    "friendlyD6Boost": true,
+    "abilityZh": "每當一個友方單位奪取一顆六面委託骰（d6），使一顆委託骰的點數最多提高 6。",
+    "officialRulesEnglish": "When a friendly Unit steals a d6, increase a Gig by up to 6.",
+    "retailImageUrl": "v3/retail-art/006.webp"
+  },
+  {
+    "name": "Kerry Eurodyne: The Last Rockerboy",
+    "nameZh": "凱瑞・歐羅迪恩：最後的搖滾客",
+    "type": "Unit",
+    "color": "Red",
+    "tags": [
+      "ROCKER",
+      "SAMURAI"
+    ],
+    "cost": 4,
+    "power": 5,
+    "ram": 1,
+    "sellTag": false,
+    "spendEffect": "draw-two-at-eight",
+    "abilityZh": "【橫置（Spend）】如果你控制至少一顆點數為 8 以上的委託骰，抽 2 張牌。",
+    "officialRulesEnglish": "{Spend} If you control a Gig with 8+ value, draw 2.",
+    "retailImageUrl": "v3/retail-art/012.webp"
+  },
+  {
+    "name": "Valentino Guerrera",
+    "nameZh": "瓦倫提諾幫戰士",
+    "type": "Unit",
+    "color": "Red",
+    "tags": [
+      "GANGER",
+      "VALENTINO"
+    ],
+    "cost": 3,
+    "power": 4,
+    "ram": 2,
+    "sellTag": false,
+    "attackReadyBlockersAhead": true,
+    "abilityZh": "如果你的街頭聲望高於對手，此單位可以攻擊具有【攔截（Blocker）】能力且處於就緒狀態的單位。",
+    "officialRulesEnglish": "If you have more ☆ (Street Cred) than a Rival, this Unit can attack ready Units with {Blocker}.",
+    "retailImageUrl": "v3/retail-art/021.webp"
+  },
+  {
+    "name": "Maelstrom Goons",
+    "nameZh": "漩戰幫小嘍囉",
+    "type": "Unit",
+    "color": "Yellow",
+    "tags": [
+      "GANGER",
+      "MAELSTROM"
+    ],
+    "cost": 3,
+    "power": 3,
+    "ram": 2,
+    "sellTag": false,
+    "equippedStealDiscard": true,
+    "abilityZh": "每當此單位奪取委託骰時，若它有裝備，一名對手棄 1 張牌。",
+    "officialRulesEnglish": "When this Unit steals a Gig, if it's equipped, a Rival discards 1.",
+    "retailImageUrl": "v3/retail-art/049.webp"
+  },
+  {
+    "name": "Nadia: Fighting Through Grief",
+    "nameZh": "娜迪亞：走出悲傷",
+    "type": "Unit",
+    "color": "Green",
+    "tags": [
+      "MEDTECH",
+      "TRAUMA TEAM"
+    ],
+    "cost": 6,
+    "power": 8,
+    "ram": 2,
+    "sellTag": false,
+    "earlyGigAttackBehind": true,
+    "abilityZh": "若對手控制的委託骰數量比你多，此單位在打出的當回合便可攻擊對手的委託區。",
+    "officialRulesEnglish": "If a Rival controls more Gigs than you, this Unit can attack their Gig area the turn it's played.",
+    "retailImageUrl": "v3/retail-art/083.webp"
   }
 ];
   const byName = new Map(cards.map(card=>[card.name,card]));

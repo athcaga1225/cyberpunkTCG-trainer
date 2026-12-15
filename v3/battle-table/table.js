@@ -196,7 +196,7 @@ function clickMyUnit(u){
   if(!myMain())return;
   const t=C.targets(s,'player',u.id);
   if(!t.gigs&&!t.units.length){
-    return say(u.lag&&!u.goSolo&&!u.adrenaline?'這個單位剛登場（Lag），這回合不能攻擊':!u.ready?'這個單位已橫置，不能攻擊':'現在沒有合法的攻擊目標（對手單位必須是橫置的）');
+    return say(u.attackReadyBlockersAhead&&u.ready&&!u.lag?'攻擊就緒的攔截單位時，你的街頭聲望必須高於對手。':u.lag&&!u.goSolo&&!u.adrenaline?'這個單位剛登場（Lag），這回合不能攻擊':!u.ready?'這個單位已橫置，不能攻擊':'現在沒有合法的攻擊目標（對手單位必須是橫置的）');
   }
   UI.legend=null;UI.attacker=UI.attacker===u.id?null:u.id;render();
 }
@@ -260,10 +260,11 @@ function unitNode(u,mine){
   const f=facts(u),w=el('div','bt-unit');w.dataset.id=u.id;w.classList.toggle('is-spent',!u.ready);
   const c=el('figure','bt-card');c.tabIndex=0;c.append(el('figcaption',null,f.zh),cardImg(f));
   c.append(el('i','bt-power',String(C.power(u))));
-  if(u.lag&&!u.goSolo&&!u.adrenaline)c.append(el('i','bt-lag','LAG'));
+  const showLag=u.lag&&!u.goSolo&&!u.adrenaline&&!(u.earlyGigAttackBehind&&s[mine?'ai':'player'].gigs.length>s[mine?'player':'ai'].gigs.length);
+  if(showLag)c.append(el('i','bt-lag','LAG'));
   previewOn(c,u);w.append(c);
   (u.gear||[]).forEach((g,gi)=>{const t=el('button','bt-gear',facts(g).zh);t.type='button';t.style.setProperty('--gi',-gi);previewOn(t,g);w.append(t);});
-  if(mine){w.dataset.drop='myUnit';c.setAttribute('role','button');c.setAttribute('aria-label',f.zh+'，戰力 '+C.power(u)+(u.ready?'，就緒':'，已橫置')+(u.lag&&!u.adrenaline?'，Lag':''));
+  if(mine){w.dataset.drop='myUnit';c.setAttribute('role','button');c.setAttribute('aria-label',f.zh+'，戰力 '+C.power(u)+(u.ready?'，就緒':'，已橫置')+(showLag?'，Lag':''));
     w.addEventListener('click',e=>{if(e.target.closest('.bt-gear'))return;clickMyUnit(u);});c.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clickMyUnit(u);}});}
   else{w.dataset.drop='rivalUnit';w.addEventListener('click',()=>actOnTarget('rivalUnit',u.id));}
   return w;

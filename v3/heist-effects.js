@@ -92,6 +92,8 @@
  function spend(s,who,u){
   if(!u.ready)return false;
   u.ready=false;
+  if(active(s)&&u.spendEffect==='draw-two-at-eight'&&s[who].gigs.some(g=>g.value>=8))
+   queue(s,who,'draw',{source:u.name,count:2});
   if(active(s))for(const g of u.gear||[]){
    if(g.spendEffect==="draw-one")queue(s,who,"draw",{source:g.name,count:1});
    if(g.spendEffect==='faceplate')queue(s,who,'adjust',{source:g.name,min:-1,max:1,drawOnDistinct:3});
@@ -195,7 +197,7 @@
    else events.push('選擇不免費呼叫傳奇');
   }else if(e.type==='discard'){
    const index=p.hand.findIndex(c=>c.id===choice.cardId);if(index<0)return '請從目前手牌選擇一張棄牌';
-   const [card]=p.hand.splice(index,1);(p.trash??=[]).push(card);events.push('Evelyn 棄置 '+card.name);
+   const [card]=p.hand.splice(index,1);(p.trash??=[]).push(card);events.push((e.source||'Evelyn')+' 棄置 '+card.name);
   }else if(e.type==='readyEddies'){
    const ids=choice.eddieIds||[],count=Math.min(e.count,cards.length);
    if(!Array.isArray(ids)||ids.length!==count||new Set(ids).size!==count||ids.some(id=>!cards.some(c=>c.id===id)))return '請選擇 '+count+' 張已使用的 Eddie';
