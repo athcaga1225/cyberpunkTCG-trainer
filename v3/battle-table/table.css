@@ -789,3 +789,26 @@ body:has(#dialog:not([hidden])) :is(.bt-ghost,.bt-fly,.bt-roll-layer,.bt-burst){
 @media (prefers-reduced-motion:reduce){.bt-bd-card.is-jump .bt-bd-pic{animation:none;outline:2px solid var(--y)}}
 /* deck list: the scrollbar rides in the builder's right margin instead of beside the ×N */
 @media (min-width:761px){.bt-bd-list{margin-right:-14px;padding-right:10px}}
+
+/* legends panel: narrower and centred, bigger card in the details, colour tabs over the list */
+@media (min-width:761px){
+  .bt-bd-legends{max-width:1100px;margin:0 auto}
+  .bt-bd-legpool{grid-template-columns:minmax(420px,1fr) minmax(0,1.05fr)}
+  .bt-bd-legdetail{grid-template-columns:minmax(200px,236px) minmax(0,1fr)}
+}
+.bt-bd-legleft{display:flex;flex-direction:column;gap:8px;min-width:0}
+.bt-bd-legtabs{display:flex;gap:2px;border-bottom:1px solid #2c2a2e}
+.bt-bd-legtabs button{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;background:none;border:0;color:#a9a294;font:600 14px "PingFang TC","Noto Sans TC",sans-serif;cursor:pointer}
+.bt-bd-legtabs button small{font:600 11px "Chakra Petch",sans-serif;color:#6d675f}
+.bt-bd-legtabs button:hover{color:#f4f2ef}
+.bt-bd-legtabs button[aria-pressed="true"]{color:var(--y);box-shadow:inset 0 -2px 0 var(--y)}
+.bt-bd-legtabs button[aria-pressed="true"] small{color:var(--y-soft)}
+.bt-bd-legtabs button:focus-visible{outline:1px solid var(--y);outline-offset:-1px}
+@media (max-width:760px){.bt-bd-legtabs button{flex:1;justify-content:center;padding:0 4px}}
+/* phone: one Legend per row, with its art back */
+@media (max-width:760px){
+  .bt-bd-leglist{grid-template-columns:1fr}
+  .bt-bd-legline img{display:block;width:30px;height:42px}
+  .bt-bd-legline{gap:10px;padding-left:6px}
+}
+@media (max-width:760px){.bt-bd-legrow,.bt-bd-legrow:has(.bt-bd-legpool){align-items:stretch}.bt-bd-legrow:has(.bt-bd-legpool) .bt-bd-lbl{margin-top:0}}

@@ -1025,8 +1025,15 @@ function renderBuilder(){
   const kids=[slots];
   if(open){const full=d.legends.length>=3,pool=el('div','bt-bd-legpool'+(full?' is-full':''));
     if(!B.legView||!allLeg.some(l=>l.name===B.legView))B.legView=(picked[0]||allLeg[0]||{}).name;
+    // colour tabs over the list: the Legends' colours set the deck's RAM, so that is the natural way to narrow 26 cards
+    const COLS=[['all','全部'],['Red','紅'],['Green','綠'],['Blue','藍'],['Yellow','黃']],lc=B.legColor||'all';
+    const tabs=el('div','bt-bd-legtabs');tabs.setAttribute('role','group');tabs.setAttribute('aria-label','傳奇顏色');
+    tabs.append(...COLS.map(([k,t])=>{const n=k==='all'?allLeg.length:allLeg.filter(l=>colorOf(l)===k).length,b=el('button',null);b.type='button';b.setAttribute('aria-pressed',String(lc===k));
+      if(k!=='all')b.append(el('i','bt-dot is-'+k.toLowerCase()));b.append(document.createTextNode(t),el('small',null,String(n)));
+      b.addEventListener('click',()=>{B.legColor=k;renderBuilder();});return b;}));
+    const shown=lc==='all'?allLeg:allLeg.filter(l=>colorOf(l)===lc);
     const list=el('div','bt-bd-leglist');list.setAttribute('role','list');
-    list.append(...allLeg.map(l=>{const f=facts(l),on=d.legends.includes(l.name),[who,title]=split(f.zh),row=el('div','bt-bd-legitem'+(on?' is-on':'')+(B.legView===l.name?' is-view':''));row.setAttribute('role','listitem');
+    list.append(...shown.map(l=>{const f=facts(l),on=d.legends.includes(l.name),[who,title]=split(f.zh),row=el('div','bt-bd-legitem'+(on?' is-on':'')+(B.legView===l.name?' is-view':''));row.setAttribute('role','listitem');
       const pic=el('button','bt-bd-legline');pic.type='button';pic.dataset.peek=l.name;pic.setAttribute('aria-label','查看 '+f.zh);
       const txt=el('span','bt-bd-slottxt');txt.append(el('b',null,who),el('small',null,title));
       pic.append(el('i','bt-dot is-'+(colorOf(l)||'none').toLowerCase()),cardImg(f),txt);
@@ -1040,7 +1047,8 @@ function renderBuilder(){
       [['費用',f.cost],['戰力',f.power],['RAM',f.ram]].forEach(([k,v])=>{if(v==null||v==='')return;const box=el('div','bt-pv-stat');box.append(el('span',null,k),el('b',null,String(v)));stats.append(box);});
       const act=el('button',on?'bt-chip bt-sm':'bt-primary bt-sm',on?'取消選用':full?'已選滿 3 張':'選用這張傳奇');act.type='button';act.disabled=!on&&full;act.addEventListener('click',()=>toggleLeg(vl.name,on));
       info.append(el('h3',null,f.zh),el('p','bt-pv-en',f.name),stats,el('p','bt-pv-text',f.text||f.textEn||''),act);det.append(pic,info);}
-    pool.append(list,det);kids.push(pool);
+    const left=el('div','bt-bd-legleft');left.append(tabs,list);
+    pool.append(left,det);kids.push(pool);
     const keep=$('bdLegends').querySelector('.bt-bd-leglist')?.scrollTop||0;queueMicrotask(()=>{list.scrollTop=keep;});
     if(!B.legWasOpen&&!calm())pool.animate([{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:180,easing:'ease-out'});}
   B.legWasOpen=open;$('builder').classList.toggle('is-legopen',open);
