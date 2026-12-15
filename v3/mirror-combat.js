@@ -125,7 +125,9 @@
      const win=outcome>0?attack.attackingSide:who,lose=other(win);
      const winner=outcome>0?attacker:defender,loser=outcome>0?defender:attacker;
      E.wonFight(next,win,winner,outcome>0?ap-dp:dp-ap);
-     if(loser.defeatWinner||next[lose].safety)E.queue(next,lose,'defeatWinner',{source:loser.defeatWinner?loser.name:'Safety Override',side:win,unitId:winner.id});
+     // The losing Unit's own ability and Safety Override are separate defeats: a replacement (e.g. Deadman Transmitter) only stops one.
+     if(loser.defeatWinner)E.queue(next,lose,'defeatWinner',{source:loser.name,side:win,unitId:winner.id});
+     if(next[lose].safety)E.queue(next,lose,'defeatWinner',{source:'Safety Override',side:win,unitId:winner.id});
      delete next[lose].safety;
     }
     if(outcome<=0&&(dp>0||forced<0)&&!protectAttacker)defeat(attack.attackingSide,attacker);

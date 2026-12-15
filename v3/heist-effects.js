@@ -118,6 +118,7 @@
    function add(mode,cost,label,fast=false,card=h){
     if((main||fast)&&funds(p,h.id).length>=cost)out.push({mode,cost,label,id:h.id,source:card.name,host:h.id});
    }
+   if(h.spendEffect==='draw-two-at-eight')add('kerryDraw',0,'抽 2 張（需 8+ 委託骰）');
    switch(h.abilityKey){
     case 'johnny':add('johnny',Math.max(0,2-p.gigs.filter(g=>g.value>=8).length),'登場回合攻擊單位');break;
     case 'dum':add('dum',1,'依裝備增加戰力',true);break;
@@ -140,6 +141,7 @@
   const n=result.state,p=n[who],h=hosts(p).find(x=>x.id===id);
   spend(n,who,h);
   if(mode==='minDiscount')p.minDiscount=(p.minDiscount||0)+p.gigs.filter(g=>g.value===1).length;
+  else if(mode==='kerryDraw'){if(p.gigs.some(g=>g.value>=8))queue(n,who,'draw',{source:a.source,count:2,resolving:true});}
   else{
    queue(n,who,'ability',{mode,source:a.source,host:id,amount:cardPower(h),resolving:true});
    n.pendingEffects.unshift(n.pendingEffects.pop());
@@ -439,8 +441,7 @@
   if(active(s)&&u.spendEffect==='first-loot'&&!u.lootedThisTurn){
    u.lootedThisTurn=true;queue(s,who,'loot',{source:u.name});
   }
-  if(active(s)&&u.spendEffect==='draw-two-at-eight'&&s[who].gigs.some(g=>g.value>=8))
-   queue(s,who,'draw',{source:u.name,count:2});
+  // Kerry Eurodyne: The Last Rockerboy has an activated {Spend}; being spent to attack or pay does not draw (CR 11.19).
   if(active(s))for(const g of u.gear||[]){
    if(g.spendEffect==="draw-one")queue(s,who,"draw",{source:g.name,count:1});
    if(g.spendEffect==='faceplate')queue(s,who,'adjust',{source:g.name,min:-1,max:1,drawOnDistinct:3});

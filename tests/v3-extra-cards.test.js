@@ -59,11 +59,19 @@ function steal(s){
  assert(result.ok,result.reason);
  return result.state;
 }
+// Kerry Eurodyne: The Last Rockerboy: {Spend} is activated. Attacking (which spends him) draws nothing;
+// activating draws 2 only with an 8+ Gig.
 for(const value of [7,8]){
  const s=board('Kerry');
  s.player.gigs[0].value=value;
  const attack=C.begin(s,'player','a',{kind:'gig'});
- assert.equal(attack.state.player.hand.length,s.player.hand.length+(value===8?2:0));
+ assert.equal(attack.state.player.hand.length,s.player.hand.length);
+ const a=E.abilityList(s,'player').find(x=>x.mode==='kerryDraw');
+ assert(a,'Kerry offers his Spend ability');
+ const r=E.activate(s,'player','a','kerryDraw',[]);
+ assert(r.ok,r.reason);E.pump(r.state,[]);
+ assert.equal(r.state.player.hand.length,s.player.hand.length+(value===8?2:0));
+ assert.equal(r.state.player.units[0].ready,false);
 }
 {
  const s=board('Valentino');
@@ -663,6 +671,23 @@ for(const margin of [2,3]){
  const next=fight8(use(s,'028'));
  if(margin===2){assert(next.player.appetite);assert(!E.pending(next));}
  else assert.equal(resolve(next,{gigId:'r'}).player.gigs.length,2);
+}
+// Safety Override and the losing Unit's own "defeat the winner" ability are two defeats:
+// a Deadman Transmitter on the winner replaces only one of them.
+{
+ const s=board('Maelstrom Zealots');s.turn='ai';
+ const dm=cards.find(c=>c.name==='Deadman Transmitter');
+ s.ai.units=[{...target('enemy',12),gear:[{...dm,id:'dm'}]}];
+ s.player.units[0].ready=false;
+ s.player.hand.push({...cards.find(c=>c.name==='Safety Override'),id:'so'});
+ const a=C.begin(s,'ai','enemy',{kind:'unit',defenderId:'a'});
+ const r=C.react(a.state,'player',{kind:'quick',cardId:'so',sources:sources(2)});
+ assert(r.ok,r.reason);
+ let next=C.end(r.state,'player').state;
+ assert.equal(next.pendingEffects.filter(e=>e.type==='defeatWinner').length,2,'two separate defeats are queued');
+ for(let i=0;i<5&&E.pending(next);i++){const e=E.pending(next);const x=P.resolveEffect(next,e.type==='order'?{effectId:E.options(next,e)[0].id}:{});assert(x.ok,x.reason);next=x.state;}
+ assert.equal(next.ai.units.length,0,'second defeat goes through after the Transmitter');
+ assert(next.ai.trash.some(c=>c.id==='dm'));
 }
 {
  const s=board('Rockn');s.turn='ai';s.ai.units=[target('enemy',12)];
