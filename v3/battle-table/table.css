@@ -780,3 +780,10 @@ body:has(#dialog:not([hidden])) :is(.bt-ghost,.bt-fly,.bt-roll-layer,.bt-burst){
 .bt-deck-row:first-child .bt-deck-opts{grid-template-columns:repeat(3,minmax(0,1fr))}
 .bt-deck-opt span{overflow:hidden;text-overflow:ellipsis}
 @media (max-width:760px){.bt-deck-opts,.bt-deck-row:first-child .bt-deck-opts{grid-template-columns:repeat(2,minmax(0,1fr))}.bt-dialog:has(.bt-decks) .bt-deck-opt span{white-space:normal}}
+
+/* deck list click: the pool scrolls to the card and it pulses once */
+.bt-bd-list li{cursor:pointer}
+.bt-bd-list li:focus-visible{outline:1px solid var(--y);outline-offset:-1px}
+.bt-bd-card.is-jump .bt-bd-pic{animation:btJump 1.5s ease-out}
+@keyframes btJump{0%,30%{box-shadow:0 0 0 3px var(--y),0 0 24px rgba(247,224,23,.55)}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){.bt-bd-card.is-jump .bt-bd-pic{animation:none;outline:2px solid var(--y)}}

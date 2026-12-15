@@ -1072,7 +1072,7 @@ function renderBuilder(){
   const TYPES=[['Unit','單位'],['Gear','裝備'],['Program','程式']],typeOf=n=>facts(n).type;
   $('bdList').replaceChildren(...TYPES.flatMap(([t,label])=>{const grp=rows.filter(x=>typeOf(x.n)===t);if(!grp.length)return [];
     const head=el('li','bt-bd-grp');head.append(el('span',null,label),el('em',null,String(grp.reduce((n,x)=>n+x.q,0))));
-    return [head,...grp.map(({n,q,r})=>{const li=el('li','is-'+String(r.color||'').toLowerCase());li.append(el('b',null,String(r.retailCost??'–')),el('span',null,zh(n)),el('em',null,'×'+q));li.dataset.peek=n;li.addEventListener('click',()=>{B.peek=B.peek===n?null:n;peekRefresh();});return li;})];}));
+    return [head,...grp.map(({n,q,r})=>{const li=el('li','is-'+String(r.color||'').toLowerCase());li.append(el('b',null,String(r.retailCost??'–')),el('span',null,zh(n)),el('em',null,'×'+q));li.tabIndex=0;li.setAttribute('role','button');li.setAttribute('aria-label','跳到 '+zh(n));li.addEventListener('click',()=>jumpTo(n));li.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();jumpTo(n);}});return li;})];}));
   $('bdErrs').replaceChildren(...(chk.ok?[el('li','is-ok','牌組合法，可以使用')]:chk.errs.slice(0,6).map(e=>el('li',null,e))));
   $('bdSave').disabled=!chk.ok;peekRefresh();
 }
@@ -1091,6 +1091,15 @@ function peekRefresh(){
   else{x=r.left+r.width/2<innerWidth/2?r.right+12:r.left-12-w;y=r.top;}
   x=Math.max(M,Math.min(x,innerWidth-w-M));y=Math.max(row.bottom+10,Math.min(y,innerHeight-h-M));
   pv.style.left=Math.round(x)+'px';pv.style.top=Math.round(y)+'px';pv.style.right='auto';
+}
+/* deck list → pool: scroll the pool to that card and flash it; clear filters first if they hide it */
+function jumpTo(n){
+  if(!B)return;const find=()=>[...$('bdPool').querySelectorAll('.bt-bd-pic')].find(p=>p.dataset.peek===n);
+  let pic=find();
+  if(!pic){Object.assign(B,{filter:'all',type:'all',cost:'all',q:'',usable:false});$('bdSearch').value='';renderBuilder();pic=find();if(pic)bsay('已清除篩選，顯示這張卡');}
+  if(!pic)return;B.peek=null;peekRefresh();
+  const card=pic.closest('.bt-bd-card');card.scrollIntoView({block:'center',behavior:calm()?'auto':'smooth'});
+  card.classList.remove('is-jump');void card.offsetWidth;card.classList.add('is-jump');setTimeout(()=>card.classList.remove('is-jump'),1600);
 }
 function bsay(t){$('bdMsg').textContent=t;clearTimeout(bsay.t);bsay.t=setTimeout(()=>{$('bdMsg').textContent='';},3000);}
 function add(n,k){const d=B.draft,q=(d.cards[n]||0)+k;if(q>3)return bsay('同名卡最多 3 張');if(k>0&&Object.values(d.cards).reduce((a,b)=>a+b,0)>=50)return bsay('主牌組最多 50 張');
