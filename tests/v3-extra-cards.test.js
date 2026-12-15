@@ -6,12 +6,13 @@ const sources=n=>Array.from({length:n},(_,i)=>({kind:'eddie',id:String(i)}));
 function fresh(){
  const s=require('../v3/starter-match').fresh();
  s.turn='player';s.phase='main';
- s.player.hand=cards;s.player.eddies=sources(6).map(x=>({...x,ready:true}));
+ s.player.hand=cards;s.player.eddies=sources(7).map(x=>({...x,ready:true}));
  s.player.gigs=[{value:1}];s.ai.gigs=[{value:2}];
  return s;
 }
 for(const c of cards){
  const s=fresh();
+ if(c.type==='Program'){assert(P.sell(s,c.id).ok);continue;}
  if(c.type==='Gear'){
   assert(P.sell(s,c.id).ok);
   s.player.units=[{name:'host',id:'host',power:3,ready:true,gear:[]}];
@@ -99,4 +100,70 @@ for(const value of [7,8]){
  assert(choose(0).ok);
  s.ai.gigs[0].sides=4;
  assert(!E.pending(steal(s)));
+}
+
+function use(s,id){
+ const c=cards.find(c=>c.retailImageUrl.endsWith('/'+id+'.webp'));
+ const result=(c.type==='Unit'?P.play:P.program)(s,c.id,sources(c.cost),{});
+ assert(result.ok,result.reason);
+ return result.state;
+}
+const target=(id,power,ready=true)=>({id,name:id,type:'Unit',power,ready,gear:[]});
+for(const [id,type] of [['027','Unit'],['114','Program']]){
+ const s=fresh();
+ s.player.trash=[{id:'old',type}];
+ s.player.deck=[{id:'leave',type},{id:'pick',type},{id:'bad',type:'Gear'},{id:'other',type}];
+ const next=use(s,id);
+ E.pump(next);
+ assert.equal(next.player.deck.length,1);
+ assert.deepEqual(E.options(next,E.pending(next)).map(c=>c.id),['other','pick']);
+ assert(!E.resolve(next,'player',{cardId:'old'}).ok);
+ const result=E.resolve(next,'player',{cardId:'pick'}).state;
+ assert.equal(result.player.hand.at(-1).id,'pick');
+ assert(!result.player.trash.some(c=>c.id==='pick'));
+ assert(!E.pending(result));
+ s.player.deck=[{id:'only',type:'Gear'}];
+ const short=use(s,id);
+ assert(!E.pending(short)&&!short.finished&&!short.player.deck.length);
+}
+for(const id of ['098','105']){
+ const s=fresh();
+ s.ai.units=[target('ready',2),target('spent',10,false)];
+ s.player.units=[target('friendly',4,false)];
+ const next=use(s,id);
+ assert.equal(next.ai.units[0].ready,id==='105');
+ assert(E.options(next,E.pending(next)).some(u=>u.id==='friendly'));
+ if(id==='105')assert(!E.resolve(next,'player',{side:'ai',unitId:'ready'}).ok);
+ const result=E.resolve(next,'player',{side:'ai',unitId:'spent'}).state;
+ assert.equal(result.ai.units.length,1);
+ assert.equal(result.player.trash.at(-1).type,'Program');
+ assert(!E.pending(use(fresh(),id)));
+}
+{
+ const next=use(fresh(),'010');
+ const unit=next.player.units[0];
+ assert.equal(C.power(unit),0);
+ assert.equal(C.power(E.resolve(next,'player',{unitId:unit.id}).state.player.units[0]),2);
+}
+{
+ const s=fresh();
+ s.ai.units=[target('weak',2),target('tied',1),target('high',3)];
+ s.ai.units[1].gear=[{name:'gear',power:1}];
+ const next=use(s,'133');
+ assert.deepEqual(E.options(next,E.pending(next)).map(u=>u.id),['weak','tied']);
+ assert(!E.resolve(next,'player',{unitId:'high'}).ok);
+ const result=E.resolve(next,'player',{unitId:'tied'}).state;
+ assert.equal(result.ai.deck[0].id,'tied');
+ assert.equal(result.ai.trash.at(-1).name,'gear');
+ assert(!E.pending(use(fresh(),'133')));
+}
+for(const [value,delta,draw] of [[4,-3,1],[4,-2,0],[1,0,1]]){
+ const s=fresh();
+ s.player.gigs=[{id:'die',sides:6,value}];
+ const next=use(s,'139');
+ const choose=d=>E.resolve(next,'player',{side:'player',gigId:'die',delta:d});
+ assert(!choose(-4).ok);
+ const result=choose(delta).state;
+ assert.equal(result.player.hand.length,cards.length-1+draw);
+ assert.equal(result.player.gigs[0].value,value+delta);
 }

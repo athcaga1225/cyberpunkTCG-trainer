@@ -137,11 +137,20 @@
   if(!card||card.type!=="Program")return fail("找不到程式卡");
   if(card.unimplementedEffect)return fail("此程式的效果尚未支援");
   if(card.programEffect){
-   if(!['industrial','surveillance','over-edge','shattered'].includes(card.programEffect))return fail('此程式的效果尚未支援');
+   if(!['industrial','surveillance','over-edge','shattered','trash-unit','spend-all-defeat','defeat-spent','bottom-lowest','lower-three'].includes(card.programEffect))return fail('此程式的效果尚未支援');
    const paid=pay(state,who,card.cost,sources);if(!paid.ok)return paid;const next=paid.state,q=next[who],events=paid.events;
    q.hand.splice(q.hand.findIndex(c=>c.id===cardId),1);
    (next.resolvingPrograms??=[]).push({who,card});
    const before=next.pendingEffects?.length||0;
+   const detail={source:card.name,resolving:true};
+   if(card.programEffect==='trash-unit')E.queue(next,who,'trashPick',{...detail,pickType:'Unit'});
+   if(card.programEffect==='lower-three')E.queue(next,who,'adjust',{...detail,min:-3,max:0,drawIfFriendlyMin:true});
+   if(card.programEffect==='bottom-lowest')E.queue(next,who,'bottomLowest',detail);
+   if(['spend-all-defeat','defeat-spent'].includes(card.programEffect)){
+    const rival=who==='player'?'ai':'player';
+    if(card.programEffect==='spend-all-defeat')for(const unit of next[rival].units)E.spend(next,rival,unit);
+    E.queue(next,who,'defeatUnit',{...detail,spentOnly:true});
+   }
    if(card.programEffect==='industrial')E.queue(next,who,'adjust',{source:card.name,min:0,max:4,drawOnAtLeast:8,resolving:true});
    if(card.programEffect==='surveillance')E.queue(next,who,'spendUnit',{source:card.name,costMax:4,resolving:true});
    if(card.programEffect==='over-edge'){const dice=q.gigs.filter(g=>g.sides===20);if(dice.length)E.queue(next,who,'defeatUnit',{source:card.name,powerMax:Math.max(...dice.map(g=>g.value)),targetSides:['player','ai'],resolving:true});}

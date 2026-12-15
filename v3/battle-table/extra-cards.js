@@ -176,6 +176,126 @@
     "abilityZh": "若對手控制的委託骰數量比你多，此單位在打出的當回合便可攻擊對手的委託區。",
     "officialRulesEnglish": "If a Rival controls more Gigs than you, this Unit can attack their Gig area the turn it's played.",
     "retailImageUrl": "v3/retail-art/083.webp"
+  },
+  {
+    "name": "Japantown Jonin",
+    "nameZh": "日本街上忍",
+    "type": "Unit",
+    "color": "Red",
+    "tags": [
+      "TYGER CLAWS"
+    ],
+    "cost": 2,
+    "power": 0,
+    "ram": 2,
+    "sellTag": false,
+    "entryEffect": "boost-friendly",
+    "abilityZh": "【打出（Play）】本回合使一個友方單位戰力 +2。（戰力為 0 的單位無法奪取委託骰。）",
+    "officialRulesEnglish": "{Play} Give a friendly Unit +2 power this turn. (Units with power 0 don't steal Gigs.)",
+    "retailImageUrl": "v3/retail-art/010.webp"
+  },
+  {
+    "name": "All is Lost",
+    "nameZh": "一切盡失",
+    "type": "Program",
+    "color": "Red",
+    "tags": [
+      "ZETATECH"
+    ],
+    "cost": 1,
+    "power": null,
+    "ram": 2,
+    "sellTag": true,
+    "programEffect": "trash-unit",
+    "abilityZh": "將牌庫頂的 3 張牌置入棄牌區。從這些牌中選擇一張單位牌加入手牌。",
+    "officialRulesEnglish": "Trash 3. Add a Unit from among them to your hand.",
+    "retailImageUrl": "v3/retail-art/027.webp"
+  },
+  {
+    "name": "(Don't Fear) The Reaper",
+    "nameZh": "（別怕）死神",
+    "type": "Program",
+    "color": "Green",
+    "tags": [
+      "SAMURAI"
+    ],
+    "cost": 7,
+    "power": null,
+    "ram": 3,
+    "sellTag": true,
+    "programEffect": "spend-all-defeat",
+    "abilityZh": "橫置所有對手單位。然後擊敗 1 個已橫置的單位。",
+    "officialRulesEnglish": "Spend all rival Units. Then, defeat a spent Unit.",
+    "retailImageUrl": "v3/retail-art/098.webp"
+  },
+  {
+    "name": "Wild in the Streets",
+    "nameZh": "街頭狂放",
+    "type": "Program",
+    "color": "Green",
+    "tags": [
+      "GANGER"
+    ],
+    "cost": 5,
+    "power": null,
+    "ram": 4,
+    "sellTag": true,
+    "programEffect": "defeat-spent",
+    "abilityZh": "擊敗 1 個已橫置的單位。",
+    "officialRulesEnglish": "Defeat a spent Unit.",
+    "retailImageUrl": "v3/retail-art/105.webp"
+  },
+  {
+    "name": "Hacked Corpo",
+    "nameZh": "遭駭入的企業人士",
+    "type": "Unit",
+    "color": "Blue",
+    "tags": [
+      "AI",
+      "CORPO"
+    ],
+    "cost": 4,
+    "power": 3,
+    "ram": 1,
+    "sellTag": false,
+    "entryEffect": "trash-program",
+    "abilityZh": "【打出（Play）】將牌庫頂端 3 張牌棄置，並從其中選擇 1 張程式加入手牌。",
+    "officialRulesEnglish": "{Play} Trash 3. Add a Program from among them to your hand.",
+    "retailImageUrl": "v3/retail-art/114.webp"
+  },
+  {
+    "name": "Les Élémens",
+    "nameZh": "元素",
+    "type": "Program",
+    "color": "Blue",
+    "tags": [
+      "CORPO"
+    ],
+    "cost": 5,
+    "power": null,
+    "ram": 4,
+    "sellTag": true,
+    "programEffect": "bottom-lowest",
+    "abilityZh": "將對手戰力最低的一個單位放到其牌庫底部。（若並列，選擇其中一個。）",
+    "officialRulesEnglish": "Bottom-deck a Rival's lowest-power Unit. (If there are multiple, choose 1.)",
+    "retailImageUrl": "v3/retail-art/133.webp"
+  },
+  {
+    "name": "Trust No One",
+    "nameZh": "別相信任何人",
+    "type": "Program",
+    "color": "Blue",
+    "tags": [
+      "BRAINDANCE"
+    ],
+    "cost": 1,
+    "power": null,
+    "ram": 1,
+    "sellTag": true,
+    "programEffect": "lower-three",
+    "abilityZh": "使一個委託骰的數值降低最多 3。若你控制點數為 1 的委託骰，抽一張牌。",
+    "officialRulesEnglish": "Decrease a Gig by up to 3. Then, if you control a min Gig, draw 1.",
+    "retailImageUrl": "v3/retail-art/139.webp"
   }
 ];
   const byName = new Map(cards.map(card=>[card.name,card]));
