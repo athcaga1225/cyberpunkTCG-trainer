@@ -723,3 +723,13 @@ body:has(#dialog:not([hidden])) :is(.bt-ghost,.bt-fly,.bt-roll-layer,.bt-burst){
 /* ×1 / ×2 / ×3 badges share one width */
 .bt-bd-qty{width:34px;padding:1px 0;text-align:center;font-variant-numeric:tabular-nums;box-sizing:border-box}
 .bt-bd-list em{display:inline-block;min-width:26px;text-align:right;font-variant-numeric:tabular-nums}
+
+/* scrollbars: a thin dark rail that keeps its own lane instead of covering the cards and buttons */
+.bt-builder,.bt-builder *,.bt-dialog,.bt-log,.bt-hand{scrollbar-width:thin;scrollbar-color:#5c5660 transparent}
+.bt-bd-pool,.bt-bd-list,.bt-bd-leglist,.bt-log,.bt-dialog{scrollbar-gutter:stable}
+@media (min-width:761px){.bt-bd-pool{padding-right:6px}}
+.bt-bd-leglist{padding-right:8px}
+:is(.bt-builder,.bt-dialog,.bt-log,.bt-hand) ::-webkit-scrollbar,:is(.bt-builder,.bt-dialog,.bt-log,.bt-hand)::-webkit-scrollbar{width:8px;height:8px}
+:is(.bt-builder,.bt-dialog,.bt-log,.bt-hand) ::-webkit-scrollbar-track,:is(.bt-builder,.bt-dialog,.bt-log,.bt-hand)::-webkit-scrollbar-track{background:transparent}
+:is(.bt-builder,.bt-dialog,.bt-log,.bt-hand) ::-webkit-scrollbar-thumb,:is(.bt-builder,.bt-dialog,.bt-log,.bt-hand)::-webkit-scrollbar-thumb{background:#3d393f;border-radius:4px;border:2px solid transparent;background-clip:padding-box}
+:is(.bt-builder,.bt-dialog,.bt-log,.bt-hand) ::-webkit-scrollbar-thumb:hover{background-color:#6d675f}
