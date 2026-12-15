@@ -488,7 +488,8 @@ function startMatch(){
   if(!run(()=>P.beginOpening(s))){dealing=false;return;}
   (dealt?Promise.resolve():deal(s.player.hand.map((_,i)=>i))).then(()=>{dealing=false;if(!seenTour())openIntro();scheduleOpponent();});
 }
-const EFFECT_TITLE={readyUnits:'重置最多 3 個友方單位',defeatGroup:'擊敗戰力 4 以下的對手單位',guessType:'猜牌庫頂的卡牌類型',chooseDebuff:'選擇一項效果',lockAttack:'選擇不能攻擊的對手單位',reducePower:'選擇戰力要降低的對手單位',selectTop:'從牌庫頂選牌',tradeGear:'擊敗一件友方裝備',discardPrograms:'選擇要棄置的程式',bottomUnit:'選擇要放回牌庫底的單位',copyGig:'複製委託骰點數',gearSearch:'從牌庫頂 3 張中選一張裝備',recoverUnit:'從棄牌區取回另一張單位卡',readyLegend:'重置一張正面朝上的傳奇卡',readyMatch:'重置戰力等於骰子點數的其他單位',grantSpeed:'另一個費用 5 以下的友方單位獲得腎上腺素',trashPick:'選一張牌加入手牌',boostFriendly:'友方單位本回合戰力 +2',bottomLowest:'選擇戰力最低的對手單位',order:'選擇結算順序',radioport:'Radioport：查看一張傳奇',peekOne:'查看一張蓋著的傳奇',peekResult:'傳奇內容',freeCall:'免費呼叫傳奇',defeatUnit:'選擇要擊敗的單位',defeatGear:'選擇要擊敗的裝備',offduty:'選擇要橫置的對手單位',spendUnit:'選擇要橫置的對手單位',swapGigs:'交換委託骰',shatteredDraw:'要抽 5 張嗎？',search:'Viktor：搜尋裝備',rippler:'Tetratronic Rippler：牌庫頂',discard:'選一張手牌棄置',readyEddies:'選擇要重置的 Eddie',adjust:'調整委託骰'};
+const legendActions={boost:'友方單位戰力 +2',protect:'保護友方單位免於交戰中被擊敗',weaken:'對手單位戰力 −2',spend:'橫置對手單位',judy:'友方單位戰力 +1'};
+const EFFECT_TITLE={callChoice:'選擇呼叫效果',legendTarget:'選擇單位',extraSteal:'再搶一顆點數不同的委託骰',judyTake:'是否將程式加入手牌？',readyUnits:'重置最多 3 個友方單位',defeatGroup:'擊敗戰力 4 以下的對手單位',guessType:'猜牌庫頂的卡牌類型',chooseDebuff:'選擇一項效果',lockAttack:'選擇不能攻擊的對手單位',reducePower:'選擇戰力要降低的對手單位',selectTop:'從牌庫頂選牌',tradeGear:'擊敗一件友方裝備',discardPrograms:'選擇要棄置的程式',bottomUnit:'選擇要放回牌庫底的單位',copyGig:'複製委託骰點數',gearSearch:'從牌庫頂 3 張中選一張裝備',recoverUnit:'從棄牌區取回另一張單位卡',readyLegend:'重置一張正面朝上的傳奇卡',readyMatch:'重置戰力等於骰子點數的其他單位',grantSpeed:'另一個費用 5 以下的友方單位獲得腎上腺素',trashPick:'選一張牌加入手牌',boostFriendly:'友方單位本回合戰力 +2',bottomLowest:'選擇戰力最低的對手單位',order:'選擇結算順序',radioport:'Radioport：查看一張傳奇',peekOne:'查看一張蓋著的傳奇',peekResult:'傳奇內容',freeCall:'免費呼叫傳奇',defeatUnit:'選擇要擊敗的單位',defeatGear:'選擇要擊敗的裝備',offduty:'選擇要橫置的對手單位',spendUnit:'選擇要橫置的對手單位',swapGigs:'交換委託骰',shatteredDraw:'要抽 5 張嗎？',search:'Viktor：搜尋裝備',rippler:'Tetratronic Rippler：牌庫頂',discard:'選一張手牌棄置',readyEddies:'選擇要重置的 Eddie',adjust:'調整委託骰'};
 function effectDialog(e){
   if(UI.choice.effectId!==e.id)UI.choice={effectId:e.id};
   const opts=E.options(s,e),title=EFFECT_TITLE[e.type]||('待結算：'+(e.source||e.type)),kick='EFFECT'+(e.source?' · '+zh(e.source):'');
@@ -503,6 +504,13 @@ function effectDialog(e){
     case 'peekOne':return dlg(kick,title,[para('選一張自己的蓋牌傳奇私下查看（對手看不到）。'),choiceGrid(legendItems())],[['查看',()=>send({legendId:picks('sel')[0]}),{primary:true,disabled:!picks('sel').length}]]);
     case 'peekResult':return dlg(kick,title,[...(e.cards||[]).map(c=>para('第 '+c.position+' 張傳奇是：'+zh(c.name)))],[['知道了',()=>send({kind:'ack'}),{primary:true}]]);
     case 'freeCall':return dlg(kick,title,[para('可以免費翻開一張蓋牌傳奇（算這回合的呼叫）。'),choiceGrid(legendItems())],[['不呼叫',()=>send({})],['呼叫',()=>send({legendId:picks('sel')[0]}),{primary:true,disabled:!picks('sel').length}]]);
+    case 'callChoice':return dlg(kick,title,[para('選一項效果。')],
+      [['抽 1 張',()=>send({draw:true})],[legendActions[e.mode],()=>send({draw:false}),{primary:true,disabled:!opts.length}]]);
+    case 'legendTarget':return dlg(kick,title,[para(legendActions[e.mode]),choiceGrid(unitItems())],
+      [['確認',()=>send({unitId:split(picks('sel')[0])[1]}),{primary:true,disabled:!picks('sel').length}]]);
+    case 'extraSteal':return dlg(kick,title,[choiceGrid(gigItems(opts.map(g=>({...g,side:'ai'}))))],
+      [['搶骰',()=>send({gigId:split(picks('sel')[0])[1]}),{primary:true,disabled:!picks('sel').length}]]);
+    case 'judyTake':return dlg(kick,title,[para(zh(e.name))],[['留在棄牌區',()=>send({take:false})],['加入手牌',()=>send({take:true}),{primary:true}]]);
     case 'guessType':return dlg(kick,title,[para('猜中後加入手牌並重置 1 個 Eddie，猜錯則棄置該牌。')],
       ['Unit','Gear','Program'].map(type=>[TYPE[type],()=>send({type})]));
     case 'chooseDebuff':return dlg(kick,title,[para('效果會套用至'+(e.all?'所有對手單位。':'一個對手單位。'))],
@@ -531,11 +539,12 @@ function effectDialog(e){
     }
     case 'copyGig':{
       const key=g=>g.side+':'+g.id,from=opts.find(g=>key(g)===picks('from')[0]);
-      const targets=from?opts.filter(g=>g!==from&&g.sides>=from.value):[];
+      const valid=(a,b)=>a!==b&&(!e.cross||a.side!==b.side)&&b.sides>=a.value;
+      const targets=from?opts.filter(g=>valid(from,g)):[];
       if(!targets.some(g=>key(g)===picks('to')[0]))UI.choice.to=[];
-      const body=[para('先選來源，再選要改變點數的骰子。'),choiceGrid(gigItems(opts.filter(g=>opts.some(t=>t!==g&&t.sides>=g.value))),{key:'from'})];
+      const body=[para('先選來源，再選要改變點數的骰子。'),choiceGrid(gigItems(opts.filter(g=>opts.some(t=>valid(g,t)))),{key:'from'})];
       if(from)body.push(el('h3',null,'將下列骰子改為 '+from.value+' 點'),choiceGrid(gigItems(targets),{key:'to'}));
-      return dlg(kick,title,body,[['不調整',()=>send({skip:true})],['複製',()=>send({from:picks('from')[0],to:picks('to')[0]}),{primary:true,disabled:!picks('to').length}]]);
+      return dlg(kick,title,body,[...(e.cross?[]:[['不調整',()=>send({skip:true})]]),['複製',()=>send({from:picks('from')[0],to:picks('to')[0]}),{primary:true,disabled:!picks('to').length}]]);
     }
     case 'gearSearch':case 'recoverUnit':case 'trashPick':return dlg(kick,title,[choiceGrid(opts.map(c=>({id:c.id,label:zh(c.name),card:c})))],[['加入手牌',()=>send({cardId:picks('sel')[0]}),{primary:true,disabled:!picks('sel').length}]]);
     case 'readyLegend':case 'readyMatch':case 'grantSpeed':
@@ -560,11 +569,11 @@ function effectDialog(e){
         for(let d=min;d<=max;d++)if(d!==0)deltas.push(d);
       }
       if(!deltas.includes(Number(picks('delta')[0])))UI.choice.delta=[];
-      const body=[para('選一顆委託骰調整點數，或不調整。'),choiceGrid(gigItems(opts))];
+      const body=[para(e.exact?'選一顆委託骰調整 1 點。':'選一顆委託骰調整點數，或不調整。'),choiceGrid(gigItems(opts))];
       if(deltas.length){
         body.push(el('h3',null,'調整'),choiceGrid(deltas.map(d=>({id:String(d),label:d>0?'+'+d:String(d)})),{key:'delta'}));
       }else if(die)body.push(para('這顆骰子已達調整上限或下限，請換一顆或選「不調整」。'));
-      return dlg(kick,title,body,[['不調整',()=>send({delta:0})],
+      return dlg(kick,title,body,[...(e.exact?[]:[['不調整',()=>send({delta:0})]]),
         ['調整',()=>send({gigId:die.id,side:die.side,delta:Number(picks('delta')[0])}),{primary:true,disabled:!die||!picks('delta').length}]]);
     }
     default:return dlg(kick,title,[para('這個能力需要選擇，但新桌面還沒有對應的畫面。')],[['略過',()=>send({}),{primary:true}]]);

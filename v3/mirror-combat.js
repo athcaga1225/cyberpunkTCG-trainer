@@ -16,11 +16,14 @@
   if(['player','ai'].some(w=>s[w].units.some(u=>!supported(u))||s[w].legends.some(l=>l.faceUp&&!E.knownLegend(l))))return '場上含尚未支援的能力（如橫置裝備觸發），暫不結算鏡像戰鬥';
   return null;
  }
+ function earlyAttack(s,who,u){
+  return u.goSolo||u.adrenaline||u.tempAdrenaline||((u.gear||[]).some(g=>g.catchupSpeed)&&s[other(who)].gigs.length>=s[who].gigs.length+2);
+ }
  function lagBlocks(s,who,u){
   if(!u.lag)return false;
   const rival=s[other(who)];
   if(rival.units.some(d=>d.suppressEarlyAttack))return true;
-  return !(u.goSolo||u.adrenaline||u.tempAdrenaline||(u.earlyGigAttackBehind&&rival.gigs.length>s[who].gigs.length));
+  return !(earlyAttack(s,who,u)||(u.earlyGigAttackBehind&&rival.gigs.length>s[who].gigs.length));
  }
  function targets(s,who,id){
   if(!['player','ai'].includes(who)||s.finished||s.pendingAttack||E.pending(s)||s.turn!==who||s.phase!=='main'||restriction(s))return {units:[],gigs:false};
@@ -28,7 +31,7 @@
   if(!u||u.cannotAttack||u.attackLockedBy||!u.ready||!supported(u)||lagBlocks(s,who,u)||(u.requiresProgram&&!s[who].playedProgram))return {units:[],gigs:false};
   const rival=other(who),defense=s[rival];
   const gigs=!u.unitTargetsOnly&&defense.gigs.length>0;
-  if(u.lag&&!u.goSolo&&!u.adrenaline&&!u.tempAdrenaline)
+  if(u.lag&&!earlyAttack(s,who,u))
    return {units:[],gigs:gigs&&!!u.earlyGigAttackBehind&&defense.gigs.length>s[who].gigs.length};
   const challenge=u.attackReadyBlockersAhead&&E.cred(s,who)>E.cred(s,rival);
   const units=defense.units.filter(d=>supported(d)&&(!d.ready||(challenge&&A.unitStats(d).blocker)));
@@ -76,7 +79,7 @@
   const target=action.rivalUnitId||p.attackerId;
   if(card.name==='Floor It'&&!s[p.attackingSide].units.some(u=>u.id===target))return fail('Floor It 必須指定一張對手單位');
   const payment=A.pay(s,who,card.cost,action.sources);if(!payment.ok)return payment;
-  const next=payment.state,q=next[who];q.hand.splice(q.hand.findIndex(c=>c.id===card.id),1);q.trash=q.trash||[];q.trash.push(card);q.playedProgram=true;
+  const next=payment.state,q=next[who];q.hand.splice(q.hand.findIndex(c=>c.id===card.id),1);q.trash=q.trash||[];q.trash.push(card);E.programPlayed(next,who,card);
   if(card.name==='Floor It'){
    const u=next[p.attackingSide].units.find(u=>u.id===target);u.tempPowerModifier=(u.tempPowerModifier||0)-1;
    if(!q.deck.length){E.finish(next,other(who),'empty-deck',payment.events);return ok(next,[...payment.events,'Floor It 抽牌時牌庫已空，遊戲結束']);}
@@ -92,7 +95,7 @@
    const defender=rival.units.find(u=>u.id===attack.target.defenderId);
    if(!defender){events.push('防守單位已離場，攻擊結束');}
    else{
-    const ap=power(attacker),dp=power(defender),protectAttacker=owner.pendingRebootOptics>0,protectDefender=rival.pendingRebootOptics>0;
+    const ap=power(attacker),dp=power(defender),protectAttacker=owner.pendingRebootOptics>0||attacker.fightProtection,protectDefender=rival.pendingRebootOptics>0||defender.fightProtection;
     owner.pendingRebootOptics=0;rival.pendingRebootOptics=0;
     const defeat=(who,u)=>E.defeatUnit(next,who,u.id,events);
     events.push('單位交戰：'+attacker.name+' '+ap+' PWR vs '+defender.name+' '+dp+' PWR');
@@ -103,22 +106,14 @@
     if(dp<ap&&defender.defeatWinner)E.queue(next,who,'defeatWinner',{source:defender.name,side:attack.attackingSide,unitId:attacker.id});
     if(ap<=dp&&dp>0&&!protectAttacker)defeat(attack.attackingSide,attacker);
     if(dp<=ap&&ap>0&&!protectDefender)defeat(who,defender);
-    if(protectAttacker||protectDefender)events.push('Reboot Optics 保護已套用並消耗；勝負仍依戰力比較');
+    if(protectAttacker||protectDefender)events.push('交戰保護已套用；勝負仍依戰力比較');
    }
   }else{
    const eligible=rival.gigs.filter(g=>!rival.chromeProtection||g.value<=power(attacker)),count=power(attacker)<=0?0:Math.min(eligible.length,Math.floor(power(attacker)/10)+1);
    const ids=gigIds===undefined?eligible.slice().sort((a,b)=>b.value-a.value).slice(0,count).map(g=>g.id):gigIds;
    if(!Array.isArray(ids)||ids.length!==count||new Set(ids).size!==count||ids.some(id=>!eligible.some(g=>g.id===id)))return fail('反應結束後，請選擇正確數量且不重複的委託骰：'+count+' 顆');
-   const stolen=rival.gigs.filter(g=>ids.includes(g.id));rival.gigs=rival.gigs.filter(g=>!ids.includes(g.id));owner.gigs.push(...stolen);if(stolen.length)attacker.stoleGigThisTurn=true;
-   for(const die of stolen){
-    if(die.sides===6)for(const unit of owner.units){
-     if(unit.friendlyD6Boost)E.queue(next,attack.attackingSide,'adjust',{source:unit.name,min:0,max:6});
-    }
-    if(attacker.boostStolen)E.queue(next,attack.attackingSide,'adjust',{source:attacker.name,min:0,max:5,friendlyOnly:true,onlyDie:die.id});
-    if(attacker.readyOnStealMatch)E.queue(next,attack.attackingSide,'readyMatch',{source:attacker.name,unitId:attacker.id,value:die.value});
-    if(attacker.equippedStealDiscard&&attacker.gear?.length)
-     E.queue(next,who,'discard',{source:attacker.name});
-   }
+   const stolen=rival.gigs.filter(g=>ids.includes(g.id));rival.gigs=rival.gigs.filter(g=>!ids.includes(g.id));owner.gigs.push(...stolen);
+   E.onSteal(next,attack.attackingSide,attacker,stolen);
    events.push(attacker.name+' 搶得 '+stolen.length+' 顆委託骰（點數保持不變）');E.checkVictory(next,null,events);
   }
   if(!next.finished){delete attacker.attackPowerModifier;next.pendingAttack=null;next.phase='main';next.step='actions';E.pump(next,events);}

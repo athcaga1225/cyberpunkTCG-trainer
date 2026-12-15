@@ -7,6 +7,13 @@
  const copy=s=>JSON.parse(JSON.stringify(s)),other=w=>w==='player'?'ai':'player';
  const fail=reason=>({ok:false,reason}),ok=(state,events)=>({ok:true,state,events});
  const legendSpecs={
+  dexterGrid:{name:'Dexter DeShawn: Off the Grid',legendEffect:'dexter-grid'},
+  royce:{name:'Royce: Psycho on the Edge',legendEffect:'royce'},
+  muamar:{name:'Muamar Reyes: El Capitán',legendEffect:'muamar'},
+  rogue:{name:'Rogue Amendiares: Preem Solo',legendEffect:'rogue'},
+  padre:{name:'Padre: Man of the Cross',legendEffect:'padre'},
+  judy:{name:'Judy Álvarez: Braindance Maestro',legendEffect:'judy'},
+  wakako:{name:'Wakako Okada: Peace and Harmony',legendEffect:'wakako'},
   smasher:{name:'Adam Smasher: Ender of Legends',legendEffect:'smasher'},
   streetkid:{name:'V: Streetkid',legendEffect:'streetkid'},
   sasha:{name:"Sasha Yakovleva: Won't Let You Down",legendEffect:'sasha'},
@@ -55,6 +62,7 @@
  function beginTurn(s,who,events=[]){
   if(s.finished)return;
   for(const u of s[other(who)].units)if(u.attackLockedBy===who)delete u.attackLockedBy;
+  for(const u of [...s[who].units,...s[who].legends])if(u.ownGearBonus)u.gearBonusActive=true;
   delete s[who].chromeProtection;
   s.turnStart={who,bothFixersEmpty:['player','ai'].every(w=>s[w].fixer.length===0),completed:false};
   checkVictory(s,who,events);
@@ -78,6 +86,8 @@
   const l=s[who].legends.find(l=>l.id===id&&!l.faceUp);
   if(!l||s[who].calledThisTurn||!knownLegend(l))return false;
   l.faceUp=true;l.knownToOwner=true;s[who].calledThisTurn=true;events.push('呼叫傳奇：'+l.name+'（保留原就緒／橫置狀態）');
+  if(l.callMode)queue(s,who,'callChoice',{source:l.name,mode:l.callMode});
+  if(l.ownGearBonus&&s.turn===who)l.gearBonusActive=true;
   if(l.legendEffect==='saburo'&&s.pendingAttack?.attackingSide===who){const attacker=s[who].units.find(u=>u.id===s.pendingAttack.attackerId);if((attacker?.tags||[]).includes('ARASAKA'))attacker.attackPowerModifier=(attacker.attackPowerModifier||0)+1;}
   if(l.legendEffect==='streetkid')queue(s,who,'trashPick',{source:l.name,pickType:'Program',trashTag:'BRAINDANCE'});
   if(l.legendEffect==='viktor')queue(s,who,'search',{source:l.name});
@@ -85,6 +95,9 @@
  }
  function onPlay(s,who,card){
   if(!active(s))return;
+  if(card.ownGearBonus&&s.turn===who){
+   const u=s[who].units.find(u=>u.id===card.id);if(u)u.gearBonusActive=true;
+  }
   if(card.entryEffect==="draw-two")queue(s,who,"draw",{source:card.name,count:2});
   if(card.entryEffect==='defeat-any')queue(s,who,'defeatUnit',{source:card.name,targetSides:[other(who)],anyPower:true});
   if(card.entryEffect==='defeat-cheap')queue(s,who,'defeatUnit',{source:card.name,targetSides:[other(who)],costMax:2});
@@ -105,9 +118,39 @@
   const first=!s[who].bluePlayedThisTurn;s[who].bluePlayedThisTurn=true;
   if(first&&s[who].legends.some(l=>l.faceUp&&l.legendEffect==='jackie'))queue(s,who,'adjust',{source:'Jackie Welles',min:-2,max:0,friendlyOnly:true,drawOnMin:true});
  }
+ function programPlayed(s,who,card){
+  const p=s[who];p.playedProgram=true;
+  if((card.tags||[]).some(t=>t.toUpperCase()==='BRAINDANCE')||card.name==="Afterparty at Lizzie's"){
+   for(const l of p.legends)if(l.faceUp&&l.legendEffect==='judy')queue(s,who,'legendTarget',{source:l.name,mode:'judy'});
+  }
+ }
+ function onSteal(s,who,attacker,stolen){
+  if(!stolen.length)return;
+  const p=s[who],rival=other(who);
+  if(!attacker.stoleGigThisTurn)for(const g of attacker.gear||[]){
+   if(g.extraSteal)queue(s,who,'extraSteal',{source:g.name,unitId:attacker.id});
+  }
+  attacker.stoleGigThisTurn=true;
+  const rogue=attacker.type==='Legend'&&[...p.legends,...p.units].find(l=>l.faceUp&&l.legendEffect==='rogue');
+  for(const die of stolen){
+   if(rogue)queue(s,die.value%2?rival:who,die.value%2?'discard':'draw',{source:rogue.name,count:1});
+   if(die.sides===6)for(const u of p.units)if(u.friendlyD6Boost)queue(s,who,'adjust',{source:u.name,min:0,max:6});
+   if(attacker.boostStolen)queue(s,who,'adjust',{source:attacker.name,min:0,max:5,friendlyOnly:true,onlyDie:die.id});
+   if(attacker.readyOnStealMatch)queue(s,who,'readyMatch',{source:attacker.name,unitId:attacker.id,value:die.value});
+   if(attacker.equippedStealDiscard&&attacker.gear?.length)queue(s,rival,'discard',{source:attacker.name});
+  }
+ }
  function spend(s,who,u){
   if(!u.ready)return false;
   u.ready=false;
+  if(active(s)&&u.faceUp&&u.type==='Legend'){
+   if(u.spendGig){
+    const exact=u.spendGig===1;
+    queue(s,who,'adjust',{source:u.name,min:exact?-1:Math.min(0,u.spendGig),max:Math.max(0,u.spendGig),exact});
+   }
+   if(u.spendCopy)queue(s,who,'copyGig',{source:u.name,cross:true});
+   if(u.legendEffect==='judy')queue(s,who,'judyTrash',{source:u.name});
+  }
   if(active(s)&&u.spendEffect==='first-loot'&&!u.lootedThisTurn){
    u.lootedThisTurn=true;queue(s,who,'loot',{source:u.name});
   }
@@ -160,14 +203,21 @@
   }
  }
  function resetTurn(s){for(const who of ['player','ai']){s[who].calledThisTurn=false;s[who].bluePlayedThisTurn=false;s[who].arasakaAttackedThisTurn=false;delete s[who].playedProgram;
+   for(const u of [...s[who].units,...s[who].legends]){delete u.gearBonusActive;delete u.fightProtection;}
    for(const u of s[who].units){u.stoleGigThisTurn=false;delete u.lootedThisTurn;delete u.tempAdrenaline;}}}
- function cardPower(u){return Math.max(0,(u.power||0)+(u.tempPowerModifier||0)+(u.attackPowerModifier||0)+(u.gear||[]).reduce((n,g)=>n+(g.power||0),0));}
+ function cardPower(u){return Math.max(0,(u.gearBonusActive?u.ownGearBonus*(u.gear||[]).length:0)+(u.power||0)+(u.tempPowerModifier||0)+(u.attackPowerModifier||0)+(u.gear||[]).reduce((n,g)=>n+(g.power||0),0));}
  // A card changing zones loses battlefield state, including temporary abilities.
  function offField(unit){
-  const {gear,ready,lag,tempPowerModifier,attackPowerModifier,stoleGigThisTurn,lootedThisTurn,tempAdrenaline,attackLockedBy,...card}=unit;
+  const {gear,ready,lag,tempPowerModifier,attackPowerModifier,stoleGigThisTurn,lootedThisTurn,tempAdrenaline,attackLockedBy,gearBonusActive,fightProtection,...card}=unit;
   return card;
  }
- function defeatUnit(s,who,id,events=[]){const p=s[who],u=p.units.find(u=>u.id===id);if(!u)return false;p.units=p.units.filter(c=>c.id!==id);p.trash??=[];if(u.type==='Legend'){(p.removed??=[]).push({...u,gear:[]});p.trash.push(...(u.gear||[]));}else p.trash.push({...offField(u),gear:[]},...(u.gear||[]));defeated(s,who,u);events.push('擊敗 '+u.name);return true;}
+ function defeatUnit(s,who,id,events=[]){const p=s[who],u=p.units.find(u=>u.id===id);if(!u)return false;
+  const index=(u.gear||[]).findIndex(g=>g.preventDefeat);
+  if(index>=0){
+   const [gear]=u.gear.splice(index,1);(p.trash??=[]).push(gear);
+   events.push(gear.name+' 代替 '+u.name+' 被擊敗');return false;
+  }
+  p.units=p.units.filter(c=>c.id!==id);p.trash??=[];if(u.type==='Legend'){(p.removed??=[]).push({...u,gear:[]});p.trash.push(...(u.gear||[]));}else p.trash.push({...offField(u),gear:[]},...(u.gear||[]));defeated(s,who,u);events.push('擊敗 '+u.name);return true;}
  function wonFight(s,who,u){const gears=(u.gear||[]).filter(g=>g.fightWinDraw);if(gears.length)queue(s,who,'draw',{source:gears[0].name,count:gears.length});}
  function options(s,e){
   const p=s[e.who];
@@ -175,6 +225,11 @@
   if(e.type==='search')return p.deck.slice(-5).reverse();
   if(e.type==='rippler')return p.deck.slice(-1);
   if(['peekOne','tbug','freeCall','radioport'].includes(e.type))return p.legends.filter(l=>!l.faceUp&&(!e.allowedLegendIds||e.allowedLegendIds.includes(l.id)));
+  if(e.type==='extraSteal'){
+   const u=p.units.find(c=>c.id===e.unitId),r=s[other(e.who)];
+   return u?r.gigs.filter(g=>!p.gigs.some(d=>d.value===g.value)&&(!r.chromeProtection||g.value<=cardPower(u))):[];
+  }
+  if(e.type==='legendTarget'||e.type==='callChoice')return ['spend','weaken'].includes(e.mode)?s[other(e.who)].units:p.units;
   if(e.type==='readyUnits')return p.units.filter(u=>!u.ready);
   if(e.type==='defeatGroup')return s[other(e.who)].units.filter(u=>cardPower(u)<=4);
   if(e.type==='lockAttack'||e.type==='reducePower')return s[other(e.who)].units;
@@ -222,7 +277,24 @@
  }
  function apply(s,e,choice,events){
   const p=s[e.who],cards=options(s,e);
-  if(e.type==='guessType'){
+  if(e.type==='callChoice'){
+   if(choice.draw===true)draw(s,e.who,1,events);
+   else if(choice.draw===false&&cards.length)follow(s,e,'legendTarget',{mode:e.mode});
+   else return '請選擇傳奇效果';
+  }else if(e.type==='legendTarget'){
+   const u=cards.find(c=>c.id===choice.unitId);if(!u)return '請選擇合法的單位';
+   if(e.mode==='spend')spend(s,other(e.who),u);
+   else if(e.mode==='protect')u.fightProtection=true;
+   else u.tempPowerModifier=(u.tempPowerModifier||0)+(e.mode==='weaken'?-2:e.mode==='judy'?1:2);
+   events.push(e.source+' → '+u.name);
+  }else if(e.type==='extraSteal'){
+   const die=cards.find(g=>g.id===choice.gigId);if(!die)return '請選擇點數與友方不同的委託骰';
+   const rival=s[other(e.who)];rival.gigs.splice(rival.gigs.indexOf(die),1);p.gigs.push(die);
+   events.push(e.source+' 搶得 d'+die.sides);onSteal(s,e.who,p.units.find(u=>u.id===e.unitId),[die]);
+  }else if(e.type==='judyTake'){
+   const i=p.trash.findIndex(c=>c.id===e.cardId);
+   if(choice.take&&i>=0)p.hand.push(p.trash.splice(i,1)[0]);
+  }else if(e.type==='guessType'){
    if(!['Unit','Gear','Program'].includes(choice.type))return '請選擇卡牌類型';
    const top=p.deck.pop();
    if(top){
@@ -268,14 +340,15 @@
    events.push('擊敗裝備 '+gear.name);
    follow(s,e,'defeatUnit',{costMax:3,targetSides:[other(e.who)]});
   }else if(e.type==='copyGig'){
+   if(e.cross&&choice.skip)return '請選擇雙方各一顆委託骰';
    if(!choice.skip){
     const find=key=>cards.find(g=>g.side+':'+g.id===key);
     const from=find(choice.from),to=find(choice.to);
-    if(!from||!to||from===to||from.value>to.sides)return '請選擇兩顆可複製點數的委託骰';
+    if(!from||!to||from===to||(e.cross&&from.side===to.side)||from.value>to.sides)return '請選擇兩顆可複製點數的委託骰';
     s[to.side].gigs.find(g=>g.id===to.id).value=from.value;
     events.push(e.source+' 將 d'+to.sides+' 設為 '+from.value);
    }
-   if(new Set(p.gigs.map(g=>g.value)).size<p.gigs.length)draw(s,e.who,1,events);
+   if(!e.cross&&new Set(p.gigs.map(g=>g.value)).size<p.gigs.length)draw(s,e.who,1,events);
   }else if(e.type==='gearSearch'){
    const gear=cards.find(c=>c.id===choice.cardId);
    if(cards.length&&!gear)return '請選擇一張裝備';
@@ -354,7 +427,7 @@
    for(const id of ids)p.eddies.find(c=>c.id===id).ready=true;events.push(e.source+' 重置 '+count+' 張 Eddie');
   }else if(e.type==='adjust'){
    const delta=choice.delta??0;
-   if(!Number.isInteger(delta)||delta<e.min||delta>e.max)return '委託骰調整值不合法';
+   if((e.exact&&delta===0)||!Number.isInteger(delta)||delta<e.min||delta>e.max)return '委託骰調整值不合法';
    if(delta!==0){
     const g=cards.find(g=>g.id===choice.gigId&&g.side===choice.side);if(!g||g.value+delta<1||g.value+delta>g.sides)return '請選擇合法的委託骰與點數';
     const actual=s[g.side].gigs.find(c=>c.id===g.id),before=actual.value;actual.value+=delta;
@@ -386,6 +459,14 @@
    }
    if(e.scaleByCred)e.powerMax=cred(s,e.who)>cred(s,other(e.who))?3:2;
    const cards=options(s,e);
+   if(e.type==='judyTrash'){
+    s.pendingEffects.shift();const card=p.deck.pop();
+    if(card){(p.trash??=[]).push(card);events.push(e.source+' 棄置 '+card.name);
+     if(card.type==='Program')s.pendingEffects.unshift({...e,type:'judyTake',cardId:card.id,name:card.name});
+    }
+    continue;
+   }
+   if(e.type==='copyGig'&&e.cross&&(!p.gigs.length||!s[other(e.who)].gigs.length)){s.pendingEffects.shift();continue;}
    if(e.type==='highDraw'){s.pendingEffects.shift();if(p.gigs.filter(g=>g.value>=8).length>=2)draw(s,e.who,1,events);continue;}
    if(e.type==='revealPower'){
     s.pendingEffects.shift();const top=p.deck.pop(),unit=p.units.find(u=>u.id===e.unitId);
@@ -444,7 +525,7 @@
     s.pendingEffects[0]=e.who==='player'&&cards.length?{...e,type:'peekResult',thenFreeCall:true,cards:cards.map(l=>({id:l.id,name:l.name,position:p.legends.indexOf(l)+1}))}:{...e,type:'freeCall'};
     events.push('T-Bug 查看全部友方蓋牌傳奇（不公開卡名）');continue;
    }
-   if((['readyUnits','defeatGroup','lockAttack','reducePower','tradeGear','bottomUnit','grantSpeed','readyMatch','readyLegend','recoverUnit','boostFriendly','bottomLowest','trashPick','search','rippler','peekOne','radioport','defeatUnit','spendUnit','defeatGear','discard','readyEddies','adjust'].includes(e.type)&&!cards.length)||(e.type==='freeCall'&&(p.calledThisTurn||!cards.length))){s.pendingEffects.shift();continue;}
+   if((['extraSteal','legendTarget','readyUnits','defeatGroup','lockAttack','reducePower','tradeGear','bottomUnit','grantSpeed','readyMatch','readyLegend','recoverUnit','boostFriendly','bottomLowest','trashPick','search','rippler','peekOne','radioport','defeatUnit','spendUnit','defeatGear','discard','readyEddies','adjust'].includes(e.type)&&!cards.length)||(e.type==='freeCall'&&(p.calledThisTurn||!cards.length))){s.pendingEffects.shift();continue;}
    if(e.type==='swapGigs'&&(!p.gigs.length||!s[other(e.who)].gigs.length)){s.pendingEffects.shift();continue;}
    if(e.who==='player')break;
    let choice=e.type==='rippler'?{trash:false}:e.type==='search'?{cardIds:cards.filter(c=>c.type==='Gear'&&c.cost<=2).slice(0,2).map(c=>c.id)}:e.type==='peekOne'||e.type==='freeCall'?{legendId:cards[0]?.id}:e.type==='discard'?{cardId:cards[0]?.id}:e.type==='readyEddies'?{eddieIds:cards.slice(0,e.count).map(c=>c.id)}:{delta:0};
@@ -466,6 +547,17 @@
    if(e.type==='shatteredDraw')choice={draw:p.deck.length>=5};
    if(e.type==='adjust'&&e.drawOnAtLeast){const g=p.gigs.find(g=>g.value<g.sides);choice=g?{side:e.who,gigId:g.id,delta:Math.min(e.max,g.sides-g.value)}:{delta:0};}
    if(e.type==='adjust'&&e.source?.startsWith('Dexter DeShawn:')){const g=p.gigs.find(g=>g.value<g.sides);if(g)choice={side:e.who,gigId:g.id,delta:1};}
+   if(e.type==='callChoice')choice={draw:true};
+   if(e.type==='legendTarget')choice={unitId:cards[0].id};
+   if(e.type==='extraSteal')choice={gigId:cards[0].id};
+   if(e.type==='judyTake')choice={take:true};
+   if(e.type==='adjust'&&e.exact){
+    const g=cards[0];choice={side:g.side,gigId:g.id,delta:g.value<g.sides?1:-1};
+   }
+   if(e.type==='copyGig'&&e.cross){
+    const [a,b]=[p.gigs[0],s[other(e.who)].gigs[0]],x=e.who+':'+a.id,y=other(e.who)+':'+b.id;
+    choice=a.value<=b.sides?{from:x,to:y}:{from:y,to:x};
+   }
    const error=apply(s,e,choice,events);if(error)throw Error(error);s.pendingEffects.shift();
   }
   if(!pending(s))delete s.effectsOwner;
@@ -485,5 +577,5 @@
   const error=apply(next,pending(next),choice||{},events);if(error)return fail(error);
   if(!next.finished)next.pendingEffects.shift();pump(next,events);return ok(next,events);
  }
- return {cardPower,defeatUnit,wonFight,finish,checkVictory,beginTurn,completeTurn,resultSummary,legendSpecs,knownLegend,active,pending,queue,draw,reveal,onPlay,spend,attack,defeated,endTurn,resetTurn,options,shuffled,pump,resolve,cred};
+ return {programPlayed,onSteal,cardPower,defeatUnit,wonFight,finish,checkVictory,beginTurn,completeTurn,resultSummary,legendSpecs,knownLegend,active,pending,queue,draw,reveal,onPlay,spend,attack,defeated,endTurn,resetTurn,options,shuffled,pump,resolve,cred};
 });

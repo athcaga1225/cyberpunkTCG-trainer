@@ -1032,6 +1032,202 @@
     "abilityZh": "選擇一項；若你的街頭聲望低於對手，改為兩項都選：本回合所有對手單位戰力 -5；或將所有戰力為 0 的對手單位放到其牌庫底部。",
     "officialRulesEnglish": "Choose one effect. If you have less ☆ (Street Cred) than a Rival, choose both instead. Give all rival Units -5 power this turn. // Bottom-deck all rival Units with power 0.",
     "retailImageUrl": "v3/retail-art/138.webp"
+  },
+  {
+    "name": "Dexter DeShawn: Off the Grid",
+    "nameZh": "德克斯特・德尚：銷聲匿跡",
+    "type": "Legend",
+    "color": "Red",
+    "tags": [
+      "FIXER"
+    ],
+    "cost": null,
+    "power": null,
+    "ram": 2,
+    "sellTag": true,
+    "isLegend": true,
+    "legendEffect": "dexter-grid",
+    "callMode": "boost",
+    "spendGig": 2,
+    "abilityZh": "【呼叫（Call）】選擇一項效果：本回合一個友方單位戰力 +2；或抽 1 張牌。【橫置（Spend）】使一顆委託骰的點數最多提高 2。",
+    "officialRulesEnglish": "{Call} Choose one effect. Give a friendly Unit +2 power this turn. // Draw 1. {Spend}: Increase a Gig by up to 2.",
+    "retailImageUrl": "v3/retail-art/002.webp"
+  },
+  {
+    "name": "Royce: Psycho on the Edge",
+    "nameZh": "羅伊斯：瀕臨瘋狂",
+    "type": "Legend",
+    "color": "Red",
+    "tags": [
+      "MAELSTROM",
+      "GANGER"
+    ],
+    "cost": 6,
+    "power": 6,
+    "ram": 2,
+    "sellTag": true,
+    "isLegend": true,
+    "legendEffect": "royce",
+    "goSolo": true,
+    "ownGearBonus": 2,
+    "abilityZh": "【獨武俠（Go Solo）】支付這張傳奇角色的費用，將其以重置狀態作為單位打出。本回合可以攻擊；離開戰場時，將其移出遊戲。在你的回合中，此傳奇角色每裝備一張裝備卡，戰力便 +2。",
+    "officialRulesEnglish": "{Go Solo} (Pay this Legend's cost to play it as a ready Unit. It can attack this turn. If it leaves the field, remove it from the game.) During your turn, this Legend has +2 power for each of its equipped Gear.",
+    "retailImageUrl": "v3/retail-art/004.webp"
+  },
+  {
+    "name": "Deadman Transmitter",
+    "nameZh": "死亡訊號發射器",
+    "type": "Gear",
+    "color": "Red",
+    "tags": [
+      "CYBERWARE",
+      "TRAUMA TEAM"
+    ],
+    "cost": 3,
+    "power": 1,
+    "ram": 3,
+    "sellTag": true,
+    "preventDefeat": true,
+    "abilityZh": "（裝備給友方單位或正面朝上的傳奇角色。）如果裝備此卡的單位即將被擊敗，改為擊敗裝備在該單位上的「死亡訊號發射器」。",
+    "officialRulesEnglish": "(Equip to a friendly Unit or face-up Legend.) If this Unit would be defeated, defeat its \"DEADMAN TRANSMITTER\" instead.",
+    "retailImageUrl": "v3/retail-art/024.webp"
+  },
+  {
+    "name": "Muamar Reyes: El Capitán",
+    "nameZh": "穆阿瑪・雷耶斯：酋長",
+    "type": "Legend",
+    "color": "Yellow",
+    "tags": [
+      "FIXER"
+    ],
+    "cost": null,
+    "power": null,
+    "ram": 2,
+    "sellTag": true,
+    "isLegend": true,
+    "legendEffect": "muamar",
+    "callMode": "protect",
+    "spendGig": 1,
+    "abilityZh": "【呼叫（Call）】選擇一項效果：本回合一個友方單位不會在戰鬥中被擊敗；或抽 1 張牌。【橫置（Spend）】將一顆委託骰的點數調整 1。",
+    "officialRulesEnglish": "{Call} Choose one effect. A friendly Unit can't be defeated in a fight this turn. // Draw 1. {Spend} Adjust a Gig by 1.",
+    "retailImageUrl": "v3/retail-art/038.webp"
+  },
+  {
+    "name": "Rogue Amendiares: Preem Solo",
+    "nameZh": "若惡・阿曼迪亞蕾絲：頂尖獨武俠",
+    "type": "Legend",
+    "color": "Yellow",
+    "tags": [
+      "MERC"
+    ],
+    "cost": 7,
+    "power": 7,
+    "ram": 2,
+    "sellTag": true,
+    "isLegend": true,
+    "legendEffect": "rogue",
+    "goSolo": true,
+    "abilityZh": "【獨武俠（Go Solo）】支付此傳奇角色的費用，將其作為重置狀態的單位打出。本回合可以攻擊；離開戰場時將其移出遊戲。每當友方傳奇角色奪取委託骰時，若該骰點數為偶數，抽 1 張牌；若為奇數，則一名對手棄 1 張牌。",
+    "officialRulesEnglish": "{Go Solo} (Pay this Legend's cost to play it as a ready Unit. It can attack this turn. If it leaves the field, remove it from the game.) When a friendly Legend steals a Gig, if its value is even, draw 1. If its value is odd, a Rival discards 1.",
+    "retailImageUrl": "v3/retail-art/040.webp"
+  },
+  {
+    "name": "Adrenaline Converter",
+    "nameZh": "腎上腺素轉換器",
+    "type": "Gear",
+    "color": "Yellow",
+    "tags": [
+      "CYBERWARE",
+      "MEDTECH"
+    ],
+    "cost": 2,
+    "power": 3,
+    "ram": 4,
+    "sellTag": true,
+    "catchupSpeed": true,
+    "abilityZh": "（裝備給友方單位或正面朝上的傳奇角色。）若對手控制的委託骰比你至少多 2 顆，裝備此卡的單位便具有【腎上腺素（Adrenaline）】。（該單位可以在打出的當回合攻擊。）",
+    "officialRulesEnglish": "(Equip to a friendly Unit or face-up Legend.) If a Rival controls at least 2 more Gigs than you, this Unit has {Adrenaline}. (This Unit can attack the turn it's played.)",
+    "retailImageUrl": "v3/retail-art/059.webp"
+  },
+  {
+    "name": "Gorilla Arms",
+    "nameZh": "大猩猩手臂",
+    "type": "Gear",
+    "color": "Yellow",
+    "tags": [
+      "CYBERWARE"
+    ],
+    "cost": 4,
+    "power": 3,
+    "ram": 3,
+    "sellTag": true,
+    "extraSteal": true,
+    "abilityZh": "（裝備給友方單位或正面朝上的傳奇角色。）每回合此單位第一次奪取至少一顆委託骰時，再奪取一顆對手委託骰，其點數不得與任何友方委託骰相同。",
+    "officialRulesEnglish": "(Equip to a friendly Unit or face-up Legend.) The first time this Unit steals 1 or more Gigs each turn, steal a rival Gig with a value not shared by a friendly Gig.",
+    "retailImageUrl": "v3/retail-art/060.webp"
+  },
+  {
+    "name": "Padre: Man of the Cross",
+    "nameZh": "神父：信仰十字架之人",
+    "type": "Legend",
+    "color": "Green",
+    "tags": [
+      "FIXER",
+      "GANGER",
+      "VALENTINO"
+    ],
+    "cost": null,
+    "power": null,
+    "ram": 2,
+    "sellTag": true,
+    "isLegend": true,
+    "legendEffect": "padre",
+    "callMode": "spend",
+    "spendCopy": true,
+    "abilityZh": "【呼叫（Call）】選擇一項效果：橫置一個對手單位；或抽 1 張牌。【橫置（Spend）】將一名玩家控制的一顆委託骰點數，設定為另一名玩家所控制的一顆委託骰的點數。",
+    "officialRulesEnglish": "{Call} Choose one effect. Spend a rival Unit. // Draw 1. {Spend} Set a player's Gig to the same value as another player's Gig.",
+    "retailImageUrl": "v3/retail-art/074.webp"
+  },
+  {
+    "name": "Judy Álvarez: Braindance Maestro",
+    "nameZh": "茱蒂・艾法瑞茲：幻舞大師",
+    "type": "Legend",
+    "color": "Blue",
+    "tags": [
+      "GANGER",
+      "MOX",
+      "TECHIE"
+    ],
+    "cost": null,
+    "power": null,
+    "ram": 2,
+    "sellTag": true,
+    "isLegend": true,
+    "legendEffect": "judy",
+    "abilityZh": "當你打出幻舞程式時，本回合使 1 個友方單位戰力 +1。\n【橫置（Spend）】將牌庫頂端的 1 張牌棄置。若該牌是程式，你可以將其加入手牌。",
+    "officialRulesEnglish": "When you play a BRAINDANCE Program, give a friendly Unit +1 power this turn. {Spend} Trash the top card of your deck. If it's a Program, you may add it to your hand.",
+    "retailImageUrl": "v3/retail-art/108.webp"
+  },
+  {
+    "name": "Wakako Okada: Peace and Harmony",
+    "nameZh": "岡田和歌子：和平與和諧",
+    "type": "Legend",
+    "color": "Blue",
+    "tags": [
+      "FIXER",
+      "TYGER CLAWS"
+    ],
+    "cost": null,
+    "power": null,
+    "ram": 2,
+    "sellTag": true,
+    "isLegend": true,
+    "legendEffect": "wakako",
+    "callMode": "weaken",
+    "spendGig": -2,
+    "abilityZh": "【呼叫（Call）】選擇一項效果：本回合使 1 個對手單位戰力 -2；或抽 1 張牌。\n【橫置（Spend）】使 1 個委託骰的數值降低最多 2。",
+    "officialRulesEnglish": "{Call} Choose one effect. Give a rival Unit -2 power this turn. // Draw 1. {Spend}: Decrease a Gig by up to 2.",
+    "retailImageUrl": "v3/retail-art/110.webp"
   }
 ];
   const byName = new Map(cards.map(card=>[card.name,card]));

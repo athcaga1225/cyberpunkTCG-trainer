@@ -470,3 +470,102 @@ for(const id of ['135','138']){
  const single=use(s,id);assert.equal(E.pending(single).type,'chooseDebuff');
  assert.equal(resolve(single,{mode:'bottomUnit'}).ai.units.length,2);
 }
+
+// Batch 7 — a hidden Legend paid as a resource has no Spend ability.
+const spendLegend=s=>{
+ const paid=A.pay(s,'player',1,[{kind:'legend',id:'legend'}]);
+ assert(paid.ok,paid.reason);E.pump(paid.state);return paid.state;
+};
+for(const effect of ['dexter-grid','muamar','padre','wakako']){
+ const s=legendBoard(effect);
+ s.player.units=[target('friend',4)];s.ai.units=[target('rival',5)];
+ s.player.gigs=[{id:'a',sides:6,value:2},{id:'b',sides:8,value:2}];
+ s.ai.gigs=[{id:'c',sides:4,value:3}];
+ assert(!E.pending(spendLegend(s)));
+ const called=P.callLegend(s,'legend',sources(1)).state;
+ const draw=resolve(called,{draw:true});
+ assert.equal(draw.player.hand.length,s.player.hand.length+1);
+ const selection=resolve(called,{draw:false});
+ const next=resolve(selection,{unitId:['padre','wakako'].includes(effect)?'rival':'friend'});
+ const spent=spendLegend(next);
+ if(effect==='padre'){
+  assert(!next.ai.units[0].ready);
+  assert(!E.resolve(spent,'player',{skip:true}).ok);
+  assert(!E.resolve(spent,'player',{from:'player:a',to:'player:b'}).ok);
+  const copied=resolve(spent,{from:'player:a',to:'ai:c'});
+  assert.equal(copied.ai.gigs[0].value,2);
+  assert.equal(copied.player.hand.length,s.player.hand.length);
+ }else{
+  const adjust=delta=>E.resolve(spent,'player',{side:'ai',gigId:'c',delta});
+  assert(!adjust(2).ok);
+  if(effect==='dexter-grid'){
+   assert.equal(C.power(next.player.units[0]),6);
+   assert.equal(adjust(1).state.ai.gigs[0].value,4);
+   assert(!adjust(-1).ok);
+  }else if(effect==='muamar'){
+   assert(!adjust(0).ok);assert(adjust(-1).ok&&adjust(1).ok);
+   next.ai.units[0].ready=false;
+   const attack=C.begin(next,'player','friend',{kind:'unit',defenderId:'rival'});
+   const after=C.end(attack.state,'ai').state;
+   assert.equal(after.player.units.length,1);E.resetTurn(after);
+   assert(!after.player.units[0].fightProtection);
+  }else{
+   assert.equal(C.power(next.ai.units[0]),3);
+   assert.equal(adjust(-2).state.ai.gigs[0].value,1);
+   assert(!adjust(1).ok);
+  }
+ }
+}
+{
+ const s=legendBoard('royce'),l=s.player.legends[0];
+ l.faceUp=true;l.gear=[unit('024'),unit('059')];
+ const next=P.goSolo(s,l.id,sources(l.cost)).state,u=next.player.units[0];
+ assert.equal(C.power(u),14);assert.equal(E.cardPower(u),14);
+ assert(!E.defeatUnit(next,'player',u.id));assert.equal(u.gear.length,1);
+ assert.equal(C.power(u),11);
+ E.resetTurn(next);assert.equal(C.power(u),9);
+ E.beginTurn(next,'player');assert.equal(C.power(u),11);
+ assert(E.defeatUnit(next,'player',u.id));
+}
+{
+ const s=legendBoard('judy');
+ s.player.legends[0].faceUp=true;
+ s.player.deck=[unit('029')];
+ const pending=spendLegend(s);
+ assert.equal(E.pending(pending).type,'judyTake');
+ assert.equal(resolve(pending,{take:false}).player.trash.at(-1).id,'029');
+ assert.equal(resolve(pending,{take:true}).player.hand.at(-1).id,'029');
+ s.player.units=[target('friend',2)];
+ const next=use(s,'029');
+ assert.equal(E.pending(next).type,'legendTarget');
+ assert.equal(C.power(resolve(next,{unitId:'friend'}).player.units[0]),3);
+}
+{
+ const s=board('Rockn'),u=s.player.units[0];
+ u.lag=true;u.gear=[unit('059')];s.ai.units=[target('spent',2,false)];
+ s.ai.gigs.push({id:'d',value:2,sides:6});
+ assert(!C.targets(s,'player','a').gigs);
+ s.ai.gigs.push({id:'e',value:3,sides:8});
+ assert.deepEqual(C.targets(s,'player','a'),{units:['spent'],gigs:true});
+ s.ai.units.push(unit('050'));assert(!C.targets(s,'player','a').gigs);
+}
+{
+ const s=board('Riding');s.player.units[0].gear=[unit('060')];
+ s.ai.gigs.push({id:'dup',value:2,sides:8},{id:'valid',value:4,sides:10},{id:'last',value:5,sides:12});
+ const next=steal(s);
+ assert(!E.resolve(next,'player',{gigId:'dup'}).ok);
+ const done=resolve(next,{gigId:'valid'});
+ assert.equal(done.player.gigs.length,3);assert(!E.pending(done));
+ done.player.units[0].ready=true;
+ const attack=C.begin(done,'player','a',{kind:'gig'}).state;
+ assert(!E.pending(C.end(attack,'ai',['dup']).state));
+}
+for(const value of [1,2]){
+ const s=legendBoard('rogue'),l=s.player.legends[0];l.faceUp=true;
+ s.ai.gigs=[{id:'r',sides:6,value}];s.ai.hand=[unit('013')];
+ const solo=P.goSolo(s,l.id,sources(l.cost)).state;
+ const attack=C.begin(solo,'player',l.id,{kind:'gig'}).state;
+ const next=C.end(attack,'ai',['r']).state;
+ assert.equal(next.ai.hand.length,value===1?0:1);
+ assert.equal(next.player.hand.length,s.player.hand.length+(value===2?1:0));
+}

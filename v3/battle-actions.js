@@ -127,7 +127,7 @@
  function unitStats(unit){
   if(!unit||typeof unit!=="object")return {power:0,blocker:false};
   const gear=Array.isArray(unit.gear)?unit.gear:[];
-  return {power:(Number.isFinite(unit.power)?unit.power:0)+(Number.isFinite(unit.tempPowerModifier)?unit.tempPowerModifier:0)+(Number.isFinite(unit.attackPowerModifier)?unit.attackPowerModifier:0)+gear.reduce((n,g)=>n+(Number.isFinite(g.power)?g.power:0),0),
+  return {power:(unit.gearBonusActive?unit.ownGearBonus*gear.length:0)+(Number.isFinite(unit.power)?unit.power:0)+(Number.isFinite(unit.tempPowerModifier)?unit.tempPowerModifier:0)+(Number.isFinite(unit.attackPowerModifier)?unit.attackPowerModifier:0)+gear.reduce((n,g)=>n+(Number.isFinite(g.power)?g.power:0),0),
    blocker:unit.blocker===true||gear.some(g=>g.blocker===true),
    cannotBeBlockedIfLowerCred:unit.cannotBeBlockedIfLowerCred===true};
  }
@@ -200,7 +200,7 @@
    E.queue(next,who,'programComplete',{source:card.name,programId:card.id,resolving:true});
    // The Program finishes resolving before payment-triggered effects.
    if(next.pendingEffects?.length>before)next.pendingEffects=next.pendingEffects.slice(before).concat(next.pendingEffects.slice(0,before));
-   q.playedProgram=true;return success(next,[...events,'使用 '+card.name]);
+   E.programPlayed(next,who,card);return success(next,[...events,'使用 '+card.name]);
   }
   if(card.name==='Reboot Optics'){
    // The effect is recorded for the NEXT rival Unit fight this turn.
@@ -212,7 +212,7 @@
    if(!Array.isArray(q.trash))q.trash=[];
    q.trash.push(card);
    q.pendingRebootOptics=(q.pendingRebootOptics||0)+1;
-   q.playedProgram=true;return success(next,[...paid.events,'打出 Reboot Optics：本回合下次對手單位交戰時，保護對應友方單位']);
+   E.programPlayed(next,who,card);return success(next,[...paid.events,'打出 Reboot Optics：本回合下次對手單位交戰時，保護對應友方單位']);
   }
   if(card.name==='Floor It'){
    // Quick is also playable in the controller's open Main Phase (rules 11.26.2).
@@ -231,7 +231,7 @@
    if(!Array.isArray(q.trash))q.trash=[];
    q.trash.push(card);
    const drawEvents=[];E.draw(next,who,1,drawEvents);
-   q.playedProgram=true;return success(next,[...paid.events,...drawEvents,'執行 Floor It：'+(target?'對手 '+target.name+' 本回合戰力 -1':'無可選單位')+'；抽 1 張',...(next.finished?['牌庫已空，遊戲結束']:[])]);
+   E.programPlayed(next,who,card);return success(next,[...paid.events,...drawEvents,'執行 Floor It：'+(target?'對手 '+target.name+' 本回合戰力 -1':'無可選單位')+'；抽 1 張',...(next.finished?['牌庫已空，遊戲結束']:[])]);
   }
   if(card.name!=="Afterparty at Lizzie's")return fail("此程式的效果尚未支援");
   if(!opts||typeof opts!=="object")return fail("程式效果選項無效");
@@ -252,7 +252,7 @@
   if(!Array.isArray(q.trash))q.trash=[];
   q.trash.push(card);
   const drawEvents=[];if(distinct.size>=2)E.draw(next,who,1,drawEvents);
-  q.playedProgram=true;return success(next,[...paid.events,...drawEvents,"結算 "+card.name+"（委託骰 "+(delta>=0?"+":"")+delta+"）"+(distinct.size>=2?"，抽 1 張牌":""),"程式移至棄牌區"]);
+  E.programPlayed(next,who,card);return success(next,[...paid.events,...drawEvents,"結算 "+card.name+"（委託骰 "+(delta>=0?"+":"")+delta+"）"+(distinct.size>=2?"，抽 1 張牌":""),"程式移至棄牌區"]);
  }
  function fightSpentUnit(state,who,attackerId,defenderId,opts={}){
   const p=player(state,who),rivalSide=who==='player'?'ai':'player',rival=player(state,rivalSide);
