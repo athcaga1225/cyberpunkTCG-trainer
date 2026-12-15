@@ -7,7 +7,19 @@
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
+/* ---------- reproducible games: game logic (engine + this table) draws from a seeded Math.random;
+   purely visual randomness (sparks, sound noise, spinning dice faces) uses the native generator so it cannot shift the game ---------- */
+const fxRandom=Math.random.bind(Math);
+let SEED=1,rngState=1;
+function seedRandom(seed){SEED=(seed>>>0)||1;rngState=SEED;}
+Math.random=function(){rngState=(rngState+0x6D2B79F5)>>>0;let t=rngState;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};
+const URL_SEED=Number(new URLSearchParams(location.search).get('seed'));
+function freshSeed(){if(Number.isInteger(URL_SEED)&&URL_SEED>0)return URL_SEED;try{return crypto.getRandomValues(new Uint32Array(1))[0]||1;}catch(e){return (Date.now()>>>0)||1;}}
+seedRandom(freshSeed());
 const P=window.NCTV3TurnPractice,E=window.NCTV3Effects,C=window.NCTV3Combat,G=window.NCTV3Guide,SM=window.NCTV3StarterMatch;
+const ACTIONS=[];
+Object.keys(P).forEach(k=>{const f=P[k];if(typeof f!=='function')return;
+  P[k]=function(...a){if(a[0]&&typeof a[0]==='object'&&a[0].player&&ACTIONS.length<3000){try{ACTIONS.push({round:a[0].round,turn:a[0].turn,phase:a[0].phase,call:k,args:JSON.parse(JSON.stringify(a.slice(1)))});}catch(e){ACTIONS.push({call:k,args:'(not serialisable)'});}}return f.apply(this,a);};});
 const REF=window.NCTV3CardReference||{},L=window.NCTLocale;
 if(!P||!E||!C||!G||!SM){$('hint').textContent='對戰引擎沒有載入，請重新整理頁面。';return;}
 const EXTRA=window.NCTExtraCards;
@@ -47,7 +59,7 @@ const newGame=()=>{const custom=DECK.me==='custom'&&loadCustom();const opp=DECKS
   if(custom&&deckCheck(custom).ok)return applyCustom(SM.fresh('theHeist',{scenario:'random',opponentDeckKey:opp,preGame:true,aiMode:'mirror',randomizeLegends:true}),custom);
   return SM.fresh(DECKS[DECK.me]?DECK.me:'theHeist',{scenario:'random',opponentDeckKey:opp,preGame:true,aiMode:'mirror',randomizeLegends:true});};
 const deckName=k=>k==='custom'?'自訂牌組':(DECKS[k]||{}).name||k;
-function startNew(){s=newGame();logLines=[];addLog('新的一局：'+deckName(s.deckKey)+' 對 '+deckName(s.opponentDeckKey)+(DECK.ai==='random'?'（隨機）':''),'sys');reset();UI.handShown=false;UI.tie=null;}
+function startNew(){seedRandom(freshSeed());ACTIONS.length=0;s=newGame();logLines=[];addLog('新的一局：'+deckName(s.deckKey)+' 對 '+deckName(s.opponentDeckKey)+(DECK.ai==='random'?'（隨機）':''),'sys');reset();UI.handShown=false;UI.tie=null;}
 function deckPicker(){
   const wrap=el('div','bt-decks');
   const row=(label,key,opts)=>{const r=el('div','bt-deck-row');r.append(el('span','bt-deck-lbl',label));const g=el('div','bt-deck-opts');
@@ -693,7 +705,7 @@ function rollIn(before,rects,moved){
       d.innerHTML='<i class="bt-trail"></i><svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="'+(SHAPE[g.sides]||SHAPE[6])+'"/></svg>';const face=el('b',null,'');d.append(face);
       const fx=from.left+from.width/2,fy=from.top+from.height/2,tx=to.left+to.width/2,ty=to.top+to.height/2,mx=(fx+tx)/2,my=Math.min(fy,ty)-150;
       d.style.left=tx+'px';d.style.top=ty+'px';layer.append(d);document.body.append(layer);
-      if(!stolen)sfx('dice');let spin=stolen?0:setInterval(()=>{face.textContent=String(1+Math.floor(Math.random()*g.sides));},70);if(stolen)face.textContent=String(g.value);
+      if(!stolen)sfx('dice');let spin=stolen?0:setInterval(()=>{face.textContent=String(1+Math.floor(fxRandom()*g.sides));},70);if(stolen)face.textContent=String(g.value);
       const a=d.animate([
         {transform:'translate('+(fx-tx)+'px,'+(fy-ty)+'px) rotate(0deg) scale(.6)'},
         {transform:'translate('+(mx-tx)+'px,'+(my-ty)+'px) rotate(540deg) scale(1.6)',offset:.45},
@@ -722,7 +734,7 @@ function tone(a,{f=440,f2=null,t=0,d=.12,type='sine',v=.4,q=null}){
   let n=o;if(q){const fl=a.createBiquadFilter();fl.type='lowpass';fl.frequency.value=q;o.connect(fl);n=fl;}n.connect(g);g.connect(master);o.start(at);o.stop(at+d+.02);
 }
 function noise(a,{t=0,d=.15,v=.3,from=2000,to=400,type='bandpass'}){
-  const len=Math.ceil(a.sampleRate*d),buf=a.createBuffer(1,len,a.sampleRate),ch=buf.getChannelData(0);for(let i=0;i<len;i++)ch[i]=Math.random()*2-1;
+  const len=Math.ceil(a.sampleRate*d),buf=a.createBuffer(1,len,a.sampleRate),ch=buf.getChannelData(0);for(let i=0;i<len;i++)ch[i]=fxRandom()*2-1;
   const src=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain(),at=a.currentTime+t;src.buffer=buf;fl.type=type;fl.Q.value=1.2;
   fl.frequency.setValueAtTime(from,at);fl.frequency.exponentialRampToValueAtTime(to,at+d);
   g.gain.setValueAtTime(v,at);g.gain.exponentialRampToValueAtTime(.0001,at+d);src.connect(fl);fl.connect(g);g.connect(master);src.start(at);src.stop(at+d+.02);
@@ -731,7 +743,7 @@ const SFX={
   deal:a=>noise(a,{d:.09,v:.22,from:3500,to:1200}),
   card:a=>{noise(a,{d:.14,v:.3,from:2600,to:600});tone(a,{f:180,f2:90,t:.1,d:.12,type:'triangle',v:.35});},
   sell:a=>{tone(a,{f:1320,d:.08,type:'square',v:.12,q:3000});tone(a,{f:1760,t:.07,d:.16,type:'square',v:.12,q:3000});},
-  dice:a=>{for(let i=0;i<7;i++)tone(a,{f:900+Math.random()*900,t:i*.07+Math.random()*.02,d:.03,type:'square',v:.12,q:2500});},
+  dice:a=>{for(let i=0;i<7;i++)tone(a,{f:900+fxRandom()*900,t:i*.07+fxRandom()*.02,d:.03,type:'square',v:.12,q:2500});},
   land:a=>{tone(a,{f:140,f2:60,d:.18,type:'sine',v:.6});noise(a,{d:.08,v:.2,from:1800,to:500});},
   gig:a=>{tone(a,{f:660,d:.12,type:'triangle',v:.3});tone(a,{f:990,t:.1,d:.22,type:'triangle',v:.3});},
   steal:a=>{tone(a,{f:520,f2:260,d:.3,type:'sawtooth',v:.18,q:1400});},
@@ -800,8 +812,8 @@ function burst(x,y,rival,big){
   const flash=el('i','flash'),ring=el('i','ring');b.append(flash,ring);
   const n=big?14:10,parts=[flash.animate([{transform:'scale(.3)',opacity:.9},{transform:'scale(1.4)',opacity:0}],{duration:420,easing:'ease-out',fill:'both'}),
     ring.animate([{transform:'scale(.4)',opacity:1},{transform:'scale('+(big?3.2:2.4)+')',opacity:0}],{duration:620,easing:'cubic-bezier(.2,.7,.3,1)',fill:'both'})];
-  for(let i=0;i<n;i++){const sp=el('i','spark'),ang=i*360/n+Math.random()*14,dist=(big?70:46)+Math.random()*26;b.append(sp);
-    parts.push(sp.animate([{transform:'rotate('+ang+'deg) translateY(-8px) scaleY(1)',opacity:1},{transform:'rotate('+ang+'deg) translateY(-'+dist+'px) scaleY(.3)',opacity:0}],{duration:520+Math.random()*200,easing:'cubic-bezier(.1,.7,.3,1)',fill:'both'}));}
+  for(let i=0;i<n;i++){const sp=el('i','spark'),ang=i*360/n+fxRandom()*14,dist=(big?70:46)+fxRandom()*26;b.append(sp);
+    parts.push(sp.animate([{transform:'rotate('+ang+'deg) translateY(-8px) scaleY(1)',opacity:1},{transform:'rotate('+ang+'deg) translateY(-'+dist+'px) scaleY(.3)',opacity:0}],{duration:520+fxRandom()*200,easing:'cubic-bezier(.1,.7,.3,1)',fill:'both'}));}
   document.body.append(b);Promise.all(parts.map(a=>a.finished.catch(()=>{}))).then(()=>b.remove());
 }
 function duelDie(label,value,rival,win){
@@ -1048,5 +1060,19 @@ fetch('../retail-starters.json?v=1').then(r=>r.ok?r.json():Promise.reject(r.stat
   render();fit();if(document.fonts)document.fonts.ready.then(fit);
   openDialog();
 });
-window.__btDebug={get state(){return s;},run:fn=>run(()=>fn(s,P))};
+/* ---------- problem report: everything needed to replay this game ---------- */
+function buildReport(){
+  const assets=[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(n=>n.getAttribute('src')||n.getAttribute('href')).filter(u=>u&&!/^https?:/.test(u));
+  let custom=null;try{custom=loadCustom();}catch(e){}
+  return {kind:'nct-battle-report',version:1,createdAt:new Date().toISOString(),page:location.href,
+    userAgent:navigator.userAgent,viewport:innerWidth+'x'+innerHeight,assets,
+    seed:SEED,replayUrl:location.origin+location.pathname+'?seed='+SEED,
+    decks:{choice:{...DECK},customDeck:custom,playerDeckKey:s?.deckKey,opponentDeckKey:s?.opponentDeckKey},
+    settings:{...SET,autopay:autoPayOn},actions:ACTIONS,log:logLines,state:s};
+}
+function reportFile(){const r=buildReport();return {text:JSON.stringify(r,null,1),name:'nct-report-'+r.seed+'-'+r.createdAt.replace(/[:.]/g,'-').slice(0,19)+'.json'};}
+$('reportCopy').addEventListener('click',()=>{const {text}=reportFile();const done=ok=>{$('reportMsg').textContent=ok?'已複製，直接貼給 Claude 就可以':'無法自動複製，請改按「下載」';};
+  if(navigator.clipboard?.writeText)navigator.clipboard.writeText(text).then(()=>done(true),()=>done(false));else done(false);});
+$('reportSave').addEventListener('click',()=>{const {text,name}=reportFile();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);$('reportMsg').textContent='已下載 '+name;});
+window.__btDebug={report:buildReport,get state(){return s;},run:fn=>run(()=>fn(s,P))};
 })();
