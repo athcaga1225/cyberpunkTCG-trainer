@@ -991,8 +991,20 @@ function fire11(s,id,mode,n=0){
  const s=setup11('075');s.player.units=[1,2,3,4].map(i=>target('host'+i,1,false));
  for(const u of [...s.player.units,...s.player.legends]){u.ready=false;u.gear=[unit('059','gear'+u.id)];}
  E.endTurn(s,'player');E.pump(s);
- let next=s;while(E.pending(next)?.type==='order')next=resolve(next,{effectId:next.pendingEffects[1].id});
- assert([...next.player.units,...next.player.legends].every(x=>x.ready));
+ assert.equal(E.pending(s),null);
+ assert([...s.player.units,...s.player.legends].every(x=>x.ready));
+}
+{
+ const s=setup11('075'),u=s.player.units[0],l=s.player.legends[0];
+ u.ready=l.ready=false;u.readyLockedBy='lock';
+ for(const host of [u,l])E.queue(s,'player','readyHost',{source:l.name,unitId:host.id});
+ E.queue(s,'player','draw',{source:'other',count:1});E.pump(s);
+ assert.equal(E.pending(s).type,'order');
+ const next=resolve(s,{effectId:s.pendingEffects.find(e=>e.type==='draw').id});
+ assert.equal(E.pending(next),null);
+ assert.equal(next.player.units[0].ready,false);
+ assert.equal(next.player.legends[0].ready,true);
+ assert.equal(next.player.hand.length,s.player.hand.length+1);
 }
 {
  const s=setup11('039');s.player.hand=[unit('059')];s.turn='ai';s.ai.units[0].ready=true;

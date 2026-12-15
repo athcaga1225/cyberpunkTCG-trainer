@@ -801,7 +801,8 @@
     const owners=s.pendingEffects.map(e=>e.who);
     const owner=owners.includes(s.effectsOwner)?s.effectsOwner:owners.includes(s.turn)?s.turn:owners[0];s.effectsOwner=owner;
     const own=s.pendingEffects.filter(e=>e.who===owner);
-    if(owner==='player'&&own.length>1){s.pendingEffects.unshift({id:'order-'+own[0].id,who:owner,type:'order',source:'多個待結算能力：選擇順序'});break;}
+    // Independent host resets commute. Keep every trigger and its lock check.
+    if(owner==='player'&&own.length>1&&!own.every(e=>e.type==='readyHost')){s.pendingEffects.unshift({id:'order-'+own[0].id,who:owner,type:'order',source:'多個待結算能力：選擇順序'});break;}
     const index=s.pendingEffects.findIndex(e=>e.who===owner),[chosen]=s.pendingEffects.splice(index,1);chosen.resolving=true;s.pendingEffects.unshift(chosen);
    }
    const e=pending(s),p=s[e.who];
