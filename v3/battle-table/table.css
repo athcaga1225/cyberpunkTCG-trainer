@@ -812,3 +812,8 @@ body:has(#dialog:not([hidden])) :is(.bt-ghost,.bt-fly,.bt-roll-layer,.bt-burst){
   .bt-bd-legline{gap:10px;padding-left:6px}
 }
 @media (max-width:760px){.bt-bd-legrow,.bt-bd-legrow:has(.bt-bd-legpool){align-items:stretch}.bt-bd-legrow:has(.bt-bd-legpool) .bt-bd-lbl{margin-top:0}}
+/* phone: while a card is open, the builder behind it stays put; a tap anywhere closes it */
+@media (max-width:760px){
+  body.is-building.is-hand-preview .bt-builder{overflow:hidden;touch-action:none}
+  body.is-building.is-hand-preview .bt-preview{touch-action:none}
+}
