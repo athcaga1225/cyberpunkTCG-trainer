@@ -1012,6 +1012,7 @@ function renderBuilder(){
   const picked=d.legends.map(n=>allLeg.find(l=>l.name===n)).filter(Boolean);
   // the three slots never move; the list opens below them, with the chosen Legend's details beside it
   const slots=el('div','bt-bd-legslots');slots.append(...picked.map(slotTile),...Array.from({length:3-picked.length},()=>{const e=el('button','bt-bd-slot is-empty','＋ 選擇傳奇');e.type='button';e.addEventListener('click',()=>{B.legOpen=true;renderBuilder();});return e;}));
+  slots.append($('bdLegMore'));
   const kids=[slots];
   if(open){const full=d.legends.length>=3,pool=el('div','bt-bd-legpool'+(full?' is-full':''));
     if(!B.legView||!allLeg.some(l=>l.name===B.legView))B.legView=(picked[0]||allLeg[0]||{}).name;
@@ -1030,11 +1031,10 @@ function renderBuilder(){
       [['費用',f.cost],['戰力',f.power],['RAM',f.ram]].forEach(([k,v])=>{if(v==null||v==='')return;const box=el('div','bt-pv-stat');box.append(el('span',null,k),el('b',null,String(v)));stats.append(box);});
       const act=el('button',on?'bt-chip bt-sm':'bt-primary bt-sm',on?'取消選用':full?'已選滿 3 張':'選用這張傳奇');act.type='button';act.disabled=!on&&full;act.addEventListener('click',()=>toggleLeg(vl.name,on));
       info.append(el('h3',null,f.zh),el('p','bt-pv-en',f.name),stats,el('p','bt-pv-text',f.text||f.textEn||''),act);det.append(pic,info);}
-    if(full)pool.append(el('p','bt-bd-legnote','已選滿 3 張，要換的話先在上面取消一張'));
     pool.append(list,det);kids.push(pool);
     const keep=$('bdLegends').querySelector('.bt-bd-leglist')?.scrollTop||0;queueMicrotask(()=>{list.scrollTop=keep;});
     if(!B.legWasOpen&&!calm())pool.animate([{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:180,easing:'ease-out'});}
-  B.legWasOpen=open;
+  B.legWasOpen=open;$('builder').classList.toggle('is-legopen',open);
   $('bdLegends').replaceChildren(...kids);
   $('bdLegCount').textContent=d.legends.length+' / 3';
   const more=$('bdLegMore');more.textContent=open?'收合':'更換傳奇（共 '+allLeg.length+' 張）';more.setAttribute('aria-expanded',String(open));
@@ -1099,7 +1099,7 @@ $('bdCancel').addEventListener('click',closeBuilder);
 $('bdSave').addEventListener('click',()=>{if(!deckCheck(B.draft).ok)return;try{localStorage.setItem(CUSTOM_KEY,JSON.stringify(B.draft));}catch(e){}
   DECK.me='custom';try{localStorage.setItem('nct-bt-decks',JSON.stringify(DECK));}catch(e){}pv.style.top=pv.style.left=pv.style.right='';B=null;$('builder').hidden=true;document.body.classList.remove('is-building');hidePreview();startNew();render();openDialog();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&B){e.stopImmediatePropagation();if(B.peek){B.peek=null;peekRefresh();}else closeBuilder();}},true);
-$('builder').addEventListener('click',e=>{if(B&&B.peek&&e.target===$('builder')){B.peek=null;peekRefresh();}});
+$('builder').addEventListener('click',e=>{if(!B||e.target!==$('builder'))return;if(B.peek){B.peek=null;peekRefresh();}else if($('builder').classList.contains('is-legopen')){B.legOpen=false;renderBuilder();}});
 
 /* ---------- sound + settings buttons ---------- */
 const SPK_ON='<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9a4 4 0 0 1 0 6"/>',SPK_OFF='<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 10l4 4M21 10l-4 4"/>';

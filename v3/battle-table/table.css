@@ -712,3 +712,14 @@ body:has(#dialog:not([hidden])) :is(.bt-ghost,.bt-fly,.bt-roll-layer,.bt-burst){
   .bt-bd-legline img{display:none}
   .bt-bd-legdetail{display:none}
 }
+
+/* legends list open: the rest of the builder goes dark; the toggle sits right after the third slot */
+.bt-builder.is-legopen::after{content:"";position:fixed;inset:0;background:rgba(4,4,6,.72);z-index:5;cursor:pointer}
+.bt-builder.is-legopen .bt-bd-legrow{position:relative;z-index:6}
+.bt-bd-legslots{grid-template-columns:repeat(3,minmax(0,250px)) max-content;justify-content:start}
+.bt-bd-legslots .bt-bd-legmore{align-self:center;justify-self:start;min-width:120px;margin:0 0 0 4px}
+.bt-bd-legrow:has(.bt-bd-legpool) .bt-bd-legslots .bt-bd-legmore{margin-top:0}
+@media (max-width:760px){.bt-bd-legslots{grid-template-columns:1fr}.bt-bd-legslots .bt-bd-legmore{margin:0;align-self:stretch}}
+/* ×1 / ×2 / ×3 badges share one width */
+.bt-bd-qty{width:34px;padding:1px 0;text-align:center;font-variant-numeric:tabular-nums;box-sizing:border-box}
+.bt-bd-list em{display:inline-block;min-width:26px;text-align:right;font-variant-numeric:tabular-nums}
