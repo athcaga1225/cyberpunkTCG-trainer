@@ -21,6 +21,7 @@
    const discount=p.units.reduce((n,u)=>n+(u.cyberDiscount||0),0);
    if(discount)return Math.max(1,card.cost-discount);
   }
+  if(card.programEffect==='nocturne'&&!p.fixer.length)return 1;
   let discount=0;
   switch(card.discount){
    case 'highGigs':discount=p.gigs.filter(g=>g.value>=8).length;break;
@@ -34,7 +35,8 @@
  function soloCost(state,who,legend){
   const rival=state[who==='player'?'ai':'player'];
   const hosts=[...rival.units,...rival.legends.filter(l=>l.faceUp)];
-  return hosts.flatMap(h=>h.gear||[]).reduce((cost,g)=>cost+(g.soloTax||0),legend.cost);
+  const price=hosts.flatMap(h=>h.gear||[]).reduce((cost,g)=>cost+(g.soloTax||0),legend.cost);
+  return legend.soloDiscount?Math.max(1,price-legend.soloDiscount):price;
  }
  function pay(state,who,cost,sources){
   if(state?.finished)return fail("本局已結束");
@@ -131,7 +133,7 @@
  function unitStats(unit){
   if(!unit||typeof unit!=="object")return {power:0,blocker:false};
   const gear=Array.isArray(unit.gear)?unit.gear:[];
-  return {power:(unit.gearBonusActive?unit.ownGearBonus*gear.length:0)+(Number.isFinite(unit.power)?unit.power:0)+(Number.isFinite(unit.tempPowerModifier)?unit.tempPowerModifier:0)+(Number.isFinite(unit.attackPowerModifier)?unit.attackPowerModifier:0)+gear.reduce((n,g)=>n+(Number.isFinite(g.power)?g.power:0),0),
+  return {power:(unit.cyberBoost||0)*gear.length+(unit.gearBonusActive?unit.ownGearBonus*gear.length:0)+(Number.isFinite(unit.power)?unit.power:0)+(Number.isFinite(unit.tempPowerModifier)?unit.tempPowerModifier:0)+(Number.isFinite(unit.attackPowerModifier)?unit.attackPowerModifier:0)+gear.reduce((n,g)=>n+(Number.isFinite(g.power)?g.power:0),0),
    blocker:unit.blocker===true||gear.some(g=>g.blocker===true),
    cannotBeBlockedIfLowerCred:unit.cannotBeBlockedIfLowerCred===true};
  }
@@ -160,13 +162,16 @@
   if(!card||card.type!=="Program")return fail("找不到程式卡");
   if(card.unimplementedEffect)return fail("此程式的效果尚未支援");
   if(card.programEffect){
-   if(!['memory','synapse','control','appetite','safety','bootleg','aftermath','industrial','surveillance','over-edge','shattered','trash-unit','spend-all-defeat','defeat-spent','bottom-lowest','lower-three','copy-gig','min-search','bottom-pair','defeat-four','defeat-weaker','lock-attack','pyramid','towerfall'].includes(card.programEffect))return fail('此程式的效果尚未支援');
+   if(!['detonate','cyber','fool','nocturne','memory','synapse','control','appetite','safety','bootleg','aftermath','industrial','surveillance','over-edge','shattered','trash-unit','spend-all-defeat','defeat-spent','bottom-lowest','lower-three','copy-gig','min-search','bottom-pair','defeat-four','defeat-weaker','lock-attack','pyramid','towerfall'].includes(card.programEffect))return fail('此程式的效果尚未支援');
    const paid=pay(state,who,playCost(state,who,card),sources);if(!paid.ok)return paid;const next=paid.state,q=next[who],events=paid.events;
    q.hand.splice(q.hand.findIndex(c=>c.id===cardId),1);
    (next.resolvingPrograms??=[]).push({who,card});
    const before=next.pendingEffects?.length||0;
    const detail={source:card.name,resolving:true};
    const rival=who==='player'?'ai':'player';
+   if(['detonate','cyber'].includes(card.programEffect))E.queueEquipmentProgram(next,who,card);
+   if(card.programEffect==='fool')E.queue(next,rival,'fool',{...detail,owner:who});
+   if(card.programEffect==='nocturne')E.queue(next,who,'nocturne',detail);
    if(['memory','synapse','control'].includes(card.programEffect)){
     E.queue(next,who,'legendTarget',{...detail,mode:card.programEffect});
     if(card.programEffect==='memory'&&E.cred(next,who)%2===0)E.queue(next,who,'draw',{...detail,count:1});
@@ -263,7 +268,7 @@
   if(delta!==0&&(!gig||!Number.isInteger(gig.value)||!Number.isInteger(gig.sides)||gig.value+delta<1||gig.value+delta>gig.sides))return fail("委託骰目標或點數調整無效");
   const paid=pay(state,who,card.cost,sources);if(!paid.ok)return paid;
   const next=paid.state,q=next[who];
-  if(delta!==0){const target=next[targetSide].gigs.find(g=>g.id===opts.gigId);target.value+=delta;}
+  if(delta!==0){const target=next[targetSide].gigs.find(g=>g.id===opts.gigId);target.value+=delta;if(targetSide!==who&&E.active(next))E.rivalGigChange(next,targetSide);}
   const distinct=new Set(q.gigs.map(g=>g.value));
   const index=q.hand.findIndex(c=>c.id===cardId);
   q.hand.splice(index,1);

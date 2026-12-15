@@ -739,3 +739,73 @@ for(const id of ['102','103']){
  E.resetTurn(done);
  assert(!done.player.units[0].fightBoost&&!done.ai.units[0]?.stealPenalty);
 }
+
+// Batch 10 — use both main phase and reaction entry points.
+for(const quick of [false,true]){
+ const s=board('Rockn');s.ai.units=[{...target('enemy',5),gear:[{id:'g',name:'g',cost:2,power:2},{id:'big',power:3}]}];
+ s.player.units[0].gear=[{id:'own',power:1}];
+ let next;
+ if(quick){
+  s.turn='ai';
+  const attack=C.begin(s,'ai','enemy',{kind:'gig'});
+  next=P.defend(attack.state,{kind:'quick',cardId:unit('031').name,sources:sources(1)}).state;
+ }else next=use(s,'031');
+ assert.deepEqual(E.options(next,E.pending(next)).map(g=>g.id),['g']);
+ assert(!E.resolve(next,'player',{skip:true}).ok);
+ const done=resolve(next,{side:'ai',gearId:'g'});
+ assert.equal(done.ai.units[0].gear.length,1);
+ assert.equal(done.player.hand.length,s.player.hand.length-1);
+}
+{
+ const s=board('Rockn');s.ai.units=[target('enemy',10,false)];
+ s.player.units[0].gear=[{id:'g',power:1}];
+ const next=use(s,'067');
+ assert(!E.resolve(next,'player',{side:'ai',unitId:'enemy'}).ok);
+ const buff=resolve(next,{side:'player',unitId:'a'});
+ assert.equal(C.power(buff.player.units[0]),12);
+ const done=fight8(buff);
+ assert.equal(done.ai.units.length,0);
+ assert.equal(done.player.units.length,1);
+ E.endTurn(done,'player');E.pump(done);assert.equal(done.player.units.length,0);
+ E.endTurn(buff,'player');E.pump(buff);assert.equal(buff.player.units.length,1);
+}
+{
+ const s=board('Meredith');s.ai.units=[{...target('enemy',6,false),type:'Legend'}];
+ assert.equal(fight8(s).player.units.length,1);
+ s.player.trash=[unit('085')];
+ E.queue(s,'ai','swapGigs',{mandatory:true});E.pump(s);
+ assert.equal(E.pending(s).type,'recoverAny');
+ assert.equal(resolve(s,{cardId:'085'}).player.hand.at(-1).id,'085');
+ assert.equal(resolve(s,{skip:true}).player.trash.length,1);
+}
+{
+ const s=board('Panam');s.player.legends=[{...P.legendSpecs.v,id:'l',faceUp:false,ready:true}];
+ const called=P.callLegend(s,'l',[]);assert(called.ok,called.reason);
+ assert.deepEqual(called.state.player.eddies,s.player.eddies);
+ assert(!P.callLegend({...s,player:{...s.player,units:[]}},'l',[]).ok);
+ assert(P.callLegend(s,'l',sources(1)).ok);
+ const a=C.begin(called.state,'player','a',{kind:'gig'});
+ const done=resolve(a.state,{cardId:s.player.hand[0].id});
+ assert.equal(done.player.hand.length,s.player.hand.length);
+ assert.equal(done.player.deck.length,s.player.deck.length-1);
+}
+{
+ const s=board('Rockn');s.player.deck=['011','041','057','085'].map(id=>unit(id));
+ const done=use(s,'099');
+ assert.deepEqual(done.player.hand.slice(-2).map(c=>c.id),['041','011']);
+ assert(done.player.trash.some(c=>c.id==='085'));
+ E.queue(s,'player','fool',{owner:'ai'});const count=s.ai.hand.length;
+ assert.equal(resolve(s,{trash:false}).ai.hand.length,count+2);
+}
+{
+ const s=board('Rockn');s.player.fixer=[];s.player.legends=[{...P.legendSpecs.v,id:'v',faceUp:true}];
+ const r=P.program(s,unit('134').name,sources(1));assert(r.ok,r.reason);
+ assert.equal(resolve(r.state,{mode:'draw'}).player.hand.length,s.player.hand.length+1);
+ const lock=resolve(resolve(r.state,{mode:'nocturneLock'}),{side:'player',unitId:'a'});
+ assert(!C.targets(lock,'player','a').gigs);
+ E.beginTurn(lock,'player');assert(C.targets(lock,'player','a').gigs);
+ const solo=resolve(resolve(r.state,{mode:'soloDiscount'}),{legendId:'v'});
+ assert.equal(A.soloCost(solo,'player',solo.player.legends[0]),3);
+ assert(P.goSolo(solo,'v',sources(4).slice(1)).ok);
+ E.resetTurn(solo);assert.equal(A.soloCost(solo,'player',solo.player.legends[0]),5);
+}

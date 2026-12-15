@@ -1479,6 +1479,117 @@
     "quick": true,
     "sellTag": true,
     "retailImageUrl": "v3/retail-art/103.webp"
+  },
+  {
+    "nameZh": "梅若迪絲・史陶特：冷酷企業人",
+    "type": "Unit",
+    "color": "Red",
+    "tags": [
+      "CORPO",
+      "MILITECH"
+    ],
+    "abilityZh": "【攔截（Blocker）】此單位與傳奇角色戰鬥時，戰力 +2。每當對手調整或交換一顆以上的友方委託骰時，你可以從自己的棄牌區選擇一張卡加入手牌。",
+    "name": "Meredith Stout: Stone Cold Corpo",
+    "cost": 4,
+    "power": 5,
+    "ram": 1,
+    "officialRulesEnglish": "{Blocker} This Unit has +2 power while fighting a Legend. When a Rival adjusts or swaps 1 or more friendly Gigs, you may add a card from your trash to your hand.",
+    "blocker": true,
+    "legendFighter": true,
+    "recoverOnGig": true,
+    "sellTag": false,
+    "retailImageUrl": "v3/retail-art/014.webp"
+  },
+  {
+    "nameZh": "引爆",
+    "type": "Program",
+    "color": "Red",
+    "tags": [
+      "QUICKHACK"
+    ],
+    "abilityZh": "【快速反應（Quick）】擊敗一張戰力 2 以下的對手裝備牌。",
+    "name": "Detonate",
+    "cost": 1,
+    "power": null,
+    "ram": 2,
+    "officialRulesEnglish": "{Quick} Defeat a rival Gear with power 2 or less.",
+    "programEffect": "detonate",
+    "quick": true,
+    "sellTag": true,
+    "retailImageUrl": "v3/retail-art/031.webp"
+  },
+  {
+    "nameZh": "神機錯亂",
+    "type": "Program",
+    "color": "Yellow",
+    "tags": [
+      "QUICKHACK"
+    ],
+    "abilityZh": "【快速反應（Quick）】本回合一個已裝備的單位，每裝備一張裝備牌便獲得 +3 戰力。如果該單位奪取委託骰或參與戰鬥，在本回合結束時擊敗它。",
+    "name": "Cyberpsychosis",
+    "cost": 3,
+    "power": null,
+    "ram": 2,
+    "officialRulesEnglish": "{Quick} Give an equipped Unit +3 power this turn for each of its equipped Gears. If that Unit steals or fights, defeat it at the end of this turn.",
+    "programEffect": "cyber",
+    "quick": true,
+    "sellTag": true,
+    "retailImageUrl": "v3/retail-art/067.webp"
+  },
+  {
+    "nameZh": "帕娜・帕瑪：家族的力量",
+    "type": "Unit",
+    "color": "Green",
+    "tags": [
+      "ALDECALDO",
+      "MERC",
+      "NOMAD"
+    ],
+    "abilityZh": "在你的回合中，你可以免費呼叫一名傳奇角色。【攻擊（Attack）】棄掉 1 張牌。若如此做，每有一名友方正面朝上的傳奇角色，便抽 1 張牌。",
+    "name": "Panam Palmer: Strength Through Family",
+    "cost": 6,
+    "power": 6,
+    "ram": 4,
+    "officialRulesEnglish": "During your turn, you may Call a Legend for free. {Attack} Discard 1. If you do, draw 1 for each friendly face-up Legend.",
+    "freeCallAura": true,
+    "attackEffect": "discard-legends",
+    "sellTag": false,
+    "retailImageUrl": "v3/retail-art/085.webp"
+  },
+  {
+    "nameZh": "山丘上的愚者",
+    "type": "Program",
+    "color": "Green",
+    "tags": [
+      "MERC"
+    ],
+    "abilityZh": "展示牌庫頂端的 2 張牌。由對手選擇讓你將這些牌加入手牌，或將其棄置。若將其棄置，則抽 2 張牌。",
+    "name": "Fool on the Hill",
+    "cost": 2,
+    "power": null,
+    "ram": 3,
+    "officialRulesEnglish": "Reveal the top 2 cards of your deck. A Rival chooses whether you add them to your hand or trash them. If you trash them, draw 2.",
+    "programEffect": "fool",
+    "sellTag": true,
+    "retailImageUrl": "v3/retail-art/099.webp"
+  },
+  {
+    "nameZh": "夜曲 OP55 N1",
+    "type": "Program",
+    "color": "Blue",
+    "tags": [
+      "ARASAKA",
+      "PLAN"
+    ],
+    "abilityZh": "若你的合事佬區為空，打出此程式只需 1 €$。選擇一項：抽兩張牌；使一個單位直到你的下個回合前無法攻擊；或本回合一名友方傳奇角色使用【獨武俠（Go Solo）】的費用減少 2 €$，最低 1 €$。",
+    "name": "Nocturne OP55 N1",
+    "cost": 3,
+    "power": null,
+    "ram": 2,
+    "officialRulesEnglish": "If your fixer area is empty, play this Program for 1 €$. Choose one effect. Draw 2. // A Unit can't attack until your next turn. // A friendly Legend may use {Go Solo} for -2 €$ this turn, to a minimum of 1 €$.",
+    "programEffect": "nocturne",
+    "sellTag": true,
+    "retailImageUrl": "v3/retail-art/134.webp"
   }
 ];
   const byName = new Map(cards.map(card=>[card.name,card]));

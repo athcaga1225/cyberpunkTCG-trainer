@@ -249,9 +249,9 @@
    let r=null;
    if(stage==='call'&&!s.ai.calledThisTurn){
     // The first face-down position is chosen blindly, never by its hidden name.
-    const l=s.ai.legends.find(l=>!l.faceUp),sources=botSources(s,1);
-    if(l&&sources.length===1&&effects.knownLegend(l)){
-     r=actions.pay(s,'ai',1,sources);
+    const l=s.ai.legends.find(l=>!l.faceUp),cost=s.ai.units.some(u=>u.freeCallAura)?0:1,sources=cost?botSources(s,1):[];
+    if(l&&sources.length===cost&&effects.knownLegend(l)){
+     r=actions.pay(s,'ai',cost,sources);
      if(r.ok){effects.reveal(r.state,'ai',l.id,r.events);r.events.unshift('對手呼叫傳奇');}
     }
    }else if(stage==='solo'){
@@ -392,7 +392,8 @@
   if(!((state.turn==='player'&&state.phase==='main')||(state.phase==='react'&&state.pendingAttack?.defendingSide==='player')))return fail('只能在主要階段或防守反應時呼叫傳奇');
   const l=state.player.legends.find(l=>l.id===id&&!l.faceUp);
   if(!l||state.player.calledThisTurn||!effects.knownLegend(l))return fail('每回合只能呼叫一次，且必須選擇蓋牌傳奇');
-  const paid=actions.pay(state,'player',1,sources);if(!paid.ok)return paid;
+  const free=state.turn==='player'&&state.player.units.some(u=>u.freeCallAura)&&sources?.length===0;
+  const paid=actions.pay(state,'player',free?0:1,sources);if(!paid.ok)return paid;
   effects.reveal(paid.state,'player',id,paid.events);return progress(paid.state,paid.events);
  }
  function canSpendLegend(state,id){

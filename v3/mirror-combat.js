@@ -11,7 +11,7 @@
  const mirror=s=>['the-heist','embracing-power'].includes(s.practiceKind)&&s.ai?.practiceBot?.kind==='mirror-the-heist';
  const supported=u=>!u.deferredEffect&&!u.unimplementedEffect&&!(u.gear||[]).some(g=>g.deferredEffect||g.unimplementedEffect);
  const power=u=>Math.max(0,A.unitStats(u).power);
- const fightPower=(s,side,u)=>power(u)+(u.fightBoost||0)*s[side].legends.filter(l=>l.faceUp).length;
+ const fightPower=(s,side,u,v)=>power(u)+(u.legendFighter&&v.type==='Legend'?2:0)+(u.fightBoost||0)*s[side].legends.filter(l=>l.faceUp).length;
  const stealCount=(u,n)=>power(u)<=0?0:Math.min(n,Math.max(0,Math.floor(power(u)/10)+1-(u.stealPenalty||0)));
  function restriction(s){
   if(!mirror(s))return '此戰鬥流程僅適用 The Heist 鏡像對手';
@@ -64,7 +64,7 @@
  }
  function quicks(s){
   const p=context(s);if(!p)return [];
-  return s[p.defendingSide].hand.filter(c=>c.type==='Program'&&!c.unimplementedEffect&&(['Floor It','Reboot Optics','Safety Override'].includes(c.name)||['synapse','control'].includes(c.programEffect)));
+  return s[p.defendingSide].hand.filter(c=>c.type==='Program'&&!c.unimplementedEffect&&(['Floor It','Reboot Optics','Safety Override'].includes(c.name)||['synapse','control','detonate','cyber'].includes(c.programEffect)));
  }
  function react(s,who,action){
   const p=context(s);if(!p||p.defendingSide!==who)return fail('目前不是你的防守反應時機');
@@ -86,6 +86,9 @@
    const u=next[p.attackingSide].units.find(u=>u.id===target);u.tempPowerModifier=(u.tempPowerModifier||0)-1;
    if(!q.deck.length){E.finish(next,other(who),'empty-deck',payment.events);return ok(next,[...payment.events,'Floor It 抽牌時牌庫已空，遊戲結束']);}
    q.hand.push(q.deck.pop());
+  }else if(['detonate','cyber'].includes(card.programEffect)){
+   E.queueEquipmentProgram(next,who,card);E.pump(next,payment.events);
+   return ok(next,[...payment.events,'Quick：'+card.name]);
   }else if(['control','synapse'].includes(card.programEffect)){
    E.queue(next,who,'legendTarget',{source:card.name,mode:card.programEffect,resolving:true});
    E.pump(next,payment.events);return ok(next,[...payment.events,'Quick：'+card.name]);
@@ -101,7 +104,8 @@
    const defender=rival.units.find(u=>u.id===attack.target.defenderId);
    if(!defender){events.push('防守單位已離場，攻擊結束');}
    else{
-    const ap=fightPower(next,attack.attackingSide,attacker),dp=fightPower(next,who,defender),protectAttacker=owner.pendingRebootOptics>0||attacker.fightProtection,protectDefender=rival.pendingRebootOptics>0||defender.fightProtection;
+    for(const u of [attacker,defender])if(u.cyberBoost)u.cyberDoom=true;
+    const ap=fightPower(next,attack.attackingSide,attacker,defender),dp=fightPower(next,who,defender,attacker),protectAttacker=owner.pendingRebootOptics>0||attacker.fightProtection,protectDefender=rival.pendingRebootOptics>0||defender.fightProtection;
     owner.pendingRebootOptics=0;rival.pendingRebootOptics=0;
     const defeat=(who,u)=>E.defeatUnit(next,who,u.id,events);
     events.push('單位交戰：'+attacker.name+' '+ap+' PWR vs '+defender.name+' '+dp+' PWR');

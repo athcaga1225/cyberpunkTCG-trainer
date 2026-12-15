@@ -338,6 +338,8 @@ function renderActions(){
   if(UI.paying){box.append(el('span','bt-pay-count','付費 '+UI.paying.picked.length+' / '+UI.paying.n+' €$'));btn('取消',()=>{UI.paying=null;render();});return;}
   if(UI.legend){
     const l=s.player.legends.find(x=>x.id===UI.legend);
+    if(l&&!l.faceUp&&myMain()&&!s.player.calledThisTurn&&s.player.units.some(u=>u.freeCallAura))
+      btn('免費呼叫傳奇',()=>{UI.legend=null;run(()=>P.callLegend(s,l.id,[]));},true);
     if(l&&!l.faceUp){const b=btn('呼叫傳奇（1 €$）',()=>pay(1,l.id,src=>run(()=>P.callLegend(s,l.id,src)),'可用 €$ 不足：呼叫要 1 €$'),true);b.disabled=!!s.player.calledThisTurn;if(s.player.calledThisTurn)b.title='每回合只能呼叫一次';}
     /* a ready face-up Legend with a {Spend} ability: spend it to use that ability (engine checks the timing) */
     if(l&&l.faceUp&&(l.spendSwap||l.spendGig||l.spendCopy||l.legendEffect==='judy')){const b=btn('橫置能力：'+SPEND_TEXT(l),()=>{UI.legend=null;run(()=>P.spendLegend(s,l.id));},true);
@@ -545,7 +547,7 @@ function effectDialog(e){
       return dlg(kick,title,[para(note),choiceGrid(opts.map(c=>({id:c.id,label:zh(c.name),card:c,disabled:c.disabled})),{multi:true,max})],buttons);
     }
     case 'tradeGear':return dlg(kick,title,[para('擊敗裝備後，擊敗一個費用 3 以下的對手單位。'),choiceGrid(opts.map(g=>({id:g.id,label:zh(g.name),card:g})))],
-      [['不擊敗',()=>send({skip:true})],['擊敗',()=>send({gearId:picks('sel')[0]}),{primary:true,disabled:!picks('sel').length}]]);
+      [...(e.detonate?[]:[['不擊敗',()=>send({skip:true})]]),['擊敗',()=>send({gearId:picks('sel')[0]}),{primary:true,disabled:!picks('sel').length}]]);
     case 'bottomUnit':{
       const notes={zero:'選一個戰力為 0 的對手單位。',friendlyReady:'先選一個就緒的友方單位。',spent:'選一個已橫置的對手單位。',bare:'選一個沒有裝備的對手單位。',any:'選一個對手單位。'};
       return dlg(kick,title,[para(notes[e.mode]),choiceGrid(unitItems())],[['放回牌庫底',()=>send({unitId:split(picks('sel')[0])[1]}),{primary:true,disabled:!picks('sel').length}]]);
@@ -574,7 +576,19 @@ function effectDialog(e){
       return dlg(kick,title,[choiceGrid(opts.map(c=>({id:c.id,label:zh(c.name),card:c})))],[[e.type==='grantSpeed'?'獲得腎上腺素':'重置',()=>send({unitId:picks('sel')[0]}),{primary:true,disabled:!picks('sel').length}]]);
     case 'bottomLowest':case 'boostFriendly':return dlg(kick,title,[choiceGrid(unitItems())],[[e.type==='bottomLowest'?'放回牌庫底':'戰力 +2',()=>send({unitId:split(picks('sel')[0])[1]}),{primary:true,disabled:!picks('sel').length}]]);
     case 'defeatUnit':return dlg(kick,title,[para(e.ownOnly?'選擇一個自己的單位擊敗。':e.anyPower?'擊敗一個對手單位。':e.costMax!=null?'擊敗一個費用 '+e.costMax+' 以下的對手單位。':e.spentOnly?'選一個已橫置的單位擊敗。':'選一個戰力 '+e.powerMax+' 以下的單位擊敗。'),choiceGrid(unitItems())],[['擊敗',()=>{const [side,unitId]=split(picks('sel')[0]);send({unitId,side});},{primary:true,disabled:!picks('sel').length}]]);
-    case 'defeatGear':return dlg(kick,title,[para('可以選一件場上的裝備擊敗。'),choiceGrid(opts.map(g=>({id:g.side+':'+g.id,label:(g.side==='ai'?'對手 ':'我方 ')+zh(g.name),card:g})))],[['不擊敗',()=>send({skip:true})],['擊敗',()=>{const [side,gearId]=split(picks('sel')[0]);send({gearId,side});},{primary:true,disabled:!picks('sel').length}]]);
+    case 'fool':return dlg(kick,'決定對手展示牌的去向',opts.map(c=>para(zh(c.name))),
+      [['讓對手加入手牌',()=>send({trash:false})],['棄置並讓對手抽 2 張',()=>send({trash:true})]]);
+    case 'recoverAny':return dlg(kick,'從棄牌區取回一張牌',[choiceGrid(opts.map(c=>({id:c.id,label:zh(c.name),card:c})))],
+      [['略過',()=>send({skip:true})],['加入手牌',()=>send({cardId:picks('sel')[0]}),{primary:true,disabled:!picks('sel').length}]]);
+    case 'nocturne':return dlg(kick,'選擇夜曲效果',[],[
+      ['抽 2 張',()=>send({mode:'draw'})],
+      ['禁止單位攻擊',()=>send({mode:'nocturneLock'}),{disabled:!E.options(s,{...e,type:'nocturneLock'}).length}],
+      ['獨武俠費用 −2 €$',()=>send({mode:'soloDiscount'}),{disabled:!E.options(s,{...e,type:'soloDiscount'}).length}]]);
+    case 'soloDiscount':return dlg(kick,'選擇本回合獲得折扣的傳奇',[choiceGrid(opts.map(l=>({id:l.id,label:zh(l.name),card:l})))],
+      [['確認',()=>send({legendId:picks('sel')[0]}),{primary:true,disabled:!picks('sel').length}]]);
+    case 'nocturneLock':case 'cyber':return dlg(kick,e.type==='cyber'?'選擇已裝備的單位':'選擇下個己方回合前無法攻擊的單位',[choiceGrid(unitItems())],
+      [['確認',()=>{const [side,unitId]=split(picks('sel')[0]);send({side,unitId});},{primary:true,disabled:!picks('sel').length}]]);
+    case 'defeatGear':return dlg(kick,title,[para(e.detonate?'擊敗一件戰力 2 以下的對手裝備。':'可以選一件場上的裝備擊敗。'),choiceGrid(opts.map(g=>({id:g.side+':'+g.id,label:(g.side==='ai'?'對手 ':'我方 ')+zh(g.name),card:g})))],[['不擊敗',()=>send({skip:true})],['擊敗',()=>{const [side,gearId]=split(picks('sel')[0]);send({gearId,side});},{primary:true,disabled:!picks('sel').length}]]);
     case 'offduty':case 'spendUnit':return dlg(kick,title,[opts.length?choiceGrid(opts.map(u=>({id:u.id,label:zh(u.name)+'（'+C.power(u)+' PWR）',card:u}))):para('沒有符合條件的對手單位。')],[[opts.length?'橫置':'繼續',()=>send(opts.length?{unitId:picks('sel')[0]}:{}),{primary:true,disabled:opts.length>0&&!picks('sel').length}]]);
     case 'swapGigs':{const mine=opts.filter(g=>g.side===e.who),theirs=opts.filter(g=>g.side!==e.who);
       return dlg(kick,title,[para('選自己一顆、對手一顆委託骰互換（保留原點數）。'),el('h3',null,'我方'),choiceGrid(gigItems(mine),{key:'mine'}),el('h3',null,'對手'),choiceGrid(gigItems(theirs),{key:'theirs'})],
