@@ -11,6 +11,8 @@
  const mirror=s=>['the-heist','embracing-power'].includes(s.practiceKind)&&s.ai?.practiceBot?.kind==='mirror-the-heist';
  const supported=u=>!u.deferredEffect&&!u.unimplementedEffect&&!(u.gear||[]).some(g=>g.deferredEffect||g.unimplementedEffect);
  const power=u=>Math.max(0,A.unitStats(u).power);
+ const autoWin=(u,v)=>!!(u.winsCorpo&&v.tags?.includes('CORPO'));
+ const forcedResult=(a,d)=>Number(autoWin(a,d))-Number(autoWin(d,a));
  const fightPower=(s,side,u,v)=>power(u)+(u.legendFighter&&v.type==='Legend'?2:0)+(u.fightBoost||0)*s[side].legends.filter(l=>l.faceUp).length;
  const stealCount=(u,n)=>power(u)<=0?0:Math.min(n,Math.max(0,Math.floor(power(u)/10)+1-(u.stealPenalty||0)));
  function restriction(s){
@@ -118,8 +120,7 @@
     events.push('單位交戰：'+attacker.name+' '+ap+' PWR vs '+defender.name+' '+dp+' PWR');
     // 11.4.2: fight triggers become pending, losers are defeated, then all
     // pending effects resolve (11.4.3 / 10.13). Do not draw before defeats.
-    const autoWin=(u,v)=>!!(u.winsCorpo&&v.tags?.includes('CORPO'));
-    const forced=Number(autoWin(attacker,defender))-Number(autoWin(defender,attacker));
+    const forced=forcedResult(attacker,defender);
     const outcome=forced||ap-dp;
     if(outcome){
      const win=outcome>0?attack.attackingSide:who,lose=other(win);
@@ -207,7 +208,7 @@
   }
   const attacker=current.player.units.find(u=>u.id===p.attackerId),available=blockers(current).sort((a,b)=>power(a)-power(b));
   const original=current.ai.units.find(u=>u.id===current.pendingAttack.target.defenderId);
-  const wins=u=>fightPower(current,'ai',u,attacker)>fightPower(current,'player',attacker,u);
+  const wins=u=>(forcedResult(u,attacker)||fightPower(current,'ai',u,attacker)-fightPower(current,'player',attacker,u))>0;
   const b=custom?(original&&wins(original)?null:available.find(wins)||(!original&&current.player.gigs.length>=6?available[0]:null)):available.find(b=>power(b)>power(attacker)||(current.ai.pendingRebootOptics>0&&power(b)===power(attacker)))||available[0];
   if(b){const r=react(current,'ai',{kind:'block',blockerId:b.id});current=r.state;events.push(...r.events);if(current.finished||E.pending(current))return ok(current,events);}
   if(current.pendingAttack.target.kind==='unit'){
@@ -215,15 +216,31 @@
     const d=current.ai.units.find(u=>u.id===current.pendingAttack.target.defenderId);
     if(d&&!wins(d)){
      const a=current.player.units.find(u=>u.id===p.attackerId);
+     const forced=forcedResult(a,d);
      const gap=fightPower(current,'player',a,d)-fightPower(current,'ai',d,a);
-     const effect=current.ai.legends.filter(l=>l.faceUp).length>gap?'synapse':gap>0?'safety':null;
-     if(effect)quick(quicks(current).find(c=>c.programEffect===effect));
+     const affordable=quicks(current).filter(c=>sources(c.cost).length===c.cost);
+     const canWin=card=>{
+      if(forced)return false;
+      if(card.programEffect==='synapse')return current.ai.legends.filter(l=>l.faceUp).length>gap;
+      if(card.programEffect!=='detonate')return false;
+      const gear=(a.gear||[]).filter(g=>g.power<=2).sort((x,y)=>y.power-x.power)[0];
+      if(!gear)return false;
+      const stripped={...a,gear:a.gear.filter(g=>g!==gear)};
+      return fightPower(current,'player',stripped,d)<fightPower(current,'ai',d,stripped);
+     };
+     // Cyberpsychosis dooms its host at turn end. Prefer a clean win or a cheaper trade.
+     const win=affordable.filter(canWin).sort((x,y)=>x.cost-y.cost)[0];
+     const trade=(forced||gap)>0&&!current.ai.safety&&!current.ai.pendingRebootOptics&&!d.fightProtection;
+     const safety=trade&&affordable.find(c=>c.programEffect==='safety');
+     const cyber=trade&&!forced&&!a.fightProtection&&!current.player.pendingRebootOptics&&3*(d.gear?.length||0)>gap&&affordable.find(c=>c.programEffect==='cyber');
+     quick(win||safety||cyber);
      if(interrupted())return ok(current,events);
     }
    }
    const c=quicks(current).find(c=>c.name==='Reboot Optics');
    const defender=current.ai.units.find(u=>u.id===current.pendingAttack.target.defenderId),attacker=current.player.units.find(u=>u.id===p.attackerId);
-   if(c&&defender&&power(attacker)>0&&power(attacker)>=power(defender)&&!current.ai.pendingRebootOptics){const r=react(current,'ai',{kind:'quick',cardId:c.id,sources:sources(c.cost)});if(r.ok){current=r.state;events.push(...r.events);if(current.finished||E.pending(current))return ok(current,events);}}
+   const needsProtection=defender&&(custom?(!defender.fightProtection&&!defender.cyberBoost&&!wins(defender)):power(attacker)>=power(defender));
+   if(needsProtection&&c&&power(attacker)>0&&!current.ai.pendingRebootOptics){const r=react(current,'ai',{kind:'quick',cardId:c.id,sources:sources(c.cost)});if(r.ok){current=r.state;events.push(...r.events);if(current.finished||E.pending(current))return ok(current,events);}}
   }
   let ids;
   if(current.pendingAttack.target.kind==='gig'){
