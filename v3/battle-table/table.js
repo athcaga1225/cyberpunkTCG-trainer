@@ -26,10 +26,12 @@ const EXTRA=window.NCTExtraCards;
 const zh=n=>EXTRA.get(n)?.nameZh||(L&&L.cardName(n))||n;
 const TYPE={Unit:'單位',Gear:'裝備',Program:'程式',Legend:'傳奇'};
 const SHAPE={4:'20,4 37,35 3,35',6:'6,6 34,6 34,34 6,34',8:'20,2 38,20 20,38 2,20',10:'20,2 37,16 20,38 3,16',12:'20,2 38,15 31,37 9,37 2,15',20:'20,2 37,11 37,29 20,38 3,29 3,11'};
+const FACET={10:'M3,16 L20,31 L37,16 M20,31 L20,38'};
+const dieSvg=n=>'<svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="'+(SHAPE[n]||SHAPE[6])+'"/>'+(FACET[n]?'<path class="bt-facet" d="'+FACET[n]+'"/>':'')+'</svg>';
 const rnd=n=>1+Math.floor(Math.random()*n);
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;};
 function die(sides,value,cls){const d=el('span','bt-die'+(cls?' '+cls:''));d.dataset.sides=sides;if(value!=null)d.dataset.value=value;paint(d);return d;}
-function paint(e){const n=+e.dataset.sides;e.innerHTML='<svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="'+(SHAPE[n]||SHAPE[6])+'"/></svg><b>'+(e.dataset.value||('d'+n))+'</b>';}
+function paint(e){const n=+e.dataset.sides;e.innerHTML=dieSvg(n)+'<b>'+(e.dataset.value||('d'+n))+'</b>';}
 
 /* ---------- state ---------- */
 const RETAIL={};
@@ -704,20 +706,22 @@ function rollIn(before,rects,moved){
       if(before[side].has(g.id))return;const stolen=moved&&moved[g.id],from=stolen||rects[side][g.sides],node=nodes[i];if(!from||!node)return;
       const to=node.getBoundingClientRect();node.style.visibility='hidden';
       const layer=el('div','bt-roll-layer'),d=el('div','bt-roll'+(side==='ai'?' is-rival':''));
-      d.innerHTML='<i class="bt-trail"></i><svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="'+(SHAPE[g.sides]||SHAPE[6])+'"/></svg>';const face=el('b',null,'');d.append(face);
+      d.innerHTML='<i class="bt-trail"></i>'+dieSvg(g.sides);const face=el('b',null,'');d.append(face);
       const fx=from.left+from.width/2,fy=from.top+from.height/2,tx=to.left+to.width/2,ty=to.top+to.height/2,mx=(fx+tx)/2,my=Math.min(fy,ty)-150;
       d.style.left=tx+'px';d.style.top=ty+'px';layer.append(d);document.body.append(layer);
       if(!stolen)sfx('dice');let spin=stolen?0:setInterval(()=>{face.textContent=String(1+Math.floor(fxRandom()*g.sides));},70);if(stolen)face.textContent=String(g.value);
       const a=d.animate([
         {transform:'translate('+(fx-tx)+'px,'+(fy-ty)+'px) rotate(0deg) scale(.6)'},
         {transform:'translate('+(mx-tx)+'px,'+(my-ty)+'px) rotate(540deg) scale(1.6)',offset:.45},
-        {transform:'translate(0,0) rotate(1040deg) scale(1.15)',offset:.8},
-        {transform:'translate(0,-16px) rotate(1068deg) scale(1.05)',offset:.9},
+        {transform:'translate(0,0) rotate(1040deg) scale(1.15)',offset:.7},
+        {transform:'translate(0,-28px) rotate(1062deg) scale(1.06)',offset:.79},
+        {transform:'translate(0,0) rotate(1074deg) scale(1.04)',offset:.86},
+        {transform:'translate(0,-9px) rotate(1078deg) scale(1)',offset:.93},
         {transform:'translate(0,0) rotate(1080deg) scale(1)'}
-      ],{duration:1150,easing:'cubic-bezier(.3,.6,.3,1)',fill:'both'});
+      ],{duration:1250,easing:'cubic-bezier(.3,.6,.3,1)',fill:'both'});
       const gigBox=node.closest('.bt-gig');
       setTimeout(()=>{clearInterval(spin);spin=0;face.textContent=String(g.value);d.classList.add('is-landed');sfx(stolen?'steal':'land');burst(tx,ty,side==='ai',g.sides===20);
-        if(gigBox){gigBox.classList.remove('is-landing');void gigBox.offsetWidth;gigBox.classList.add('is-landing');setTimeout(()=>gigBox.classList.remove('is-landing'),700);}},920);
+        if(gigBox){gigBox.classList.remove('is-landing');void gigBox.offsetWidth;gigBox.classList.add('is-landing');setTimeout(()=>gigBox.classList.remove('is-landing'),700);}},1075);
       a.finished.catch(()=>{}).then(()=>setTimeout(()=>{if(spin)clearInterval(spin);layer.remove();node.style.visibility='';},180));
     });
   });
@@ -762,9 +766,46 @@ function snap(){
   const units={},gigR={};if(!s)return {units,gigR,legUp:new Set(),rivalUnits:new Set()};
   document.querySelectorAll('.bt-unit[data-id]').forEach(n=>{const c=n.querySelector('.bt-card');if(c)units[n.dataset.id]={r:c.getBoundingClientRect(),node:c.cloneNode(true)};});
   [['player','#myGigDice'],['ai','#rivalGigDice']].forEach(([side,sel])=>{const nodes=[...document.querySelectorAll(sel+' .bt-die')];s[side].gigs.forEach((g,i)=>{if(nodes[i])gigR[g.id]=nodes[i].getBoundingClientRect();});});
-  return {units,gigR,legUp:new Set([...s.player.legends,...s.ai.legends].filter(l=>l.faceUp).map(l=>l.id)),
+  const handR={};document.querySelectorAll('#hand .bt-hcard[data-id]').forEach(n=>{handR[n.dataset.id]=n.getBoundingClientRect();});
+  const ready={};[...s.player.units,...s.ai.units].forEach(u=>{ready[u.id]=!!u.ready;});
+  return {units,gigR,handR,ready,legUp:new Set([...s.player.legends,...s.ai.legends].filter(l=>l.faceUp).map(l=>l.id)),
     myUnits:new Set(s.player.units.map(u=>u.id)),rivalUnits:new Set(s.ai.units.map(u=>u.id)),
     hand:s.player.hand.length,eddies:s.player.eddies.length,atk:!!s.pendingAttack,turn:s.turn,finished:!!s.finished};
+}
+/* a card travelling along an arc: lifts off, peaks, lands with a small squash */
+function arcFly(f,dx,dy,{delay=0,s0=.35,r0=8,lift=120,dur=760,fade=true}={}){
+  const k=[];
+  for(let i=0;i<=10;i++){const t=i/10,e=1-Math.pow(1-t,3),x=dx*(1-e),y=dy*(1-e)-lift*Math.sin(Math.PI*e),sc=s0+(1.1-s0)*Math.min(1,e*1.6)-(e>.62?(e-.62)/.38*.1:0);
+    k.push({transform:'translate('+x+'px,'+y+'px) rotate('+(r0*(1-e))+'deg) scale('+sc+')',opacity:fade?Math.min(1,.2+t*4):1,offset:t*.8});}
+  k.push({transform:'translate(0,0) scale(1.04,.95)',opacity:1,offset:.9},{transform:'none',opacity:1,offset:1});
+  return f.animate(k,{duration:dur,delay,easing:'linear',fill:'both'});
+}
+/* a card flying onto the tilted mat: it travels face-on to the viewer, then leans back into the table's angle as it lands.
+   The clone sits in a copy of the stage's perspective and the mat's transform, so the landing frame matches the real card exactly. */
+function flyIn(w,c,from,o={}){
+  const done=n=>{n.remove();w.style.visibility='';};
+  const mat=$('mat'),stage=mat&&mat.parentElement;
+  // offsetLeft/Top are measured from the parent's padding edge, so each ancestor's border is added back
+  const page=n=>{let x=0,y=0;while(n){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent;if(n){x+=n.clientLeft;y+=n.clientTop;}}return [x,y];};
+  let lx=0,ly=0,n=c;while(n&&n!==mat){lx+=n.offsetLeft;ly+=n.offsetTop;n=n.offsetParent;if(n&&n!==mat){lx+=n.clientLeft;ly+=n.clientTop;}}
+  const to=c.getBoundingClientRect();
+  if(!mat||n!==mat||!c.offsetWidth){const f=pin(c.cloneNode(true),to,'bt-fly');f.style.boxShadow=getComputedStyle(c).boxShadow;w.style.visibility='hidden';
+    arcFly(f,from.left+from.width/2-(to.left+to.width/2),from.top+from.height/2-(to.top+to.height/2),o).finished.then(()=>done(f),()=>done(f));return;}
+  const ss=getComputedStyle(stage),ms=getComputedStyle(mat),sr=stage.getBoundingClientRect(),[sx0,sy0]=page(stage),[mx0,my0]=page(mat);
+  const layer=el('div','bt-fly');Object.assign(layer.style,{left:sr.left+'px',top:sr.top+'px',width:stage.offsetWidth+'px',height:stage.offsetHeight+'px',perspective:ss.perspective,perspectiveOrigin:ss.perspectiveOrigin});
+  const ghost=el('div');Object.assign(ghost.style,{position:'absolute',left:(mx0-sx0)+'px',top:(my0-sy0)+'px',width:mat.offsetWidth+'px',height:mat.offsetHeight+'px',transform:ms.transform,transformOrigin:ms.transformOrigin,transformStyle:'preserve-3d'});
+  const cs=getComputedStyle(c),f=c.cloneNode(true);Object.assign(f.style,{boxShadow:cs.boxShadow,borderRadius:cs.borderRadius,position:'absolute',margin:0,left:(lx+mat.clientLeft)+'px',top:(ly+mat.clientTop)+'px',width:c.offsetWidth+'px',height:c.offsetHeight+'px'});
+  ghost.append(f);layer.append(ghost);document.body.append(layer);w.style.visibility='hidden';
+  const tilt=ms.transform&&ms.transform!=='none'?Math.atan2(new DOMMatrix(ms.transform).m23,new DOMMatrix(ms.transform).m22)*180/Math.PI:0;
+  const kx=to.width/c.offsetWidth||1,ky=to.height/c.offsetHeight||1;
+  const dx=(from.left+from.width/2-(to.left+to.width/2))/kx,dy=(from.top+from.height/2-(to.top+to.height/2))/ky;
+  const {delay=0,s0=.35,r0=8,lift=36,dur=640,fade=true}=o,kf=[];
+  for(let i=0;i<=12;i++){const t=i/12,e=1-Math.pow(1-t,3),sc=s0+(1-s0)*e,lean=e<.45?1:Math.max(0,1-(e-.45)/.4);
+    kf.push({transform:'translate3d('+(dx*(1-e))+'px,'+(dy*(1-e)-lift*Math.sin(Math.PI*e))+'px,'+(40*Math.sin(Math.PI*e))+'px) rotateX('+(-tilt*lean)+'deg) rotate('+(r0*(1-e))+'deg) scale('+sc+')',opacity:fade?Math.min(1,.2+t*4):1,offset:t});}
+  kf[kf.length-1].transform='none';
+  // hand over to the real card under the clone, then fade the clone out so no seam shows
+  const fadeOut=()=>{w.style.visibility='';layer.animate([{opacity:1},{opacity:0}],{duration:140,easing:'ease-out',fill:'forwards'}).finished.then(()=>layer.remove(),()=>layer.remove());};
+  f.animate(kf,{duration:dur,delay,easing:'linear',fill:'both'}).finished.then(fadeOut,()=>done(layer));
 }
 function pin(node,r,cls){node.classList.add(cls);Object.assign(node.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});document.body.append(node);return node;}
 function afterFx(b){
@@ -785,10 +826,14 @@ function afterFx(b){
   const plate=$('rivalMiniHand').getBoundingClientRect();let k=0;
   s.ai.units.forEach(u=>{if(b.rivalUnits.has(u.id))return;const w=document.querySelector('#rivalUnits .bt-unit[data-id="'+u.id+'"]');if(!w)return;
     w.classList.add('is-new');setTimeout(()=>w.classList.remove('is-new'),1400+k*300);
-    if(calm()||!plate.width)return;const c=w.querySelector('.bt-card'),to=c.getBoundingClientRect(),f=pin(c.cloneNode(true),to,'bt-fly'),delay=k++*300;
-    const dx=plate.left+plate.width/2-(to.left+to.width/2),dy=plate.top+plate.height/2-(to.top+to.height/2);
-    w.style.visibility='hidden';
-    f.animate([{transform:'translate('+dx+'px,'+dy+'px) scale(.35) rotate(8deg)',opacity:0},{opacity:1,offset:.25},{transform:'none',opacity:1}],{duration:700,delay,easing:'cubic-bezier(.2,.7,.2,1)',fill:'both'}).finished.then(()=>{f.remove();w.style.visibility='';},()=>{f.remove();w.style.visibility='';});});
+    if(calm()||!plate.width)return;const c=w.querySelector('.bt-card');if(!c)return;
+    flyIn(w,c,plate,{delay:k++*300,s0:.35,r0:8,fade:true});});
+  s.player.units.forEach(u=>{if(b.myUnits.has(u.id)||!u.ready||calm())return;const r=b.handR?.[u.id],w=document.querySelector('#myUnits .bt-unit[data-id="'+u.id+'"]');if(!r||!w)return;
+    const c=w.querySelector('.bt-card');if(!c)return;flyIn(w,c,r,{s0:r.width/c.getBoundingClientRect().width,r0:-4,fade:false});});
+  if(b.ready&&!calm())document.querySelectorAll('.bt-unit[data-id]').forEach(w=>{const id=w.dataset.id;if(!(id in b.ready))return;
+    const u=[...s.player.units,...s.ai.units].find(x=>x.id===id),c=w.querySelector('.bt-card');if(!u||!c||!!u.ready===b.ready[id])return;
+    c.animate(u.ready?[{transform:'rotate(90deg)'},{transform:'rotate(-8deg)',offset:.68},{transform:'rotate(3deg)',offset:.85},{transform:'rotate(0deg)'}]
+      :[{transform:'rotate(0deg)'},{transform:'rotate(98deg)',offset:.68},{transform:'rotate(87deg)',offset:.85},{transform:'rotate(90deg)'}],{duration:440,easing:'cubic-bezier(.3,.7,.3,1)'});});
   [...s.player.legends,...s.ai.legends].forEach(l=>{if(!l.faceUp||b.legUp.has(l.id))return;const n=document.querySelector('[data-lid="'+l.id+'"]');if(n){n.classList.add('is-flash');setTimeout(()=>n.classList.remove('is-flash'),1300);}});
 }
 function drawAttack(){
