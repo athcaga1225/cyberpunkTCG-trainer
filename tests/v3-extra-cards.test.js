@@ -59,11 +59,14 @@ function steal(s){
  assert(result.ok,result.reason);
  return result.state;
 }
+// Kerry Eurodyne: The Last Rockerboy: {Spend} is activated. Attacking (which spends him) draws nothing;
+// activating draws 2 only with an 8+ Gig.
 for(const value of [7,8]){
  const s=board('Kerry');
  s.player.gigs[0].value=value;
  const attack=C.begin(s,'player','a',{kind:'gig'});
  assert.equal(attack.state.player.hand.length,s.player.hand.length);
+ assert(E.abilityList(s,'player').some(a=>a.mode==='kerryDraw'));
  const activated=P.activate(s,'a','kerryDraw',[]);
  assert(activated.ok,activated.reason);
  assert.equal(activated.state.player.hand.length,s.player.hand.length+(value===8?2:0));
@@ -671,6 +674,22 @@ for(const margin of [2,3]){
  if(margin===2){assert(next.player.appetite);assert(!E.pending(next));}
  else assert.equal(resolve(next,{gigId:'r'}).player.gigs.length,2);
 }
+// Safety Override and the losing Unit's own "defeat the winner" ability are two defeats:
+// a Deadman Transmitter on the winner replaces only one of them.
+{
+ const s=board('Maelstrom Zealots');s.turn='ai';
+ const dm=cards.find(c=>c.name==='Deadman Transmitter');
+ s.ai.units=[{...target('enemy',12),gear:[{...dm,id:'dm'}]}];
+ s.player.units[0].ready=false;
+ s.player.hand.push({...cards.find(c=>c.name==='Safety Override'),id:'so'});
+ const a=C.begin(s,'ai','enemy',{kind:'unit',defenderId:'a'});
+ const r=C.react(a.state,'player',{kind:'quick',cardId:'so',sources:sources(2)});
+ assert(r.ok,r.reason);
+ const next=C.end(r.state,'player').state;
+ assert(!E.pending(next),'identical defeats need no ordering prompt');
+ assert.equal(next.ai.units.length,0,'second defeat goes through after the Transmitter');
+ assert(next.ai.trash.some(c=>c.id==='dm'));
+}
 {
  const s=board('Rockn');s.turn='ai';s.ai.units=[target('enemy',12)];
  s.player.units[0].ready=false;
@@ -1153,4 +1172,13 @@ for(const intrinsic of [true,false]){
   const offered=E.abilityList(s,'player').filter(a=>a.source===name);
   assert.equal(offered.length+Number(P.canSpendLegend(s,'test')),text.match(/\{Spend\}/g).length,name);
  }
+}
+
+// CR 11.19.3.1: draw first, then resolve the faceplate's adjustment.
+{
+ const s=board('Kerry');s.player.gigs[0].value=8;
+ s.player.units[0].gear=[{id:'face',name:'Zetatech Faceplate',spendEffect:'faceplate'}];
+ const r=P.activate(s,'a','kerryDraw',[]);assert(r.ok,r.reason);
+ assert.equal(r.state.player.hand.length,s.player.hand.length+2);
+ assert.equal(E.pending(r.state)?.type,'adjust');
 }
