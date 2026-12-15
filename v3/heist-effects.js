@@ -277,8 +277,9 @@
    case 'sombreron':if(opt&&h){if(!payAbility(s,w,2,events,choice.sources))return '支付失敗';boost(p.units.find(x=>x.id===e.host),opt.amount);}break;
    case 'save':if(c){
     if(!payAbility(s,w,1,events,choice.sources))return '支付失敗';
-    const zone=p.units.some(x=>x.id===c.id)?p.units:p.legends;
-    const [l]=zone.splice(zone.findIndex(x=>x.id===c.id),1);
+    // CR 10.29: a Go Solo Legend is a Unit, so its Gear can replace this new defeat.
+    if(p.units.some(x=>x.id===c.id)){defeatUnit(s,w,c.id,events,true);break;}
+    const [l]=p.legends.splice(p.legends.findIndex(x=>x.id===c.id),1);
     (p.removed??=[]).push({...l,gear:[]});for(const g of l.gear||[])trash(g);
    }else defeatUnit(s,w,e.host,events,true);break;
    case 'prevent':{
@@ -381,6 +382,14 @@
   if(card.color!=='Blue'||!['Unit','Gear','Legend'].includes(card.type))return;
   const first=!s[who].bluePlayedThisTurn;s[who].bluePlayedThisTurn=true;
   if(first&&s[who].legends.some(l=>l.faceUp&&l.legendEffect==='jackie'))queue(s,who,'adjust',{source:'Jackie Welles',min:-2,max:0,friendlyOnly:true,drawOnMin:true});
+ }
+ // CR 4.14.2, 10.14: finish the Program before payment or mid-effect triggers.
+ function queueProgramCompletion(s,who,card){
+  if(s.finished)return;
+  queue(s,who,'programComplete',{source:card.name,programId:card.id,resolving:true});
+  const effects=s.pendingEffects;
+  s.pendingEffects=effects.filter(e=>e.resolving).concat(effects.filter(e=>!e.resolving));
+  programPlayed(s,who,card);
  }
  function programPlayed(s,who,card){
   const p=s[who];p.playedProgram=true;delete p.minDiscount;
@@ -796,6 +805,10 @@
  function pump(s,events=[]){
   checkVictory(s,null,events);
   while(!s.finished&&pending(s)){
+   // CR 10.25: settle the replacement before the interrupted Program
+   // completes or either player resolves triggered abilities.
+   const replacement=s.pendingEffects.findIndex(e=>e.type==='ability'&&e.mode==='save');
+   if(replacement>0)s.pendingEffects.unshift(...s.pendingEffects.splice(replacement,1));
    if(pending(s).type==='order')break;
    if(!pending(s).resolving){
     const owners=s.pendingEffects.map(e=>e.who);
@@ -949,5 +962,5 @@
   const error=apply(next,pending(next),choice||{},events);if(error)return fail(error);
   if(!next.finished)next.pendingEffects.shift();pump(next,events);return ok(next,events);
  }
- return {bindActions:a=>{actions=a;},abilityList,activate,activateLegend,optionalModes,ask,hasLegend,stealDice,canSteal,rivalGigChange,queueEquipmentProgram,programPlayed,onSteal,cardPower,defeatUnit,wonFight,finish,checkVictory,beginTurn,completeTurn,resultSummary,legendSpecs,knownLegend,active,pending,queue,draw,reveal,onPlay,spend,attack,defeated,endTurn,resetTurn,options,shuffled,pump,resolve,cred};
+ return {bindActions:a=>{actions=a;},abilityList,activate,activateLegend,optionalModes,ask,hasLegend,stealDice,canSteal,rivalGigChange,queueEquipmentProgram,queueProgramCompletion,programPlayed,onSteal,cardPower,defeatUnit,wonFight,finish,checkVictory,beginTurn,completeTurn,resultSummary,legendSpecs,knownLegend,active,pending,queue,draw,reveal,onPlay,spend,attack,defeated,endTurn,resetTurn,options,shuffled,pump,resolve,cred};
 });

@@ -172,7 +172,6 @@
    const paid=pay(state,who,playCost(state,who,card),sources);if(!paid.ok)return paid;const next=paid.state,q=next[who],events=paid.events;
    q.hand.splice(q.hand.findIndex(c=>c.id===cardId),1);
    (next.resolvingPrograms??=[]).push({who,card});
-   const before=next.pendingEffects?.length||0;
    const detail={source:card.name,resolving:true};
    const rival=who==='player'?'ai':'player';
    if(['diplomacy','heist','together'].includes(card.programEffect)){
@@ -232,10 +231,7 @@
     if(q.gigs.some(g=>g.value===discarded))E.queue(next,who,'draw',{source:card.name,count:2,resolving:true});
     events.push('雙方棄置全部手牌，共 '+discarded+' 張');
    }
-   E.queue(next,who,'programComplete',{source:card.name,programId:card.id,resolving:true});
-   // The Program finishes resolving before payment-triggered effects.
-   if(next.pendingEffects?.length>before)next.pendingEffects=next.pendingEffects.slice(before).concat(next.pendingEffects.slice(0,before));
-   E.programPlayed(next,who,card);return success(next,[...events,'使用 '+card.name]);
+   E.queueProgramCompletion(next,who,card);return success(next,[...events,'使用 '+card.name]);
   }
   if(card.name==='Reboot Optics'){
    // The effect is recorded for the NEXT rival Unit fight this turn.

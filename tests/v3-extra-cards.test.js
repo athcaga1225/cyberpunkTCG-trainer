@@ -752,9 +752,14 @@ for(const quick of [false,true]){
   const attack=C.begin(s,'ai','enemy',{kind:'gig'});
   next=P.defend(attack.state,{kind:'quick',cardId:unit('031').name,sources:sources(1)}).state;
  }else next=use(s,'031');
+ const program=unit('031').name;
+ assert(!next.player.trash?.some(c=>c.id===program));
+ assert.deepEqual(next.resolvingPrograms.map(x=>x.card.id),[program]);
  assert.deepEqual(E.options(next,E.pending(next)).map(g=>g.id),['g']);
  assert(!E.resolve(next,'player',{skip:true}).ok);
  const done=resolve(next,{side:'ai',gearId:'g'});
+ assert.equal(done.resolvingPrograms.length,0);
+ assert.equal(done.player.trash.filter(c=>c.id===program).length,1);
  assert.equal(done.ai.units[0].gear.length,1);
  assert.equal(done.player.hand.length,s.player.hand.length-1);
 }
@@ -1046,4 +1051,57 @@ function fire11(s,id,mode,n=0){
 {
  const s=setup11();s.player.units=[unit('116')];s.player.units[0].lag=true;
  assert(!P.activate(s,'116','judyTop',sources(1)).ok);
+}
+
+// CR 10.14: the spent host's Gear draws only after the entire Program.
+{
+ const s=setup11();s.ai.units=[{...target('enemy',4),gear:[unit('129')]}];
+ s.ai.deck=[unit('059')];s.ai.hand=[];
+ const next=use(s,'098');
+ assert.equal(E.pending(next)?.type,'defeatUnit');
+ assert.equal(next.ai.hand.length,0);
+ const done=resolve(next,{side:'ai',unitId:'enemy'});
+ assert.equal(done.ai.units.length,0);
+ assert.equal(done.ai.hand[0].id,'059');
+ assert.equal(done.player.trash.at(-1).id,unit('098').name);
+}
+
+// CR 10.25–10.29: replacements interrupt the defeat, even inside a Program.
+for(const skip of [true,false]){
+ const s=setup11('073');s.player.units[0].ready=false;
+ const pending=resolve(use(s,'098'),{side:'player',unitId:'a'});
+ assert.equal(E.pending(pending)?.mode,'save');
+ assert.equal(pending.resolvingPrograms.length,1);
+ assert(!pending.player.trash?.some(c=>c.id===unit('098').name));
+ const done=skip?resolve(pending,{skip:true}):pick11(pending,'save');
+ assert.equal(done.player.units.length,skip?0:1);
+ assert.equal(done.resolvingPrograms.length,0);
+ assert.equal(done.player.trash.filter(c=>c.id===unit('098').name).length,1);
+}
+{
+ const s=setup11('073');s.ai.deck=[unit('059')];s.ai.hand=[];s.turn='ai';
+ E.wonFight(s,'ai',{gear:[{fightWinDraw:true,name:'winner gear'}]},1);
+ E.defeatUnit(s,'player','a');E.pump(s);
+ assert.equal(E.pending(s)?.mode,'save');
+ assert.equal(s.ai.hand.length,0);
+ assert.equal(pick11(s,'save').ai.hand.length,1);
+}
+{
+ const s=setup11(),jackie=retail('073');jackie.goSolo=true;
+ jackie.gear=[unit('024')];s.player.units.push(jackie);
+ E.defeatUnit(s,'player','a');E.pump(s);
+ const saved=pick11(s,'save');
+ assert.deepEqual(saved.player.units.map(u=>u.id),['a','073']);
+ assert.equal(saved.player.units[1].gear.length,0);
+ assert.equal(saved.player.trash[0].id,'024');
+ assert(!E.pending(saved));
+}
+{
+ const s=setup11('073');s.player.units.push(target('second',3));
+ E.defeatUnit(s,'player','a');E.defeatUnit(s,'player','second');E.pump(s);
+ const saved=pick11(s,'save');
+ assert.deepEqual(saved.player.units.map(u=>u.id),['a']);
+ assert.equal(saved.player.removed.length,1);
+ assert.equal(saved.player.trash.filter(c=>c.id==='second').length,1);
+ assert(!E.pending(saved));
 }
