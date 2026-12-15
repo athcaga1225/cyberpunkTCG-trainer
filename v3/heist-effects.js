@@ -277,8 +277,9 @@
    case 'sombreron':if(opt&&h){if(!payAbility(s,w,2,events,choice.sources))return '支付失敗';boost(p.units.find(x=>x.id===e.host),opt.amount);}break;
    case 'save':if(c){
     if(!payAbility(s,w,1,events,choice.sources))return '支付失敗';
-    const zone=p.units.some(x=>x.id===c.id)?p.units:p.legends;
-    const [l]=zone.splice(zone.findIndex(x=>x.id===c.id),1);
+    // CR 10.29: a Go Solo Legend is a Unit, so its Gear can replace this new defeat.
+    if(p.units.some(x=>x.id===c.id)){defeatUnit(s,w,c.id,events,true);break;}
+    const [l]=p.legends.splice(p.legends.findIndex(x=>x.id===c.id),1);
     (p.removed??=[]).push({...l,gear:[]});for(const g of l.gear||[])trash(g);
    }else defeatUnit(s,w,e.host,events,true);break;
    case 'prevent':{
@@ -804,6 +805,10 @@
  function pump(s,events=[]){
   checkVictory(s,null,events);
   while(!s.finished&&pending(s)){
+   // CR 10.25: settle the replacement before the interrupted Program
+   // completes or either player resolves triggered abilities.
+   const replacement=s.pendingEffects.findIndex(e=>e.type==='ability'&&e.mode==='save');
+   if(replacement>0)s.pendingEffects.unshift(...s.pendingEffects.splice(replacement,1));
    if(pending(s).type==='order')break;
    if(!pending(s).resolving){
     const owners=s.pendingEffects.map(e=>e.who);
