@@ -533,3 +533,29 @@ body.is-building.is-hand-preview .bt-builder::after{content:"";position:fixed;in
 .bt-bd-legrow.is-peek{position:relative;z-index:6}
 .bt-dialog:has(.bt-decks){width:min(650px,calc(100vw - 32px))}
 @media (min-width:761px){.bt-dialog:has(.bt-decks) .bt-deck-opt span{white-space:nowrap}}
+
+/* ---------- deck builder on phones: one scrolling column, save bar pinned at the bottom ---------- */
+@media (max-width:760px){
+  .bt-builder{inset:0;padding:14px 14px calc(76px + env(safe-area-inset-bottom));gap:12px;overflow-y:auto;overscroll-behavior:contain;border:0;border-top:2px solid var(--y)}
+  .bt-bd-head{gap:10px 14px}
+  .bt-bd-head>div:first-child{flex:1}
+  .bt-bd-caps{order:3;width:100%}
+  .bt-bd-tools{order:4;margin-left:0;width:100%}
+  .bt-bd-tools .bt-chip{flex:1 1 auto}
+  .bt-bd-legrow{flex-direction:column;align-items:stretch;gap:6px}
+  .bt-bd-lbl{width:auto}
+  .bt-bd-legends{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .bt-bd-leg{min-width:0}
+  .bt-bd-legpic{flex:1}
+  .bt-bd-leg span{max-width:none;font-size:11px}
+  .bt-bd-main{flex:none;display:flex;flex-direction:column;gap:14px}
+  .bt-bd-poolwrap{min-height:auto}
+  .bt-bd-filter{flex-wrap:wrap;row-gap:6px}
+  .bt-bd-filter button{flex:1;padding:0 8px}
+  .bt-bd-tip{flex-basis:100%;margin:2px 0 0}
+  .bt-bd-pool{flex:none;overflow:visible;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0}
+  .bt-bd-side{border-left:0;border-top:1px solid var(--line);padding:12px 0 0}
+  .bt-bd-list{flex:none;overflow:visible}
+  .bt-bd-nav{position:fixed;left:0;right:0;bottom:0;z-index:4;margin:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#0f0e10;border-top:1px solid var(--line)}
+  .bt-bd-nav>*{flex:1}
+}
