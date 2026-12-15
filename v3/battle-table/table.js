@@ -10,16 +10,31 @@ const $=id=>document.getElementById(id);
 /* ---------- reproducible games: game logic (engine + this table) draws from a seeded Math.random;
    purely visual randomness (sparks, sound noise, spinning dice faces) uses the native generator so it cannot shift the game ---------- */
 const fxRandom=Math.random.bind(Math);
-let SEED=1,rngState=1;
-function seedRandom(seed){SEED=(seed>>>0)||1;rngState=SEED;}
-Math.random=function(){rngState=(rngState+0x6D2B79F5)>>>0;let t=rngState;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};
+const reportCore=window.NCTReportCore;
+let SEED=1,gameRandom;
+function seedRandom(seed){SEED=(seed>>>0)||1;gameRandom=reportCore.generator(SEED);Math.random=gameRandom.random;}
 const URL_SEED=Number(new URLSearchParams(location.search).get('seed'));
 function freshSeed(){if(Number.isInteger(URL_SEED)&&URL_SEED>0)return URL_SEED;try{return crypto.getRandomValues(new Uint32Array(1))[0]||1;}catch(e){return (Date.now()>>>0)||1;}}
 seedRandom(freshSeed());
 const P=window.NCTV3TurnPractice,E=window.NCTV3Effects,C=window.NCTV3Combat,G=window.NCTV3Guide,SM=window.NCTV3StarterMatch;
 const ACTIONS=[];
-Object.keys(P).forEach(k=>{const f=P[k];if(typeof f!=='function')return;
-  P[k]=function(...a){if(a[0]&&typeof a[0]==='object'&&a[0].player&&ACTIONS.length<3000){try{ACTIONS.push({round:a[0].round,turn:a[0].turn,phase:a[0].phase,call:k,args:JSON.parse(JSON.stringify(a.slice(1)))});}catch(e){ACTIONS.push({call:k,args:'(not serialisable)'});}}return f.apply(this,a);};});
+let truncated=false;
+Object.keys(P).forEach(call=>{
+  const fn=P[call];
+  if(typeof fn!=='function'||call==='canSpendLegend')return;
+  P[call]=function(state,...args){
+    if(!state?.player)return fn.apply(this,arguments);
+    if(ACTIONS.length>=3000){truncated=true;return fn.apply(this,arguments);}
+    const entry={round:state.round,turn:state.turn,phase:state.phase,call,args:JSON.parse(JSON.stringify(args)),rng:gameRandom.state};
+    ACTIONS.push(entry);
+    try{
+      const result=fn.apply(this,arguments);
+      entry.ok=result.ok;
+      entry.digest=reportCore.fingerprint(result.ok?result.state:state);
+      return result;
+    }catch(error){entry.error=error.message;throw error;}
+  };
+});
 const REF=window.NCTV3CardReference||{},L=window.NCTLocale;
 if(!P||!E||!C||!G||!SM){$('hint').textContent='對戰引擎沒有載入，請重新整理頁面。';return;}
 const EXTRA=window.NCTExtraCards;
@@ -49,19 +64,12 @@ const loadCustom=()=>{try{return JSON.parse(localStorage.getItem(CUSTOM_KEY)||'n
 const mainSpec=n=>HP.byName.get(n)||EPD.byName.get(n)||(EXTRA.get(n)?.isLegend?null:EXTRA.get(n));
 const LEGEND_POOL=()=>[...['viktor','v','jackie'].map(k=>(PT.legendSpecs||{})[k]).filter(Boolean),...EPD.legends,...[...EXTRA.values()].filter(c=>c.isLegend)];
 const legendName=name=>name.split(':')[0];
-function applyCustom(st,c){
-  const p=st.player,cards=[];
-  Object.entries(c.cards).forEach(([n,q])=>{const b=mainSpec(n);if(b)for(let i=0;i<q;i++)cards.push({...b,tags:b.tags||RETAIL[n]?.tags?.map(t=>t.toUpperCase()),id:'cu-'+n.replace(/[^a-z0-9]/gi,'-')+'-'+i});});
-  const legs=c.legends.map(n=>LEGEND_POOL().find(l=>l.name===n)).filter(Boolean);
-  for(let i=legs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[legs[i],legs[j]]=[legs[j],legs[i]];}
-  p.hand=[];p.deck=cards;p.legends=legs.map((l,i)=>({...l,id:'cu-legend-'+i,ready:true,faceUp:false}));
-  st.deckKey='custom';return st;
-}
+const applyCustom=(st,c)=>reportCore.applyCustom(st,c,mainSpec,LEGEND_POOL(),RETAIL);
 const newGame=()=>{const custom=DECK.me==='custom'&&loadCustom();const opp=DECKS[pickAi()]?pickAi():'theHeist';
   if(custom&&deckCheck(custom).ok)return applyCustom(SM.fresh('theHeist',{scenario:'random',opponentDeckKey:opp,preGame:true,aiMode:'mirror',randomizeLegends:true}),custom);
   return SM.fresh(DECKS[DECK.me]?DECK.me:'theHeist',{scenario:'random',opponentDeckKey:opp,preGame:true,aiMode:'mirror',randomizeLegends:true});};
 const deckName=k=>k==='custom'?'自訂牌組':(DECKS[k]||{}).name||k;
-function startNew(){seedRandom(freshSeed());ACTIONS.length=0;UI.choice={};s=newGame();logLines=[];addLog('新的一局：'+deckName(s.deckKey)+' 對 '+deckName(s.opponentDeckKey)+(DECK.ai==='random'?'（隨機）':''),'sys');reset();UI.handShown=false;UI.tie=null;}
+function startNew(){seedRandom(freshSeed());ACTIONS.length=0;truncated=false;UI.choice={};s=newGame();logLines=[];addLog('新的一局：'+deckName(s.deckKey)+' 對 '+deckName(s.opponentDeckKey)+(DECK.ai==='random'?'（隨機）':''),'sys');reset();UI.handShown=false;UI.tie=null;}
 function deckPicker(){
   const wrap=el('div','bt-decks');
   const row=(label,key,opts)=>{const r=el('div','bt-deck-row');r.append(el('span','bt-deck-lbl',label));const g=el('div','bt-deck-opts');
@@ -484,7 +492,7 @@ function openingDialog(){
   if(UI.duel){const u=UI.duel;const me=duelDie('我方',null,false),them=duelDie('對手',null,true);const box=el('div','bt-d20-duel');box.append(me.f,el('span','bt-vs','VS'),them.f);
     dlg('OPENING','擲 d20…',[box],[['擲骰中',()=>{},{primary:true,disabled:true}]]);
     if(calm()){UI.tie=(s.opening||{}).winner?null:{a:u.a,b:u.b};UI.duel=null;openDialog();return;}
-    sfx('dice');setTimeout(()=>sfx('dice'),500);setTimeout(()=>sfx('dice'),1000);[me,them].forEach((x,i)=>{x.d.classList.add('is-tumbling');const v=i?u.b:u.a;let t=setInterval(()=>{x.b.textContent=String(rnd(20));},60);setTimeout(()=>{clearInterval(t);x.b.textContent=String(v);const r=x.d.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,i===1,true);},900);});
+    sfx('dice');setTimeout(()=>sfx('dice'),500);setTimeout(()=>sfx('dice'),1000);[me,them].forEach((x,i)=>{x.d.classList.add('is-tumbling');const v=i?u.b:u.a;let t=setInterval(()=>{x.b.textContent=String(1+Math.floor(fxRandom()*20));},60);setTimeout(()=>{clearInterval(t);x.b.textContent=String(v);const r=x.d.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,i===1,true);},900);});
     setTimeout(()=>{UI.tie=(s.opening||{}).winner?null:{a:u.a,b:u.b};UI.duel=null;openDialog();},1700);return;}
   if(!o.winner){const tie=UI.tie;const parts=[...(tie?[]:[deckPicker()]),para('雙方各擲一顆 d20，點數高的一方選擇先攻或後攻；同點重擲。')];
     if(tie){const box=el('div','bt-d20-duel');box.append(duelDie('我方',tie.a,false).f,el('span','bt-vs','VS'),duelDie('對手',tie.b,true).f);parts.unshift(box);parts.push(para('同點，再擲一次。'));}
@@ -1152,7 +1160,7 @@ function buildReport(){
     userAgent:navigator.userAgent,viewport:innerWidth+'x'+innerHeight,assets,
     seed:SEED,replayUrl:location.origin+location.pathname+'?seed='+SEED,
     decks:{choice:{...DECK},customDeck:custom,playerDeckKey:s?.deckKey,opponentDeckKey:s?.opponentDeckKey},
-    settings:{...SET,autopay:autoPayOn},actions:ACTIONS,log:logLines,state:s};
+    settings:{...SET,autopay:autoPayOn},actions:ACTIONS,truncated,checkpoints:1,log:logLines,state:s};
 }
 function reportFile(){const r=buildReport();return {text:JSON.stringify(r,null,1),name:'nct-report-'+r.seed+'-'+r.createdAt.replace(/[:.]/g,'-').slice(0,19)+'.json'};}
 $('reportCopy').addEventListener('click',()=>{const {text}=reportFile();const done=ok=>{$('reportMsg').textContent=ok?'已複製，直接貼給 Claude 就可以':'無法自動複製，請改按「下載」';};
