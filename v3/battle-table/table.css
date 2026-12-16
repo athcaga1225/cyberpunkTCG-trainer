@@ -829,3 +829,45 @@ body.is-hand-preview .bt-app::after{transition-duration:.16s}
 .bt-hand{transition:z-index 0s linear .3s}
 body.is-hand-preview .bt-hand{transition-delay:0s}
 @media (prefers-reduced-motion:reduce){.bt-hand{transition:none}}
+
+/* ---------- combat staging: lunge, clash, units leaving, gig counters, turn banner, end screen ---------- */
+.bt-fly.bt-lunge{z-index:41;box-shadow:0 18px 30px rgba(0,0,0,.6),0 0 0 2px var(--y),0 0 22px rgba(247,224,23,.45)}
+.bt-clash{position:fixed;z-index:42;display:flex;align-items:center;gap:10px;padding:6px 16px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(10,10,12,.92) 18%,rgba(10,10,12,.92) 82%,transparent);font:700 34px/1 "Chakra Petch",sans-serif;white-space:nowrap}
+.bt-clash i{font:700 13px "Chakra Petch",sans-serif;font-style:normal;letter-spacing:.2em;color:var(--mute)}
+.bt-clash b{min-width:1.2em;text-align:center}
+.bt-clash b.is-me{color:var(--y)}
+.bt-clash b.is-rival{color:var(--red)}
+.bt-clash b.is-win{font-size:46px;text-shadow:0 0 16px currentColor}
+.bt-clash b.is-lose{opacity:.5;text-decoration:line-through;text-decoration-thickness:3px}
+.bt-ghost-tag.is-cool{border-color:#8fd3ff;color:#8fd3ff}
+.bt-pile.is-hit,#hand.is-hit,#rivalMiniHand.is-hit{animation:btPileHit .55s ease-out}
+@keyframes btPileHit{0%{filter:brightness(1.8) drop-shadow(0 0 10px rgba(255,80,72,.8))}100%{filter:none}}
+.bt-cred.is-up b{animation:btCredUp .9s ease-out}
+.bt-cred.is-down b{animation:btCredDown .9s ease-out}
+@keyframes btCredUp{0%,60%{color:var(--y);text-shadow:0 0 10px var(--y)}100%{color:#d8d2c8;text-shadow:none}}
+@keyframes btCredDown{0%,60%{color:var(--red);text-shadow:0 0 10px var(--red)}100%{color:#d8d2c8;text-shadow:none}}
+.bt-score.is-bump{animation:btScoreBump .8s cubic-bezier(.2,.8,.2,1)}
+.bt-score.is-drop{animation:btScoreDrop .8s ease-out}
+@keyframes btScoreBump{0%{transform:scale(1.55);color:var(--y);text-shadow:0 0 18px var(--y)}100%{transform:none;text-shadow:none}}
+@keyframes btScoreDrop{0%{transform:translateY(4px);color:var(--red);text-shadow:0 0 14px var(--red)}100%{transform:none;text-shadow:none}}
+.bt-score{display:inline-block}
+.bt-turnban{position:fixed;z-index:30;height:84px;margin-top:-42px;pointer-events:none;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(90deg,transparent,rgba(12,12,14,.94) 14%,rgba(12,12,14,.94) 86%,transparent);border-top:2px solid var(--y);border-bottom:2px solid var(--y)}
+.bt-turnban.is-rival{border-color:var(--red)}
+.bt-turnban-in{display:flex;align-items:baseline;gap:18px;transform:skewX(-10deg)}
+.bt-turnban small{font:600 16px "Chakra Petch",sans-serif;letter-spacing:.3em;color:var(--mute)}
+.bt-turnban b{font:800 40px/1 "Chakra Petch","PingFang TC",sans-serif;letter-spacing:.12em;color:var(--y);text-shadow:0 0 18px rgba(247,224,23,.5)}
+.bt-turnban.is-rival b{color:var(--red);text-shadow:0 0 18px rgba(255,80,72,.5)}
+.bt-endfx{position:fixed;inset:0;z-index:60;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  background:radial-gradient(ellipse at center,rgba(8,8,10,.55),rgba(0,0,0,.88) 70%)}
+.bt-endfx-word{position:relative;font:800 clamp(56px,11vw,148px)/1 "Chakra Petch",sans-serif;letter-spacing:.12em;color:var(--y);text-shadow:0 0 40px rgba(247,224,23,.45)}
+.bt-endfx.is-lose .bt-endfx-word{color:var(--red);text-shadow:0 0 40px rgba(255,80,72,.45)}
+.bt-endfx-word::before,.bt-endfx-word::after{content:attr(data-t);position:absolute;inset:0;opacity:0;animation:btGlitch 1.1s linear infinite}
+.bt-endfx-word::before{color:#ff2bd6;clip-path:inset(0 0 58% 0)}
+.bt-endfx-word::after{color:#2be4ff;clip-path:inset(55% 0 0 0);animation-delay:-.4s}
+@keyframes btGlitch{0%,80%{opacity:0;transform:translateX(0)}82%{opacity:.85;transform:translateX(-7px)}88%{opacity:.85;transform:translateX(6px)}92%,100%{opacity:0;transform:translateX(0)}}
+.bt-endfx-sub{font:600 18px "Chakra Petch","PingFang TC",sans-serif;letter-spacing:.2em;color:var(--ink)}
+.bt-endfx-bar{width:min(760px,80vw);height:2px;background:currentColor;color:var(--y);transform-origin:center}
+.bt-endfx.is-lose .bt-endfx-bar{color:var(--red)}
+body:has(#dialog:not([hidden])) :is(.bt-clash,.bt-turnban){z-index:26}
+@media (max-width:760px){.bt-clash{font-size:24px}.bt-clash b.is-win{font-size:32px}.bt-turnban{height:60px;margin-top:-30px}.bt-turnban b{font-size:26px}.bt-turnban small{font-size:12px}.bt-endfx-sub{font-size:14px}}
