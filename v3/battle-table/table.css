@@ -532,7 +532,8 @@ body.is-building .bt-preview{z-index:30}
 .bt-bd-msg{margin:0;min-height:18px;font-size:12px;color:var(--y)}
 .bt-bd-nav{display:flex;gap:8px;justify-content:flex-end}
 .bt-deck-edit{margin-top:2px;justify-self:start}
-body.is-building.is-hand-preview .bt-builder::after{content:"";position:fixed;inset:0;background:rgba(4,4,6,.68);z-index:5;cursor:pointer}
+.bt-builder::after{content:"";position:fixed;inset:0;background:rgba(4,4,6,.68);z-index:5;opacity:0;pointer-events:none;transition:opacity .28s ease}
+body.is-building.is-hand-preview .bt-builder::after{opacity:1;pointer-events:auto;cursor:pointer;transition-duration:.16s}
 .bt-bd-card.is-peek,.bt-bd-pic.is-peek,.bt-bd-leg.is-peek,.bt-bd-legpic.is-peek,.bt-bd-list li.is-peek{position:relative;z-index:6}
 .bt-bd-pic.is-peek{border-color:var(--y);box-shadow:0 0 0 2px var(--y)}
 .bt-bd-list li{cursor:pointer}
@@ -714,7 +715,7 @@ body:has(#dialog:not([hidden])) :is(.bt-ghost,.bt-fly,.bt-roll-layer,.bt-burst){
 }
 
 /* legends list open: the rest of the builder goes dark; the toggle sits right after the third slot */
-.bt-builder.is-legopen::after{content:"";position:fixed;inset:0;background:rgba(4,4,6,.72);z-index:5;cursor:pointer}
+.bt-builder.is-legopen::after{background:rgba(4,4,6,.72);opacity:1;pointer-events:auto;cursor:pointer;transition-duration:.16s}
 .bt-builder.is-legopen .bt-bd-legrow{position:relative;z-index:6}
 .bt-bd-legslots{grid-template-columns:repeat(3,minmax(0,250px)) max-content;justify-content:start}
 .bt-bd-legslots .bt-bd-legmore{align-self:center;justify-self:start;min-width:120px;margin:0 0 0 4px}
@@ -817,3 +818,10 @@ body:has(#dialog:not([hidden])) :is(.bt-ghost,.bt-fly,.bt-roll-layer,.bt-burst){
   body.is-building.is-hand-preview .bt-builder{overflow:hidden;touch-action:none}
   body.is-building.is-hand-preview .bt-preview{touch-action:none}
 }
+
+/* the dim fades in quickly and out slowly, and the preview fades with it, so quick hand movements don't flash */
+.bt-app::after{transition:opacity .28s ease}
+body.is-hand-preview .bt-app::after{transition-duration:.16s}
+.bt-preview{transition:opacity .2s ease}
+.bt-preview.is-out{opacity:0}
+@media (prefers-reduced-motion:reduce){.bt-builder::after,.bt-preview{transition:none}}

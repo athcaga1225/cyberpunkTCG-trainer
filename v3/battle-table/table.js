@@ -680,7 +680,7 @@ $('concedeBtn').addEventListener('click',()=>{if(!s||s.finished||s.phase==='preg
 /* ---------- card preview ---------- */
 const pv=$('preview');let pvTimer=0;
 function showPreview(card){
-  clearTimeout(pvTimer);const f=facts(card);
+  clearTimeout(pvTimer);pv.classList.remove('is-out');const f=facts(card);
   const head=el('header');head.append(el('h2',null,f.zh),el('p','bt-pv-en',f.name));
   const stats=el('div','bt-pv-stats');
   [['類型',TYPE[f.type]||f.type],['費用',f.cost],['戰力',typeof card==='object'&&card.type==='Unit'&&s?C.power(card):f.type==='Gear'&&f.power!=null?'+'+f.power:f.power],['RAM',f.ram]].forEach(([k,v])=>{if(v==null||v==='')return;const box=el('div','bt-pv-stat');box.append(el('span',null,k),el('b',null,String(v)));stats.append(box);});
@@ -703,7 +703,9 @@ function preloadFull(){
   idle(next);
 }
 const idle=fn=>('requestIdleCallback' in window?requestIdleCallback(fn,{timeout:1500}):setTimeout(fn,200));
-function hidePreview(){pvTimer=setTimeout(()=>{pv.hidden=true;document.body.classList.remove('is-hand-preview');},60);}
+/* leaving a card: wait a beat (sliding to the next card keeps everything up), then fade the dim and the preview out together */
+function hidePreview(){clearTimeout(pvTimer);pvTimer=setTimeout(()=>{document.body.classList.remove('is-hand-preview');
+  if(calm()||pv.hidden){pv.hidden=true;return;}pv.classList.add('is-out');pvTimer=setTimeout(()=>{pv.hidden=true;pv.classList.remove('is-out');},220);},160);}
 function previewOn(node,card){
   const inHand=()=>!!node.closest('#hand,#builder');
   // the rival's cards open their preview on the left, yours (hand, field, legends) on the right
@@ -1087,7 +1089,7 @@ function renderBuilder(){
 function peekRefresh(){
   document.querySelectorAll('#builder .is-peek').forEach(n=>n.classList.remove('is-peek'));
   const name=B&&B.peek,node=name&&[...document.querySelectorAll('#builder [data-peek]')].find(n=>n.dataset.peek===name);
-  if(!node){clearTimeout(pvTimer);pv.hidden=true;document.body.classList.remove('is-hand-preview');if(B)B.peek=null;return;}
+  if(!node){clearTimeout(pvTimer);pv.classList.remove('is-out');pv.hidden=true;document.body.classList.remove('is-hand-preview');if(B)B.peek=null;return;}
   node.classList.add('is-peek');node.closest('.bt-bd-card')?.classList.add('is-peek');node.closest('.bt-bd-leg')?.classList.add('is-peek');node.closest('.bt-bd-legrow')?.classList.add('is-peek');showPreview(LEGEND_POOL().find(l=>l.name===name)||name);document.body.classList.add('is-hand-preview');
   const r=node.getBoundingClientRect(),row=$('bdLegends').getBoundingClientRect(),w=pv.offsetWidth,h=pv.offsetHeight,M=24;
   if(innerWidth<=760){
