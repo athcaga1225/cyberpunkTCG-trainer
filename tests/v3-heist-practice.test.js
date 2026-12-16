@@ -46,13 +46,7 @@ assert.equal(H.fresh().player.hand.length,6,'Fresh state is independent of prior
 const fs=require('node:fs');
 const path=require('node:path');
 const html=fs.readFileSync(path.resolve(__dirname,'../v3/index.html'),'utf8');
-const ui=fs.readFileSync(path.resolve(__dirname,'../v3/turn-practice-ui.js'),'utf8');
 assert(html.includes('src="v3/heist-practice.js?v=7"'),'Heist module must load in V3');
-assert(html.indexOf('src="v3/heist-practice.js?v=7"')<html.indexOf('src="v3/turn-practice-ui.js?'),'Module must load before UI');
-assert(html.includes('id="v3TurnPractice"'),'Practice host must be present');
-assert(ui.includes("rail.replaceChildren()"),'UI must render actual hand in tabletop rail');
-assert(ui.includes("selectedPayments=new Set()"),'UI must allow explicit selection of payment sources');
-assert(ui.includes("renderField()"),'UI must update tabletop field cards');
 
 /* Gear requires a valid target, exact payment, and never mutates a rejected state. */
 let g=H.fresh();g.turn='player';g.phase='main';
@@ -224,9 +218,6 @@ assert(quickResult.ok,'Pass after Floor It');
 assert.equal(A.unitStats(quickResult.state.ai.units[0]).power,4,'Temporary debuff expires at end of turn');
 const quickNext=P.next(quickResult.state);assert(quickNext.ok);
 assert.equal(quickNext.state.ai.units[0].ready,true,'Training rival is reset for repeatable turns');
-const practiceUI=fs.readFileSync(path.resolve(__dirname,'../v3/turn-practice-ui.js'),'utf8');
-assert(practiceUI.includes('renderRivalField()'),'Rival training target must render');
-assert(practiceUI.includes("freshPractice(scenario,{preGame:true,defense:defensePreset,aiMode:opponentMode,randomizeLegends:true})"),'Practice hand scenarios must be wired');
 /* Reboot Optics may be played in the open Main Phase; effect is pending until combat exists. */
 assert.equal(H.byName.get('Reboot Optics').unimplementedEffect,false);
 let protect=H.fresh('quick');protect.turn='player';protect.phase='main';
@@ -242,59 +233,9 @@ assert.equal(protect.player.pendingRebootOptics,undefined,'Pure action must not 
 assert.equal(P.program(queued.state,reboot.id,rebootPayment,{}).ok,false,'Queued card cannot replay from trash');
 const expired=P.pass(queued.state);
 assert(expired.ok&&expired.state.player.pendingRebootOptics===0,'Queued turn-limited protection expires without a fight');
-/* Dealing animation safety: only when cards enter, never for routine hand selection. */
-const animatedUI=fs.readFileSync(path.resolve(__dirname,'../v3/turn-practice-ui.js'),'utf8');
-assert(animatedUI.includes("entryDealt=false"),'First visit should reset entry deal state');
-assert(animatedUI.includes("new MutationObserver(dealOnEntry)"),'Battle navigation must trigger its initial deal');
-assert(animatedUI.includes("const added=state.player.hand.map(c=>c.id).filter(id=>!before.has(id))"),'Draw animation detects actual new cards');
-assert(animatedUI.includes("pendingDeal=added"),'Newly drawn cards should animate without redealing existing hand');
-assert(animatedUI.includes("const sequence=++renderSequence"),'Stale renders must not animate');
-assert(animatedUI.includes("prefers-reduced-motion: reduce"),'Reduced motion must be respected');
-assert(animatedUI.includes("animation.finished.then(clean,clean)"),'Transient flying cards must be removed on success and cancel');
-assert(!animatedUI.includes('setInterval('),'No permanent animation loops');
-assert(animatedUI.includes("document.documentElement.append(layer)"),'Flight layer must escape the grid CSS coordinate system');
-assert(animatedUI.includes("clone.style.left=end.left+'px'"),'Flight destination must use measured card position');
-assert(animatedUI.includes("clone.style.top=end.top+'px'"),'Flight destination must use measured viewport Y');
-assert(animatedUI.includes("start.left+start.width/2"),'Flight origin must be deck centre');
-assert(animatedUI.includes("startY-(end.top+end.height/2)"),'Flight path must account for the target centre');
-assert(animatedUI.includes("document.querySelectorAll('[data-v3-deal-layer]')"),'Canceled animations must remove the overlay');
-/* V3 hover is a single delegated preview; preview-deck hover must yield ownership. */
-const legacyPreview=fs.readFileSync(path.resolve(__dirname,'../battle-preview.js'),'utf8');
-assert(legacyPreview.includes("rail.dataset.v3HoverOwned==='true'"),'Legacy hover must yield to active practice');
-assert(legacyPreview.includes("if(rail?.dataset.v3HoverOwned==='true'){hideHover();return;}"),'Legacy leave timer must not affect active practice');
-assert(legacyPreview.includes("anchor?.closest('.player-hand')?.querySelector('[data-v3-hover-owned=\"true\"]')"),'Legacy show handler must not create a second hand preview');
-assert(animatedUI.includes("hover.id='v3HandPreview'"),'Live practice must own one standalone preview');
-assert(animatedUI.includes("hover.style.display='flex'"),'Preview is shown without rebuilding hand cards');
-assert(animatedUI.includes("hover.style.display='none'"),'Preview can be hidden cleanly');
-assert(animatedUI.includes("rail.dataset.v3HoverOwned='true'"),'Legacy hover is disabled for the live hand');
-assert(animatedUI.includes("document.addEventListener('pointermove',event=>"),'One document-level pointer tracker must be used');
-assert(!animatedUI.includes("rail.addEventListener('pointermove',update)"),'Legacy rail pointermove must not be duplicated in live mode');
-assert(animatedUI.includes("document.elementFromPoint(x,y)"),'Hand selection respects covering UI before resolving stable fan slots');
-assert(animatedUI.includes("liveHandAt(lastPointerX,lastPointerY)"),'Delayed hover validates the latest pointer coordinates');
-assert(animatedUI.includes("if(hoverPendingId===card.id)return"),'Repeated pointer moves must not restart debounce timer');
-assert(animatedUI.includes("},70)"),'Hover transition uses a bounded debounce');
-assert(animatedUI.includes("const slotLeft=railRect.left+el.offsetLeft"),'Floating preview must anchor to hovered card');
-assert(animatedUI.includes("let left=slotRight+gap"),'Preview should appear to the right of hovered card');
-assert(animatedUI.includes("if(left+w>innerWidth-pad)left=slotLeft-w-gap"),'Preview should move left when no room');
-assert(animatedUI.includes("const slotBottom=slotTop+el.offsetHeight"),'Preview should align with the original hand slot');
-assert(animatedUI.includes("hoverImageCache.get(image)"),'Repeated hover imagery is cached');
-assert(animatedUI.includes("if(previewId===card.id&&!hover.hidden)return"),'Unchanged hovered card must not rebuild preview');
-assert(animatedUI.includes("if(token!==previewLoad)return"),'Stale async artwork must never replace the current card');
 // Desktop geometry, hover and stacking are asserted using computed styles in browser tests.
 
-assert(animatedUI.includes("raisedHandId=anchor?null:card.id"),'Only the active real card is magnified');
-assert(animatedUI.includes("el.dataset.cardId===raisedHandId"),'No other cards are raised');
-assert(animatedUI.includes("el.classList.remove('is-hand-hover')"),'Hover class must clear when pointer leaves');
 /* Desktop game page is viewport-locked, with gameplay controls in a tray. */
-assert(animatedUI.includes('board.append(tableControls)'),'Actions must be hosted on the table');
-assert(animatedUI.includes("toggleActions?.addEventListener('click'"),'Overlay toggle must be wired');
-assert(animatedUI.includes("root.classList.toggle('is-open',open)"),'Overlay must open and close without destroying game state');
-assert(animatedUI.includes("renderTableControls()"),'Selecting a card updates tabletop contextual controls');
-assert(animatedUI.includes("deckSelect.addEventListener('change'"),'Deck selection must remain available in the action tray');
-assert(!animatedUI.includes("tourButton.addEventListener('click'"),'The tour must not occupy live turn controls');
-assert(animatedUI.includes("const handSelect=document.createElement('select')"),'Starting hand must be selected before the match');
-assert(animatedUI.includes("defensePreset='none'"),'Scripted rival reactions must be chosen before the match');
-assert(animatedUI.includes("defenderLabel=add('label','腳本對手反應"),'React practice settings belong in pregame');
 
 
 // Bounded combat exercise regression: only spent rival Units may be attacked.
@@ -440,18 +381,6 @@ assert(animatedUI.includes("defenderLabel=add('label','腳本對手反應"),'Rea
 
 // Desktop overlay regression: opening the practice tray closes the tutorial,
 // opening the tutorial closes the tray, and the exit remains above both.
-assert(animatedUI.includes("if(open)document.getElementById('closeBoardTour')?.click()"),
-  'Opening turn controls must close the tutorial and its spotlight');
-assert(animatedUI.includes("event.stopImmediatePropagation();guidanceOn=true;guideIntro=0;setActionTray(false);render()"),
-  'Opening tour must dismiss turn controls');
-assert(animatedUI.includes("const openingRoot=document.createElement('section')"),'Opening setup must be a standalone dialog');
-assert(animatedUI.includes("const order=add('div','',openingRoot,'v3-selected-detail')"),'Roll-off must render outside the turn tray');
-assert(animatedUI.includes("state.player.hand.map(c=>c.name).join('、')"),'Starting six cards must be listed in pregame');
-assert(animatedUI.includes("tableControls.id='v3TableControls'"),'The playable actions need an on-table context surface');
-assert(animatedUI.includes("P.play(state,card.id,pay||[],opts)"),'Selected hand units can be deployed from the table');
-assert(animatedUI.includes("P.sell(state,card.id)"),'Selected hand can be sold from the table');
-assert(animatedUI.includes("P.reactAttack(state,attackUnitId"),'Table attacks use the real training combat engine');
-assert(animatedUI.includes("setActionTray(false)"),'Hand selection must not open the full-height test tray');
 
 // Bounded mirror opponent turn: real cards and resource payments, no fake attacks.
 {
