@@ -712,7 +712,11 @@ function previewOn(node,card){
   // so hovering the rival's Legends (right) opens on the left and their field (left) opens on the right
   const right=()=>{if(!node.closest('[id^="rival"]'))return true;const r=node.getBoundingClientRect();return r.left+r.width/2<innerWidth/2;};
   const on=()=>{showPreview(card);document.body.classList.toggle('is-hand-preview',inHand());
-    pv.style.top=pv.style.left=pv.style.right='';pv.classList.toggle('is-right',right());};
+    pv.style.top=pv.style.left=pv.style.right='';pv.classList.toggle('is-right',right());
+    // the rival's Legends: open right beside their Legends area, on its left
+    const zone=innerWidth>760&&node.closest('#rivalLegends')?node.closest('.bt-zone')||$('rivalLegends'):null;
+    if(zone){const z=zone.getBoundingClientRect(),w=pv.offsetWidth,h=pv.offsetHeight;pv.classList.remove('is-right');
+      pv.style.left=Math.max(12,z.left-w-12)+'px';pv.style.top=Math.max(12,Math.min(z.top,innerHeight-h-12))+'px';}};
   node.addEventListener('mouseenter',on);node.addEventListener('mouseleave',hidePreview);
   node.addEventListener('focus',()=>{if(node.matches(':focus-visible'))on();});node.addEventListener('blur',hidePreview);
 }
