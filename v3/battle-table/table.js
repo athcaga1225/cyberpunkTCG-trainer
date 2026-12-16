@@ -302,7 +302,7 @@ function unitNode(u,mine){
   previewOn(c,u);w.append(c);
   (u.gear||[]).forEach((g,gi)=>{const t=el('button','bt-gear',facts(g).zh);t.type='button';t.style.setProperty('--gi',-gi);previewOn(t,g);w.append(t);});
   if(mine){w.dataset.drop='myUnit';c.setAttribute('role','button');c.setAttribute('aria-label',f.zh+'，戰力 '+C.power(u)+(u.ready?'，就緒':'，已橫置')+(showLag?'，Lag':''));
-    w.addEventListener('click',e=>{if(e.target.closest('.bt-gear'))return;clickMyUnit(u);});c.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clickMyUnit(u);}});}
+    w.addEventListener('click',()=>clickMyUnit(u));/* a gear label can cover most of the card: clicking it picks its unit; hover still previews the gear */c.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clickMyUnit(u);}});}
   else{w.dataset.drop='rivalUnit';w.addEventListener('click',()=>actOnTarget('rivalUnit',u.id));}
   return w;
 }
