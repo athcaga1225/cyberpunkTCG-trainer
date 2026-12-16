@@ -825,3 +825,7 @@ body.is-hand-preview .bt-app::after{transition-duration:.16s}
 .bt-preview{transition:opacity .2s ease}
 .bt-preview.is-out{opacity:0}
 @media (prefers-reduced-motion:reduce){.bt-builder::after,.bt-preview{transition:none}}
+/* the hand stays above the dim until the dim has finished fading out, so it never blinks dark */
+.bt-hand{transition:z-index 0s linear .3s}
+body.is-hand-preview .bt-hand{transition-delay:0s}
+@media (prefers-reduced-motion:reduce){.bt-hand{transition:none}}
