@@ -658,7 +658,7 @@ body:has(#dialog:not([hidden])) :is(.bt-ghost,.bt-fly,.bt-roll-layer,.bt-burst){
 @keyframes btDieFresh{0%{filter:drop-shadow(0 0 9px currentColor) drop-shadow(0 6px 10px rgba(0,0,0,.6))}100%{filter:drop-shadow(0 3px 3px rgba(0,0,0,.75))}}
 @media (prefers-reduced-motion:reduce){.bt-die.is-fresh svg{animation:none}}
 
-/* your own cards preview on the right; the rival's stay on the left (the mulligan prompt owns the right side while it is open) */
+/* the rival's cards preview on the right; yours stay on the left (the mulligan prompt owns the right side while it is open) */
 @media (min-width:761px){.bt-preview.is-right{left:auto;right:16px}body.is-soft-dialog .bt-preview.is-right,body.is-building .bt-preview.is-right{left:16px;right:auto}}
 
 /* ---------- deck builder legends: slot tiles, list + details ---------- */

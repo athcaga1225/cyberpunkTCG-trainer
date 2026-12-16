@@ -708,10 +708,10 @@ function hidePreview(){clearTimeout(pvTimer);pvTimer=setTimeout(()=>{document.bo
   if(calm()||pv.hidden){pv.hidden=true;return;}pv.classList.add('is-out');pvTimer=setTimeout(()=>{pv.hidden=true;pv.classList.remove('is-out');},220);},160);}
 function previewOn(node,card){
   const inHand=()=>!!node.closest('#hand,#builder');
-  // the rival's cards open their preview on the left, yours (hand, field, legends) on the right
-  const mine=()=>!!node.closest('#hand,#myUnits,#myLegends,#myField,#myDeck,#myTrash');
+  // your cards open their preview on the left, the rival's (field, legends) on the right
+  const rival=()=>!!node.closest('[id^="rival"]');
   const on=()=>{showPreview(card);document.body.classList.toggle('is-hand-preview',inHand());
-    pv.style.top=pv.style.left=pv.style.right='';pv.classList.toggle('is-right',mine());};
+    pv.style.top=pv.style.left=pv.style.right='';pv.classList.toggle('is-right',rival());};
   node.addEventListener('mouseenter',on);node.addEventListener('mouseleave',hidePreview);
   node.addEventListener('focus',()=>{if(node.matches(':focus-visible'))on();});node.addEventListener('blur',hidePreview);
 }
