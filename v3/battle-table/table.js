@@ -311,17 +311,21 @@ function renderHand(){
   const p=s.player,n=p.hand.length,q=quickIds();
   $('hand').replaceChildren(...p.hand.map((card,i)=>{
     const f=facts(card),b=el('button','bt-hcard'),off=i-(n-1)/2,canPlay=playable(card)||q.has(card.id);
-    b.type='button';b.classList.toggle('is-playable',canPlay);b.classList.toggle('is-sellable',!canPlay&&sellable(card));
+    // a card you can neither play nor sell right now can't be picked up; hovering still shows it
+    const locked=canAct()&&!canPlay&&!sellable(card);
+    b.type='button';b.classList.toggle('is-playable',canPlay);b.classList.toggle('is-sellable',!canPlay&&sellable(card));b.classList.toggle('is-locked',locked);
+    if(locked)b.setAttribute('aria-disabled','true');
     b.draggable=false;b.dataset.id=card.id;
     b.style.setProperty('--r',(off*4.5)+'deg');b.style.setProperty('--dy',(off*off*2)+'px');
     b.setAttribute('aria-pressed',String(UI.sel===card.id));
     b.setAttribute('aria-label',f.zh+'，'+(TYPE[f.type]||'')+(f.cost!=null?'，費用 '+playCost(card):'')+(canPlay?'，可以出':''));
     const cost=el('i','bt-cost',playCost(card)??'');cost.hidden=f.cost==null;
     b.append(el('span',null,f.zh),cost,cardImg(f));
-    b.addEventListener('click',()=>{if(!canAct())return say(s.finished?'本局已結束':'對手回合中，等對手行動完再操作');UI.paying=null;UI.attacker=null;UI.legend=null;UI.sel=UI.sel===card.id?null:card.id;refreshSelection();});
-    b.addEventListener('dblclick',e=>{e.preventDefault();if(!canAct())return;UI.attacker=null;UI.legend=null;UI.sel=card.id;quickPlay(card);});
+    b.addEventListener('click',()=>{if(!canAct())return say(s.finished?'本局已結束':'對手回合中，等對手行動完再操作');if(locked)return say(whyNot(card)||'這張牌現在不能出');UI.paying=null;UI.attacker=null;UI.legend=null;UI.sel=UI.sel===card.id?null:card.id;refreshSelection();});
+    b.addEventListener('dblclick',e=>{e.preventDefault();if(!canAct()||locked)return;UI.attacker=null;UI.legend=null;UI.sel=card.id;quickPlay(card);});
     previewOn(b,card);return b;
   }));
+  {const lk=UI.sel&&$('hand').querySelector('.bt-hcard.is-locked[data-id="'+UI.sel+'"]');if(lk){UI.sel=null;lk.setAttribute('aria-pressed','false');}}
   $('hand').classList.toggle('is-acting',myMain()||defending());
   $('hand').classList.toggle('is-waiting',!canAct()&&s.phase!=='pregame');
   $('handCount').textContent=n;
@@ -466,9 +470,9 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('log').
 
 /* ---------- dialogs: opening, card-effect choices, Afterparty, concede, result ---------- */
 let confirmConcede=false;
-function closeDialog(){$('dialog').hidden=true;document.body.classList.remove('is-soft-dialog');}
-function dlg(kicker,title,bodyNodes,buttons,{soft=false}={}){
-  $('dialog').classList.toggle('is-soft',soft);document.body.classList.toggle('is-soft-dialog',soft);
+function closeDialog(){$('dialog').hidden=true;document.body.classList.remove('is-soft-dialog','is-hand-lit');}
+function dlg(kicker,title,bodyNodes,buttons,{soft=false,lit=false}={}){
+  $('dialog').classList.toggle('is-soft',soft);document.body.classList.toggle('is-soft-dialog',soft);document.body.classList.toggle('is-hand-lit',lit);
   $('dialogKicker').textContent=kicker;$('dialogTitle').textContent=title;
   $('dialogBody').replaceChildren(...bodyNodes.filter(Boolean));
   $('dialogNav').replaceChildren(...buttons.map(([label,fn,opts={}])=>{const b=el('button',opts.primary?'bt-primary':'bt-chip',label);b.type='button';b.disabled=!!opts.disabled;b.addEventListener('click',fn);return b;}));
@@ -522,7 +526,7 @@ function openingDialog(){
     return;
   }
   dlg('READY',o.mulliganUsed?.player?'已重抽，準備開始':'已保留起手，準備開始',[para((o.first==='player'?'你先攻。先攻方開局時有 2 張傳奇是橫置的，第一回合能用的 €$ 比較少。':'對手先攻，開始後對手會先行動；對手開局有 2 張傳奇橫置。')+(o.handDecisions.ai==='mulligan'?'對手重抽了一次。':'對手保留起手。'))],
-    [['開始對戰',startMatch,{primary:true}]]);
+    [['開始對戰',startMatch,{primary:true}]],{lit:true});
 }
 function mulligan(){
   closeDialog();dealing=true;

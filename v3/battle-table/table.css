@@ -871,3 +871,11 @@ body.is-hand-preview .bt-hand{transition-delay:0s}
 .bt-endfx.is-lose .bt-endfx-bar{color:var(--red)}
 body:has(#dialog:not([hidden])) :is(.bt-clash,.bt-turnban){z-index:26}
 @media (max-width:760px){.bt-clash{font-size:24px}.bt-clash b.is-win{font-size:32px}.bt-turnban{height:60px;margin-top:-30px}.bt-turnban b{font-size:26px}.bt-turnban small{font-size:12px}.bt-endfx-sub{font-size:14px}}
+
+/* a hand card that can't be played or sold now: no pointer, no lift; hovering still previews it */
+.bt-hcard.is-locked{cursor:not-allowed}
+.bt-hcard.is-locked:hover,.bt-hcard.is-locked:focus-visible{transform:translateY(calc(var(--dy) - 10px)) rotate(var(--r));box-shadow:0 6px 18px rgba(0,0,0,.5)}
+
+/* the READY dialog dims the table but not your hand: it is the hand you just kept */
+body.is-hand-lit .bt-hand{z-index:28}
+body.is-hand-lit .bt-preview{z-index:29}
