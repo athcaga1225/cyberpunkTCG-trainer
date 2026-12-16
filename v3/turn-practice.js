@@ -221,6 +221,12 @@
   return continueOpponent(s);
  }
  // Only own hand and public battlefield data inform these bounded decisions.
+ // Price the pair with the same discount rules used by playGear.
+ function cyberPairCost(s,unit,gear){
+  if(!unit.cyberDiscount||unit.type!=='Unit'||gear.type!=='Gear'||!gear.tags?.includes('CYBERWARE')||s.ai.playedCyberware)return Infinity;
+  const deployed={...s,ai:{...s.ai,units:[...s.ai.units,unit]}};
+  return actions.playCost(s,'ai',unit)+actions.playCost(deployed,'ai',gear);
+ }
  function customSale(s){
   const p=s.ai,hand=p.hand;
   const duplicate=c=>hand.some(x=>x!==c&&x.name===c.name);
@@ -230,6 +236,7 @@
    if(!c.sellTag||c.id==='training-quick-floor-it')return false;
    if(duplicate(c))return true;
    if(c.quick)return false;
+   if(c.type==='Gear'&&hand.some(u=>cyberPairCost(s,u,c)<=funds+1))return false;
    return !(onlyUnit&&c.type==='Unit'&&actions.playCost(s,'ai',c)<=funds+1);
   });
   const rank=c=>Number(duplicate(c))*10+Number(c.type==='Gear'&&!p.units.length)*3+
@@ -258,8 +265,7 @@
  }
  function deployScore(s,c){
   const p=s.ai;
-  const combo=c.cyberDiscount&&p.hand.some(g=>g.type==='Gear'&&g.tags?.includes('CYBERWARE')&&
-   actions.playCost(s,'ai',c)+Math.max(1,g.cost-c.cyberDiscount)<=botSources(s,Infinity).length);
+  const combo=c.cyberDiscount&&p.hand.some(g=>cyberPairCost(s,c,g)<=botSources(s,Infinity).length);
   return c.cost+(combo?4:0)+(c.adrenaline&&s.player.gigs.length?3:0)+(c.blocker&&s.player.gigs.length>=5?3:0);
  }
  function botUnitOptions(s,card){
@@ -317,7 +323,8 @@
     const funds=custom&&cost&&!s.ai.units.length?botSources(s,Infinity).length:0;
     const deployFirst=funds>0&&s.ai.hand.some(c=>c.type==='Unit'&&!c.playRestriction&&!c.requiresTarget&&actions.playCost(s,'ai',c)===funds)&&
      !s.ai.hand.some(c=>c.type==='Unit'&&!c.playRestriction&&!c.requiresTarget&&actions.playCost(s,'ai',c)<funds);
-    if(l&&!deployFirst&&sources.length===cost&&effects.knownLegend(l)){
+    const exactPair=funds>0&&s.ai.hand.some(u=>u.cyberDiscount&&s.ai.hand.some(g=>cyberPairCost(s,u,g)===funds));
+    if(l&&!deployFirst&&!exactPair&&sources.length===cost&&effects.knownLegend(l)){
      r=actions.pay(s,'ai',cost,sources);
      if(r.ok){effects.reveal(r.state,'ai',l.id,r.events);r.events.unshift('對手呼叫傳奇');}
     }
