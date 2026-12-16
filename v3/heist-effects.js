@@ -535,7 +535,9 @@
    for(let i=0;i<s[who].appetite;i++)queue(s,who,'extraSteal',{source:'Appetite for Destruction',unitId:u.id,anyValue:true});
    delete s[who].appetite;
   }
-  const gears=(u.gear||[]).filter(g=>g.fightWinDraw);if(gears.length)queue(s,who,'draw',{source:gears[0].name,count:gears.length});}
+  // Other fight triggers can resolve between individual Gear draws.
+  for(const g of u.gear||[])if(g.fightWinDraw)queue(s,who,'draw',{source:g.name,count:1});
+ }
  function options(s,e){
   const p=s[e.who];
   if(e.type==='ability')return specialOptions(s,e);
@@ -817,7 +819,8 @@
     const own=s.pendingEffects.filter(e=>e.who===owner);
     // Independent host resets commute. Keep every trigger and its lock check.
     const sameDefeat=own.every(e=>e.type==='defeatWinner'&&e.side===own[0].side&&e.unitId===own[0].unitId);
-    if(owner==='player'&&own.length>1&&!sameDefeat&&!own.every(e=>e.type==='readyHost')){s.pendingEffects.unshift({id:'order-'+own[0].id,who:owner,type:'order',source:'多個待結算能力：選擇順序'});break;}
+    const sameDraw=own.every(e=>e.type==='draw'&&e.source===own[0].source&&e.count===own[0].count);
+    if(owner==='player'&&own.length>1&&!sameDefeat&&!sameDraw&&!own.every(e=>e.type==='readyHost')){s.pendingEffects.unshift({id:'order-'+own[0].id,who:owner,type:'order',source:'多個待結算能力：選擇順序'});break;}
     const index=s.pendingEffects.findIndex(e=>e.who===owner),[chosen]=s.pendingEffects.splice(index,1);chosen.resolving=true;s.pendingEffects.unshift(chosen);
    }
    const e=pending(s),p=s[e.who];
