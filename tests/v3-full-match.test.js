@@ -5,11 +5,16 @@ const P = require('../v3/turn-practice');
 const E = require('../v3/heist-effects');
 const C = require('../v3/mirror-combat');
 
-const customAI=process.env.V3_OPPONENT_DECK==='custom';
+const stressResults=new Map();
+const stress=process.env.V3_OPPONENT_DECK==='stress';
+const customAI=stress||process.env.V3_OPPONENT_DECK==='custom';
 const retail = process.env.V3_TEST_DECK === 'retail';
 function retailMatch(seed) {
  const s = require('../v3/starter-match').fresh('theHeist', customAI?{opponentDeck:require('./v3-custom-ai-deck.cjs')[seed>200?'quickDeck':'deck']}:{opponentDeckKey: seed%4<2?'theHeist':'embracingPower'});
  const cards = new Map([...require('../v3/battle-table/extra-cards').values()].map(c=>[c.retailImageUrl.slice(-8,-5),c]));
+ return retailPlayer(s,cards);
+}
+function retailPlayer(s,cards){
  const ids = '052 048 050 114 115 120 121 125 122 127 129 131 139 134'.split(' ');
  s.player.deck = Array.from({length:40},(_,i)=>({...cards.get(ids[i%ids.length]),id:'retail-'+i}));
  s.player.legends = ['038','108','110'].map(id=>({...cards.get(id),id,ready:true,faceUp:false,gear:[]}));
@@ -75,7 +80,10 @@ try {
   // and hold a Blocker for the opponent's attack.
   const defendField=retail && (seed-1)%200>=100;
   Math.random = random(seed);
-  let s = retail ? retailMatch(seed) : process.env.V3_OPPONENT_DECK?require('../v3/starter-match').fresh(process.env.V3_TEST_DECK||'theHeist',{opponentDeckKey:process.env.V3_OPPONENT_DECK}):H.fresh('random', {aiMode: 'mirror', preGame: true});
+  let s = stress
+   ? retailPlayer(require('./v3-ai-stress.cjs')(seed),require('./v3-custom-ai-deck.cjs').pool)
+   : retail ? retailMatch(seed) : process.env.V3_OPPONENT_DECK?require('../v3/starter-match').fresh(process.env.V3_TEST_DECK||'theHeist',{opponentDeckKey:process.env.V3_OPPONENT_DECK}):H.fresh('random', {aiMode: 'mirror', preGame: true});
+  const variant=stress?s.ai.practiceBot.customDeck.legends.join(' / '):null;
   function use(action, ...args) {
    const previous = JSON.stringify(s), r = P[action](s, ...args);
    assert.equal(JSON.stringify(s), previous, action + ': input snapshot remains immutable');
@@ -137,10 +145,14 @@ try {
     use('play', unit.id, sources(unit.cost), opts); continue;
    }
    let attack;
-   if(customAI){
-    const forced=C.plan(s,'player');
-    if(forced&&s.player.units.some(u=>u.id===forced.attackerId&&u.mustAttack==='now')){use('reactAttack',forced.attackerId,forced.target);continue;}
+   // A higher-power optional attacker can mask a mandatory one in C.plan.
+   for(const u of s.player.units.filter(u=>u.mustAttack==='now')){
+    const legal=C.targets(s,'player',u.id);
+    if(legal.units.length)attack={id:u.id,target:{kind:'unit',defenderId:legal.units[0]}};
+    else if(legal.gigs)attack={id:u.id,target:{kind:'gig'}};
+    if(attack)break;
    }
+   if(attack){use('reactAttack',attack.id,attack.target);continue;}
    for (const u of s.player.units) {
     if(defendField && u.blocker && s.player.gigs.length)continue;
     const legal = C.targets(s, 'player', u.id);
@@ -157,9 +169,14 @@ try {
   const frozen = JSON.stringify(s);
   for (const r of [P.ready(s), P.draw(s), P.roll(s, 4, 1), P.pass(s), P.concede(s), P.opponentTurn(s, 1)]) assert(!r.ok);
   assert.equal(JSON.stringify(s), frozen, 'finished match cannot be changed by further actions');
+  if(stress)stressResults.set(variant,(stressResults.get(variant)||0)+1);
   const key = s.winner + ':' + s.outcome.reason; results[key] = (results[key] || 0) + 1;
  }
 } finally { Math.random = savedRandom; }
+if(stress){
+ assert.equal(stressResults.size,2);
+ for(const [deck,n] of stressResults){assert.equal(n,matches/2);console.log('PASS',n,deck);}
+}
 if(retail){
  for(const key of ['callLegend','spendLegend','gear','block','overtime'])assert(coverage.has(key),key);
  for(const side of ['player','ai'])assert(results[side+':seven-at-start']>0,side);

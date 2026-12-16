@@ -32,6 +32,8 @@ on:
       - 'tests/v3-custom-ai.test.js'
       - 'tests/v3-combo-scenarios.test.js'
       - 'tests/v3-custom-ai-deck.cjs'
+      - 'tests/v3-ai-stress.cjs'
+      - 'tests/v3-ai-cyberware.test.js'
       - 'tests/v3-starter-timing.test.js'
       - 'tests/v3-fight-timing.test.js'
       - 'scripts/audit-v3-starter-abilities.cjs'
@@ -147,6 +149,10 @@ jobs:
         run: node tests/v3-combo-scenarios.test.js
       - name: Custom opponent complete matches
         run: V3_TEST_DECK=retail V3_OPPONENT_DECK=custom node tests/v3-full-match.test.js
+      - name: AI Cyberware discounts and resource budget
+        run: node tests/v3-ai-cyberware.test.js
+      - name: Equipment and defensive AI matchups
+        run: V3_TEST_DECK=retail V3_OPPONENT_DECK=stress node tests/v3-full-match.test.js
       - name: Verify starter pending timing and original A1-A4 regressions
         run: node tests/v3-starter-timing.test.js
       - name: Verify fight results precede triggers and draw-loss priority
