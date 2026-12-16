@@ -708,10 +708,11 @@ function hidePreview(){clearTimeout(pvTimer);pvTimer=setTimeout(()=>{document.bo
   if(calm()||pv.hidden){pv.hidden=true;return;}pv.classList.add('is-out');pvTimer=setTimeout(()=>{pv.hidden=true;pv.classList.remove('is-out');},220);},160);}
 function previewOn(node,card){
   const inHand=()=>!!node.closest('#hand,#builder');
-  // your cards open their preview on the left, the rival's (field, legends) on the right
-  const rival=()=>!!node.closest('[id^="rival"]');
+  // your cards (all in the lower half) preview top-right; a rival card previews on the side away from it,
+  // so hovering the rival's Legends (right) opens on the left and their field (left) opens on the right
+  const right=()=>{if(!node.closest('[id^="rival"]'))return true;const r=node.getBoundingClientRect();return r.left+r.width/2<innerWidth/2;};
   const on=()=>{showPreview(card);document.body.classList.toggle('is-hand-preview',inHand());
-    pv.style.top=pv.style.left=pv.style.right='';pv.classList.toggle('is-right',rival());};
+    pv.style.top=pv.style.left=pv.style.right='';pv.classList.toggle('is-right',right());};
   node.addEventListener('mouseenter',on);node.addEventListener('mouseleave',hidePreview);
   node.addEventListener('focus',()=>{if(node.matches(':focus-visible'))on();});node.addEventListener('blur',hidePreview);
 }
