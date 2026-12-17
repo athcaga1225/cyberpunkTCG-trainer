@@ -2,7 +2,7 @@
 @layer site-overrides {
 body:not(.battle-wide) {
  --site-type-display:clamp(52px,5.5vw,78px);--site-type-page:clamp(40px,4.5vw,56px);--site-type-section:32px;--site-type-card:24px;--site-type-body:16px;--site-type-caption:12px;
- --site-bg:#0b0b0d;--site-raised:#171719;--site-text:#f4f2ef;--site-muted:#a29e9e;--site-line:#343031;--site-accent:#ff5048;
+ --site-bg:var(--c-bg);--site-raised:#171719;--site-text:var(--c-text);--site-muted:var(--c-muted);--site-line:var(--c-line);--site-accent:var(--c-accent);
  background:var(--site-bg);color:var(--site-text);font-family:"PingFang TC","Noto Sans TC",system-ui,sans-serif
 }
 body:not(.battle-wide) :is(button,a,summary,select,input):focus-visible {outline:2px solid var(--site-accent);outline-offset:5px}
@@ -19,7 +19,7 @@ body:not(.battle-wide) .site-header nav .nav-play:is(.active,:hover) {background
 body:not(.battle-wide) .site-header nav .nav-play.active::after {display:none}
 body:not(.battle-wide) :is(.btn,.site-text-link) {min-height:48px;font-size:var(--site-type-body);font-weight:600;border-radius:0;box-shadow:none;text-shadow:none}
 body:not(.battle-wide) .btn {padding:13px 22px;border:1px solid #51494a;background:transparent;color:var(--site-text)}
-body:not(.battle-wide) .btn.primary {background:var(--site-accent);border-color:var(--site-accent);color:#0b0b0d}
+body:not(.battle-wide) .btn.primary {background:var(--site-accent);border-color:var(--site-accent);color:var(--c-bg)}
 body:not(.battle-wide) .btn.primary:hover {background:#ff6c65;border-color:#ff6c65}
 body:not(.battle-wide) .site-text-link {border:0;background:none;color:var(--site-text);padding:12px 0;text-align:left}
 body:not(.battle-wide) .site-text-link:hover {color:var(--site-accent)}
@@ -96,11 +96,11 @@ body:not(.battle-wide) #learn .number {font-size:var(--site-type-caption);color:
 body:not(.battle-wide) #learn #labStage .progress {height:2px;background:#302b2c;border:0;border-radius:0}
 body:not(.battle-wide) #learn #labStage .progress span {background:var(--site-accent);border-radius:0}
 body:not(.battle-wide) #learn #labStage .chapter-learning {border:0;background:none;padding:0;margin:0 0 30px}
-body:not(.battle-wide) #learn #labStage .chapter-learning p {font-size:var(--site-type-body);line-height:1.9;color:#b8b1ae}
+body:not(.battle-wide) #learn #labStage .chapter-learning p {font-size:var(--site-type-body);line-height:1.9;color:var(--c-body)}
 body:not(.battle-wide) #learn .lesson-colors {border:0;background:none;padding:0;margin:30px 0}
 body:not(.battle-wide) #learn .lesson-colors-label {font-size:var(--site-type-body);font-weight:600;margin:0 0 18px}
 body:not(.battle-wide) #learn .lesson-colors-row {gap:14px}
-body:not(.battle-wide) #learn .lesson-colors-row button {position:relative;background:transparent;border:1px solid var(--site-line);border-top:3px solid;padding:15px 12px;min-height:52px;font-size:var(--site-type-body);border-radius:0;color:#f4f2ef;box-shadow:none;cursor:pointer}
+body:not(.battle-wide) #learn .lesson-colors-row button {position:relative;background:transparent;border:1px solid var(--site-line);border-top:3px solid;padding:15px 12px;min-height:52px;font-size:var(--site-type-body);border-radius:0;color:var(--c-text);box-shadow:none;cursor:pointer}
 body:not(.battle-wide) #learn .lesson-colors-row button[aria-pressed="true"] {background:#141313;border-right-color:#6b6260;border-bottom-color:#6b6260;border-left-color:#6b6260;color:var(--site-text)}
 body:not(.battle-wide) #learn .lesson-colors-details {border:0;background:none;padding:0;margin-top:18px}
 body:not(.battle-wide) #learn .lesson-color-detail {background:none;border:0;padding:0}
@@ -120,7 +120,7 @@ body:not(.battle-wide) #learn .lesson-feedback-detail {font-size:var(--site-type
 body:not(.battle-wide) #learn #labStage>.muted {font-size:var(--site-type-caption);color:#8d8583;line-height:1.8;margin-top:30px}
 body:not(.battle-wide) #learn .arena {gap:24px;border:0;background:none;margin:24px 0}
 body:not(.battle-wide) #learn .arena .zone {padding:18px 0;border:0;border-top:1px solid var(--site-line);background:none}
-body:not(.battle-wide) #learn .arena p {font-size:var(--site-type-body);line-height:1.8;color:#b8b1ae}
+body:not(.battle-wide) #learn .arena p {font-size:var(--site-type-body);line-height:1.8;color:var(--c-body)}
 body:not(.battle-wide) #learn .learning-main>.notice {margin:40px 0;padding:0;border:0;background:none;border-radius:0;font-size:var(--site-type-body);color:var(--site-muted);line-height:1.8}
 body:not(.battle-wide) #learn .learning-main>.notice a {color:var(--site-text)}
 body:not(.battle-wide) #learn .lesson-references {padding:32px 0 0;margin-top:40px;border:0;border-top:1px solid var(--site-line);background:none}
@@ -168,7 +168,7 @@ body:not(.battle-wide) .footer-links :is(button,a) {font-size:var(--site-type-bo
 body:not(.battle-wide) .footer-links :is(button,a):hover {color:var(--site-text)}
 body:not(.battle-wide) .site-footer>p {font-size:var(--site-type-caption);margin:22px 0 0;color:#817a78;line-height:1.8}
 body:not(.battle-wide) #learn .lesson-colors-row button:hover {background:#141313;border-right-color:#6b6260;border-bottom-color:#6b6260;border-left-color:#6b6260;color:#fff}
-body:not(.battle-wide) #learn #labStage>.actions .btn::before {content:counter(lesson-answer,upper-alpha);display:grid;place-items:center;width:24px;height:24px;border:1px solid #696261;border-radius:50%;font-size:var(--site-type-caption);line-height:1;color:#bcb5b1;background:transparent}
+body:not(.battle-wide) #learn #labStage>.actions .btn::before {content:counter(lesson-answer,upper-alpha);display:grid;place-items:center;width:24px;height:24px;border:1px solid #696261;border-radius:50%;font-size:var(--site-type-caption);line-height:1;color:var(--c-body);background:transparent}
 body:not(.battle-wide) #learn #labStage>.actions .btn:hover::before {border-color:var(--site-accent);color:var(--site-accent)}
 body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav) {scrollbar-width:thin;scrollbar-color:#515157 transparent}
 body:not(.battle-wide) :is(#learn #chapterNav,#rules #rulesNav):hover {scrollbar-color:#727279 transparent}
@@ -190,7 +190,7 @@ body:not(.battle-wide) #rules .rule-section {padding:0 0 52px;margin-bottom:44px
 body:not(.battle-wide) #rules .rule-section-heading .number {font-size:var(--site-type-caption);letter-spacing:.12em;color:var(--site-accent)}
 body:not(.battle-wide) #rules h2 {font-size:var(--site-type-section);line-height:1.4;letter-spacing:-.03em;color:var(--site-text);margin:16px 0 28px}
 body:not(.battle-wide) #rules h3 {font-size:var(--site-type-body);font-weight:650;color:var(--site-text);margin:22px 0 12px}
-body:not(.battle-wide) #rules .rule-section p {font-size:var(--site-type-body);line-height:1.85;color:#bcb5b1}
+body:not(.battle-wide) #rules .rule-section p {font-size:var(--site-type-body);line-height:1.85;color:var(--c-body)}
 body:not(.battle-wide) .rules-key-facts {display:grid;grid-template-columns:1fr 1.3fr;gap:32px;margin:32px 0}
 body:not(.battle-wide) .rules-key-facts>div {border-top:2px solid var(--site-accent);padding-top:24px}
 body:not(.battle-wide) .rule-figure {font-size:var(--site-type-page);font-weight:750;letter-spacing:-.05em;line-height:1.3;color:var(--site-text)}
@@ -201,7 +201,7 @@ body:not(.battle-wide) #rules :is(.rules-setup,.rules-timing) {margin:0}
 body:not(.battle-wide) #rules :is(.rules-setup,.rules-timing)>div {display:grid;grid-template-columns:156px minmax(0,1fr);gap:24px;border-top:1px solid var(--site-line);padding:22px 0}
 body:not(.battle-wide) #rules dt {font-size:var(--site-type-body);font-weight:650;color:var(--site-text);line-height:1.6}
 body:not(.battle-wide) #rules dt span {display:block;color:var(--site-muted);font-weight:400;margin-top:5px}
-body:not(.battle-wide) #rules dd {font-size:var(--site-type-body);line-height:1.85;color:#bcb5b1;margin:0}
+body:not(.battle-wide) #rules dd {font-size:var(--site-type-body);line-height:1.85;color:var(--c-body);margin:0}
 body:not(.battle-wide) .rules-turn-flow {list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:0;margin:24px 0}
 body:not(.battle-wide) .rules-turn-flow li {position:relative;display:flex;flex-direction:column;gap:12px;padding-top:16px;border-top:1px solid #75605b}
 body:not(.battle-wide) .rules-turn-flow li:not(:last-child)::after {content:"→";position:absolute;right:0;top:14px;color:var(--site-accent)}
@@ -222,7 +222,7 @@ body:not(.battle-wide) #rules .term-entry>summary span::before {background:linea
 body:not(.battle-wide) #rules .term-entry[open]>summary span::before {background:linear-gradient(var(--site-accent),var(--site-accent)) center / 16px 2px no-repeat}
 body:not(.battle-wide) #rules .term-entry summary:hover {color:var(--site-accent)}
 body:not(.battle-wide) #rules .term-entry>div {padding:0 0 24px}
-body:not(.battle-wide) #rules .term-entry>div p {font-size:var(--site-type-body);line-height:1.85;color:#bcb5b1}
+body:not(.battle-wide) #rules .term-entry>div p {font-size:var(--site-type-body);line-height:1.85;color:var(--c-body)}
 body:not(.battle-wide) #rules .term-entry .term-example {background:#211d1e;border-color:#635250;padding:14px 18px}
 /* Reference and catalogue surfaces share the home page palette. */
 body:not(.battle-wide) :is(#learn,#rules,#decks) :is(button,a,summary,select,input):focus-visible {outline:2px solid var(--site-accent);outline-offset:3px}
@@ -338,11 +338,11 @@ body:not(.battle-wide) .site-footer {margin:0 24px}
 /* ===== Home v2 (2026-12): esports-style home — full-bleed illustration hero, image route cards,
    illustration deck panels. Images are illustration-only crops in v3/assets/home (no card frame/text). ===== */
 body:not(.battle-wide) {overflow-x:clip}
-body:not(.battle-wide) #home {--h-ink:#f5f3f0;--h-muted:rgba(245,243,240,.72);--h-dim:rgba(245,243,240,.42);--h-line:rgba(255,255,255,.12)}
+body:not(.battle-wide) #home {--h-ink:var(--c-text);--h-muted:rgba(245,243,240,.72);--h-dim:rgba(245,243,240,.42);--h-line:rgba(255,255,255,.12)}
 body:not(.battle-wide) #home .site-eyebrow {font-family:"Chakra Petch",system-ui,sans-serif;font-weight:600;letter-spacing:.16em}
 /* hero */
 body:not(.battle-wide) #home .site-hero {padding:150px 0 170px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-body:not(.battle-wide) #home .hero-art {position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);right:auto;width:100vw;height:auto;opacity:1;overflow:hidden;-webkit-mask-image:none;mask-image:none;background:#0a0a0c}
+body:not(.battle-wide) #home .hero-art {position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);right:auto;width:100vw;height:auto;opacity:1;overflow:hidden;-webkit-mask-image:none;mask-image:none;background:var(--c-bg)}
 body:not(.battle-wide) #home .hero-art img {position:absolute;inset:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 32%;opacity:1;filter:saturate(1.15) contrast(1.05);-webkit-mask-image:none;mask-image:none}
 body:not(.battle-wide) #home .hero-art::after {content:"";position:absolute;inset:0;background:
  radial-gradient(ellipse 58% 50% at 50% 46%,rgba(10,10,12,.8),rgba(10,10,12,.4) 70%,transparent 95%),
@@ -396,7 +396,7 @@ body:not(.battle-wide) #home .starter-feature-copy {position:relative;max-width:
 body:not(.battle-wide) #home .starter-feature-copy>small {display:flex;align-items:center;gap:8px;font:600 12px/1.4 "Chakra Petch",system-ui,sans-serif;letter-spacing:.14em;color:var(--h-muted)}
 body:not(.battle-wide) #home .starter-feature-copy>small::before {content:"";width:56px;height:4px;flex:none}
 body:not(.battle-wide) #home .starter-heist .starter-feature-copy>small::before {background:linear-gradient(90deg,#e3ba52 0 24px,transparent 24px 32px,#42acda 32px)}
-body:not(.battle-wide) #home .starter-power .starter-feature-copy>small::before {background:linear-gradient(90deg,#f8504a 0 24px,transparent 24px 32px,#55b980 32px)}
+body:not(.battle-wide) #home .starter-power .starter-feature-copy>small::before {background:linear-gradient(90deg,var(--c-accent) 0 24px,transparent 24px 32px,#55b980 32px)}
 body:not(.battle-wide) #home .starter-feature-copy>strong {margin:16px 0 12px;font-size:clamp(30px,3.2vw,40px);line-height:1.2;font-weight:900;color:var(--h-ink)}
 body:not(.battle-wide) #home .starter-feature-copy>span {color:var(--h-muted)}
 body:not(.battle-wide) #home .starter-feature-copy>b {align-self:flex-start;margin-top:28px;min-height:48px;padding:0 24px;display:inline-flex;align-items:center;gap:10px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.8);color:var(--h-ink);transition:background .2s,color .2s}
@@ -453,7 +453,7 @@ body:not(.battle-wide) :is(button,a,summary) {touch-action:manipulation}
 /* Site-wide ambience (matches the mobile menu) */
 body:not(.battle-wide)::before {content:"";position:fixed;inset:0;z-index:149;pointer-events:none;background:radial-gradient(90% 50% at 0% 100%,rgba(255,74,61,.09),transparent 62%),radial-gradient(70% 35% at 100% 0%,rgba(255,74,61,.04),transparent 70%)}
 body:not(.battle-wide)::after {content:"";position:fixed;inset:0;z-index:150;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 4px)}
-html:has(body:not(.battle-wide)) {background:#0b0b0d}
+html:has(body:not(.battle-wide)) {background:var(--c-bg)}
 /* ===== Learn page (2026-12) ===== */
 body:not(.battle-wide) #learn .site-page-heading {position:relative;isolation:isolate;padding:120px 0 44px;border-bottom:0}
 body:not(.battle-wide) #learn .learn-hero-art {position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;overflow:hidden;pointer-events:none}
@@ -505,9 +505,9 @@ body:not(.battle-wide) #decks #betaCardCollection .v3-filter-title {font:800 cla
 body:not(.battle-wide) #decks #betaCardCollection .v3-filter-title {color:var(--site-accent)}
 body:not(.battle-wide) #decks #betaCardCollection .v3-filter-title::before {content:"COLLECTION / ";font-family:"Chakra Petch",sans-serif;letter-spacing:.06em}
 body:not(.battle-wide) #decks #betaCardCollection .beta-filters {gap:26px 14px;padding:0;border:0;margin:0 0 34px}
-body:not(.battle-wide) #decks #betaCardCollection .beta-filters label {display:flex;flex-direction:column;gap:12px;font:700 14px/1.2 "PingFang TC","Noto Sans TC",sans-serif;color:#cfc8c5;letter-spacing:.06em}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters label {display:flex;flex-direction:column;gap:12px;font:700 14px/1.2 "PingFang TC","Noto Sans TC",sans-serif;color:var(--c-body-strong);letter-spacing:.06em}
 body:not(.battle-wide) #decks #betaCardCollection .beta-filters label {position:relative}
-body:not(.battle-wide) #decks #betaCardCollection .beta-filters :is(input,select),body:not(.battle-wide) #decks #betaCardCollection .beta-filters #betaSearch {height:58px;min-height:58px;padding:0 18px;border:1px solid #4b4546;background-color:#0f0e10;color:var(--site-text);font-size:16px;border-radius:0;box-shadow:none;outline:0}
+body:not(.battle-wide) #decks #betaCardCollection .beta-filters :is(input,select),body:not(.battle-wide) #decks #betaCardCollection .beta-filters #betaSearch {height:58px;min-height:58px;padding:0 18px;border:1px solid var(--c-line-strong);background-color:var(--c-bg);color:var(--site-text);font-size:16px;border-radius:0;box-shadow:none;outline:0}
 body:not(.battle-wide) #decks #betaCardCollection .beta-filters select {padding-right:44px;font-weight:600}
 body:not(.battle-wide) #decks #betaCardCollection .beta-filters :is(input,select):focus,body:not(.battle-wide) #decks #betaCardCollection .beta-filters #betaSearch:focus {border-color:var(--site-accent);outline:0}
 body:not(.battle-wide) #decks #betaCardCollection .beta-filters #betaSearch::placeholder {color:#8f8784}
@@ -559,12 +559,12 @@ body:not(.battle-wide) #decks #betaCardCollection .beta-filters label.has-chips 
 body:not(.battle-wide) #decks #betaCardCollection .beta-filters label.has-chips select {position:absolute;width:1px;height:1px;min-height:0;padding:0;border:0;opacity:0;pointer-events:none}
 body:not(.battle-wide) #decks #betaCardCollection .v3-chips {grid-column:1/-1;display:flex;gap:8px;overflow-x:auto;margin-top:-14px;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 body:not(.battle-wide) #decks #betaCardCollection .v3-chips::-webkit-scrollbar {display:none}
-body:not(.battle-wide) #decks #betaCardCollection .v3-chip {flex:none;display:inline-flex;align-items:center;gap:9px;padding:0 18px;border:1px solid #3d3739;border-radius:0;background:#0f0e10;color:#cfc8c5;font:600 15px/1 "Chakra Petch","PingFang TC","Noto Sans TC",sans-serif;letter-spacing:.04em;white-space:nowrap;cursor:pointer;transition:border-color .15s,color .15s}
+body:not(.battle-wide) #decks #betaCardCollection .v3-chip {flex:none;display:inline-flex;align-items:center;gap:9px;padding:0 18px;border:1px solid var(--c-line);border-radius:0;background:var(--c-bg);color:var(--c-body-strong);font:600 15px/1 "Chakra Petch","PingFang TC","Noto Sans TC",sans-serif;letter-spacing:.04em;white-space:nowrap;cursor:pointer;transition:border-color .15s,color .15s}
 body:not(.battle-wide) #decks #betaCardCollection .v3-chip:hover {border-color:#7d7270;color:var(--site-text)}
 body:not(.battle-wide) #decks #betaCardCollection .v3-chip[aria-pressed="true"] {border-color:var(--site-accent);background:rgba(255,74,61,.1);color:var(--site-accent)}
 body:not(.battle-wide) #decks #betaCardCollection .v3-chips-series .v3-chip {flex:1 0 auto;justify-content:center;letter-spacing:.1em}
 body:not(.battle-wide) #decks #betaCardCollection .v3-chip .sw {display:block;width:11px;height:11px}
-body:not(.battle-wide) #decks #betaCardCollection .v3-chip .sw-red {background:#ff4a3d}
+body:not(.battle-wide) #decks #betaCardCollection .v3-chip .sw-red {background:var(--c-accent)}
 body:not(.battle-wide) #decks #betaCardCollection .v3-chip .sw-green {background:#3fc37a}
 body:not(.battle-wide) #decks #betaCardCollection .v3-chip .sw-blue {background:#3aa6e8}
 body:not(.battle-wide) #decks #betaCardCollection .v3-chip .sw-yellow {background:#f2c84b}
@@ -590,10 +590,10 @@ body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-chips-rarity
 body:not(.battle-wide) #decks #betaCardCollection .beta-filters label:has(#betaType) {order:8}
 body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-chips-type {order:9}
 body:not(.battle-wide) #decks #betaCardCollection .v3-results-bar {display:flex;align-items:center;justify-content:space-between;gap:16px;margin:-10px 0 8px;padding-top:22px;border-top:1px solid var(--site-line)}
-body:not(.battle-wide) #decks #betaCardCollection .v3-results-bar #betaCount {font:500 16px/1.4 "PingFang TC","Noto Sans TC",sans-serif;letter-spacing:.02em;color:#cfc8c5}
+body:not(.battle-wide) #decks #betaCardCollection .v3-results-bar #betaCount {font:500 16px/1.4 "PingFang TC","Noto Sans TC",sans-serif;letter-spacing:.02em;color:var(--c-body-strong)}
 body:not(.battle-wide) #decks #betaCardCollection .v3-results-bar #betaCount::after {color:var(--site-muted)}
 body:not(.battle-wide) #decks #betaCardCollection .v3-results-bar label {display:flex;align-items:center;gap:12px;font:500 15px/1 "PingFang TC","Noto Sans TC",sans-serif;color:var(--site-muted);white-space:nowrap}
-body:not(.battle-wide) #decks #betaCardCollection .v3-results-bar select {min-width:220px;padding:0 44px 0 16px;border:1px solid #4b4546;border-radius:0;background-color:#0f0e10;color:var(--site-text);font:600 15px/1 "PingFang TC","Noto Sans TC",sans-serif;background-position:right 14px center;background-size:16px 16px;background-repeat:no-repeat;-webkit-appearance:none;appearance:none}
+body:not(.battle-wide) #decks #betaCardCollection .v3-results-bar select {min-width:220px;padding:0 44px 0 16px;border:1px solid var(--c-line-strong);border-radius:0;background-color:var(--c-bg);color:var(--site-text);font:600 15px/1 "PingFang TC","Noto Sans TC",sans-serif;background-position:right 14px center;background-size:16px 16px;background-repeat:no-repeat;-webkit-appearance:none;appearance:none}
 body:not(.battle-wide) #decks #betaCardCollection .beta-browser-intro:not(:has(#betaLoadStatus:not([hidden]))) {display:none}
 body:not(.battle-wide) #decks #betaCardCollection .v3-chip .sw-r-iconic-secret,body:not(.battle-wide) #decks #betaCardCollection .beta-tile .beta-card-meta span[data-r="iconic-secret"]::before {background:#e5484d}
 body:not(.battle-wide) #decks #betaCardCollection .v3-chip .sw-r-iconic-legend,body:not(.battle-wide) #decks #betaCardCollection .beta-tile .beta-card-meta span[data-r="iconic-legend"]::before {background:#f2d22e}
@@ -638,7 +638,7 @@ body:not(.battle-wide)::before,body:not(.battle-wide)::after {top:calc(68px + en
  /* No full-screen fixed overlays on phones: Safari 26 treats a fixed layer touching the top edge
     as the page's top bar and stops drawing its own edge effect. Scanlines move onto the canvas. */
 body:not(.battle-wide)::before,body:not(.battle-wide)::after {content:none;display:none}
- html:has(body:not(.battle-wide)) {background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 4px),#0b0b0d}
+ html:has(body:not(.battle-wide)) {background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 4px),var(--c-bg)}
  body:not(.battle-wide) {background:transparent}
 }
 /* iOS Safari: the strip above a top:0 fixed header (status bar / collapsing URL bar) is outside the
@@ -664,13 +664,13 @@ body:not(.battle-wide) #rules .site-page-heading>p {position:relative;color:rgba
 body:not(.battle-wide) #rules .rule-section-heading .number {display:inline-block;padding:9px 30px 9px 14px;background:var(--site-accent);color:#140302;font:700 12px/1 "Chakra Petch",sans-serif;letter-spacing:.2em;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 100%,0 100%)}
 body:not(.battle-wide) #rules .rule-section h2 {font-size:clamp(26px,2.8vw,38px)}
 /* key figures as framed stat cards */
-body:not(.battle-wide) #rules .rules-key-facts>div {position:relative;padding:22px 24px 24px;background:linear-gradient(180deg,#151316,#0f0e10);box-shadow:inset 0 0 0 1px rgba(255,74,61,.24);clip-path:polygon(0 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%);border-top:0}
+body:not(.battle-wide) #rules .rules-key-facts>div {position:relative;padding:22px 24px 24px;background:linear-gradient(180deg,#151316,var(--c-bg));box-shadow:inset 0 0 0 1px rgba(255,74,61,.24);clip-path:polygon(0 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%);border-top:0}
 body:not(.battle-wide) #rules .rule-figure {color:var(--site-text)}
 body:not(.battle-wide) #rules .rule-figure span {display:block;margin-top:10px;font:700 14px/1.3 "PingFang TC","Noto Sans TC",sans-serif;letter-spacing:.04em;color:var(--site-accent)}
 /* notes */
 body:not(.battle-wide) #rules .rule-note {padding:16px 20px;border-left:0;background:rgba(255,74,61,.06);box-shadow:inset 3px 0 0 var(--site-accent)}
 /* turn flow */
-body:not(.battle-wide) #rules .rules-turn-flow li {position:relative;padding:18px 18px 20px;background:#111013;box-shadow:inset 0 0 0 1px #2c2729;border-top:0}
+body:not(.battle-wide) #rules .rules-turn-flow li {position:relative;padding:18px 18px 20px;background:#111013;box-shadow:inset 0 0 0 1px var(--c-line);border-top:0}
 body:not(.battle-wide) #rules .rules-turn-flow li>span {font:400 22px/1 Anton,sans-serif;color:var(--site-accent)}
 /* timing terms */
 body:not(.battle-wide) #rules .rules-timing dt {font:700 15px/1.3 "Chakra Petch",sans-serif;letter-spacing:.12em;color:var(--site-accent)}
@@ -678,7 +678,7 @@ body:not(.battle-wide) #rules .rules-timing dt span {font:500 14px/1.4 "PingFang
 /* glossary search like the catalogue */
 body:not(.battle-wide) #rules .rules-search label {display:block;margin-bottom:12px;font:700 13px/1.2 "Chakra Petch","PingFang TC",sans-serif;letter-spacing:.16em;color:#bdb5b2}
 body:not(.battle-wide) #rules .rules-search label::before {content:"SEARCH · "}
-body:not(.battle-wide) #rules #ruleSearch {height:58px;padding:0 18px;border:1px solid #4b4546;border-radius:0;background:#0f0e10;color:var(--site-text);font-size:16px}
+body:not(.battle-wide) #rules #ruleSearch {height:58px;padding:0 18px;border:1px solid var(--c-line-strong);border-radius:0;background:var(--c-bg);color:var(--site-text);font-size:16px}
 body:not(.battle-wide) #rules #ruleSearch:focus {border-color:var(--site-accent);outline:0}
 @media(max-width:800px) {
  body:not(.battle-wide) #rules .site-page-heading {padding:calc(min(70vw,340px) - 90px) 0 24px;margin-bottom:8px}
@@ -689,7 +689,7 @@ body:not(.battle-wide) #rules #ruleSearch:focus {border-color:var(--site-accent)
  body:not(.battle-wide) #rules .site-page-heading>p {font-size:15px;margin-top:12px}
  body:not(.battle-wide) #rules .site-page-heading>p br {display:none}
  /* index becomes a sticky chip rail */
-body:not(.battle-wide) #rules .rules-index {position:sticky;top:calc(68px + env(safe-area-inset-top,0px));z-index:20;margin:0 -24px 28px;padding:10px 0;background:#0b0b0d;border-bottom:1px solid #252223}
+body:not(.battle-wide) #rules .rules-index {position:sticky;top:calc(68px + env(safe-area-inset-top,0px));z-index:20;margin:0 -24px 28px;padding:10px 0;background:var(--c-bg);border-bottom:1px solid #252223}
  body:not(.battle-wide) #rules .rules-index>:not(nav) {display:none}
  body:not(.battle-wide) #rules .rule-section {scroll-margin-top:130px}
  body:not(.battle-wide) #rules .rule-section h2 {font-size:26px}
@@ -804,7 +804,7 @@ body:not(.battle-wide) :is(#rules .rule-section p,#rules dd,#learn #labStage .ch
 body:not(.battle-wide) :is(#learn #labStage>.muted,#learn .lesson-ref-body .muted,#rules .rules-index>p:not(.site-eyebrow),#rules #ruleSearchStatus,#betaCardDetail .beta-source-link) {font-size:var(--t-caption);line-height:var(--lh-caption);color:var(--c-muted)}
 body:not(.battle-wide) #decks {letter-spacing:0}
 /* ---- CTA system ----
-   Primary   : solid accent, dark text, cut corner
+   Primary: solid accent, dark text, cut corner
    Secondary : outline
    Tertiary  : text + arrow (in-flow links) */
 body:not(.battle-wide) :is(.btn,.site-text-link,.v3-search-go) {font-family:var(--ff-text);font-size:var(--t-cta);letter-spacing:var(--ls-cta);line-height:1;text-shadow:none;-webkit-tap-highlight-color:transparent}
@@ -839,7 +839,7 @@ body:not(.battle-wide) :is(main h1,main h2,main h3) {text-wrap:balance}
 /* home: middle route card must not lift either */
 body:not(.battle-wide) #home .home-route:nth-child(n):hover,body:not(.battle-wide) #home .home-route:nth-child(2):hover {transform:none}
 /* lesson answers: left-aligned option rows, comfortable height for 1–2 lines */
-body:not(.battle-wide) #learn #labStage>.actions .btn {display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;justify-items:start;gap:16px;width:100%;min-height:76px;padding:16px 22px;border:1px solid #3a3436;border-radius:0;background:#0c0b0d;box-shadow:none;clip-path:none;color:var(--c-text);font:400 var(--t-body)/1.65 var(--ff-text);letter-spacing:0;text-align:left;white-space:normal}
+body:not(.battle-wide) #learn #labStage>.actions .btn {display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;justify-items:start;gap:16px;width:100%;min-height:76px;padding:16px 22px;border:1px solid #3a3436;border-radius:0;background:var(--c-bg);box-shadow:none;clip-path:none;color:var(--c-text);font:400 var(--t-body)/1.65 var(--ff-text);letter-spacing:0;text-align:left;white-space:normal}
 body:not(.battle-wide) #learn #labStage>.actions .btn:hover {border-color:var(--site-accent);background:#120c0d;transform:none}
 body:not(.battle-wide) #learn #labStage>.actions .btn:active {transform:none}
 /* lesson card: drop the thin progress strip under the tab */
@@ -891,7 +891,7 @@ body:not(.battle-wide) #decks .site-page-heading>p {position:relative}
 }
 /* ===== lesson frame: tab sits on top, the box starts under the tab ===== */
 body:not(.battle-wide) #learn #labStage {--tab-h:33px;isolation:isolate;background:none;box-shadow:none}
-body:not(.battle-wide) #learn #labStage::before {content:"";position:absolute;z-index:-1;inset:var(--tab-h) 0 0 0;background:linear-gradient(180deg,#151316 0%,#0f0e10 100%);box-shadow:inset 0 1px 0 rgba(255,74,61,.6),inset 0 0 0 1px rgba(255,74,61,.26);pointer-events:none}
+body:not(.battle-wide) #learn #labStage::before {content:"";position:absolute;z-index:-1;inset:var(--tab-h) 0 0 0;background:linear-gradient(180deg,#151316 0%,var(--c-bg) 100%);box-shadow:inset 0 1px 0 rgba(255,74,61,.6),inset 0 0 0 1px rgba(255,74,61,.26);pointer-events:none}
 body:not(.battle-wide) #learn #labStage .chapter-progress {border:0;background:none}
 /* ===== motion, round 2 =====
    Entrances on page/section show, small affordance nudges, counters. All ease-out, no overshoot. */
@@ -1053,7 +1053,7 @@ body:not(.battle-wide) .acc-inner>* {transition:translate var(--acc-dur,.34s) cu
 body:not(.battle-wide) .acc-body:not(.is-open) .acc-inner>* {translate:0 -10px}
 /* ===== learn references: clearer columns, diagrams ===== */
 body:not(.battle-wide) #learn .lesson-ref-body :is(.pregame-steps,.learning-overview) {gap:16px}
-body:not(.battle-wide) #learn .lesson-ref-body :is(.pregame-step,.learning-overview>.panel) {padding:24px 24px 26px;border:0;background:#111013;box-shadow:inset 0 0 0 1px #2c2729;border-left:0}
+body:not(.battle-wide) #learn .lesson-ref-body :is(.pregame-step,.learning-overview>.panel) {padding:24px 24px 26px;border:0;background:#111013;box-shadow:inset 0 0 0 1px var(--c-line);border-left:0}
 body:not(.battle-wide) #learn .lesson-ref-body .pregame-step:nth-child(2) {border-left:0;padding-left:24px}
 body:not(.battle-wide) #learn .lesson-ref-body .pregame-step-last {margin-top:0;padding-top:24px;border-top:0}
 body:not(.battle-wide) #learn .lesson-ref-body .learning-overview>.panel>.number {margin:0 0 10px}
@@ -1073,27 +1073,27 @@ body:not(.battle-wide) .ref-fig svg text {fill:currentColor;stroke:none;font:600
 body:not(.battle-wide) .ref-fig svg .ref-fig-letter text {fill:var(--site-accent)}
 body:not(.battle-wide) .ref-fig :is(span,b,small,em) {display:block;font-style:normal}
 body:not(.battle-wide) .ref-fig small {font-size:12px;line-height:1.5;color:var(--c-muted)}
-body:not(.battle-wide) .ref-fig-deck {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#0c0b0d;box-shadow:inset 0 0 0 1px #2c2729}
+body:not(.battle-wide) .ref-fig-deck {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--c-bg);box-shadow:inset 0 0 0 1px var(--c-line)}
 body:not(.battle-wide) .ref-deck-cell {min-width:0;padding:18px 16px 16px}
-body:not(.battle-wide) .ref-deck-cell+.ref-deck-cell {box-shadow:inset 1px 0 0 #2c2729}
+body:not(.battle-wide) .ref-deck-cell+.ref-deck-cell {box-shadow:inset 1px 0 0 var(--c-line)}
 body:not(.battle-wide) .ref-deck-cell svg {width:100%;max-width:108px;height:auto;margin-bottom:14px}
 body:not(.battle-wide) .ref-deck-cell b {font:600 22px/1 var(--ff-label);letter-spacing:.01em;color:var(--c-text)}
 body:not(.battle-wide) .ref-deck-cell b i {margin-left:3px;font:400 13px/1 var(--ff-text);font-style:normal;color:var(--c-muted)}
 body:not(.battle-wide) .ref-deck-cell span {margin-top:8px;font-size:15px;font-weight:700;line-height:1.4;color:var(--c-text)}
 body:not(.battle-wide) .ref-deck-cell small {margin-top:2px}
 body:not(.battle-wide) .ref-fig-dice {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
-body:not(.battle-wide) .ref-die {display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 4px 10px;background:#0c0b0d;box-shadow:inset 0 0 0 1px #2c2729}
+body:not(.battle-wide) .ref-die {display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 4px 10px;background:var(--c-bg);box-shadow:inset 0 0 0 1px var(--c-line)}
 body:not(.battle-wide) .ref-die svg {width:44px;height:44px;stroke:var(--site-accent)}
 body:not(.battle-wide) .ref-die svg text {font-size:10.5px;font-weight:600;fill:var(--c-text)}
 body:not(.battle-wide) .ref-die span {font:500 12px/1 var(--ff-label);letter-spacing:.06em;color:var(--c-muted)}
 body:not(.battle-wide) .ref-fig-types {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-body:not(.battle-wide) .ref-fig-types>div {min-width:0;padding:16px 12px 14px;background:#0c0b0d;box-shadow:inset 0 0 0 1px #2c2729}
+body:not(.battle-wide) .ref-fig-types>div {min-width:0;padding:16px 12px 14px;background:var(--c-bg);box-shadow:inset 0 0 0 1px var(--c-line)}
 body:not(.battle-wide) .ref-fig-types svg {width:28px;height:28px;margin-bottom:14px;stroke:var(--site-accent)}
 body:not(.battle-wide) .ref-fig-types b {font:700 15px/1.3 var(--ff-text)}
 body:not(.battle-wide) .ref-fig-types em {margin-top:4px;font:500 11px/1.3 var(--ff-label);letter-spacing:.08em;color:var(--site-accent)}
 body:not(.battle-wide) .ref-fig-types small {margin-top:2px;font-size:12.5px;white-space:nowrap}
 body:not(.battle-wide) .ref-fig-pay {display:grid;gap:8px}
-body:not(.battle-wide) .ref-pay-row {display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:16px;padding:14px 18px;background:#0c0b0d;box-shadow:inset 0 0 0 1px #2c2729}
+body:not(.battle-wide) .ref-pay-row {display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:16px;padding:14px 18px;background:var(--c-bg);box-shadow:inset 0 0 0 1px var(--c-line)}
 body:not(.battle-wide) .ref-pay-row svg {width:36px;height:36px}
 body:not(.battle-wide) .ref-pay-row b {font:700 15px/1.4 var(--ff-text);color:var(--c-text)}
 body:not(.battle-wide) .ref-pay-row small {margin-top:2px}
@@ -1185,7 +1185,7 @@ body:not(.battle-wide) #decks #betaCardCollection .beta-filters label:has(#betaT
 body:not(.battle-wide) #learn #labStage .chapter-actions .btn.primary:hover {background:#ff7b74;border-color:#ff7b74}
 /* loading state: a thin indeterminate bar */
 body:not(.battle-wide) :is(#learn,#decks) .stage-loading {display:grid;gap:14px;padding:40px 0 8px;font:600 12px/1 var(--ff-label);letter-spacing:.16em;color:var(--c-muted)}
-body:not(.battle-wide) :is(#learn,#decks) .stage-loading i {position:relative;display:block;height:2px;overflow:hidden;background:#2c2729}
+body:not(.battle-wide) :is(#learn,#decks) .stage-loading i {position:relative;display:block;height:2px;overflow:hidden;background:var(--c-line)}
 body:not(.battle-wide) :is(#learn,#decks) .stage-loading i::after {content:"";position:absolute;inset:0 auto 0 0;width:35%;background:var(--site-accent);animation:nctLoad 1.1s var(--ease-out) infinite}
 @keyframes nctLoad {from{translate:-100% 0}to{translate:290% 0}}
 @media(prefers-reduced-motion:reduce) {
@@ -1197,7 +1197,7 @@ body:not(.battle-wide) #rules .rule-figure {font:600 clamp(44px,4.6vw,60px)/1 va
 body:not(.battle-wide) #learn .lesson-fig {position:relative;margin:24px 0 8px;padding:40px 24px 22px;background:rgba(255,255,255,.015);border:1px dashed #34302f}
 body:not(.battle-wide) #learn .lesson-fig::before {content:"圖解 / DIAGRAM";position:absolute;top:14px;left:24px;font:600 11px/1 var(--ff-label);letter-spacing:.16em;color:#7a7072}
 body:not(.battle-wide) #learn .vf-row {display:flex;justify-content:center}
-body:not(.battle-wide) #learn .vf-row+.vf-row {margin-top:18px;padding-top:18px;border-top:1px solid #2c2729}
+body:not(.battle-wide) #learn .vf-row+.vf-row {margin-top:18px;padding-top:18px;border-top:1px solid var(--c-line)}
 body:not(.battle-wide) #learn .vf-node {flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
 body:not(.battle-wide) #learn .vf-node.is-wide {flex-grow:2}
 body:not(.battle-wide) #learn .vf-node.is-dim {opacity:.5}
@@ -1210,10 +1210,10 @@ body:not(.battle-wide) #learn .vf-node.is-accent b {color:var(--site-accent)}
 body:not(.battle-wide) #learn .vf-node.is-gold b {color:#f2c84b}
 body:not(.battle-wide) #learn .vf-arrow {flex:none;width:76px;display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:36px;color:#8d8583}
 body:not(.battle-wide) #learn .vf-arrow svg {width:28px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-body:not(.battle-wide) #learn .vf-arrow span {font:700 13px/1.2 var(--ff-text);color:#cfc8c5;white-space:nowrap}
+body:not(.battle-wide) #learn .vf-arrow span {font:700 13px/1.2 var(--ff-text);color:var(--c-body-strong);white-space:nowrap}
 body:not(.battle-wide) #learn .vf-arrow.is-op {padding-top:26px}
 body:not(.battle-wide) #learn .vf-arrow .vf-op {font:400 30px/1 var(--ff-label);color:#8d8583}
-body:not(.battle-wide) #learn .vf-sep {flex:none;width:1px;margin:0 20px;background:#2c2729}
+body:not(.battle-wide) #learn .vf-sep {flex:none;width:1px;margin:0 20px;background:var(--c-line)}
 body:not(.battle-wide) #learn .lesson-fig svg {display:block;overflow:visible}
 body:not(.battle-wide) #learn .vf-dice {display:flex;gap:8px;align-items:center;justify-content:center}
 body:not(.battle-wide) #learn .vf-die {width:46px;height:46px;color:var(--site-accent)}
@@ -1239,7 +1239,7 @@ body:not(.battle-wide) #learn .vf-sym {width:48px;height:48px;color:var(--c-text
 body:not(.battle-wide) #learn .vf-node.is-accent .vf-sym {color:var(--site-accent)}
 body:not(.battle-wide) #learn .vf-big {font:600 48px/1 var(--ff-label);color:var(--c-text)}
 body:not(.battle-wide) #learn .vf-big.is-red {color:var(--site-accent)}
-body:not(.battle-wide) #learn .lesson-fig figcaption {margin-top:18px;padding-top:12px;border-top:1px solid #2c2729;font-size:13px;line-height:1.6;color:var(--c-muted)}
+body:not(.battle-wide) #learn .lesson-fig figcaption {margin-top:18px;padding-top:12px;border-top:1px solid var(--c-line);font-size:13px;line-height:1.6;color:var(--c-muted)}
 body:not(.battle-wide) #learn .lesson-fig.is-turn .vf-row {display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr) 44px minmax(0,1fr) 44px minmax(0,1fr);row-gap:18px}
 body:not(.battle-wide) #learn .lesson-fig.is-turn .vf-arrow {width:44px}
 body:not(.battle-wide) #learn .vf-phase {padding-top:8px;border-top:2px solid #4a4345;text-align:center;font:600 12px/1.4 var(--ff-label);letter-spacing:.06em;color:var(--c-muted)}
@@ -1292,9 +1292,9 @@ body:not(.battle-wide) #learn .rf-stack .vf-card:nth-child(1) {left:12px;top:0;o
 body:not(.battle-wide) #learn .rf-stack .vf-card:nth-child(2) {left:6px;top:3px;opacity:.7}
 body:not(.battle-wide) #learn .rf-stack .vf-card:nth-child(3) {left:0;top:6px}
 /* deck makeup: three metrics */
-body:not(.battle-wide) #learn .rf-deck {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid #2c2729}
+body:not(.battle-wide) #learn .rf-deck {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--c-line)}
 body:not(.battle-wide) #learn .rf-metric {min-width:0}
-body:not(.battle-wide) #learn .rf-metric+.rf-metric {border-left:1px solid #2c2729}
+body:not(.battle-wide) #learn .rf-metric+.rf-metric {border-left:1px solid var(--c-line)}
 body:not(.battle-wide) #learn .rf-visual {display:flex;align-items:center}
 body:not(.battle-wide) #learn .rf-value {display:flex;align-items:baseline;gap:4px;margin-bottom:8px}
 body:not(.battle-wide) #learn .rf-value b {font:600 30px/1 var(--ff-label);color:var(--c-text);white-space:nowrap}
@@ -1313,22 +1313,22 @@ body:not(.battle-wide) #learn .rf-dice-mini {display:grid}
 body:not(.battle-wide) #learn .rf-group em {display:block;margin-bottom:6px;font:600 11px/1.3 var(--ff-label);font-style:normal;letter-spacing:.08em;color:var(--c-muted)}
 body:not(.battle-wide) #learn #preGameChecklist .pregame-step-title {margin:0 0 6px;font:700 16px/1.4 var(--ff-text);color:var(--c-text)}
 /* card types: 2 x 2, ruled, no boxes */
-body:not(.battle-wide) #learn .rf-types {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #2c2729}
-body:not(.battle-wide) #learn .rf-type {display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:12px;row-gap:2px;align-items:center;min-width:0;padding:14px 12px 14px 14px;border-bottom:1px solid #2c2729}
-body:not(.battle-wide) #learn .rf-type:nth-child(odd) {padding-left:0;border-right:1px solid #2c2729}
+body:not(.battle-wide) #learn .rf-types {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--c-line)}
+body:not(.battle-wide) #learn .rf-type {display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:12px;row-gap:2px;align-items:center;min-width:0;padding:14px 12px 14px 14px;border-bottom:1px solid var(--c-line)}
+body:not(.battle-wide) #learn .rf-type:nth-child(odd) {padding-left:0;border-right:1px solid var(--c-line)}
 body:not(.battle-wide) #learn .rf-type .vf-sym {grid-row:1/3;width:30px;height:30px;color:var(--site-accent)}
 body:not(.battle-wide) #learn .rf-type strong {white-space:nowrap}
 body:not(.battle-wide) #learn .rf-type strong em {margin-left:6px;font:600 11px/1 var(--ff-label);font-style:normal;letter-spacing:.08em;color:var(--site-accent)}
 body:not(.battle-wide) #learn .rf-type small {grid-column:2}
 /* payment rows */
-body:not(.battle-wide) #learn .rf-pay {border-top:1px solid #2c2729}
-body:not(.battle-wide) #learn .rf-pay-row {display:grid;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #2c2729}
+body:not(.battle-wide) #learn .rf-pay {border-top:1px solid var(--c-line)}
+body:not(.battle-wide) #learn .rf-pay-row {display:grid;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--c-line)}
 body:not(.battle-wide) #learn .rf-icon {display:flex;justify-content:center}
 body:not(.battle-wide) #learn .rf-icon .vf-card {width:28px;height:41px}
 body:not(.battle-wide) #learn .rf-icon .vf-card.is-spent {width:41px;height:28px}
 body:not(.battle-wide) #learn .rf-gain {font:600 18px/1 var(--ff-label);color:#f2c84b;white-space:nowrap}
 /* dice shapes under the field map */
-body:not(.battle-wide) #learn #tableOrientation .field-die-label .vf-die {width:40px;height:40px;flex:none;color:#bdb6b2}
+body:not(.battle-wide) #learn #tableOrientation .field-die-label .vf-die {width:40px;height:40px;flex:none;color:var(--c-body)}
 body:not(.battle-wide) #learn #tableOrientation .field-die-label {border:0;background:none}
 @media(max-width:700px) {
  body:not(.battle-wide) #learn .rf-cards {gap:4px}
@@ -1374,7 +1374,7 @@ body:not(.battle-wide) #learn .rf-types .rf-type {align-content:center}
 body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-step:not(.pregame-step-last) {display:block}
 body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-step:not(.pregame-step-last)>.rf-fig {margin:20px 0 0}
 body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-step:has(.rf-dice)>p {margin:0}
-body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-note {margin:18px 0 0;padding-top:14px;border-top:1px solid #2c2729;font-size:14px;line-height:1.75;color:var(--c-body)}
+body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-note {margin:18px 0 0;padding-top:14px;border-top:1px solid var(--c-line);font-size:14px;line-height:1.75;color:var(--c-body)}
 body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-note strong {color:var(--c-text)}
 body:not(.battle-wide) #learn .rf-deck {border-top:0}
 body:not(.battle-wide) #learn .rf-metric {padding:4px 20px 18px}
@@ -1468,7 +1468,7 @@ body:not(.battle-wide) #learn .rf-dice-big b {font-size:13px}
 }
 body:not(.battle-wide) #learn .rf-step-visual .rf-mark.is-muted {color:var(--c-muted)}
 /* dice unified on the faceted set; secondary places stay grey */
-body:not(.battle-wide) #learn :is(.field-die-label,.field-map-die)>.vf-die {flex:none;color:#bdb6b2}
+body:not(.battle-wide) #learn :is(.field-die-label,.field-map-die)>.vf-die {flex:none;color:var(--c-body)}
 body:not(.battle-wide) #learn :is(.field-die-label,.field-map-die)>.vf-die .vf-die-body {fill:rgba(255,255,255,.04)}
 body:not(.battle-wide) #learn .field-die-label>.vf-die {width:44px;height:44px;background:none;border:0}
 body:not(.battle-wide) #learn .field-map-die>.vf-die {width:26px;height:26px}
@@ -1559,14 +1559,14 @@ body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-chips-editio
 /* series picker */
 body:not(.battle-wide) #decks #betaCardCollection select#betaSeries.v3-picker-native {position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden}
 body:not(.battle-wide) #decks #betaCardCollection .v3-picker {position:relative}
-body:not(.battle-wide) #decks #betaCardCollection .v3-picker-btn {display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;height:44px;padding:0 14px 0 16px;border:1px solid #4b4546;border-radius:0;background:#0f0e10;color:var(--c-text);text-align:left;cursor:pointer;transition:border-color .2s ease,background-color .2s ease}
+body:not(.battle-wide) #decks #betaCardCollection .v3-picker-btn {display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;height:44px;padding:0 14px 0 16px;border:1px solid var(--c-line-strong);border-radius:0;background:var(--c-bg);color:var(--c-text);text-align:left;cursor:pointer;transition:border-color .2s ease,background-color .2s ease}
 body:not(.battle-wide) #decks #betaCardCollection .v3-picker-btn:hover,body:not(.battle-wide) #decks #betaCardCollection .v3-picker.is-open .v3-picker-btn {border-color:rgba(245,243,240,.7)}
 body:not(.battle-wide) #decks #betaCardCollection .v3-picker-btn svg {flex:none;width:16px;height:16px;fill:none;stroke:#d8d2ce;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:rotate .25s var(--ease-out)}
 body:not(.battle-wide) #decks #betaCardCollection .v3-picker.is-open .v3-picker-btn svg {rotate:180deg}
 body:not(.battle-wide) #decks #betaCardCollection .v3-picker-val,body:not(.battle-wide) #decks #betaCardCollection .v3-picker-list li {display:flex;align-items:baseline;gap:10px;min-width:0}
 body:not(.battle-wide) #decks #betaCardCollection :is(.v3-picker-val,.v3-picker-list li) b {font:700 15px/1.3 var(--ff-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body:not(.battle-wide) #decks #betaCardCollection :is(.v3-picker-val,.v3-picker-list li) i {font:600 11px/1 var(--ff-label);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--c-muted);white-space:nowrap}
-body:not(.battle-wide) #decks #betaCardCollection .v3-picker-list {position:absolute;z-index:30;top:calc(100% + 6px);left:0;right:0;max-height:320px;margin:0;padding:6px 0;overflow:auto;list-style:none;border:1px solid #4b4546;background:#121113;box-shadow:0 18px 40px rgba(0,0,0,.55);outline:none;animation:nctPick .18s var(--ease-out)}
+body:not(.battle-wide) #decks #betaCardCollection .v3-picker-list {position:absolute;z-index:30;top:calc(100% + 6px);left:0;right:0;max-height:320px;margin:0;padding:6px 0;overflow:auto;list-style:none;border:1px solid var(--c-line-strong);background:#121113;box-shadow:0 18px 40px rgba(0,0,0,.55);outline:none;animation:nctPick .18s var(--ease-out)}
 @keyframes nctPick {from{opacity:0;translate:0 -4px}to{opacity:1;translate:0 0}}
 body:not(.battle-wide) #decks #betaCardCollection .v3-picker-list li {padding:12px 16px;cursor:pointer;color:var(--c-text)}
 body:not(.battle-wide) #decks #betaCardCollection .v3-picker-list li:hover,body:not(.battle-wide) #decks #betaCardCollection .v3-picker-list li.is-active {background:rgba(255,255,255,.06)}
@@ -1787,7 +1787,7 @@ body:not(.battle-wide) #learn .lesson-colors-row button:nth-child(2) {--c:#3f9a6
 body:not(.battle-wide) #learn .lesson-colors-row button:nth-child(3) {--c:#2f8fc0}
 body:not(.battle-wide) #learn .lesson-colors-row button:nth-child(4) {--c:#b48a24}
 body:not(.battle-wide) #learn .lesson-colors-row button:is(:hover,[aria-pressed="true"]) {background:var(--c);border-color:var(--c);color:#fff}
-body:not(.battle-wide) #learn .lesson-colors-details>.lesson-color-detail:nth-child(1) .lesson-color-title {color:#f8504a}
+body:not(.battle-wide) #learn .lesson-colors-details>.lesson-color-detail:nth-child(1) .lesson-color-title {color:var(--c-accent)}
 body:not(.battle-wide) #learn .lesson-colors-details>.lesson-color-detail:nth-child(2) .lesson-color-title {color:#55b980}
 body:not(.battle-wide) #learn .lesson-colors-details>.lesson-color-detail:nth-child(3) .lesson-color-title {color:#42acda}
 body:not(.battle-wide) #learn .lesson-colors-details>.lesson-color-detail:nth-child(4) .lesson-color-title {color:#e3ba52}
@@ -1845,11 +1845,11 @@ body:not(.battle-wide):has(#home:not(.hide)) .site-header.is-scrolled {backgroun
  body:not(.battle-wide):has(#home:not(.hide)) .site-header.is-scrolled {-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:1px solid #252223}
  body:not(.battle-wide) .site-header .site-wordmark {font-size:19px;gap:10px;min-height:44px;margin:0}
  body:not(.battle-wide) .site-header {-webkit-backdrop-filter:none;backdrop-filter:none;display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:space-between;gap:12px;padding:12px 20px;min-height:60px;align-items:flex-start}
- body:not(.battle-wide) .site-header::before {content:"";position:absolute;left:0;right:0;bottom:100%;height:160px;background:#0b0b0d;pointer-events:none}
+ body:not(.battle-wide) .site-header::before {content:"";position:absolute;left:0;right:0;bottom:100%;height:160px;background:var(--c-bg);pointer-events:none}
  body:not(.battle-wide) .site-header .nav-toggle {display:flex}
  body:not(.battle-wide) :is(.site-header.nav-open,.site-header.nav-closing),body:not(.battle-wide):has(#home:not(.hide)) :is(.site-header.nav-open,.site-header.nav-closing) {position:fixed;top:0;left:0;right:0;bottom:0;z-index:300;height:100dvh;align-items:flex-start;background:transparent;border-bottom:0;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:transparent;transition:none}
  body:not(.battle-wide) .site-header :is(.site-wordmark,.nav-toggle) {position:relative;z-index:2}
- body:not(.battle-wide) .site-header nav {position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;flex-wrap:nowrap;overflow:hidden;justify-content:center;align-items:stretch;gap:4px;padding:84px 0 72px;counter-reset:navi;background:radial-gradient(110% 60% at 0% 100%,rgba(255,74,61,.32),transparent 62%),radial-gradient(80% 40% at 100% 0%,rgba(255,74,61,.12),transparent 70%),linear-gradient(180deg,#0b0b0d 0%,#140607 100%);visibility:hidden;opacity:0;transform:translateY(-14px);transition:none}
+ body:not(.battle-wide) .site-header nav {position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;flex-wrap:nowrap;overflow:hidden;justify-content:center;align-items:stretch;gap:4px;padding:84px 0 72px;counter-reset:navi;background:radial-gradient(110% 60% at 0% 100%,rgba(255,74,61,.32),transparent 62%),radial-gradient(80% 40% at 100% 0%,rgba(255,74,61,.12),transparent 70%),linear-gradient(180deg,var(--c-bg) 0%,#140607 100%);visibility:hidden;opacity:0;transform:translateY(-14px);transition:none}
  body:not(.battle-wide) .site-header nav::before {content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px);pointer-events:none}
  body:not(.battle-wide) .site-header nav::after {content:"CYBERPUNK TCG · 非官方繁中學習站";position:absolute;left:24px;right:24px;bottom:calc(28px + env(safe-area-inset-bottom));padding-top:16px;border-top:1px solid rgba(255,255,255,.1);font:600 11px/1 "Chakra Petch","Noto Sans TC",sans-serif;letter-spacing:.2em;color:rgba(245,243,240,.4)}
  body:not(.battle-wide) .site-header.nav-open nav {visibility:visible;opacity:1;transform:none;transition:opacity .2s ease,transform .26s cubic-bezier(.2,.7,.2,1),visibility 0s}
@@ -1886,9 +1886,9 @@ body:not(.battle-wide):has(#home:not(.hide)) .site-header:not(.is-scrolled) {bor
 @media(max-width:800px) {
  body:not(.battle-wide) .site-header,body:not(.battle-wide) .site-header.is-scrolled,body:not(.battle-wide):has(#home:not(.hide)) .site-header,body:not(.battle-wide):has(#home:not(.hide)) .site-header.is-scrolled {border-bottom:0;-webkit-backdrop-filter:none;backdrop-filter:none}
  body:not(.battle-wide) .site-header,body:not(.battle-wide) .site-header.is-scrolled,body:not(.battle-wide):has(#home:not(.hide)) .site-header,body:not(.battle-wide):has(#home:not(.hide)) .site-header.is-scrolled,body:not(.battle-wide) :is(.site-header.nav-open,.site-header.nav-closing),body:not(.battle-wide):has(#home:not(.hide)) .site-header.nav-open,body:not(.battle-wide):has(#home:not(.hide)) .site-header.nav-closing {background:linear-gradient(180deg,rgba(11,11,13,.6) 0%,rgba(11,11,13,.28) 55%,rgba(11,11,13,0) 100%) top/100% calc(68px + env(safe-area-inset-top,0px)) no-repeat;transition:none}
- body:not(.battle-wide) .site-header::after {content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:#0b0b0d;opacity:0;transition:opacity .15s}
+ body:not(.battle-wide) .site-header::after {content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--c-bg);opacity:0;transition:opacity .15s}
  body:not(.battle-wide) .site-header.is-over-content::after {opacity:1}
- body:not(.battle-wide):has(.site-header.is-over-content) :is(#learn .learning-sidebar,#rules .rules-index) {background:#0b0b0d}
+ body:not(.battle-wide):has(.site-header.is-over-content) :is(#learn .learning-sidebar,#rules .rules-index) {background:var(--c-bg)}
 }
 /* v121: picking a page in the phone menu closes it at once (no fade-out of the list) */
 body:not(.battle-wide) .site-header.nav-instant nav,body:not(.battle-wide) .site-header.nav-instant nav * {transition:none}
@@ -1918,7 +1918,7 @@ body:not(.battle-wide) #decks #betaCardDetail .nct-glitch>.nct-g2 {filter:sepia(
 
 /* v142: learn 03 field map: playmat-style glow wireframe; picked zone lit, others dimmed; zones light up one by one on first view */
 body:not(.battle-wide) #learn #tableOrientation .field-map-zone {border:1px solid rgba(248,80,74,.4);background:linear-gradient(180deg,rgba(248,80,74,.05),rgba(248,80,74,.015));box-shadow:inset 0 0 0 1px rgba(0,0,0,.3);transition:opacity .25s,background-color .25s,box-shadow .25s}
-body:not(.battle-wide) #learn #tableOrientation .field-map-zone .field-map-en {color:#f8504a;transition:text-shadow .25s}
+body:not(.battle-wide) #learn #tableOrientation .field-map-zone .field-map-en {color:var(--c-accent);transition:text-shadow .25s}
 body:not(.battle-wide) #learn #tableOrientation .field-map-board:has([aria-pressed="true"]) .field-map-zone:not([aria-pressed="true"]) {opacity:.62}
 body:not(.battle-wide) #learn #tableOrientation .field-map-board .field-map-zone:not([aria-pressed="true"]):hover {opacity:.85;border-color:rgba(248,80,74,.7);background:rgba(248,80,74,.06)}
 body:not(.battle-wide) #learn #tableOrientation .field-map-zone[aria-pressed="true"] {opacity:1;border-color:var(--site-accent);background:rgba(248,80,74,.11);box-shadow:0 0 0 1px var(--site-accent),0 0 26px rgba(248,80,74,.38),inset 0 0 26px rgba(248,80,74,.16)}
@@ -1931,7 +1931,7 @@ body:not(.battle-wide) #learn #tableOrientation .field-map-card-slots i {border-
 @media (prefers-reduced-motion:no-preference) {
  body:not(.battle-wide) #learn #tableOrientation .field-map-board.nct-boot .field-map-zone {animation:nctZoneBoot .7s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--z,0) * 110ms)}
 }
-@keyframes nctZoneBoot {0%{opacity:0;border-color:transparent;box-shadow:none}35%{opacity:1;border-color:#f8504a;box-shadow:0 0 0 1px #f8504a,0 0 30px rgba(248,80,74,.5)}100%{}}
+@keyframes nctZoneBoot {0%{opacity:0;border-color:transparent;box-shadow:none}35%{opacity:1;border-color:var(--c-accent);box-shadow:0 0 0 1px var(--c-accent),0 0 30px rgba(248,80,74,.5)}100%{}}
 /* v142: learn card types: card anatomy, numbered points on a real card + key */
 body:not(.battle-wide) #learn .learning-overview>.ref-anatomy-panel {grid-column:1/-1}
 body:not(.battle-wide) #learn .ref-anatomy {display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:20px 40px;margin-top:24px}
@@ -1940,24 +1940,24 @@ body:not(.battle-wide) #learn .ref-anatomy-head b {font-size:var(--t-h4,18px);co
 body:not(.battle-wide) #learn .ref-anatomy-head span {font:600 11px/1 "Chakra Petch",sans-serif;letter-spacing:.16em;color:var(--site-accent)}
 body:not(.battle-wide) #learn .ref-anatomy-card {position:relative;margin:0;align-self:start}
 body:not(.battle-wide) #learn .ref-anatomy-card img {display:block;width:100%;height:auto;border-radius:4.5%/3.2%}
-body:not(.battle-wide) #learn .ca-mk {position:absolute;translate:-50% -50%;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#f8504a;color:#140302;font:700 12px/1 "Chakra Petch",sans-serif;box-shadow:0 0 0 2px #0b0b0d,0 2px 8px rgba(0,0,0,.6);transition:scale .2s,box-shadow .2s}
+body:not(.battle-wide) #learn .ca-mk {position:absolute;translate:-50% -50%;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--c-accent);color:#140302;font:700 12px/1 "Chakra Petch",sans-serif;box-shadow:0 0 0 2px var(--c-bg),0 2px 8px rgba(0,0,0,.6);transition:scale .2s,box-shadow .2s}
 body:not(.battle-wide) #learn .ref-anatomy-key {list-style:none;margin:0;padding:0;display:grid;align-content:start;column-gap:28px}
 @media(min-width:1101px) {body:not(.battle-wide) #learn .ref-anatomy-key {grid-template-columns:repeat(2,minmax(0,1fr))}}
 body:not(.battle-wide) #learn .ref-anatomy-key li {display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:14px;row-gap:2px;padding:10px 0;border-bottom:1px solid var(--site-line);cursor:default;transition:background-color .2s}
-body:not(.battle-wide) #learn .ref-anatomy-key .ca-n {grid-row:1/3;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid rgba(248,80,74,.6);color:#f8504a;font:700 12px/1 "Chakra Petch",sans-serif;transition:background-color .2s,color .2s}
+body:not(.battle-wide) #learn .ref-anatomy-key .ca-n {grid-row:1/3;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid rgba(248,80,74,.6);color:var(--c-accent);font:700 12px/1 "Chakra Petch",sans-serif;transition:background-color .2s,color .2s}
 body:not(.battle-wide) #learn .ref-anatomy-key b {font-size:15px;color:var(--site-text)}
 body:not(.battle-wide) #learn .ref-anatomy-key b em {margin-left:8px;font:600 11px/1 "Chakra Petch",sans-serif;font-style:normal;letter-spacing:.12em;color:var(--site-muted)}
 body:not(.battle-wide) #learn .ref-anatomy-key small {font-size:14px;line-height:1.6;color:var(--site-muted)}
-body:not(.battle-wide) #learn .ref-anatomy-key li:hover .ca-n {background:#f8504a;color:#140302}
-body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="1"]:hover) .ca-mk[data-k="1"] {scale:1.35;box-shadow:0 0 0 2px #0b0b0d,0 0 0 5px rgba(248,80,74,.45),0 0 18px rgba(248,80,74,.7)}
-body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="2"]:hover) .ca-mk[data-k="2"] {scale:1.35;box-shadow:0 0 0 2px #0b0b0d,0 0 0 5px rgba(248,80,74,.45),0 0 18px rgba(248,80,74,.7)}
-body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="3"]:hover) .ca-mk[data-k="3"] {scale:1.35;box-shadow:0 0 0 2px #0b0b0d,0 0 0 5px rgba(248,80,74,.45),0 0 18px rgba(248,80,74,.7)}
-body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="4"]:hover) .ca-mk[data-k="4"] {scale:1.35;box-shadow:0 0 0 2px #0b0b0d,0 0 0 5px rgba(248,80,74,.45),0 0 18px rgba(248,80,74,.7)}
-body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="5"]:hover) .ca-mk[data-k="5"] {scale:1.35;box-shadow:0 0 0 2px #0b0b0d,0 0 0 5px rgba(248,80,74,.45),0 0 18px rgba(248,80,74,.7)}
-body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="6"]:hover) .ca-mk[data-k="6"] {scale:1.35;box-shadow:0 0 0 2px #0b0b0d,0 0 0 5px rgba(248,80,74,.45),0 0 18px rgba(248,80,74,.7)}
-body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="7"]:hover) .ca-mk[data-k="7"] {scale:1.35;box-shadow:0 0 0 2px #0b0b0d,0 0 0 5px rgba(248,80,74,.45),0 0 18px rgba(248,80,74,.7)}
-body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="8"]:hover) .ca-mk[data-k="8"] {scale:1.35;box-shadow:0 0 0 2px #0b0b0d,0 0 0 5px rgba(248,80,74,.45),0 0 18px rgba(248,80,74,.7)}
-body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="9"]:hover) .ca-mk[data-k="9"] {scale:1.35;box-shadow:0 0 0 2px #0b0b0d,0 0 0 5px rgba(248,80,74,.45),0 0 18px rgba(248,80,74,.7)}
+body:not(.battle-wide) #learn .ref-anatomy-key li:hover .ca-n {background:var(--c-accent);color:#140302}
+body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="1"]:hover) .ca-mk[data-k="1"] {scale:1.35;box-shadow:0 0 0 2px var(--c-bg),0 0 0 5px rgba(248,80,74,.45),0 0 18px rgba(248,80,74,.7)}
+body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="2"]:hover) .ca-mk[data-k="2"] {scale:1.35;box-shadow:0 0 0 2px var(--c-bg),0 0 0 5px rgba(248,80,74,.45),0 0 18px rgba(248,80,74,.7)}
+body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="3"]:hover) .ca-mk[data-k="3"] {scale:1.35;box-shadow:0 0 0 2px var(--c-bg),0 0 0 5px rgba(248,80,74,.45),0 0 18px rgba(248,80,74,.7)}
+body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="4"]:hover) .ca-mk[data-k="4"] {scale:1.35;box-shadow:0 0 0 2px var(--c-bg),0 0 0 5px rgba(248,80,74,.45),0 0 18px rgba(248,80,74,.7)}
+body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="5"]:hover) .ca-mk[data-k="5"] {scale:1.35;box-shadow:0 0 0 2px var(--c-bg),0 0 0 5px rgba(248,80,74,.45),0 0 18px rgba(248,80,74,.7)}
+body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="6"]:hover) .ca-mk[data-k="6"] {scale:1.35;box-shadow:0 0 0 2px var(--c-bg),0 0 0 5px rgba(248,80,74,.45),0 0 18px rgba(248,80,74,.7)}
+body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="7"]:hover) .ca-mk[data-k="7"] {scale:1.35;box-shadow:0 0 0 2px var(--c-bg),0 0 0 5px rgba(248,80,74,.45),0 0 18px rgba(248,80,74,.7)}
+body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="8"]:hover) .ca-mk[data-k="8"] {scale:1.35;box-shadow:0 0 0 2px var(--c-bg),0 0 0 5px rgba(248,80,74,.45),0 0 18px rgba(248,80,74,.7)}
+body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="9"]:hover) .ca-mk[data-k="9"] {scale:1.35;box-shadow:0 0 0 2px var(--c-bg),0 0 0 5px rgba(248,80,74,.45),0 0 18px rgba(248,80,74,.7)}
 body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li:hover) .ca-mk {opacity:.45}
 body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="1"]:hover) .ca-mk[data-k="1"],body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="2"]:hover) .ca-mk[data-k="2"],body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="3"]:hover) .ca-mk[data-k="3"],body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="4"]:hover) .ca-mk[data-k="4"],body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="5"]:hover) .ca-mk[data-k="5"],body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="6"]:hover) .ca-mk[data-k="6"],body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="7"]:hover) .ca-mk[data-k="7"],body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="8"]:hover) .ca-mk[data-k="8"],body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="9"]:hover) .ca-mk[data-k="9"] {opacity:1}
 @media(max-width:700px) {
@@ -1966,10 +1966,10 @@ body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="1"]:h
  body:not(.battle-wide) #learn .ca-mk {width:20px;height:20px;font-size:11px}
 }
 /* v142: rules turn flow: HUD phase title cards (START / MAIN) over the steps; scan in on first view */
-body:not(.battle-wide) #rules .rules-turn-flow>li.rr-phase {display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:14px 18px 14px 16px;background:linear-gradient(90deg,rgba(248,80,74,.16),rgba(248,80,74,.03) 70%,transparent);box-shadow:inset 3px 0 0 #f8504a;border:0}
-body:not(.battle-wide) #rules .rules-turn-flow>li.rr-phase::after {content:"";display:block;position:absolute;inset:0 0 0 auto;right:0;top:0;width:12px;height:12px;border-top:1px solid #f8504a;border-right:1px solid #f8504a;background:none;translate:none;clip-path:none}
-body:not(.battle-wide) #rules .rules-turn-flow>li.rr-phase::before {content:"";position:absolute;right:0;bottom:0;width:12px;height:12px;border-bottom:1px solid #f8504a;border-right:1px solid #f8504a}
-body:not(.battle-wide) #rules .rr-phase .rr-phase-tag {font:700 10px/1 "Chakra Petch",sans-serif;letter-spacing:.16em;color:#140302;background:#f8504a;padding:4px 6px}
+body:not(.battle-wide) #rules .rules-turn-flow>li.rr-phase {display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:14px 18px 14px 16px;background:linear-gradient(90deg,rgba(248,80,74,.16),rgba(248,80,74,.03) 70%,transparent);box-shadow:inset 3px 0 0 var(--c-accent);border:0}
+body:not(.battle-wide) #rules .rules-turn-flow>li.rr-phase::after {content:"";display:block;position:absolute;inset:0 0 0 auto;right:0;top:0;width:12px;height:12px;border-top:1px solid var(--c-accent);border-right:1px solid var(--c-accent);background:none;translate:none;clip-path:none}
+body:not(.battle-wide) #rules .rules-turn-flow>li.rr-phase::before {content:"";position:absolute;right:0;bottom:0;width:12px;height:12px;border-bottom:1px solid var(--c-accent);border-right:1px solid var(--c-accent)}
+body:not(.battle-wide) #rules .rr-phase .rr-phase-tag {font:700 10px/1 "Chakra Petch",sans-serif;letter-spacing:.16em;color:#140302;background:var(--c-accent);padding:4px 6px}
 body:not(.battle-wide) #rules .rr-phase b {font:700 22px/1 "Chakra Petch",sans-serif;letter-spacing:.06em;color:var(--site-text)}
 body:not(.battle-wide) #rules .rr-phase small {font-size:14px;color:var(--site-muted);line-height:1}
 @media(min-width:1201px) {
@@ -2004,7 +2004,7 @@ body:not(.battle-wide) #rules .rr-kw-title {display:flex;align-items:baseline;ga
 body:not(.battle-wide) #rules .rr-kw-title span {font:600 11px/1 "Chakra Petch",sans-serif;letter-spacing:.16em;color:var(--site-accent)}
 body:not(.battle-wide) #rules .rules-timing dt {display:grid;grid-template-columns:40px auto;column-gap:14px;align-items:center;align-content:center}
 body:not(.battle-wide) #rules .rules-timing dt .rr-kw {grid-row:1/3;display:grid;place-items:center;width:40px;height:40px;border:1px solid rgba(248,80,74,.45);background:rgba(248,80,74,.07);clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,0 100%)}
-body:not(.battle-wide) #rules .rules-timing dt .rr-kw svg {width:22px;height:22px;fill:none;stroke:#f8504a;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+body:not(.battle-wide) #rules .rules-timing dt .rr-kw svg {width:22px;height:22px;fill:none;stroke:var(--c-accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 body:not(.battle-wide) #rules .rules-timing dt span {grid-column:2}
 @media(max-width:800px) {
  body:not(.battle-wide) #rules .rules-timing>div {grid-template-columns:1fr;gap:10px}
@@ -2052,7 +2052,7 @@ body:not(.battle-wide) #home .home-closing h2 .nct-lit {opacity:.18;transition:o
 /* v147: home entry cards: tablet (single column) = each card stacks over the previous on scroll */
 @media(min-width:701px) and (max-width:1100px) {
  body:not(.battle-wide) #home .home-route-grid {gap:24px}
- body:not(.battle-wide) #home .home-route-grid>.home-route {position:sticky;top:110px;background:#0b0b0d;box-shadow:0 -18px 30px rgba(0,0,0,.55)}
+ body:not(.battle-wide) #home .home-route-grid>.home-route {position:sticky;top:110px;background:var(--c-bg);box-shadow:0 -18px 30px rgba(0,0,0,.55)}
  body:not(.battle-wide) #home .home-route-grid>.home-route:nth-child(2) {top:126px}
  body:not(.battle-wide) #home .home-route-grid>.home-route:nth-child(3) {top:142px}
 }
@@ -2088,20 +2088,20 @@ body:not(.battle-wide) #learn #tableOrientation .field-map-key.nct-key-swap>p {a
 @keyframes nctKeyName {0%{clip-path:inset(0 100% 0 0);translate:-8px 0}100%{clip-path:inset(0 0 0 0);translate:0 0}}
 @keyframes nctKeyText {0%{opacity:0;translate:0 8px}100%{opacity:1;translate:0 0}}
 /* v155: lesson panel loading state in the same language: LOADING label + bar with a moving leading block */
-body:not(.battle-wide) :is(#learn,#decks) .stage-loading {font:500 13px/1 "Chakra Petch",var(--ff-label),sans-serif;letter-spacing:.2em;color:#f4f2ef}
+body:not(.battle-wide) :is(#learn,#decks) .stage-loading {font:500 13px/1 "Chakra Petch",var(--ff-label),sans-serif;letter-spacing:.2em;color:var(--c-text)}
 body:not(.battle-wide) :is(#learn,#decks) .stage-loading i {height:6px;overflow:visible;background:transparent}
-body:not(.battle-wide) :is(#learn,#decks) .stage-loading i::after {width:16px;background:#ff5048;animation:nctStageHead 1.2s cubic-bezier(.6,0,.2,1) infinite}
-body:not(.battle-wide) :is(#learn,#decks) .stage-loading i::before {content:"";position:absolute;inset:0 auto 0 0;width:100%;background:#ff5048;transform-origin:left;animation:nctStageFill 1.2s cubic-bezier(.6,0,.2,1) infinite}
+body:not(.battle-wide) :is(#learn,#decks) .stage-loading i::after {width:16px;background:var(--c-accent);animation:nctStageHead 1.2s cubic-bezier(.6,0,.2,1) infinite}
+body:not(.battle-wide) :is(#learn,#decks) .stage-loading i::before {content:"";position:absolute;inset:0 auto 0 0;width:100%;background:var(--c-accent);transform-origin:left;animation:nctStageFill 1.2s cubic-bezier(.6,0,.2,1) infinite}
 @keyframes nctStageFill {0%{transform:scaleX(0)}100%{transform:scaleX(.96)}}
 @keyframes nctStageHead {0%{left:4px}100%{left:calc(96% + 6px)}}
 @media (prefers-reduced-motion:reduce) {body:not(.battle-wide) :is(#learn,#decks) .stage-loading i::before {animation:none;transform:scaleX(.5)}}
 /* v156: learn / catalogue loading, HUD loader look */
 body:not(.battle-wide) :is(#learn,#decks) .stage-loading {position:relative;display:grid;gap:12px;margin:8px 0;padding:34px 52px 30px;font-family:"Chakra Petch",sans-serif}
 body:not(.battle-wide) :is(#learn,#decks) .stage-loading .sl-row {display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
-body:not(.battle-wide) :is(#learn,#decks) .stage-loading .sl-row strong {font:500 17px/1 "Chakra Petch",sans-serif;letter-spacing:.24em;color:#f4f2ef}
-body:not(.battle-wide) :is(#learn,#decks) .stage-loading .sl-row span {font:500 12px/1 var(--ff-label),sans-serif;letter-spacing:.14em;color:#9d9592}
+body:not(.battle-wide) :is(#learn,#decks) .stage-loading .sl-row strong {font:500 17px/1 "Chakra Petch",sans-serif;letter-spacing:.24em;color:var(--c-text)}
+body:not(.battle-wide) :is(#learn,#decks) .stage-loading .sl-row span {font:500 12px/1 var(--ff-label),sans-serif;letter-spacing:.14em;color:var(--c-muted)}
 body:not(.battle-wide) :is(#learn,#decks) .stage-loading>i {height:8px}
-body:not(.battle-wide) :is(#learn,#decks) .stage-loading .sl-cap {position:absolute;top:50%;width:20px;height:34px;translate:0 -42%;display:grid;place-items:center;font:300 17px/1 "Chakra Petch",sans-serif;color:#9d9592;border-top:2px solid #6f6866;border-bottom:2px solid #f4f2ef}
+body:not(.battle-wide) :is(#learn,#decks) .stage-loading .sl-cap {position:absolute;top:50%;width:20px;height:34px;translate:0 -42%;display:grid;place-items:center;font:300 17px/1 "Chakra Petch",sans-serif;color:var(--c-muted);border-top:2px solid #6f6866;border-bottom:2px solid var(--c-text)}
 body:not(.battle-wide) :is(#learn,#decks) .stage-loading .sl-l {left:10px}
 body:not(.battle-wide) :is(#learn,#decks) .stage-loading .sl-r {right:10px}
 body:not(.battle-wide) :is(#learn,#decks) .stage-loading .sl-sq {position:absolute;width:8px;height:8px;border:1.5px solid rgba(255,80,72,.8)}
@@ -2120,7 +2120,7 @@ body:not(.battle-wide) #learn #labStage>.stage-loading {margin:0}
 /* v157: loader gates: learn stage and catalogue stay hidden until the loader has run to 100 */
 html.nct-gate-decks body:not(.battle-wide) #decks #betaCardCollection {display:none}
 html.nct-gate-decks body:not(.battle-wide) #decks .catalog-loading {display:grid}
-body:not(.battle-wide) :is(#learn,#decks) .stage-loading .sl-pct {margin-left:auto;font:400 22px/1 "Chakra Petch",sans-serif;color:#ff5048;font-variant-numeric:tabular-nums;visibility:hidden}
+body:not(.battle-wide) :is(#learn,#decks) .stage-loading .sl-pct {margin-left:auto;font:400 22px/1 "Chakra Petch",sans-serif;color:var(--c-accent);font-variant-numeric:tabular-nums;visibility:hidden}
 body:not(.battle-wide) :is(#learn,#decks) .stage-loading.is-determinate .sl-pct {visibility:visible}
 body:not(.battle-wide) :is(#learn,#decks) .stage-loading.is-determinate>i::before {animation:none;transform:scaleX(calc(var(--p,0) * .96))}
 body:not(.battle-wide) :is(#learn,#decks) .stage-loading.is-determinate>i::after {animation:none;left:calc(96% * var(--p,0) + 6px)}
@@ -2163,9 +2163,9 @@ body:not(.battle-wide) #learn #labStage.is-swapping>h2 {animation-name:nctFadeOn
 @keyframes nctGateIn {0%{opacity:0}100%{opacity:1}}
 body:not(.battle-wide) main>section:not(.hide) :is(.site-page-heading>div,.hero-copy)>h1.nct-anim-done {animation:none}
 /* v169: card anatomy markers: dark chip with red ring and white number (readable on any art); the hovered one turns solid red; others only soften */
-body:not(.battle-wide) #learn .ca-mk {background:rgba(11,11,13,.88);color:#f4f2ef;font-weight:700;box-shadow:0 0 0 1.5px #f8504a,0 2px 8px rgba(0,0,0,.7);transition:scale .2s,background-color .2s,color .2s,opacity .2s,box-shadow .2s}
+body:not(.battle-wide) #learn .ca-mk {background:rgba(11,11,13,.88);color:var(--c-text);font-weight:700;box-shadow:0 0 0 1.5px var(--c-accent),0 2px 8px rgba(0,0,0,.7);transition:scale .2s,background-color .2s,color .2s,opacity .2s,box-shadow .2s}
 body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li:hover) .ca-mk {opacity:.55}
-body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="1"]:hover) .ca-mk[data-k="1"],body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="2"]:hover) .ca-mk[data-k="2"],body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="3"]:hover) .ca-mk[data-k="3"],body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="4"]:hover) .ca-mk[data-k="4"],body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="5"]:hover) .ca-mk[data-k="5"],body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="6"]:hover) .ca-mk[data-k="6"],body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="7"]:hover) .ca-mk[data-k="7"],body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="8"]:hover) .ca-mk[data-k="8"],body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="9"]:hover) .ca-mk[data-k="9"] {opacity:1;background:#f8504a;color:#fff;box-shadow:0 0 0 2px #0b0b0d,0 0 0 4px rgba(248,80,74,.5),0 0 16px rgba(248,80,74,.6)}
+body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="1"]:hover) .ca-mk[data-k="1"],body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="2"]:hover) .ca-mk[data-k="2"],body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="3"]:hover) .ca-mk[data-k="3"],body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="4"]:hover) .ca-mk[data-k="4"],body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="5"]:hover) .ca-mk[data-k="5"],body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="6"]:hover) .ca-mk[data-k="6"],body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="7"]:hover) .ca-mk[data-k="7"],body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="8"]:hover) .ca-mk[data-k="8"],body:not(.battle-wide) #learn .ref-anatomy:has(.ref-anatomy-key li[data-k="9"]:hover) .ca-mk[data-k="9"] {opacity:1;background:var(--c-accent);color:#fff;box-shadow:0 0 0 2px var(--c-bg),0 0 0 4px rgba(248,80,74,.5),0 0 16px rgba(248,80,74,.6)}
 
 /* The loading artwork / progress animation above is preserved, but opt-in.
  * Keep real data status and retry controls available without a timed overlay.
@@ -2303,7 +2303,7 @@ body:not(.battle-wide) #home .site-hero .site-eyebrow {text-shadow:0 1px 2px rgb
 }
 /* desktop menu: all items white; the red underline alone marks the current page */
 @media(min-width:801px) {
- body:not(.battle-wide) .site-header nav button {color:#f4f2ef}
+ body:not(.battle-wide) .site-header nav button {color:var(--c-text)}
 }
 @media(max-width:800px) {
  body:not(.battle-wide) #home .hero-actions {gap:18px}
