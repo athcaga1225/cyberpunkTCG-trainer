@@ -1,0 +1,105 @@
+/* NIGHT CITY TRAINING — shared design tokens for the website (v3/) and the battle table (v3/battle-table/).
+   One source for type, colour, spacing, controls, radius, shadow, focus, motion and stacking.
+   Lives in the lowest-priority layer: every page rule, and any same-named variable a page still defines, wins.
+   Names that already existed (--t-*, --fw-*, --lh-*, --ls-*, --c-*, --dur*, --ease-out) keep today's values here;
+   the agreed target values from the UI consistency audit land in batch 3, together with the rules that use them. */
+@layer tokens {
+:root {
+  /* type scale (8 steps; the battle table uses caption, small, body and h3) */
+  --t-display: clamp(52px, 5.5vw, 78px);
+  --t-h1: clamp(40px, 5.4vw, 76px);
+  --t-h2: clamp(26px, 2.6vw, 36px);
+  --t-h3: clamp(22px, 1.9vw, 26px);
+  --t-lead: 16px;
+  --t-body: 16px;
+  --t-small: 14px;
+  --t-caption: 13px;
+
+  /* weights: Chakra Petch is loaded at 600 and 700 */
+  --fw-body: 400;
+  --fw-label: 600;
+  --fw-title: 800;
+  --fw-cta: 800;
+
+  /* line height */
+  --lh-tight: 1;
+  --lh-title: 1.15;
+  --lh-ui: 1.4;
+  --lh-body: 1.85;
+  --lh-read: 1.8;
+
+  /* letter spacing, always in em */
+  --ls-title: -.04em;
+  --ls-label: .06em;
+  --ls-eyebrow: .16em;
+
+  /* colour */
+  --c-bg: #0b0b0d;
+  --c-surface: #141416;
+  --c-text: #f4f2ef;
+  --c-body: #bdb6b2;
+  --c-body-strong: #cfc8c5;
+  --c-muted: #a29e9e;
+  --c-line: #343031;
+  --c-line-strong: #4b4546;
+  --c-accent: #ff5048;
+  --c-accent-deep: #590a11;
+  --c-action: #f7e017;
+  --c-action-soft: #e9d75c;
+
+  /* spacing scale */
+  --sp-1: 2px;
+  --sp-2: 4px;
+  --sp-3: 6px;
+  --sp-4: 8px;
+  --sp-5: 12px;
+  --sp-6: 16px;
+  --sp-7: 24px;
+  --sp-8: 32px;
+  --sp-9: 48px;
+  --sp-10: 64px;
+
+  /* control heights: large (site CTA, search), medium (standard), small (dense desktop rows only) */
+  --ctl-lg: 54px;
+  --ctl-md: 44px;
+  --ctl-sm: 34px;
+
+  /* radius: UI is square (the brand uses clipped corners); printed cards keep their real proportions */
+  --radius-ui: 0;
+  --radius-card: 4.5% / 3.2%;
+  --radius-round: 999px;
+
+  /* elevation */
+  --shadow-1: 0 2px 6px rgba(0, 0, 0, .45);
+  --shadow-2: 0 10px 24px rgba(0, 0, 0, .5);
+  --shadow-3: 0 18px 48px rgba(0, 0, 0, .6);
+  --glow-accent: 0 0 18px rgba(255, 80, 72, .45);
+  --glow-action: 0 0 18px rgba(247, 224, 23, .45);
+
+  /* keyboard focus: red on the website, yellow on the battle table */
+  --focus-color: var(--c-accent);
+  --focus-ring: 2px solid var(--focus-color);
+  --focus-offset: 2px;
+
+  /* motion */
+  --dur-fast: .15s;
+  --dur: .28s;
+  --dur-slow: .5s;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+
+  /* stacking */
+  --z-base: 1;
+  --z-raised: 10;
+  --z-sticky: 20;
+  --z-overlay: 30;
+  --z-dialog: 40;
+  --z-toast: 50;
+}
+@media (max-width: 800px) {
+  :root {
+    --t-h2: clamp(24px, 5vw, 28px);
+    --t-lead: 15px;
+    --t-body: 15px;
+  }
+}
+}
