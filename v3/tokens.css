@@ -10,6 +10,7 @@
   --t-h1: clamp(40px, 5.4vw, 76px);
   --t-h2: clamp(26px, 2.6vw, 36px);
   --t-h3: clamp(22px, 1.9vw, 26px);
+  --t-h4: 20px;
   --t-lead: 18px;
   --t-body: 16px;
   --t-small: 14px;
@@ -23,13 +24,14 @@
 
   /* line height */
   --lh-tight: 1;
-  --lh-title: 1.15;
+  --lh-title: 1.2;
   --lh-ui: 1.4;
-  --lh-body: 1.85;
+  --lh-body: 1.6;
   --lh-read: 1.8;
 
   /* letter spacing, always in em */
   --ls-title: -.04em;
+  --ls-section: -.02em;
   --ls-label: .06em;
   --ls-eyebrow: .16em;
 

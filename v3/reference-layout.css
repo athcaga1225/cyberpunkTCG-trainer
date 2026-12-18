@@ -5,14 +5,14 @@ body:not(.battle-wide) #rules .rules-setup>div {
  grid-template-columns:144px minmax(0,1fr);gap:32px;align-items:start;padding:28px 0;
 }
 body:not(.battle-wide) #rules .rules-setup dt {padding-top:3px}
-body:not(.battle-wide) #rules .rules-setup dd {max-width:68ch;line-height:1.8}
+body:not(.battle-wide) #rules .rules-setup dd {max-width:68ch;line-height:var(--lh-read)}
 body:not(.battle-wide) #rules .rules-setup .rr-strip {flex-wrap:wrap;gap:24px 32px;margin:20px 0 0}
 body:not(.battle-wide) #rules .rules-timing>div {
  grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:start;padding:20px 0;
 }
 body:not(.battle-wide) #rules .rules-timing dt {grid-template-columns:32px minmax(0,1fr);gap:3px 14px;align-content:start}
 body:not(.battle-wide) #rules .rules-timing dt .rr-kw {width:32px;height:32px;border:0;background:none;clip-path:none}
-body:not(.battle-wide) #rules .rules-timing dd {max-width:68ch;line-height:1.75;margin:0}
+body:not(.battle-wide) #rules .rules-timing dd {max-width:68ch;line-height:var(--lh-read);margin:0}
 body:not(.battle-wide) #rules .reference-detail {display:block;margin-top:6px;font-size:.875em;color:var(--site-muted)}
 
 /* Lesson references retain their own sections; use rules rather than outer boxes. */
@@ -30,7 +30,7 @@ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-setup-dice {
  display:grid;grid-template-columns:repeat(3,24px);gap:5px;
 }
 body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-setup-dice .vf-die {width:24px;height:24px}
-body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-note {max-width:76ch;margin-top:16px;line-height:1.8}
+body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-note {max-width:76ch;margin-top:16px;line-height:var(--lh-read)}
 
 /* Four chronological steps, with one consistent illustration band per breakpoint. */
 body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-step .pregame-setup-flow {
@@ -41,8 +41,8 @@ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-step .p
  grid-row:auto;gap:8px;min-width:0;padding:0 18px;align-content:start;border:0;border-left:1px solid var(--site-line);
 }
 body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-step .pregame-setup-flow>div:first-child {padding-left:0;border-left:0}
-body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-step-title {margin:0;font-size:var(--t-body);line-height:1.45}
-body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-mini-label {margin:0;font:600 var(--t-caption)/1.4 var(--ff-label);letter-spacing:.12em;color:var(--site-accent)}
+body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-step-title {margin:0;font-size:var(--t-body);line-height:var(--lh-ui)}
+body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-mini-label {margin:0;font:600 var(--t-caption)/var(--lh-ui) var(--ff-label);letter-spacing:var(--ls-eyebrow);color:var(--site-accent)}
 body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-step-visual {
  height:76px;min-height:0;margin:0;justify-content:center;align-items:flex-start;
 }
@@ -54,9 +54,9 @@ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-order-dice {
 body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-order-dice .vf-die {width:40px;height:40px}
 body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-opening-hand {display:grid;grid-template-columns:repeat(3,24px);gap:6px}
 body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-opening-hand .vf-card {width:24px;height:35px}
-body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-setup-flow p {margin:0;font-size:var(--t-small);line-height:1.8}
+body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-setup-flow p {margin:0;font-size:var(--t-small);line-height:var(--lh-read)}
 body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-setup-note {
- margin:16px 0 0;padding-top:12px;border-top:1px solid var(--site-line);font-size:var(--t-small);line-height:1.7;color:var(--site-accent);
+ margin:16px 0 0;padding-top:12px;border-top:1px solid var(--site-line);font-size:var(--t-small);line-height:var(--lh-read);color:var(--site-accent);
 }
 
 /* Card types and payment stay together in their existing accordion. */
@@ -69,14 +69,14 @@ body:not(.battle-wide) #learn #referenceCards .learning-overview>.panel:not(.ref
 }
 body:not(.battle-wide) #learn #referenceCards .learning-overview>.panel>.number {margin:0 0 10px}
 body:not(.battle-wide) #learn #referenceCards .learning-overview>.panel>h2 {margin:0 0 14px}
-body:not(.battle-wide) #learn #referenceCards .learning-overview>.panel>p {margin:0;max-width:52ch;line-height:1.8}
+body:not(.battle-wide) #learn #referenceCards .learning-overview>.panel>p {margin:0;max-width:52ch;line-height:var(--lh-read)}
 body:not(.battle-wide) #learn #referenceCards .learning-overview>.panel>.rf-fig {margin:20px 0 0}
 body:not(.battle-wide) #learn #referenceCards .rf-type {padding-top:16px;padding-bottom:16px}
 body:not(.battle-wide) #learn #referenceCards .rf-type strong {white-space:normal}
 body:not(.battle-wide) #learn #referenceCards .rf-type strong em {display:block;margin:4px 0 0}
 body:not(.battle-wide) #learn #referenceCards .rf-pay-row {grid-template-columns:32px minmax(0,1fr) auto;gap:12px;padding:16px 0}
 body:not(.battle-wide) #learn #referenceCards .rf-pay-row .rf-body {min-width:0}
-body:not(.battle-wide) #learn #referenceCards .rf-pay-row .rf-body small {line-height:1.6}
+body:not(.battle-wide) #learn #referenceCards .rf-pay-row .rf-body small {line-height:var(--lh-body)}
 body:not(.battle-wide) #learn #referenceCards .rf-pay-row .rf-gain {font-size:var(--t-body)}
 
 @media(max-width:1100px) {
