@@ -116,7 +116,7 @@
    const defender=rival.units.find(u=>u.id===attack.target.defenderId);
    if(!defender){events.push('防守單位已離場，攻擊結束');}
    else{
-    for(const u of [attacker,defender])if(u.cyberBoost)u.cyberDoom=true;
+    for(const u of [attacker,defender])E.markCyberDoom(u);
     const ap=fightPower(next,attack.attackingSide,attacker,defender),dp=fightPower(next,who,defender,attacker),protectAttacker=owner.pendingRebootOptics>0||attacker.fightProtection,protectDefender=rival.pendingRebootOptics>0||defender.fightProtection;
     owner.pendingRebootOptics=0;rival.pendingRebootOptics=0;
     const defeat=(who,u)=>E.defeatUnit(next,who,u.id,events);

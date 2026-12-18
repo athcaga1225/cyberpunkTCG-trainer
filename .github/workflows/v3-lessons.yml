@@ -62,6 +62,8 @@ on:
       - 'tests/v3-heist-effects.test.js'
       - 'tests/v3-card-pool-rules.test.js'
       - 'tests/v3-trigger-interleave.test.js'
+      - 'tests/v3-ai-hidden-info.test.js'
+      - 'tests/v3-cyberpsychosis-chain.test.js'
       - 'v3/retail-official-verification.json'
       - 'tests/v3-spend-effects.test.js'
       - 'tests/v3-opening.test.js'
@@ -113,6 +115,10 @@ jobs:
         run: |
           node tests/v3-card-pool-rules.test.js
           node tests/v3-trigger-interleave.test.js
+      - name: Hidden information, custom openings and delayed defeats
+        run: |
+          node tests/v3-ai-hidden-info.test.js
+          node tests/v3-cyberpsychosis-chain.test.js
       - name: Verify spend-triggered Gear choices
         run: node tests/v3-spend-effects.test.js
       - name: Verify shuffled opening and one-time Mulligan
