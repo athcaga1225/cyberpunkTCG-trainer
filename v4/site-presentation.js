@@ -34,7 +34,8 @@ document.body.dataset.loadingScreen=window.NCT_FEATURES?.loadingScreen?'on':'off
 (()=>{'use strict';
  window.addEventListener('hashchange',()=>{
   const raw=location.hash.slice(1),page=raw==='practice'?'learn':raw||'home';
-  if(!['home','learn','decks','rules','battle'].includes(page))return;
+  if(page==='battle'){location.replace('v3/battle-table/');return;}
+  if(!['home','learn','decks','rules'].includes(page))return;
   if(document.getElementById(page)?.classList.contains('hide'))document.querySelector('header [data-page="'+page+'"]')?.click();
  });
  for(const button of document.querySelectorAll('[data-start-deck]'))button.addEventListener('click',()=>{
