@@ -400,9 +400,16 @@
    for(const l of p.legends)if(l.faceUp&&l.legendEffect==='judy')queue(s,who,'legendTarget',{source:l.name,mode:'judy'});
   }
  }
+ // Snapshot the active copies on a fight or successful steal. A later cast
+ // does not apply retroactively, and a second fight does not double the count.
+ function markCyberDoom(u){
+  if(!u.cyberBoost)return;
+  u.cyberDoom=true;
+  if(u.cyberBoost>3)u.cyberDoomCount=u.cyberBoost/3;
+ }
  function onSteal(s,who,attacker,stolen){
   if(!stolen.length)return;
-  if(attacker.cyberBoost)attacker.cyberDoom=true;
+  markCyberDoom(attacker);
   const p=s[who],rival=other(who);
   if(hasLegend(p,'evelynP')&&attacker.tags?.some(t=>['CORPO','GANGER'].includes(t)))queue(s,who,'readyEddies',{source:legendSpecs.evelynP.name,count:1});
   if(stolen.some(g=>g.value<cardPower(attacker)))for(const x of p.units)if(x!==attacker&&x.abilityKey==='queen'&&!x.queenUsed){
@@ -489,7 +496,7 @@
   const group=hosts(s[who]).filter(equipped);
   if(hasLegend(s[who],'cavalry')&&group.length>=5)for(const u of group)queue(s,who,'readyHost',{source:legendSpecs.cavalry.name,unitId:u.id});
   for(const side of ['player','ai'])for(const u of s[side].units)if(u.cyberDoom)
-   queue(s,side,'defeatWinner',{source:'Cyberpsychosis',side,unitId:u.id});
+   for(let i=0;i<(u.cyberDoomCount||1);i++)queue(s,side,'defeatWinner',{source:'Cyberpsychosis',side,unitId:u.id});
   for(const host of [...s[who].units,...s[who].legends.filter(l=>l.faceUp)])for(const g of host.gear||[])if(g.endReadyHost)queue(s,who,'readyHost',{source:g.name,unitId:host.id});
   for(const u of s[who].units){
    if(u.endGuess)queue(s,who,'guessType',{source:u.name});
@@ -509,12 +516,12 @@
     delete x.queenUsed;delete x.tempBlocker;delete x.gearFightBonus;delete x.earlyUntilEnd;delete x.aimReady;
    }
    delete s[who].playedCyberware;delete s[who].appetite;delete s[who].safety;
-   for(const u of [...s[who].units,...s[who].legends]){delete u.soloDiscount;delete u.cyberBoost;delete u.cyberDoom;delete u.gearBonusActive;delete u.fightProtection;}
+   for(const u of [...s[who].units,...s[who].legends]){delete u.soloDiscount;delete u.cyberBoost;delete u.cyberDoom;delete u.cyberDoomCount;delete u.gearBonusActive;delete u.fightProtection;}
    for(const u of s[who].units){u.stoleGigThisTurn=false;delete u.fightBoost;delete u.stealPenalty;delete u.wonThisTurn;delete u.lootedThisTurn;delete u.tempAdrenaline;}}}
  function cardPower(u){return Math.max(0,((u.cyberBoost||0)+(u.gearFightBonus||0))*(u.gear||[]).length+(u.gearBonusActive?u.ownGearBonus*(u.gear||[]).length:0)+(u.power||0)+(u.tempPowerModifier||0)+(u.attackPowerModifier||0)+(u.gear||[]).reduce((n,g)=>n+(g.power||0),0));}
  // A card changing zones loses battlefield state, including temporary abilities.
  function offField(unit){
-  const {gear,ready,lag,mustAttack,queenUsed,tempBlocker,gearFightBonus,earlyUntilEnd,aimReady,tempPowerModifier,attackPowerModifier,stoleGigThisTurn,wonThisTurn,cyberBoost,cyberDoom,soloDiscount,readyLockedBy,fightBoost,stealPenalty,lootedThisTurn,tempAdrenaline,attackLockedBy,gearBonusActive,fightProtection,...card}=unit;
+  const {gear,ready,lag,mustAttack,queenUsed,tempBlocker,gearFightBonus,earlyUntilEnd,aimReady,tempPowerModifier,attackPowerModifier,stoleGigThisTurn,wonThisTurn,cyberBoost,cyberDoom,cyberDoomCount,soloDiscount,readyLockedBy,fightBoost,stealPenalty,lootedThisTurn,tempAdrenaline,attackLockedBy,gearBonusActive,fightProtection,...card}=unit;
   return card;
  }
  function defeatUnit(s,who,id,events=[],declined=false){const p=s[who],u=p.units.find(u=>u.id===id);if(!u)return false;
@@ -954,7 +961,7 @@
    if(e.type==='shatteredDraw')choice={draw:p.deck.length>=5};
    if(e.type==='adjust'&&e.drawOnAtLeast){const g=p.gigs.find(g=>g.value<g.sides);choice=g?{side:e.who,gigId:g.id,delta:Math.min(e.max,g.sides-g.value)}:{delta:0};}
    if(e.type==='adjust'&&e.source?.startsWith('Dexter DeShawn:')){const g=p.gigs.find(g=>g.value<g.sides);if(g)choice={side:e.who,gigId:g.id,delta:1};}
-   if(e.type==='callChoice')choice={draw:true};
+   if(e.type==='callChoice')choice={draw:p.deck.length>0||!cards.length};
    if(e.type==='legendTarget'){
     const id=e.mode==='control'?s.pendingAttack?.attackerId:e.mode==='synapse'?s.pendingAttack?.target.defenderId:null;
     choice={unitId:(cards.find(c=>c.id===id)||cards[0]).id};
@@ -1002,5 +1009,5 @@
   const error=apply(next,pending(next),choice||{},events);if(error)return fail(error);
   if(!next.finished)next.pendingEffects.shift();pump(next,events);return ok(next,events);
  }
- return {bindActions:a=>{actions=a;},abilityList,activate,activateLegend,optionalModes,ask,hasLegend,stealDice,canSteal,rivalGigChange,queueEquipmentProgram,queueProgramCompletion,programPlayed,onSteal,cardPower,defeatUnit,wonFight,finish,checkVictory,beginTurn,completeTurn,resultSummary,legendSpecs,knownLegend,active,pending,queue,draw,reveal,onPlay,spend,attack,defeated,endTurn,resetTurn,options,shuffled,pump,resolve,cred};
+ return {bindActions:a=>{actions=a;},abilityList,activate,activateLegend,optionalModes,ask,hasLegend,stealDice,canSteal,rivalGigChange,queueEquipmentProgram,queueProgramCompletion,programPlayed,markCyberDoom,onSteal,cardPower,defeatUnit,wonFight,finish,checkVictory,beginTurn,completeTurn,resultSummary,legendSpecs,knownLegend,active,pending,queue,draw,reveal,onPlay,spend,attack,defeated,endTurn,resetTurn,options,shuffled,pump,resolve,cred};
 });

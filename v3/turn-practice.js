@@ -67,7 +67,7 @@
   if(!['keep','mulligan'].includes(choice))return fail('請選擇保留或整手重抽');
   const s=copy(state),p=s.player;
   if(choice==='mulligan'){
-   if(p.hand.length!==6||p.deck.length!==34)return fail('起手資料不完整，不能重抽');
+   if(p.hand.length!==6||p.deck.length<34||p.deck.length>(s.deckKey==='custom'?44:34))return fail('起手資料不完整，不能重抽');
    redrawOpeningHand(p,random);
    s.opening.mulliganUsed.player=true;
   }
