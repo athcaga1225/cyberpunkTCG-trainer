@@ -153,7 +153,7 @@ const starters=read('starter-decks.js');
 const lessonSource=read('v3/trainer-modules.js');
 const v3Html=read('v3/index.html');
 
-assert(v3Html.includes('v3/site.css?v=2')&&!v3Html.includes('id="battle"'),'V3 site loads its external stylesheet; the old in-page battle is gone (play happens on v3/battle-table/)');
+assert(/v3\/site\.css\?v=\d+/.test(v3Html)&&!v3Html.includes('id="battle"'),'V3 site loads its external stylesheet; the old in-page battle is gone (play happens on v3/battle-table/)');
 
 assert(!v3Html.includes('官方規則優先</h2>'),'Redundant official rules explanation is removed');
 assert(v3Html.includes('class="rules-official-link"'),'Official rules link remains available');

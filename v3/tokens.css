@@ -5,15 +5,15 @@
    the agreed target values from the UI consistency audit land in batch 3, together with the rules that use them. */
 @layer tokens {
 :root {
-  /* type scale (8 steps; the battle table uses caption, small, body and h3) */
+  /* type scale (8 steps; the battle table uses caption, small, body and h3). Body stays 16px on phones too. */
   --t-display: clamp(52px, 5.5vw, 78px);
   --t-h1: clamp(40px, 5.4vw, 76px);
   --t-h2: clamp(26px, 2.6vw, 36px);
   --t-h3: clamp(22px, 1.9vw, 26px);
-  --t-lead: 16px;
+  --t-lead: 18px;
   --t-body: 16px;
   --t-small: 14px;
-  --t-caption: 13px;
+  --t-caption: 12px;
 
   /* weights: Chakra Petch is loaded at 600 and 700 */
   --fw-body: 400;
@@ -98,8 +98,6 @@
 @media (max-width: 800px) {
   :root {
     --t-h2: clamp(24px, 5vw, 28px);
-    --t-lead: 15px;
-    --t-body: 15px;
   }
 }
 }
