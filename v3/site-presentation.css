@@ -5,7 +5,7 @@ body:not(.battle-wide) {
  --site-bg:var(--c-bg);--site-raised:#171719;--site-text:var(--c-text);--site-muted:var(--c-muted);--site-line:var(--c-line);--site-accent:var(--c-accent);
  background:var(--site-bg);color:var(--site-text);font-family:"PingFang TC","Noto Sans TC",system-ui,sans-serif
 }
-body:not(.battle-wide) :is(button,a,summary,select,input):focus-visible {outline:2px solid var(--site-accent);outline-offset:5px}
+body:not(.battle-wide) :is(button,a,summary,select,input):focus-visible {outline:var(--focus-ring);outline-offset:var(--focus-offset)}
 body:not(.battle-wide) main>section {scroll-margin-top:92px}
 body:not(.battle-wide) .wrap {max-width:1280px;padding:0 40px 80px}
 body:not(.battle-wide) .site-header {position:sticky;top:0;z-index:100;min-height:92px;padding:20px max(40px,calc((100vw - 1200px)/2));background:rgb(11 11 13 / 94%);backdrop-filter:blur(14px);border:0;border-bottom:1px solid #252223;gap:32px}
@@ -225,7 +225,7 @@ body:not(.battle-wide) #rules .term-entry>div {padding:0 0 24px}
 body:not(.battle-wide) #rules .term-entry>div p {font-size:var(--site-type-body);line-height:var(--lh-read);color:var(--c-body)}
 body:not(.battle-wide) #rules .term-entry .term-example {background:#211d1e;border-color:#635250;padding:14px 18px}
 /* Reference and catalogue surfaces share the home page palette. */
-body:not(.battle-wide) :is(#learn,#rules,#decks) :is(button,a,summary,select,input):focus-visible {outline:2px solid var(--site-accent);outline-offset:3px}
+body:not(.battle-wide) :is(#learn,#rules,#decks) :is(button,a,summary,select,input):focus-visible {outline:var(--focus-ring);outline-offset:var(--focus-offset)}
 body:not(.battle-wide) #learn .lesson-ref>summary::after {background:linear-gradient(var(--site-accent),var(--site-accent)) center / 16px 2px no-repeat,linear-gradient(var(--site-accent),var(--site-accent)) center / 2px 16px no-repeat}
 body:not(.battle-wide) #learn .lesson-ref[open]>summary::after {background:linear-gradient(var(--site-accent),var(--site-accent)) center / 16px 2px no-repeat}
 body:not(.battle-wide) #learn .lesson-ref-body :is(.pregame-colors,.pregame-step,.learning-overview>.panel) {border:0;border-top:1px solid var(--site-line);background:transparent;border-radius:0;box-shadow:none;padding:20px 0}
@@ -515,7 +515,7 @@ body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-search-row {
 body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-search-row .v3-filter-search {display:flex;width:100%}
 body:not(.battle-wide) #decks #betaCardCollection .v3-search-go {display:inline-flex;align-items:center;justify-content:space-between;border:0;border-radius:0;background:var(--site-accent);color:#140302;font:800 var(--t-lead)/var(--lh-tight) "PingFang TC","Noto Sans TC",sans-serif;cursor:pointer;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
 body:not(.battle-wide) #decks #betaCardCollection .v3-search-go:hover {background:#ff6c62}
-body:not(.battle-wide) #decks #betaCardCollection .v3-search-row #v3FiltersReset {position:absolute;right:0;top:-6px;height:28px;min-height:28px;padding:0;border:0;background:none;color:var(--site-muted);font-size:var(--t-small);line-height:28px}
+body:not(.battle-wide) #decks #betaCardCollection .v3-search-row #v3FiltersReset {position:absolute;right:0;top:-6px;height:28px;min-height:28px;padding:0;border-radius:0;border:0;background:none;color:var(--site-muted);font-size:var(--t-small);line-height:28px}
 body:not(.battle-wide) #decks #betaCardCollection .v3-search-row #v3FiltersReset:hover {color:var(--site-accent)}
 /* numbered English eyebrows */
 body:not(.battle-wide) #decks #betaCardCollection .beta-filters label {font-size:0}
@@ -778,13 +778,13 @@ body:not(.battle-wide) {
  /* text colours */
  --c-text:#f4f2ef;--c-lead:rgba(245,243,240,.78);--c-body:#bdb6b2;--c-muted:#a29e9e;
  /* CTA */
- --cta-h:54px;--cta-pad-x:28px;--cta-gap:14px;--cta-cut:12px;--chip-h:44px;
+ --cta-h:var(--ctl-lg);--cta-pad-x:28px;--cta-gap:14px;--cta-cut:12px;--chip-h:var(--ctl-md);
  /* spacing */
  --sp-eyebrow-title:14px;--sp-title-lead:16px;--sp-lead-cta:32px;--sp-block:64px
 }
 body:not(.battle-wide) #home {--h-red:var(--site-accent)}
 @media(max-width:800px) {
- body:not(.battle-wide) {--chip-h:40px;--cta-pad-x:20px}
+ body:not(.battle-wide) {--chip-h:var(--ctl-md);--cta-pad-x:20px}
 }
 /* ---- typography roles ---- */
 body:not(.battle-wide) .site-eyebrow {font-family:var(--ff-label);font-size:var(--t-eyebrow);font-weight:var(--fw-label);letter-spacing:var(--ls-eyebrow);line-height:var(--lh-body)}
@@ -1477,7 +1477,7 @@ body:not(.battle-wide) #learn .field-map-die>.vf-die text {font-size:var(--t-bod
 body:not(.battle-wide) #decks :is(select#betaSeries,select#betaPageSelect,select#betaSort) {background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23d8d2ce' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-size:16px 16px;background-repeat:no-repeat;background-position:calc(100% - 14px) 50%}
 body:not(.battle-wide) #decks #betaCardCollection select#betaSeries {height:44px;min-height:44px;padding-top:0;padding-bottom:0}
 /* chips: keyboard focus ring sits on the chip's own edge, never a second frame */
-body:not(.battle-wide) #decks .v3-chip:focus-visible {outline:2px solid var(--site-accent);outline-offset:-2px}
+body:not(.battle-wide) #decks .v3-chip:focus-visible {outline:var(--focus-ring);outline-offset:var(--focus-offset)}
 body:not(.battle-wide) #decks .v3-chip:focus:not(:focus-visible) {outline:none}
 /* secondary CTA hover: neutral brighter edge and the arrow nudge, not a red alarm frame */
 body:not(.battle-wide) .btn:not(.primary):not(#labStage>.actions .btn):hover,body:not(.battle-wide) #home .hero-actions .site-text-link:hover {background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(245,243,240,.85);color:var(--c-text)}
@@ -1534,7 +1534,7 @@ body:not(.battle-wide) #home .home-route .route-pic img {transition:transform .9
 body:not(.battle-wide) #home .home-route .route-bottom {transition:color .25s ease}
 body:not(.battle-wide) #home .home-route:hover .route-bottom {color:var(--site-accent)}
 /* focus: one frame only — bordered controls draw the ring on their own edge */
-body:not(.battle-wide) :is(button,select,input,summary,textarea):focus-visible,body:not(.battle-wide) :is(#learn,#rules,#decks,#home) :is(button,select,input,summary,textarea):focus-visible {outline:2px solid var(--site-accent);outline-offset:-2px}
+body:not(.battle-wide) :is(button,select,input,summary,textarea):focus-visible,body:not(.battle-wide) :is(#learn,#rules,#decks,#home) :is(button,select,input,summary,textarea):focus-visible {outline:var(--focus-ring);outline-offset:var(--focus-offset)}
 body:not(.battle-wide) :is(button,select,input,summary,textarea):focus:not(:focus-visible) {outline:none}
 body:not(.battle-wide) #decks #betaCardCollection .v3-results-bar #betaCount::after {content:none}
 /* catalogue filters v3 (mirrors the CyberDEX search block): search | go, then type | series, colour, rarity */
@@ -1584,7 +1584,7 @@ body:not(.battle-wide) #decks .v3-picker.is-page {min-width:120px}
 body:not(.battle-wide) #decks .v3-picker.is-page .v3-picker-list {top:auto;bottom:calc(100% + 6px);max-height:280px}
 body:not(.battle-wide) #decks .v3-picker:is(.is-sort,.is-page) {position:relative}
 body:not(.battle-wide) #decks #betaCardCollection .v3-picker.is-page .v3-picker-list {top:auto;bottom:calc(100% + 6px);max-height:280px}
-body:not(.battle-wide) #decks #betaCardCollection .v3-picker.is-page .v3-picker-btn {height:46px}
+body:not(.battle-wide) #decks #betaCardCollection .v3-picker.is-page .v3-picker-btn {height:var(--ctl-md)}
 @media(max-width:700px) {
  body:not(.battle-wide) #decks .v3-picker.is-page {min-width:0;width:100%}
  body:not(.battle-wide) #decks .v3-picker.is-sort {min-width:0;width:100%}
@@ -1598,7 +1598,7 @@ body:not(.battle-wide) #decks #betaCardCollection .v3-picker.is-page .v3-picker-
 body:not(.battle-wide) #decks .beta-pages>button {display:inline-flex;align-items:center;justify-content:center;gap:8px}
 @media(max-width:700px) {
  body:not(.battle-wide) #decks .beta-pages>button .pg-word {display:none}
- body:not(.battle-wide) #decks .beta-pages>button {width:46px;height:46px;min-height:46px;padding:0}
+ body:not(.battle-wide) #decks .beta-pages>button {width:var(--ctl-md);height:var(--ctl-md);min-height:var(--ctl-md);padding:0}
 }
 /* The loading gate owns the single catalogue entrance; no fallback animation replays afterward. */
 body:not(.battle-wide) #decks .catalog-loading {display:grid;min-height:60vh;align-content:start;padding:48px 0 0}
@@ -1655,7 +1655,7 @@ body:not(.battle-wide) #decks #betaCardCollection .beta-tile .beta-card-art img[
 /* v99: focus ring only for keyboard Tab navigation */
 :root:is(:not(.kbd-nav),#nct-a#nct-b) body:not(.battle-wide) :is(button,a,summary,select,input,textarea,[tabindex]):focus-visible {outline:none}
 /* v99: catalogue pager hides the unavailable direction */
-body:not(.battle-wide) #decks #betaCardCollection .beta-pages :is(#betaPrevious,#betaNext):disabled {opacity:.32;cursor:default;pointer-events:none}
+body:not(.battle-wide) #decks #betaCardCollection .beta-pages :is(#betaPrevious,#betaNext):disabled {opacity:.45;cursor:not-allowed;pointer-events:none}
 /* v99: rules rail matches the learn rail */
 body:not(.battle-wide) .rules-layout {grid-template-columns:250px minmax(0,1fr)}
 @media (max-width:800px) {
@@ -1759,7 +1759,7 @@ body:not(.battle-wide) #learn #tableOrientation .zone-trash .field-map-card-back
  body:not(.battle-wide) #decks #betaCardCollection .v3-chips-edition .v3-chip+.v3-chip {margin-left:-1px}
  body:not(.battle-wide) #decks #betaCardCollection .v3-chips-edition .v3-chip[aria-pressed="true"] {position:relative;z-index:1}
  body:not(.battle-wide) #decks #betaCardCollection .beta-filters .v3-chips:not(.v3-chips-edition) {margin:-12px -24px 0;padding:0 24px 2px}
- body:not(.battle-wide) #decks #betaCardCollection .v3-chips:not(.v3-chips-edition) .v3-chip {height:40px;padding:0 13px;font-size:var(--t-small)}
+ body:not(.battle-wide) #decks #betaCardCollection .v3-chips:not(.v3-chips-edition) .v3-chip {height:var(--ctl-md);padding:0 13px;font-size:var(--t-small)}
  body:not(.battle-wide) #decks #betaCardCollection .v3-chips-color .v3-chip:not([data-value="all"]) {width:40px;padding:0}
 }
 /* phone header: light fade over the hero art; one solid block (header + chapter bar) once content runs under it */
@@ -2226,7 +2226,7 @@ body:not(.battle-wide) main>section:not(.hide) :is(.hero-art,.learn-hero-art,.ru
   transition:transform .24s var(--ease-out),width .24s var(--ease-out);
  }
  body:not(.battle-wide) .site-header nav button:not(.nav-play).active::after {width:20px;transform:scaleX(1)}
- body:not(.battle-wide) .site-header nav button:not(.nav-play):focus-visible {color:var(--site-accent);outline:2px solid var(--site-accent);outline-offset:4px}
+ body:not(.battle-wide) .site-header nav button:not(.nav-play):focus-visible {color:var(--site-accent);outline:var(--focus-ring);outline-offset:var(--focus-offset)}
  body:not(.battle-wide) .site-header nav button:not(.nav-play):focus-visible::after {width:100%;transform:scaleX(1)}
 }
 @media(min-width:801px) and (hover:hover) and (pointer:fine) {
@@ -2330,3 +2330,6 @@ html[data-boot] main>section#home{display:none}html[data-boot=learn] main>sectio
 
 /* until the HUD scan-in is armed, keep the lesson title and quiz hidden (the lesson renders before site-presentation.js runs) */
 html.nct-hud-boot #learn #labStage>:is(h2,.chapter-quiz){opacity:0}
+
+/* touch screens: the compact reset link keeps its look but gets a full-size hit area */
+@media (pointer:coarse){body:not(.battle-wide) #decks #betaCardCollection .v3-search-row #v3FiltersReset::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--ctl-md));height:var(--ctl-md);transform:translate(-50%,-50%)}}

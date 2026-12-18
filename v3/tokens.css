@@ -81,7 +81,7 @@
   /* keyboard focus: red on the website, yellow on the battle table */
   --focus-color: var(--c-accent);
   --focus-ring: 2px solid var(--focus-color);
-  --focus-offset: 2px;
+  --focus-offset: -2px;   /* drawn just inside the control, so scrolling rows and panels never clip it */
 
   /* motion */
   --dur-fast: .15s;
