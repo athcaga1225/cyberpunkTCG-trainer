@@ -13,6 +13,9 @@ on:
       - 'v3/site-presentation.css'
       - 'v3/reference-layout.css'
       - 'tests/v3-lesson-reference-layout.browser.cjs'
+      - 'tests/v3-site-entrypoints.test.js'
+      - 'v4/index.html'
+      - 'v4/site-presentation.js'
       - 'tests/v3-loading-mode.browser.cjs'
       - 'v3/site-presentation.js'
       - 'tests/v3-site-presentation.browser.cjs'
@@ -162,5 +165,7 @@ jobs:
         run: node tests/v3-report-replay.test.js
       - name: Verify additional retail card effects and thumbnails
         run: node tests/v3-extra-cards.test.js
+      - name: Verify v3 and v4 entry points and local assets
+        run: node tests/v3-site-entrypoints.test.js
       - name: Verify V3 shared typography and CSS priority policy
         run: node tests/v3-design-system.test.js
