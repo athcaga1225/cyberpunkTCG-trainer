@@ -41,13 +41,16 @@
   const units=defense.units.filter(d=>supported(d)&&(!d.ready||u.aimReady||(challenge&&A.unitStats(d).blocker)));
   return {units:units.map(d=>d.id),gigs};
  }
+ function attackBonus(p,u){
+  const aura=p.units.reduce((n,d)=>n+(d===u?0:d.attackAura||0),0);
+  return aura+(u.tags?.includes('ARASAKA')&&p.legends.some(l=>l.faceUp&&l.legendEffect==='saburo')?1:0);
+ }
  function begin(s,who,id,target){
   const legal=targets(s,who,id);
   if(!target||!['gig','unit'].includes(target.kind)||(target.kind==='gig'&&!legal.gigs)||(target.kind==='unit'&&!legal.units.includes(target.defenderId)))return fail(restriction(s)||'攻擊者或目標目前不合法，請確認就緒狀態與卡牌的攻擊限制');
   const next=clone(s),rival=other(who),u=next[who].units.find(u=>u.id===id);
-  const aura=next[who].units.reduce((n,d)=>n+(d===u?0:d.attackAura||0),0);
-  if(aura)u.attackPowerModifier=(u.attackPowerModifier||0)+aura;
-  if((u.tags||[]).includes('ARASAKA')&&next[who].legends.some(l=>l.faceUp&&l.legendEffect==='saburo'))u.attackPowerModifier=(u.attackPowerModifier||0)+1;
+  const bonus=attackBonus(next[who],u);
+  if(bonus)u.attackPowerModifier=(u.attackPowerModifier||0)+bonus;
   E.spend(next,who,u);next.phase='react';next.step='defense';
   next.pendingAttack={attackingSide:who,defendingSide:rival,attackerId:id,target:target.kind==='gig'?{kind:'gig'}:{kind:'unit',defenderId:target.defenderId},preferredGigIds:target.gigIds};
   E.attack(next,who,u);
@@ -154,16 +157,19 @@
     if(legal.units.length)return {attackerId:u.id,target:{kind:'unit',defenderId:legal.units[0]}};
     if(legal.gigs)return {attackerId:u.id,target:{kind:'gig'}};
    }
-   if(power(u)<=0)continue;
+   const custom=who==='ai'&&s.opponentDeckKey==='custom';
+   const bonus=custom?attackBonus(s[who],u):0;
+   const projected=bonus?{...u,attackPowerModifier:(u.attackPowerModifier||0)+bonus}:u;
+   if(power(projected)<=0&&!(custom&&u.winsCorpo))continue;
    const rival=s[other(who)],legal=targets(s,who,u.id);
    // Spend an attack on the strongest defeatable public threat, not field order.
    // Do not inspect the rival's hidden hand, deck or face-down Legend identities.
-   const custom=who==='ai'&&s.opponentDeckKey==='custom';
-   if(custom&&legal.gigs&&s.ai.gigs.length>=6&&rival.gigs.some(g=>E.canSteal(rival,u,g)))return {attackerId:u.id,target:{kind:'gig'}};
-   const margin=d=>custom?fightPower(s,who,u,d)-fightPower(s,other(who),d,u):power(u)-power(d);
+   const canRaid=legal.gigs&&(!custom||stealCount(projected,rival.gigs.length)>0)&&rival.gigs.some(g=>E.canSteal(rival,projected,g));
+   if(custom&&canRaid&&s.ai.gigs.length>=6)return {attackerId:u.id,target:{kind:'gig'}};
+   const margin=d=>custom?(forcedResult(projected,d)||fightPower(s,who,projected,d)-fightPower(s,other(who),d,projected)):power(u)-power(d);
    const weak=rival.units.filter(d=>legal.units.includes(d.id)&&(margin(d)>0||(s[who].pendingRebootOptics>0&&margin(d)===0))).sort((a,b)=>power(b)-power(a))[0];
    if(weak)return {attackerId:u.id,target:{kind:'unit',defenderId:weak.id}};
-   if(legal.gigs&&rival.gigs.some(g=>E.canSteal(rival,u,g)))return {attackerId:u.id,target:{kind:'gig'}};
+   if(canRaid)return {attackerId:u.id,target:{kind:'gig'}};
   }
   return null;
  }
