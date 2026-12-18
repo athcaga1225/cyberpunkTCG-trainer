@@ -29,11 +29,11 @@ header {
 }
 
 nav {
-  display: flex; gap: 12px; flex-wrap: wrap;
+  display: flex; gap: var(--sp-5); flex-wrap: wrap;
 }
 
 nav button, .btn {
-  border: 1px solid rgb(114, 48, 57); background: rgb(19, 19, 20); color: rgb(233, 239, 240); padding: 11px 17px; border-radius: 3px;
+  border: 1px solid rgb(114, 48, 57); background: rgb(19, 19, 20); color: rgb(233, 239, 240); padding: var(--sp-5) var(--sp-6); border-radius: 3px;
 }
 
 nav button.active, .btn.primary {
@@ -41,7 +41,7 @@ nav button.active, .btn.primary {
 }
 
 .wrap {
-  max-width: 1180px; margin: auto; padding: 48px 24px;
+  max-width: 1180px; margin: auto; padding: var(--sp-9) var(--sp-7);
 }
 
 h1 {
@@ -61,11 +61,11 @@ p {
 }
 
 .panel {
-  background: rgba(19, 19, 20, 0.7); border-width: 1px 1px 1px 2px; border-style: solid; border-color: rgb(89, 10, 17) rgb(89, 10, 17) rgb(89, 10, 17) rgb(248, 80, 74); border-image: none; padding: 24px; border-radius: 3px;
+  background: rgba(19, 19, 20, 0.7); border-width: 1px 1px 1px 2px; border-style: solid; border-color: rgb(89, 10, 17) rgb(89, 10, 17) rgb(89, 10, 17) rgb(248, 80, 74); border-image: none; padding: var(--sp-7); border-radius: 3px;
 }
 
 .grid {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 32px 0px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-6); margin: var(--sp-8) 0px;
 }
 
 .number {
@@ -77,7 +77,7 @@ p {
 }
 
 .actions {
-  display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px;
+  display: flex; gap: var(--sp-5); flex-wrap: wrap; margin-top: var(--sp-7);
 }
 
 .progress {
@@ -97,7 +97,7 @@ p {
 }
 
 .card {
-  width: 145px; min-height: 195px; background: linear-gradient(145deg, rgb(53, 19, 28), rgb(16, 28, 34)); border: 1px solid rgb(248, 80, 74); padding: 13px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: rgba(0, 0, 0, 0.533) 0px 12px 35px;
+  width: 145px; min-height: 195px; background: linear-gradient(145deg, rgb(53, 19, 28), rgb(16, 28, 34)); border: 1px solid rgb(248, 80, 74); padding: var(--sp-5); display: flex; flex-direction: column; justify-content: space-between; box-shadow: rgba(0, 0, 0, 0.533) 0px 12px 35px;
 }
 
 .card strong {
@@ -109,11 +109,11 @@ p {
 }
 
 .hand {
-  display: flex; gap: 12px; flex-wrap: wrap;
+  display: flex; gap: var(--sp-5); flex-wrap: wrap;
 }
 
 .notice {
-  border-left: 2px solid rgb(41, 255, 255); padding: 12px 18px; background: rgb(14, 35, 40); margin-top: 18px; color: rgb(185, 214, 218);
+  border-left: 2px solid rgb(41, 255, 255); padding: var(--sp-5) 18px; background: rgb(14, 35, 40); margin-top: 18px; color: rgb(185, 214, 218);
 }
 
 .footer {
@@ -147,7 +147,7 @@ header {
 }
 
 .panel h3 {
-  margin: 8px 0px; font-size:var(--t-lead);
+  margin: var(--sp-4) 0px; font-size:var(--t-lead);
 }
 
 .panel select {
@@ -163,11 +163,11 @@ header {
 }
 
 #deckRows .panel {
-  padding: 16px;
+  padding: var(--sp-6);
 }
 
 #verifiedCardList .panel {
-  padding: 15px;
+  padding: var(--sp-6);
 }
 
 .deck-collection {
@@ -179,7 +179,7 @@ header {
 }
 
 .deck-collection summary {
-  display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; list-style: none; cursor: pointer; padding: 24px; background: linear-gradient(100deg, rgba(54, 19, 27, 0.6), rgb(9, 19, 24)); border-bottom: 1px solid rgb(60, 29, 34);
+  display: flex; gap: var(--sp-6); align-items: center; justify-content: space-between; flex-wrap: wrap; list-style: none; cursor: pointer; padding: var(--sp-7); background: linear-gradient(100deg, rgba(54, 19, 27, 0.6), rgb(9, 19, 24)); border-bottom: 1px solid rgb(60, 29, 34);
 }
 
 .deck-collection summary::-webkit-details-marker {
@@ -191,7 +191,7 @@ header {
 }
 
 .deck-summaryline {
-  display: flex; flex-direction: column; gap: 5px; flex: 1 1 0%; min-width: 160px;
+  display: flex; flex-direction: column; gap: var(--sp-2); flex: 1 1 0%; min-width: 160px;
 }
 
 .deck-summaryline strong {
@@ -207,11 +207,11 @@ header {
 }
 
 .deck-summaryhint span {
-  font-size: 22px; margin-left: 4px; color: rgb(41, 255, 255);
+  font-size: 22px; margin-left: var(--sp-2); color: rgb(41, 255, 255);
 }
 
 .deck-inner {
-  padding: 24px;
+  padding: var(--sp-7);
 }
 
 .deck-inner > h2 {
@@ -223,11 +223,11 @@ header {
 }
 
 .deck-visual-grid {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 16px;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: var(--sp-6);
 }
 
 .deck-tile {
-  min-width: 0px; color: inherit; text-decoration: none; display: flex; flex-direction: column; background: linear-gradient(145deg, rgb(25, 21, 27), rgb(12, 28, 35)); border: 1px solid rgb(74, 48, 55); padding: 9px; border-radius: 4px; transition: transform 0.2s, border-color 0.2s;
+  min-width: 0px; color: inherit; text-decoration: none; display: flex; flex-direction: column; background: linear-gradient(145deg, rgb(25, 21, 27), rgb(12, 28, 35)); border: 1px solid rgb(74, 48, 55); padding: var(--sp-4); border-radius: 4px; transition: transform 0.2s, border-color 0.2s;
 }
 
 .deck-tile:hover, .deck-tile:focus-visible {
@@ -243,19 +243,19 @@ header {
 }
 
 .deck-art-fallback {
-  font-weight: 700; font-size:var(--t-small); text-align: center; color: rgb(41, 255, 255); padding: 8px; letter-spacing: var(--ls-label);
+  font-weight: 700; font-size:var(--t-small); text-align: center; color: rgb(41, 255, 255); padding: var(--sp-4); letter-spacing: var(--ls-label);
 }
 
 .deck-art-fallback span {
-  display: block; font-weight: 400; font-size:var(--t-small); margin-top: 12px; line-height: var(--lh-ui); color: rgb(204, 204, 221);
+  display: block; font-weight: 400; font-size:var(--t-small); margin-top: var(--sp-5); line-height: var(--lh-ui); color: rgb(204, 204, 221);
 }
 
 .deck-name {
-  font-size:var(--t-small); line-height: var(--lh-ui); min-height: 39px; padding: 10px 1px 5px; color: rgb(239, 248, 249); font-weight: 500;
+  font-size:var(--t-small); line-height: var(--lh-ui); min-height: 39px; padding: 10px 1px var(--sp-2); color: rgb(239, 248, 249); font-weight: 500;
 }
 
 .deck-meta {
-  display: flex; justify-content: space-between; gap: 4px; align-items: center; margin-top: auto; font-size:var(--t-small); letter-spacing: var(--ls-label); color: rgb(145, 172, 177);
+  display: flex; justify-content: space-between; gap: var(--sp-2); align-items: center; margin-top: auto; font-size:var(--t-small); letter-spacing: var(--ls-label); color: rgb(145, 172, 177);
 }
 
 .deck-meta b {
@@ -271,7 +271,7 @@ header {
 }
 
 .deck-dialog-wrap {
-  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  display: flex; flex-direction: column; align-items: center; gap: var(--sp-5);
 }
 
 .deck-dialog-wrap img {
@@ -279,24 +279,24 @@ header {
 }
 
 .deck-dialog-head {
-  display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; font-size:var(--t-small);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--sp-7); width: 100%; font-size:var(--t-small);
 }
 
 @media (max-width: 650px) {
 .deck-inner {
-  padding: 12px;
+  padding: var(--sp-5);
 }
 
 .deck-collection summary {
-  padding: 15px;
+  padding: var(--sp-6);
 }
 
 .deck-visual-grid {
-  grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); gap: 9px;
+  grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); gap: var(--sp-4);
 }
 
 .deck-tile {
-  padding: 6px;
+  padding: var(--sp-3);
 }
 }
 
@@ -309,11 +309,11 @@ header {
 }
 
 .terminology-compare strong {
-  display: block; color: rgb(41, 255, 255); font-size:var(--t-lead); margin-top: 8px;
+  display: block; color: rgb(41, 255, 255); font-size:var(--t-lead); margin-top: var(--sp-4);
 }
 
 .terminology-list {
-  display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 12px; margin: 22px 0px 32px;
+  display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: var(--sp-5); margin: 22px 0px var(--sp-8);
 }
 
 .term-entry {
@@ -321,7 +321,7 @@ header {
 }
 
 .term-entry summary {
-  padding: 15px; cursor: pointer; display: flex; justify-content: space-between; gap: 12px; list-style: none; color: rgb(233, 239, 240);
+  padding: var(--sp-6); cursor: pointer; display: flex; justify-content: space-between; gap: var(--sp-5); list-style: none; color: rgb(233, 239, 240);
 }
 
 .term-entry summary::-webkit-details-marker {
@@ -333,7 +333,7 @@ header {
 }
 
 .term-entry > div {
-  border-top: 1px solid rgb(61, 35, 40); padding: 4px 16px 14px;
+  border-top: 1px solid rgb(61, 35, 40); padding: var(--sp-2) var(--sp-6) 14px;
 }
 
 .term-entry > div p {
@@ -341,7 +341,7 @@ header {
 }
 
 .term-example {
-  background: rgb(13, 36, 43); border-left: 2px solid rgb(41, 255, 255); padding: 12px; font-size:var(--t-small);
+  background: rgb(13, 36, 43); border-left: 2px solid rgb(41, 255, 255); padding: var(--sp-5); font-size:var(--t-small);
 }
 
 @media (max-width: 740px) {
@@ -351,7 +351,7 @@ header {
 }
 
 .deck-original {
-  color: rgb(145, 169, 174); font-size:var(--t-small); line-height: var(--lh-ui); padding: 0px 1px 9px; min-height: 30px; overflow-wrap: anywhere;
+  color: rgb(145, 169, 174); font-size:var(--t-small); line-height: var(--lh-ui); padding: 0px 1px var(--sp-4); min-height: 30px; overflow-wrap: anywhere;
 }
 
 .deck-tile .deck-name {
@@ -379,7 +379,7 @@ header {
 }
 
 .chapter-nav button {
-  border: 1px solid rgb(107, 56, 63); background: rgb(17, 24, 29); color: rgb(238, 240, 241); padding: 10px 13px; border-radius: 3px; min-width: 42px;
+  border: 1px solid rgb(107, 56, 63); background: rgb(17, 24, 29); color: rgb(238, 240, 241); padding: 10px var(--sp-5); border-radius: 3px; min-width: 42px;
 }
 
 .chapter-nav button[aria-current="step"] {
@@ -395,7 +395,7 @@ header {
 }
 
 .chapter-progress {
-  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 12px;
+  display: flex; justify-content: space-between; gap: var(--sp-5); flex-wrap: wrap; align-items: center; margin-bottom: var(--sp-5);
 }
 
 .chapter-learning {
@@ -403,11 +403,11 @@ header {
 }
 
 .chapter-learning h3 {
-  margin: 0px 0px 8px; color: rgb(41, 255, 255); font-size: 19px;
+  margin: 0px 0px var(--sp-4); color: rgb(41, 255, 255); font-size: 19px;
 }
 
 .chapter-learning p {
-  margin: 0px 0px 4px;
+  margin: 0px 0px var(--sp-2);
 }
 
 .chapter-quiz {
@@ -415,7 +415,7 @@ header {
 }
 
 .chapter-actions {
-  display: flex; gap: 12px; flex-wrap: wrap;
+  display: flex; gap: var(--sp-5); flex-wrap: wrap;
 }
 
 .chapter-actions .btn[disabled] {
@@ -428,11 +428,11 @@ header {
 }
 
 .chapter-nav {
-  gap: 7px;
+  gap: var(--sp-4);
 }
 
 .chapter-nav button {
-  min-width: 35px; padding: 8px 9px;
+  min-width: 35px; padding: var(--sp-4) var(--sp-4);
 }
 }
 
@@ -441,7 +441,7 @@ small {
 }
 
 #decks .deck-visual-grid {
-  grid-template-columns: repeat(5, minmax(0px, 1fr)); gap: 17px;
+  grid-template-columns: repeat(5, minmax(0px, 1fr)); gap: var(--sp-6);
 }
 
 #decks .deck-inner > h2:first-of-type + .deck-visual-grid {
@@ -449,7 +449,7 @@ small {
 }
 
 #decks .deck-tile {
-  padding: 11px; gap: 0px;
+  padding: var(--sp-5); gap: 0px;
 }
 
 #decks .deck-art {
@@ -457,11 +457,11 @@ small {
 }
 
 #decks .deck-tile .deck-name {
-  font-size:var(--t-lead); line-height: var(--lh-ui); padding: 13px 2px 5px; font-weight: 500;
+  font-size:var(--t-lead); line-height: var(--lh-ui); padding: var(--sp-5) var(--sp-1) var(--sp-2); font-weight: 500;
 }
 
 #decks .deck-tile .deck-original {
-  font-size:var(--t-body); line-height: var(--lh-ui); min-height: 0px; padding: 0px 2px 12px; margin: 0px;
+  font-size:var(--t-body); line-height: var(--lh-ui); min-height: 0px; padding: 0px var(--sp-1) var(--sp-5); margin: 0px;
 }
 
 #decks .deck-tile .deck-meta {
@@ -473,7 +473,7 @@ small {
 }
 
 #decks .deck-collection summary {
-  gap: 15px;
+  gap: var(--sp-6);
 }
 
 #decks .deck-summaryline {
@@ -516,7 +516,7 @@ small {
 }
 
 #decks .deck-tile {
-  padding: 7px;
+  padding: var(--sp-4);
 }
 
 #decks .deck-tile .deck-name {
@@ -569,7 +569,7 @@ small {
 }
 
 #deckImageDialog .deck-popup-titles {
-  display: flex; flex-direction: column; gap: 5px; flex: 1 1 0%; min-width: 0px;
+  display: flex; flex-direction: column; gap: var(--sp-2); flex: 1 1 0%; min-width: 0px;
 }
 
 #deckImageDialog #deckDialogTitle {
@@ -585,7 +585,7 @@ small {
 }
 
 #rules .terminology-list {
-  display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); align-items: start; gap: 16px;
+  display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); align-items: start; gap: var(--sp-6);
 }
 
 #rules .term-column {
@@ -627,11 +627,11 @@ small {
 }
 
 #learn .lesson-journey {
-  margin: 0px 0px 18px; padding: 17px 18px; border: 1px solid rgb(54, 99, 106); background: linear-gradient(110deg, rgb(13, 36, 43), rgb(17, 27, 33));
+  margin: 0px 0px 18px; padding: var(--sp-6) 18px; border: 1px solid rgb(54, 99, 106); background: linear-gradient(110deg, rgb(13, 36, 43), rgb(17, 27, 33));
 }
 
 #learn .lesson-journey-row {
-  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 13px;
+  display: flex; justify-content: space-between; align-items: center; gap: var(--sp-5); flex-wrap: wrap; margin-bottom: var(--sp-5);
 }
 
 #learn .lesson-journey-row strong {
@@ -651,11 +651,11 @@ small {
 }
 
 #learn .lesson-progress-dots {
-  display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-top: 12px;
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--sp-4); margin-top: var(--sp-5);
 }
 
 #learn .lesson-progress-dots span {
-  display: grid; place-items: center; padding: 7px 2px; border: 1px solid rgb(75, 98, 105); background: rgb(16, 29, 36); color: rgb(170, 190, 195); font-size:var(--t-small);
+  display: grid; place-items: center; padding: var(--sp-4) var(--sp-1); border: 1px solid rgb(75, 98, 105); background: rgb(16, 29, 36); color: rgb(170, 190, 195); font-size:var(--t-small);
 }
 
 #learn .lesson-progress-dots span.done {
@@ -671,7 +671,7 @@ small {
 }
 
 #learn #labStage > .progress {
-  height: 8px; margin: 8px 0px 20px;
+  height: 8px; margin: var(--sp-4) 0px 20px;
 }
 
 #learn #labStage > .progress span {
@@ -679,7 +679,7 @@ small {
 }
 
 #learn .lesson-current-status {
-  font-size:var(--t-small); color: rgb(189, 205, 211); margin: 0px 0px 12px;
+  font-size:var(--t-small); color: rgb(189, 205, 211); margin: 0px 0px var(--sp-5);
 }
 
 @keyframes nctHandShuffle {
@@ -703,7 +703,7 @@ small {
 }
 
 #learn #labStage > .progress {
-  height: 9px; margin: 12px 0px 24px; border-radius: 8px; overflow: hidden;
+  height: 9px; margin: var(--sp-5) 0px var(--sp-7); border-radius: 8px; overflow: hidden;
 }
 
 #learn #labStage > .progress span {
@@ -719,11 +719,11 @@ small {
 }
 
 .card-preview-dialog .deck-dialog-head {
-  display: flex; align-items: flex-start; justify-content: space-between; gap: 15px; width: 100%; flex: 0 0 auto;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-6); width: 100%; flex: 0 0 auto;
 }
 
 .card-preview-dialog .deck-popup-titles {
-  flex: 1 1 0%; min-width: 0px; display: flex; flex-direction: column; gap: 4px;
+  flex: 1 1 0%; min-width: 0px; display: flex; flex-direction: column; gap: var(--sp-2);
 }
 
 .card-preview-dialog #deckDialogTitle {
@@ -752,7 +752,7 @@ small {
 
 @media (max-width: 650px) {
 .card-preview-dialog {
-  width: calc(-16px + 100vw); max-width: calc(-16px + 100vw); max-height: calc(100dvh - 16px); padding: 12px;
+  width: calc(-16px + 100vw); max-width: calc(-16px + 100vw); max-height: calc(100dvh - 16px); padding: var(--sp-5);
 }
 
 .card-preview-dialog .deck-dialog-wrap {
@@ -802,11 +802,11 @@ small {
 }
 
 #decks .card-guide-tabs {
-  display: flex; gap: 10px; flex-wrap: wrap; margin: 24px 0px 18px;
+  display: flex; gap: 10px; flex-wrap: wrap; margin: var(--sp-7) 0px 18px;
 }
 
 #decks .card-guide-tabs button {
-  padding: 13px 17px; background: rgb(14, 26, 32); border: 1px solid rgb(70, 96, 106); color: rgb(198, 217, 221); font-size:var(--t-small); cursor: pointer; border-radius: 4px;
+  padding: var(--sp-5) var(--sp-6); background: rgb(14, 26, 32); border: 1px solid rgb(70, 96, 106); color: rgb(198, 217, 221); font-size:var(--t-small); cursor: pointer; border-radius: 4px;
 }
 
 #decks .card-guide-tabs button[aria-selected="true"] {
@@ -818,11 +818,11 @@ small {
 }
 
 #decks .beta-browser-intro {
-  display: flex; justify-content: space-between; align-items: center; gap: 14px; margin: 12px 0px 14px;
+  display: flex; justify-content: space-between; align-items: center; gap: 14px; margin: var(--sp-5) 0px 14px;
 }
 
 #decks .beta-browser-intro h2 {
-  font-size: 23px; margin: 0px 0px 5px;
+  font-size: 23px; margin: 0px 0px var(--sp-2);
 }
 
 #decks .beta-browser-intro p {
@@ -834,27 +834,27 @@ small {
 }
 
 #decks .beta-data-note {
-  border-left: 2px solid rgb(248, 80, 74); background: rgb(21, 29, 33); padding: 12px 16px; font-size:var(--t-small); line-height: var(--lh-read); color: rgb(175, 196, 201);
+  border-left: 2px solid rgb(248, 80, 74); background: rgb(21, 29, 33); padding: var(--sp-5) var(--sp-6); font-size:var(--t-small); line-height: var(--lh-read); color: rgb(175, 196, 201);
 }
 
 #decks .beta-filters {
-  display: grid; grid-template-columns: minmax(210px, 2fr) repeat(2, minmax(145px, 1fr)); gap: 12px; margin: 20px 0px;
+  display: grid; grid-template-columns: minmax(210px, 2fr) repeat(2, minmax(145px, 1fr)); gap: var(--sp-5); margin: 20px 0px;
 }
 
 #decks .beta-filters label {
-  display: flex; flex-direction: column; gap: 7px; font-size:var(--t-small); color: rgb(171, 196, 201);
+  display: flex; flex-direction: column; gap: var(--sp-4); font-size:var(--t-small); color: rgb(171, 196, 201);
 }
 
 #decks .beta-filters input, #decks .beta-filters select {
-  width: 100%; min-height: 44px; border: 1px solid rgb(66, 96, 106); background: rgb(10, 27, 34); color: rgb(239, 248, 249); border-radius: 4px; padding: 10px 12px; font-size:var(--t-small);
+  width: 100%; min-height: 44px; border: 1px solid rgb(66, 96, 106); background: rgb(10, 27, 34); color: rgb(239, 248, 249); border-radius: 4px; padding: 10px var(--sp-5); font-size:var(--t-small);
 }
 
 #decks .beta-results {
-  display: grid; grid-template-columns: repeat(5, minmax(0px, 1fr)); gap: 16px; margin: 20px 0px;
+  display: grid; grid-template-columns: repeat(5, minmax(0px, 1fr)); gap: var(--sp-6); margin: 20px 0px;
 }
 
 #decks .beta-tile {
-  appearance: none; display: flex; flex-direction: column; align-items: stretch; text-align: left; gap: 5px; min-width: 0px; padding: 9px; background: linear-gradient(150deg, rgb(25, 22, 29), rgb(12, 29, 34)); border: 1px solid rgb(74, 48, 55); border-radius: 4px; cursor: pointer; color: rgb(239, 248, 249);
+  appearance: none; display: flex; flex-direction: column; align-items: stretch; text-align: left; gap: var(--sp-2); min-width: 0px; padding: var(--sp-4); background: linear-gradient(150deg, rgb(25, 22, 29), rgb(12, 29, 34)); border: 1px solid rgb(74, 48, 55); border-radius: 4px; cursor: pointer; color: rgb(239, 248, 249);
 }
 
 #decks .beta-tile:hover, #decks .beta-tile:focus-visible {
@@ -874,11 +874,11 @@ small {
 }
 
 #decks .beta-art-fallback {
-  font-size:var(--t-small); color: rgb(157, 191, 196); text-align: center; padding: 6px;
+  font-size:var(--t-small); color: rgb(157, 191, 196); text-align: center; padding: var(--sp-3);
 }
 
 #decks .beta-card-title {
-  font-size:var(--t-lead); line-height: var(--lh-ui); margin-top: 7px; overflow-wrap: anywhere; font-weight: 500;
+  font-size:var(--t-lead); line-height: var(--lh-ui); margin-top: var(--sp-4); overflow-wrap: anywhere; font-weight: 500;
 }
 
 #decks .beta-card-english {
@@ -886,7 +886,7 @@ small {
 }
 
 #decks .beta-card-meta {
-  display: flex; justify-content: space-between; gap: 6px; align-items: center; margin-top: auto; padding-top: 8px; font-size:var(--t-small); color: rgb(171, 193, 199);
+  display: flex; justify-content: space-between; gap: var(--sp-3); align-items: center; margin-top: auto; padding-top: var(--sp-4); font-size:var(--t-small); color: rgb(171, 193, 199);
 }
 
 #decks .beta-card-meta b {
@@ -894,11 +894,11 @@ small {
 }
 
 #decks .beta-pages {
-  display: flex; justify-content: center; align-items: center; gap: 18px; margin: 26px 0px 15px;
+  display: flex; justify-content: center; align-items: center; gap: 18px; margin: 26px 0px var(--sp-6);
 }
 
 #decks .beta-pages button {
-  background: rgb(18, 30, 35); border: 1px solid rgb(69, 96, 106); border-radius: 4px; color: rgb(231, 240, 242); padding: 10px 15px; font-size:var(--t-small); cursor: pointer;
+  background: rgb(18, 30, 35); border: 1px solid rgb(69, 96, 106); border-radius: 4px; color: rgb(231, 240, 242); padding: 10px var(--sp-6); font-size:var(--t-small); cursor: pointer;
 }
 
 #decks .beta-pages button:disabled {
@@ -933,7 +933,7 @@ small {
 }
 
 #decks .beta-tile {
-  padding: 7px;
+  padding: var(--sp-4);
 }
 
 #decks .beta-card-title {
@@ -952,11 +952,11 @@ small {
 }
 
 #decks .beta-detail-panel {
-  margin: 24px 0px; background: rgb(11, 23, 29); border-width: 1px 1px 1px 3px; border-style: solid; border-color: rgb(56, 105, 118) rgb(56, 105, 118) rgb(56, 105, 118) rgb(41, 255, 255); border-image: none; border-radius: 6px; scroll-margin-top: 18px;
+  margin: var(--sp-7) 0px; background: rgb(11, 23, 29); border-width: 1px 1px 1px 3px; border-style: solid; border-color: rgb(56, 105, 118) rgb(56, 105, 118) rgb(56, 105, 118) rgb(41, 255, 255); border-image: none; border-radius: 6px; scroll-margin-top: 18px;
 }
 
 #decks .beta-detail-header {
-  display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid rgb(51, 71, 78); padding: 10px 18px; color: rgb(41, 255, 255); font-size:var(--t-small); letter-spacing: var(--ls-label);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--sp-6); border-bottom: 1px solid rgb(51, 71, 78); padding: 10px 18px; color: rgb(41, 255, 255); font-size:var(--t-small); letter-spacing: var(--ls-label);
 }
 
 #decks .beta-detail-header button {
@@ -964,7 +964,7 @@ small {
 }
 
 #decks .beta-detail-body {
-  display: grid; grid-template-columns: minmax(180px, 250px) minmax(0px, 1fr); align-items: start; gap: 24px; padding: 22px;
+  display: grid; grid-template-columns: minmax(180px, 250px) minmax(0px, 1fr); align-items: start; gap: var(--sp-7); padding: 22px;
 }
 
 #decks .beta-detail-art img {
@@ -972,11 +972,11 @@ small {
 }
 
 #decks .beta-detail-title {
-  font-size: 26px; font-weight: 500; margin: 0px 0px 5px;
+  font-size: 26px; font-weight: 500; margin: 0px 0px var(--sp-2);
 }
 
 #decks .beta-detail-english {
-  font-size:var(--t-body); color: rgb(185, 201, 207); margin: 0px 0px 9px;
+  font-size:var(--t-body); color: rgb(185, 201, 207); margin: 0px 0px var(--sp-4);
 }
 
 #decks .beta-detail-meta {
@@ -984,7 +984,7 @@ small {
 }
 
 #decks .beta-detail-copy h4 {
-  font-size:var(--t-lead); font-weight: 600; color: rgb(237, 247, 249); margin: 0px 0px 11px;
+  font-size:var(--t-lead); font-weight: 600; color: rgb(237, 247, 249); margin: 0px 0px var(--sp-5);
 }
 
 #decks .beta-ability-text {
@@ -992,7 +992,7 @@ small {
 }
 
 #decks .beta-detail-note {
-  font-size:var(--t-small); line-height: var(--lh-body); color: rgb(168, 190, 197); margin: 0px 0px 16px;
+  font-size:var(--t-small); line-height: var(--lh-body); color: rgb(168, 190, 197); margin: 0px 0px var(--sp-6);
 }
 
 #decks .beta-detail-links {
@@ -1008,7 +1008,7 @@ small {
 }
 
 #decks .beta-translation-tag, #decks .beta-translation-pending {
-  display: block; font-size:var(--t-small); line-height: var(--lh-ui); margin-top: 5px;
+  display: block; font-size:var(--t-small); line-height: var(--lh-ui); margin-top: var(--sp-2);
 }
 
 #decks .beta-translation-tag {
@@ -1021,7 +1021,7 @@ small {
 
 @media (max-width: 650px) {
 #decks .beta-detail-body {
-  grid-template-columns: 1fr; gap: 16px; padding: 16px;
+  grid-template-columns: 1fr; gap: var(--sp-6); padding: var(--sp-6);
 }
 
 #decks .beta-detail-art {
@@ -1050,7 +1050,7 @@ small {
 }
 
 #decks #betaCardDetail .beta-detail-header {
-  flex: 0 0 auto; border-bottom: 1px solid rgb(51, 71, 78); padding: 10px 16px;
+  flex: 0 0 auto; border-bottom: 1px solid rgb(51, 71, 78); padding: 10px var(--sp-6);
 }
 
 #decks #betaCardDetail .beta-detail-header strong:focus {
@@ -1100,7 +1100,7 @@ small {
 }
 
 #decks #betaCardDetail .beta-detail-header {
-  background: rgb(11, 25, 31); padding: 10px 17px;
+  background: rgb(11, 25, 31); padding: 10px var(--sp-6);
 }
 
 #decks #betaCardDetail .beta-detail-header strong {
@@ -1108,7 +1108,7 @@ small {
 }
 
 #decks #betaCardDetail .beta-detail-body {
-  grid-template-columns: minmax(240px, 360px) minmax(0px, 1fr); gap: 30px; padding: 24px; align-items: start;
+  grid-template-columns: minmax(240px, 360px) minmax(0px, 1fr); gap: 30px; padding: var(--sp-7); align-items: start;
 }
 
 #decks #betaCardDetail .beta-detail-art {
@@ -1128,11 +1128,11 @@ small {
 }
 
 #decks #betaCardDetail .beta-detail-eyebrow {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin: 0px 0px 14px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-4); margin: 0px 0px 14px;
 }
 
 #decks #betaCardDetail .beta-detail-number, #decks #betaCardDetail .beta-detail-rarity {
-  display: inline-flex; align-items: center; font-size:var(--t-small); line-height: var(--lh-ui); border: 1px solid rgb(83, 105, 113); padding: 5px 9px; border-radius: 3px; color: rgb(186, 215, 221); letter-spacing: var(--ls-label);
+  display: inline-flex; align-items: center; font-size:var(--t-small); line-height: var(--lh-ui); border: 1px solid rgb(83, 105, 113); padding: var(--sp-2) var(--sp-4); border-radius: 3px; color: rgb(186, 215, 221); letter-spacing: var(--ls-label);
 }
 
 #decks #betaCardDetail .beta-detail-rarity {
@@ -1140,11 +1140,11 @@ small {
 }
 
 #decks #betaCardDetail .beta-detail-title {
-  font-size: clamp(23px, 2.4vw, 30px); line-height: var(--lh-ui); margin: 0px 0px 6px; overflow-wrap: anywhere; font-weight: 500;
+  font-size: clamp(23px, 2.4vw, 30px); line-height: var(--lh-ui); margin: 0px 0px var(--sp-3); overflow-wrap: anywhere; font-weight: 500;
 }
 
 #decks #betaCardDetail .beta-detail-english {
-  margin: 0px 0px 9px; font-size:var(--t-lead); line-height: var(--lh-body); color: rgb(181, 197, 204); overflow-wrap: anywhere;
+  margin: 0px 0px var(--sp-4); font-size:var(--t-lead); line-height: var(--lh-body); color: rgb(181, 197, 204); overflow-wrap: anywhere;
 }
 
 #decks #betaCardDetail .beta-detail-set {
@@ -1156,7 +1156,7 @@ small {
 }
 
 #decks #betaCardDetail .beta-detail-stat {
-  display: flex; flex-direction: column; gap: 5px; align-items: center; padding: 10px 6px; border: 1px solid rgb(59, 86, 96); border-radius: 5px; background: rgb(17, 31, 37);
+  display: flex; flex-direction: column; gap: var(--sp-2); align-items: center; padding: 10px var(--sp-3); border: 1px solid rgb(59, 86, 96); border-radius: 5px; background: rgb(17, 31, 37);
 }
 
 #decks #betaCardDetail .beta-detail-stat small {
@@ -1168,7 +1168,7 @@ small {
 }
 
 #decks #betaCardDetail .beta-detail-effect {
-  border-top: 1px solid rgb(48, 68, 75); padding-top: 18px; margin-top: 4px;
+  border-top: 1px solid rgb(48, 68, 75); padding-top: 18px; margin-top: var(--sp-2);
 }
 
 #decks #betaCardDetail .beta-detail-effect h4 {
@@ -1180,7 +1180,7 @@ small {
 }
 
 #decks #betaCardDetail .beta-detail-links {
-  border-top: 1px solid rgb(40, 60, 68); padding-top: 16px; margin-top: 2px;
+  border-top: 1px solid rgb(40, 60, 68); padding-top: var(--sp-6); margin-top: var(--sp-1);
 }
 
 @media (max-width: 650px) {
@@ -1189,7 +1189,7 @@ small {
 }
 
 #decks #betaCardDetail .beta-detail-body {
-  grid-template-columns: minmax(0px, 1fr); gap: 17px; padding: 15px 14px 22px;
+  grid-template-columns: minmax(0px, 1fr); gap: var(--sp-6); padding: var(--sp-6) 14px 22px;
 }
 
 #decks #betaCardDetail .beta-detail-art {
@@ -1209,7 +1209,7 @@ small {
 }
 
 #decks #betaCardDetail .beta-detail-stats {
-  margin: 15px 0px;
+  margin: var(--sp-6) 0px;
 }
 }
 
@@ -1218,7 +1218,7 @@ small {
 }
 
 #decks #betaCardDetail .beta-detail-header {
-  background: transparent; border-bottom: 0px; padding: 12px 15px 0px 18px; min-height: 54px; gap: 10px;
+  background: transparent; border-bottom: 0px; padding: var(--sp-5) var(--sp-6) 0px 18px; min-height: 54px; gap: 10px;
 }
 
 #decks #betaCardDetail .beta-detail-header strong {
@@ -1254,7 +1254,7 @@ small {
 }
 
 #decks #betaCardDetail .beta-card-identity {
-  display: grid; grid-template-columns: 6px minmax(0px, 1fr); gap: 12px; align-items: start;
+  display: grid; grid-template-columns: 6px minmax(0px, 1fr); gap: var(--sp-5); align-items: start;
 }
 
 #decks #betaCardDetail .beta-title-accent {
@@ -1266,7 +1266,7 @@ small {
 }
 
 #decks #betaCardDetail .beta-detail-title {
-  font-size: clamp(23px, 3.4vw, 32px); font-weight: 500; line-height: var(--lh-ui); margin: 0px 0px 8px; letter-spacing: 0; overflow-wrap: anywhere;
+  font-size: clamp(23px, 3.4vw, 32px); font-weight: 500; line-height: var(--lh-ui); margin: 0px 0px var(--sp-4); letter-spacing: 0; overflow-wrap: anywhere;
 }
 
 #decks #betaCardDetail .beta-detail-english {
@@ -1274,11 +1274,11 @@ small {
 }
 
 #decks #betaCardDetail .beta-detail-eyebrow {
-  grid-column: 2; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0px;
+  grid-column: 2; display: flex; flex-wrap: wrap; gap: var(--sp-4); align-items: center; margin: 0px;
 }
 
 #decks #betaCardDetail .beta-detail-rarity, #decks #betaCardDetail .beta-detail-number {
-  padding: 6px 10px; border-radius: 3px; border: 1px solid rgb(213, 175, 83); color: rgb(247, 207, 109); background: rgb(25, 25, 18); font-size:var(--t-small); line-height: var(--lh-title); letter-spacing: var(--ls-label); font-weight: 600;
+  padding: var(--sp-3) 10px; border-radius: 3px; border: 1px solid rgb(213, 175, 83); color: rgb(247, 207, 109); background: rgb(25, 25, 18); font-size:var(--t-small); line-height: var(--lh-title); letter-spacing: var(--ls-label); font-weight: 600;
 }
 
 #decks #betaCardDetail .beta-detail-number {
@@ -1290,7 +1290,7 @@ small {
 }
 
 #decks #betaCardDetail .beta-detail-stat {
-  min-width: 0px; min-height: 76px; padding: 10px 7px; border: 1px solid rgb(215, 52, 73); border-radius: 7px 2px; background: linear-gradient(140deg, rgb(36, 23, 31), rgb(16, 25, 34)); box-shadow: rgba(248, 80, 74, 0.086) 0px 1px 0px inset; gap: 6px;
+  min-width: 0px; min-height: 76px; padding: 10px var(--sp-4); border: 1px solid rgb(215, 52, 73); border-radius: 7px 2px; background: linear-gradient(140deg, rgb(36, 23, 31), rgb(16, 25, 34)); box-shadow: rgba(248, 80, 74, 0.086) 0px 1px 0px inset; gap: var(--sp-3);
 }
 
 #decks #betaCardDetail .beta-detail-stat small {
@@ -1302,11 +1302,11 @@ small {
 }
 
 #decks #betaCardDetail .beta-detail-effect {
-  margin: 0px; padding: 16px 17px 18px; border: 1px solid rgb(41, 255, 255); border-radius: 7px 2px; background: linear-gradient(125deg, rgba(6, 54, 60, 0.27), rgba(7, 16, 21, 0.9)); box-shadow: rgba(41, 255, 255, 0.05) 0px 0px 16px inset;
+  margin: 0px; padding: var(--sp-6) var(--sp-6) 18px; border: 1px solid rgb(41, 255, 255); border-radius: 7px 2px; background: linear-gradient(125deg, rgba(6, 54, 60, 0.27), rgba(7, 16, 21, 0.9)); box-shadow: rgba(41, 255, 255, 0.05) 0px 0px 16px inset;
 }
 
 #decks #betaCardDetail .beta-detail-effect h4 {
-  display: inline-block; margin: 0px 0px 12px; padding: 3px 13px 5px; border-bottom: 2px solid rgb(41, 255, 255); font-size:var(--t-lead); font-weight: 600; color: rgb(41, 255, 255); letter-spacing: var(--ls-label);
+  display: inline-block; margin: 0px 0px var(--sp-5); padding: var(--sp-2) var(--sp-5) var(--sp-2); border-bottom: 2px solid rgb(41, 255, 255); font-size:var(--t-lead); font-weight: 600; color: rgb(41, 255, 255); letter-spacing: var(--ls-label);
 }
 
 #decks #betaCardDetail .beta-ability-text {
@@ -1318,7 +1318,7 @@ small {
 }
 
 #decks #betaCardDetail .beta-detail-links a {
-  font-size:var(--t-small); text-decoration: underline; text-underline-offset: 4px; padding: 4px 13px; color: rgb(41, 255, 255);
+  font-size:var(--t-small); text-decoration: underline; text-underline-offset: 4px; padding: var(--sp-2) var(--sp-5); color: rgb(41, 255, 255);
 }
 
 #decks #betaCardDetail .beta-detail-links a + a {
@@ -1331,11 +1331,11 @@ small {
 }
 
 #decks #betaCardDetail .beta-detail-body {
-  grid-template-columns: none; padding: 6px 15px 22px; gap: 20px;
+  grid-template-columns: none; padding: var(--sp-3) var(--sp-6) 22px; gap: 20px;
 }
 
 #decks #betaCardDetail .beta-detail-header {
-  padding: 9px 12px 0px 15px;
+  padding: var(--sp-4) var(--sp-5) 0px var(--sp-6);
 }
 
 #decks #betaCardDetail .beta-detail-art {
@@ -1343,7 +1343,7 @@ small {
 }
 
 #decks #betaCardDetail .beta-detail-copy {
-  gap: 17px;
+  gap: var(--sp-6);
 }
 
 #decks #betaCardDetail .beta-detail-title {
@@ -1359,11 +1359,11 @@ small {
 }
 
 #decks #betaCardDetail .beta-detail-effect {
-  padding: 13px 14px 16px;
+  padding: var(--sp-5) 14px var(--sp-6);
 }
 
 #decks #betaCardDetail .beta-detail-links a {
-  padding: 7px 10px;
+  padding: var(--sp-4) 10px;
 }
 }
 
@@ -1386,7 +1386,7 @@ small {
 }
 
 #decks #betaCardDetail .beta-card-identity {
-  grid-template-columns: 7px minmax(0px, 1fr) auto; gap: 12px; align-items: start;
+  grid-template-columns: 7px minmax(0px, 1fr) auto; gap: var(--sp-5); align-items: start;
 }
 
 #decks #betaCardDetail .beta-title-accent {
@@ -1406,11 +1406,11 @@ small {
 }
 
 #decks #betaCardDetail .beta-detail-eyebrow {
-  grid-area: 1 / 3; margin: 0px; max-width: 205px; justify-content: flex-end; align-items: flex-start; gap: 5px;
+  grid-area: 1 / 3; margin: 0px; max-width: 205px; justify-content: flex-end; align-items: flex-start; gap: var(--sp-2);
 }
 
 #decks #betaCardDetail .beta-detail-eyebrow span {
-  font-size:var(--t-small); padding: 5px 8px; border-radius: 5px 2px; font-weight: 500; white-space: nowrap;
+  font-size:var(--t-small); padding: var(--sp-2) var(--sp-4); border-radius: 5px 2px; font-weight: 500; white-space: nowrap;
 }
 
 #decks #betaCardDetail .beta-detail-eyebrow .beta-chip-red {
@@ -1442,7 +1442,7 @@ small {
 }
 
 #decks #betaCardDetail .beta-detail-stats {
-  gap: 11px;
+  gap: var(--sp-5);
 }
 
 #decks #betaCardDetail .beta-detail-stat {
@@ -1467,7 +1467,7 @@ small {
 
 @media (max-width: 650px) {
 #decks #betaCardDetail .beta-detail-body {
-  gap: 20px; padding: 8px 16px 24px;
+  gap: 20px; padding: var(--sp-4) var(--sp-6) var(--sp-7);
 }
 
 #decks #betaCardDetail .beta-detail-art {
@@ -1475,7 +1475,7 @@ small {
 }
 
 #decks #betaCardDetail .beta-card-identity {
-  grid-template-columns: 6px minmax(0px, 1fr); gap: 11px;
+  grid-template-columns: 6px minmax(0px, 1fr); gap: var(--sp-5);
 }
 
 #decks #betaCardDetail .beta-card-names {
@@ -1495,11 +1495,11 @@ small {
 }
 
 #decks #betaCardDetail .beta-detail-stats {
-  gap: 9px;
+  gap: var(--sp-4);
 }
 
 #decks #betaCardDetail .beta-detail-stat {
-  min-height: 77px; padding: 8px 4px;
+  min-height: 77px; padding: var(--sp-4) var(--sp-2);
 }
 
 #decks #betaCardDetail .beta-detail-stat strong {
@@ -1507,7 +1507,7 @@ small {
 }
 
 #decks #betaCardDetail .beta-detail-effect {
-  padding: 16px 14px 20px;
+  padding: var(--sp-6) 14px 20px;
 }
 
 #decks #betaCardDetail .beta-ability-text {
@@ -1540,7 +1540,7 @@ small {
 }
 
 #decks #betaCardDetail .beta-card-identity {
-  grid-template-columns: 7px minmax(0px, 1fr); gap: 12px; align-items: start;
+  grid-template-columns: 7px minmax(0px, 1fr); gap: var(--sp-5); align-items: start;
 }
 
 #decks #betaCardDetail .beta-card-names {
@@ -1552,7 +1552,7 @@ small {
 }
 
 #decks #betaCardDetail .beta-card-kind {
-  color: var(--card-accent); font-size:var(--t-body); line-height: var(--lh-ui); font-weight: 500; letter-spacing: var(--ls-label); margin: 13px 0px 0px; padding: 0px; background: none; border: 0px; box-shadow: none;
+  color: var(--card-accent); font-size:var(--t-body); line-height: var(--lh-ui); font-weight: 500; letter-spacing: var(--ls-label); margin: var(--sp-5) 0px 0px; padding: 0px; background: none; border: 0px; box-shadow: none;
 }
 
 #decks #betaCardDetail .beta-detail-header button {
@@ -1568,7 +1568,7 @@ small {
 }
 
 #decks #betaCardDetail .beta-detail-stats {
-  gap: 11px;
+  gap: var(--sp-5);
 }
 
 #decks #betaCardDetail .beta-detail-stat {
@@ -1580,11 +1580,11 @@ small {
 }
 
 #decks #betaCardDetail .beta-detail-effect {
-  border: 0px; border-radius: 0px; padding: 12px 0px 0px; margin: 0px; background: none; box-shadow: none;
+  border: 0px; border-radius: 0px; padding: var(--sp-5) 0px 0px; margin: 0px; background: none; box-shadow: none;
 }
 
 #decks #betaCardDetail .beta-detail-effect h4 {
-  display: block; border: 0px; padding: 0px; margin: 0px 0px 11px; color: rgb(255, 255, 255); font-size:var(--t-lead); font-weight: 500; letter-spacing: 0;
+  display: block; border: 0px; padding: 0px; margin: 0px 0px var(--sp-5); color: rgb(255, 255, 255); font-size:var(--t-lead); font-weight: 500; letter-spacing: 0;
 }
 
 #decks #betaCardDetail .beta-ability-text {
@@ -1613,11 +1613,11 @@ small {
 }
 
 #decks #betaCardDetail .beta-card-kind {
-  font-size:var(--t-small); margin-top: 11px;
+  font-size:var(--t-small); margin-top: var(--sp-5);
 }
 
 #decks #betaCardDetail .beta-detail-effect {
-  padding: 7px 0px 0px;
+  padding: var(--sp-4) 0px 0px;
 }
 
 #decks #betaCardDetail .beta-detail-effect h4 {
@@ -1646,7 +1646,7 @@ small {
 }
 
 #decks #betaCardDetail .beta-detail-stats {
-  gap: 9px; margin: 0px;
+  gap: var(--sp-4); margin: 0px;
 }
 
 #decks #betaCardDetail .beta-detail-stat {
@@ -1684,7 +1684,7 @@ small {
 }
 
 #decks .beta-page-jump select {
-  background: rgb(18, 30, 35); border: 1px solid rgb(69, 96, 106); border-radius: 4px; color: rgb(231, 240, 242); padding: 10px 8px; font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size:var(--t-small); max-width: 105px;
+  background: rgb(18, 30, 35); border: 1px solid rgb(69, 96, 106); border-radius: 4px; color: rgb(231, 240, 242); padding: 10px var(--sp-4); font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size:var(--t-small); max-width: 105px;
 }
 
 #decks .beta-pages {
@@ -1700,7 +1700,7 @@ small {
 }
 
 #decks .beta-page-center {
-  display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0px;
+  display: flex; align-items: center; justify-content: center; gap: var(--sp-4); min-width: 0px;
 }
 
 #decks .beta-page-center select {
@@ -1708,7 +1708,7 @@ small {
 }
 
 #decks .beta-pages button {
-  white-space: nowrap; padding: 10px 11px;
+  white-space: nowrap; padding: 10px var(--sp-5);
 }
 
 #decks .beta-page-center span {
@@ -1717,19 +1717,19 @@ small {
 
 @media (max-width: 430px) {
 #decks .beta-pages {
-  gap: 7px;
+  gap: var(--sp-4);
 }
 
 #decks .beta-page-center {
-  gap: 5px;
+  gap: var(--sp-2);
 }
 
 #decks .beta-page-center select {
-  width: 76px; padding: 10px 3px; font-size:var(--t-small);
+  width: 76px; padding: 10px var(--sp-2); font-size:var(--t-small);
 }
 
 #decks .beta-pages button {
-  padding: 10px 7px; font-size:var(--t-small);
+  padding: 10px var(--sp-4); font-size:var(--t-small);
 }
 
 #decks .beta-page-center span {
@@ -1738,7 +1738,7 @@ small {
 }
 
 #decks .beta-pages {
-  display: grid; grid-template-columns: minmax(0px, 1fr) auto minmax(0px, 1fr); gap: 12px; align-items: center; max-width: 680px; margin: 30px auto 18px;
+  display: grid; grid-template-columns: minmax(0px, 1fr) auto minmax(0px, 1fr); gap: var(--sp-5); align-items: center; max-width: 680px; margin: 30px auto 18px;
 }
 
 #decks .beta-pages > button {
@@ -1754,7 +1754,7 @@ small {
 }
 
 #decks .beta-page-center {
-  display: flex; align-items: center; justify-content: center; gap: 9px; white-space: nowrap;
+  display: flex; align-items: center; justify-content: center; gap: var(--sp-4); white-space: nowrap;
 }
 
 #decks .beta-page-select-wrap {
@@ -1779,19 +1779,19 @@ small {
 
 @media (max-width: 470px) {
 #decks .beta-pages {
-  gap: 7px;
+  gap: var(--sp-4);
 }
 
 #decks .beta-pages > button {
-  font-size:var(--t-small); padding: 9px; min-height: 44px;
+  font-size:var(--t-small); padding: var(--sp-4); min-height: 44px;
 }
 
 #decks .beta-page-center {
-  gap: 5px;
+  gap: var(--sp-2);
 }
 
 #decks .beta-page-center select {
-  min-width: 83px; width: 83px; min-height: 44px; font-size:var(--t-small); padding: 9px 23px 9px 9px;
+  min-width: 83px; width: 83px; min-height: 44px; font-size:var(--t-small); padding: var(--sp-4) 23px var(--sp-4) var(--sp-4);
 }
 
 #decks .beta-page-select-wrap::after {
@@ -1830,11 +1830,11 @@ small {
 }
 
 #decks .deck-visual-grid {
-  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: var(--sp-6);
 }
 
 #decks .deck-tile {
-  gap: 5px; padding: 9px; background: linear-gradient(150deg, rgb(25, 22, 29), rgb(12, 29, 34)); border: 1px solid rgb(74, 48, 55); border-radius: 4px; color: rgb(239, 248, 249);
+  gap: var(--sp-2); padding: var(--sp-4); background: linear-gradient(150deg, rgb(25, 22, 29), rgb(12, 29, 34)); border: 1px solid rgb(74, 48, 55); border-radius: 4px; color: rgb(239, 248, 249);
 }
 
 #decks .deck-tile:hover, #decks .deck-tile:focus-visible {
@@ -1846,7 +1846,7 @@ small {
 }
 
 #decks .deck-tile .deck-name {
-  font-size:var(--t-lead); line-height: var(--lh-ui); margin-top: 7px; font-weight: 500; overflow-wrap: anywhere;
+  font-size:var(--t-lead); line-height: var(--lh-ui); margin-top: var(--sp-4); font-weight: 500; overflow-wrap: anywhere;
 }
 
 #decks .deck-tile .deck-original {
@@ -1854,7 +1854,7 @@ small {
 }
 
 #decks .deck-tile .deck-meta {
-  display: flex; justify-content: space-between; gap: 6px; align-items: center; margin-top: auto; padding-top: 8px; font-size:var(--t-small); color: rgb(171, 193, 199);
+  display: flex; justify-content: space-between; gap: var(--sp-3); align-items: center; margin-top: auto; padding-top: var(--sp-4); font-size:var(--t-small); color: rgb(171, 193, 199);
 }
 
 #decks .deck-tile .deck-meta b {
@@ -1863,11 +1863,11 @@ small {
 
 @media (max-width: 650px) {
 #decks .deck-visual-grid {
-  grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 9px;
+  grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: var(--sp-4);
 }
 
 #decks .deck-tile {
-  padding: 6px;
+  padding: var(--sp-3);
 }
 }
 
@@ -1877,15 +1877,15 @@ small {
 
 @media (max-width: 650px) {
 #decks #starterDeckGallery .deck-collection {
-  margin: 12px 0px 16px;
+  margin: var(--sp-5) 0px var(--sp-6);
 }
 
 #decks #starterDeckGallery .deck-collection summary {
-  padding: 13px 15px; gap: 10px;
+  padding: var(--sp-5) var(--sp-6); gap: 10px;
 }
 
 #decks #starterDeckGallery .deck-summaryline {
-  gap: 2px;
+  gap: var(--sp-1);
 }
 
 #decks #starterDeckGallery .deck-summaryline small {
@@ -1899,7 +1899,7 @@ small {
 
 @media (max-width: 700px) {
 #decks .beta-browser-intro {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 12px 0px 14px;
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-3); margin: var(--sp-5) 0px 14px;
 }
 
 #decks .beta-browser-intro h2 {
@@ -1916,7 +1916,7 @@ small {
 }
 
 #decks .deck-visual-grid {
-  grid-template-columns: repeat(5, minmax(0px, 1fr)); gap: 16px;
+  grid-template-columns: repeat(5, minmax(0px, 1fr)); gap: var(--sp-6);
 }
 
 #decks .deck-inner > h2:first-of-type + .deck-visual-grid {
@@ -1924,11 +1924,11 @@ small {
 }
 
 #decks .deck-tile {
-  padding: 9px; gap: 5px; min-width: 0px;
+  padding: var(--sp-4); gap: var(--sp-2); min-width: 0px;
 }
 
 #decks .deck-tile .deck-name {
-  font-size:var(--t-lead); line-height: var(--lh-ui); margin: 7px 0px 0px; padding: 0px; font-weight: 500;
+  font-size:var(--t-lead); line-height: var(--lh-ui); margin: var(--sp-4) 0px 0px; padding: 0px; font-weight: 500;
 }
 
 #decks .deck-tile .deck-original {
@@ -1936,7 +1936,7 @@ small {
 }
 
 #decks .deck-tile .deck-meta {
-  font-size:var(--t-small); line-height: var(--lh-ui); margin-top: auto; padding-top: 8px;
+  font-size:var(--t-small); line-height: var(--lh-ui); margin-top: auto; padding-top: var(--sp-4);
 }
 
 #decks .deck-tile:focus-visible, #decks .beta-tile:focus-visible {
@@ -1959,7 +1959,7 @@ small {
 }
 
 #decks .deck-tile {
-  padding: 7px;
+  padding: var(--sp-4);
 }
 
 #decks .deck-tile .deck-name {
@@ -1978,7 +1978,7 @@ small {
 }
 
 #decks .deck-tile, #decks .beta-tile {
-  box-sizing: border-box; display: flex; flex-direction: column; align-items: stretch; height: 100%; min-height: 0px; gap: 5px;
+  box-sizing: border-box; display: flex; flex-direction: column; align-items: stretch; height: 100%; min-height: 0px; gap: var(--sp-2);
 }
 
 #decks .deck-art, #decks .beta-card-art {
@@ -1986,7 +1986,7 @@ small {
 }
 
 #decks .deck-tile .deck-name, #decks .beta-card-title {
-  box-sizing: border-box; flex: 0 0 auto; min-height: calc(4.2em); line-height: var(--lh-ui); margin-top: 7px; padding: 0px; overflow-wrap: anywhere;
+  box-sizing: border-box; flex: 0 0 auto; min-height: calc(4.2em); line-height: var(--lh-ui); margin-top: var(--sp-4); padding: 0px; overflow-wrap: anywhere;
 }
 
 #decks .deck-tile .deck-original, #decks .beta-card-english {
@@ -1994,7 +1994,7 @@ small {
 }
 
 #decks .deck-tile .deck-meta, #decks .beta-card-meta {
-  flex: 0 0 auto; margin-top: auto; padding-top: 8px; min-height: calc(1.4em + 8px);
+  flex: 0 0 auto; margin-top: auto; padding-top: var(--sp-4); min-height: calc(1.4em + 8px);
 }
 
 #home .grid .panel h2, header nav button, header nav button.active {
@@ -2012,23 +2012,23 @@ header nav button.active {
 }
 
 #learn #labStage .chapter-quiz {
-  margin-top: 18px; padding-top: 15px;
+  margin-top: 18px; padding-top: var(--sp-6);
 }
 
 #learn #labStage .chapter-quiz > p {
-  margin: 9px 0px 12px;
+  margin: var(--sp-4) 0px var(--sp-5);
 }
 
 #learn #labStage .arena {
-  margin-top: 12px; gap: 12px;
+  margin-top: var(--sp-5); gap: var(--sp-5);
 }
 
 #learn #labStage .arena .zone {
-  min-height: 0px; padding: 14px 16px;
+  min-height: 0px; padding: 14px var(--sp-6);
 }
 
 #learn #labStage .arena .zone p {
-  margin: 9px 0px; line-height: var(--lh-body);
+  margin: var(--sp-4) 0px; line-height: var(--lh-body);
 }
 
 #learn #labStage .notice {
@@ -2036,7 +2036,7 @@ header nav button.active {
 }
 
 #learn #labStage .lesson-feedback {
-  padding: 16px 18px; border-left-width: 3px; background: rgba(14, 35, 40, 0.62);
+  padding: var(--sp-6) 18px; border-left-width: 3px; background: rgba(14, 35, 40, 0.62);
 }
 
 #learn #labStage .lesson-feedback.is-success {
@@ -2056,11 +2056,11 @@ header nav button.active {
 }
 
 #learn #labStage .lesson-feedback-detail {
-  margin: 6px 0px 0px; color: rgb(198, 214, 218); font-size:var(--t-body); line-height: var(--lh-read);
+  margin: var(--sp-3) 0px 0px; color: rgb(198, 214, 218); font-size:var(--t-body); line-height: var(--lh-read);
 }
 
 #learn #labStage .chapter-actions {
-  margin-top: 0px; gap: 12px;
+  margin-top: 0px; gap: var(--sp-5);
 }
 
 @media (min-width: 768px) {
@@ -2091,7 +2091,7 @@ header nav button.active {
 
 @media (max-width: 767px) {
 #decks .deck-tile .deck-name, #decks .beta-card-title {
-  min-height: 0px; flex: 0 0 auto; margin-top: 7px;
+  min-height: 0px; flex: 0 0 auto; margin-top: var(--sp-4);
 }
 
 #decks .deck-tile .deck-original, #decks .beta-card-english {
@@ -2099,7 +2099,7 @@ header nav button.active {
 }
 
 #decks .deck-tile .deck-meta, #decks .beta-card-meta {
-  min-height: 0px; margin-top: auto; padding-top: 8px;
+  min-height: 0px; margin-top: auto; padding-top: var(--sp-4);
 }
 }
 
@@ -2130,7 +2130,7 @@ header nav button.active {
 }
 
 #decks #betaCardDetail .beta-detail-tags {
-  --tag-height: 27px; --tag-padding-x: 10px; display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: center; gap: 8px; margin: 0px;
+  --tag-height: 27px; --tag-padding-x: 10px; display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: center; gap: var(--sp-4); margin: 0px;
 }
 
 #decks #betaCardDetail .beta-detail-tags > span {
@@ -2170,7 +2170,7 @@ header nav button.active {
 }
 
 #decks #betaCardDetail .beta-detail-header {
-  min-height: 46px; padding: 7px 17px 0px 22px;
+  min-height: 46px; padding: var(--sp-4) var(--sp-6) 0px 22px;
 }
 
 #decks #betaCardDetail .beta-detail-header strong {
@@ -2178,7 +2178,7 @@ header nav button.active {
 }
 
 #decks #betaCardDetail .beta-detail-body {
-  display: grid; grid-template-columns: minmax(0px, 43fr) minmax(0px, 57fr); align-items: start; gap: 0px; padding: 0px 0px 24px;
+  display: grid; grid-template-columns: minmax(0px, 43fr) minmax(0px, 57fr); align-items: start; gap: 0px; padding: 0px 0px var(--sp-7);
 }
 
 #decks #betaCardDetail .beta-detail-art {
@@ -2190,7 +2190,7 @@ header nav button.active {
 }
 
 #decks #betaCardDetail .beta-detail-copy {
-  min-width: 0px; gap: 17px; padding: 20px 28px 0px; box-sizing: border-box;
+  min-width: 0px; gap: var(--sp-6); padding: 20px 28px 0px; box-sizing: border-box;
 }
 
 #decks #betaCardDetail .beta-printings {
@@ -2202,7 +2202,7 @@ header nav button.active {
 }
 
 #decks #betaCardDetail .beta-detail-links {
-  margin-top: 12px;
+  margin-top: var(--sp-5);
 }
 
 #decks #betaCardDetail .beta-detail-title {
@@ -2231,7 +2231,7 @@ header nav button.active {
 }
 
 #decks #betaCardDetail .beta-detail-meta-line {
-  display: flex; align-items: center; flex-wrap: wrap; gap: 8px; color: rgb(174, 183, 189); font-size:var(--t-caption); letter-spacing: 1px;
+  display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-4); color: rgb(174, 183, 189); font-size:var(--t-caption); letter-spacing: 1px;
 }
 
 #decks #betaCardDetail .beta-detail-meta-line strong {
@@ -2239,7 +2239,7 @@ header nav button.active {
 }
 
 #decks #betaCardDetail .beta-detail-meta-line span + span::before {
-  content: "/"; color: rgb(120, 109, 116); margin-right: 8px;
+  content: "/"; color: rgb(120, 109, 116); margin-right: var(--sp-4);
 }
 
 #decks #betaCardDetail .beta-detail-title {
@@ -2247,11 +2247,11 @@ header nav button.active {
 }
 
 #decks #betaCardDetail .beta-detail-tags {
-  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  display: flex; flex-wrap: wrap; gap: var(--sp-4); align-items: center;
 }
 
 #decks #betaCardDetail .beta-detail-section-label {
-  flex-basis: 100%; width: 100%; margin: 0px 0px 3px; color: var(--card-accent); font-size:var(--t-caption); font-weight: 500; letter-spacing: 1px; line-height: var(--lh-ui);
+  flex-basis: 100%; width: 100%; margin: 0px 0px var(--sp-2); color: var(--card-accent); font-size:var(--t-caption); font-weight: 500; letter-spacing: 1px; line-height: var(--lh-ui);
 }
 
 #decks #betaCardDetail .beta-detail-effect h4.beta-detail-section-label {
@@ -2263,7 +2263,7 @@ header nav button.active {
 }
 
 #decks #betaCardDetail .beta-detail-links {
-  justify-content: flex-end; border-top: 1px solid rgba(var(--card-accent-rgb),.22); padding-top: 13px;
+  justify-content: flex-end; border-top: 1px solid rgba(var(--card-accent-rgb),.22); padding-top: var(--sp-5);
 }
 
 #decks #betaCardDetail .beta-detail-links a {
@@ -2271,19 +2271,19 @@ header nav button.active {
 }
 
 #decks #betaCardDetail .beta-printings {
-  width: 100%; margin-top: 20px; padding-top: 15px; border-top: 1px solid rgba(var(--card-accent-rgb),.26);
+  width: 100%; margin-top: 20px; padding-top: var(--sp-6); border-top: 1px solid rgba(var(--card-accent-rgb),.26);
 }
 
 #decks #betaCardDetail .beta-printings h4 {
-  font-size:var(--t-caption); font-weight: 400; letter-spacing: 1px; color: rgb(210, 200, 204); text-align: left; margin: 0px 0px 12px;
+  font-size:var(--t-caption); font-weight: 400; letter-spacing: 1px; color: rgb(210, 200, 204); text-align: left; margin: 0px 0px var(--sp-5);
 }
 
 #decks #betaCardDetail .beta-printing-strip {
-  display: flex; gap: 10px; overflow-x: auto; padding: 3px 2px 10px;
+  display: flex; gap: 10px; overflow-x: auto; padding: var(--sp-2) var(--sp-1) 10px;
 }
 
 #decks #betaCardDetail .beta-printing-option {
-  flex: 0 0 72px; display: flex; flex-direction: column; gap: 6px; align-items: center; padding: 6px 5px; border: 1px solid rgb(85, 68, 75); border-radius: 5px; background: rgb(21, 21, 25); color: rgb(198, 208, 211); cursor: pointer; font-size:var(--t-caption);
+  flex: 0 0 72px; display: flex; flex-direction: column; gap: var(--sp-3); align-items: center; padding: var(--sp-3) var(--sp-2); border: 1px solid rgb(85, 68, 75); border-radius: 5px; background: rgb(21, 21, 25); color: rgb(198, 208, 211); cursor: pointer; font-size:var(--t-caption);
 }
 
 #decks #betaCardDetail .beta-printing-option img {
@@ -2300,7 +2300,7 @@ header nav button.active {
 
 @media (max-width: 899px) {
 #decks #betaCardDetail .beta-detail-meta-line {
-  margin-bottom: 2px;
+  margin-bottom: var(--sp-1);
 }
 
 #decks #betaCardDetail .beta-detail-section-label {
@@ -2313,7 +2313,7 @@ header nav button.active {
 }
 
 #decks #betaCardDetail .beta-source-link {
-  display: inline-flex; align-items: center; gap: 4px;
+  display: inline-flex; align-items: center; gap: var(--sp-2);
 }
 
 #decks #betaCardDetail .beta-source-arrow {
@@ -2347,7 +2347,7 @@ header nav button.active {
 }
 
 #decks #betaCardDetail .beta-detail-links {
-  display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px;
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px var(--sp-6);
 }
 
 #decks #betaCardDetail .beta-detail-links a + a {
@@ -2363,11 +2363,11 @@ header nav button.active {
 }
 
 #decks #starterDeckGallery .deck-visual-grid {
-  display: grid; grid-template-columns: repeat(5, minmax(0px, 1fr)); gap: 16px;
+  display: grid; grid-template-columns: repeat(5, minmax(0px, 1fr)); gap: var(--sp-6);
 }
 
 #decks #starterDeckGallery .deck-tile {
-  position: relative; display: flex; flex-direction: column; align-items: stretch; min-width: 0px; gap: 5px; padding: 9px; background: linear-gradient(150deg, rgb(25, 22, 29), rgb(12, 29, 34)); border: 1px solid rgb(74, 48, 55); border-radius: 4px; color: rgb(239, 248, 249); text-align: left; text-decoration: none; box-sizing: border-box;
+  position: relative; display: flex; flex-direction: column; align-items: stretch; min-width: 0px; gap: var(--sp-2); padding: var(--sp-4); background: linear-gradient(150deg, rgb(25, 22, 29), rgb(12, 29, 34)); border: 1px solid rgb(74, 48, 55); border-radius: 4px; color: rgb(239, 248, 249); text-align: left; text-decoration: none; box-sizing: border-box;
 }
 
 #decks #starterDeckGallery .deck-tile:hover, #decks #starterDeckGallery .deck-tile:focus-visible {
@@ -2383,7 +2383,7 @@ header nav button.active {
 }
 
 #decks #starterDeckGallery .deck-tile .deck-name {
-  font-size:var(--t-lead); line-height: var(--lh-ui); font-weight: 500; min-height: 0px; margin-top: 7px; padding: 0px; overflow-wrap: anywhere;
+  font-size:var(--t-lead); line-height: var(--lh-ui); font-weight: 500; min-height: 0px; margin-top: var(--sp-4); padding: 0px; overflow-wrap: anywhere;
 }
 
 #decks #starterDeckGallery .deck-tile .deck-original {
@@ -2391,11 +2391,11 @@ header nav button.active {
 }
 
 #decks #starterDeckGallery .deck-tile .deck-meta {
-  display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size:var(--t-small); line-height: var(--lh-ui); color: rgb(171, 193, 199); margin-top: auto; padding-top: 8px;
+  display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); font-size:var(--t-small); line-height: var(--lh-ui); color: rgb(171, 193, 199); margin-top: auto; padding-top: var(--sp-4);
 }
 
 #decks #starterDeckGallery .deck-tile .deck-meta b {
-  position: absolute; z-index: 2; top: 16px; right: 16px; min-width: 33px; height: 33px; border: 1px solid rgba(248, 80, 74, 0.72); border-radius: 50%; background: rgba(7, 16, 21, 0.94); display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px 5px; font-size:var(--t-caption); line-height: var(--lh-tight); font-weight: 600; color: rgb(248, 251, 252); letter-spacing: var(--ls-title); box-shadow: rgba(0, 0, 0, 0.35) 0px 2px 10px;
+  position: absolute; z-index: 2; top: 16px; right: 16px; min-width: 33px; height: 33px; border: 1px solid rgba(248, 80, 74, 0.72); border-radius: 50%; background: rgba(7, 16, 21, 0.94); display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px var(--sp-2); font-size:var(--t-caption); line-height: var(--lh-tight); font-weight: 600; color: rgb(248, 251, 252); letter-spacing: var(--ls-title); box-shadow: rgba(0, 0, 0, 0.35) 0px 2px 10px;
 }
 
 @media (max-width: 950px) {
@@ -2410,7 +2410,7 @@ header nav button.active {
 }
 
 #decks #starterDeckGallery .deck-tile {
-  padding: 7px;
+  padding: var(--sp-4);
 }
 
 #decks #starterDeckGallery .deck-tile .deck-name {
@@ -2433,7 +2433,7 @@ header nav button.active {
 }
 
 #decks #starterDeckGallery .deck-tile.beta-tile .deck-name.beta-card-title {
-  font-size:var(--t-lead); line-height: var(--lh-ui); font-weight: 500; margin-top: 7px; padding: 0px; min-height: 0px;
+  font-size:var(--t-lead); line-height: var(--lh-ui); font-weight: 500; margin-top: var(--sp-4); padding: 0px; min-height: 0px;
 }
 
 #decks #starterDeckGallery .deck-tile.beta-tile .deck-original.beta-card-english {
@@ -2441,7 +2441,7 @@ header nav button.active {
 }
 
 #decks #starterDeckGallery .deck-tile.beta-tile .deck-meta.beta-card-meta {
-  display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size:var(--t-small); line-height: var(--lh-ui); margin-top: auto; padding-top: 8px;
+  display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); font-size:var(--t-small); line-height: var(--lh-ui); margin-top: auto; padding-top: var(--sp-4);
 }
 
 #decks #starterDeckGallery .deck-tile.beta-tile .deck-meta.beta-card-meta b {
@@ -2477,11 +2477,11 @@ header nav button.active {
 }
 
 #decks .v3-quick-filters {
-  display: flex; gap: 9px; flex-wrap: wrap; margin: 18px 0px 16px;
+  display: flex; gap: var(--sp-4); flex-wrap: wrap; margin: 18px 0px var(--sp-6);
 }
 
 #decks .v3-quick-filter {
-  appearance: none; border: 1px solid rgb(90, 41, 50); background: rgb(20, 25, 30); color: rgb(214, 228, 231); border-radius: 4px; padding: 11px 15px; font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size:var(--t-caption); letter-spacing: 0.6px; cursor: pointer;
+  appearance: none; border: 1px solid rgb(90, 41, 50); background: rgb(20, 25, 30); color: rgb(214, 228, 231); border-radius: 4px; padding: var(--sp-5) var(--sp-6); font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size:var(--t-caption); letter-spacing: 0.6px; cursor: pointer;
 }
 
 #decks .v3-quick-filter:hover, #decks .v3-quick-filter:focus-visible {
@@ -2498,16 +2498,16 @@ header nav button.active {
 
 @media (max-width: 650px) {
 #decks .v3-quick-filters {
-  display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 8px;
+  display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: var(--sp-4);
 }
 
 #decks .v3-quick-filter {
-  padding: 11px 8px; font-size:var(--t-caption);
+  padding: var(--sp-5) var(--sp-4); font-size:var(--t-caption);
 }
 }
 
 #decks #betaCardCollection #betaCount {
-  display: block; width: max-content; max-width: 100%; margin: 0px 0px 16px; color: rgb(41, 255, 255); font-size:var(--t-small); line-height: var(--lh-body); text-align: left;
+  display: block; width: max-content; max-width: 100%; margin: 0px 0px var(--sp-6); color: rgb(41, 255, 255); font-size:var(--t-small); line-height: var(--lh-body); text-align: left;
 }
 
 #decks #betaCardCollection .beta-browser-intro {
@@ -2519,7 +2519,7 @@ header nav button.active {
 }
 
 #decks #betaResults .v3-card-series {
-  display: block; align-self: flex-start; max-width: 100%; margin-top: auto; padding-top: 9px; color: rgb(41, 255, 255); font-size:var(--t-caption); font-weight: 600; line-height: var(--lh-ui); letter-spacing: 0.5px; text-align: left; overflow-wrap: anywhere;
+  display: block; align-self: flex-start; max-width: 100%; margin-top: auto; padding-top: var(--sp-4); color: rgb(41, 255, 255); font-size:var(--t-caption); font-weight: 600; line-height: var(--lh-ui); letter-spacing: 0.5px; text-align: left; overflow-wrap: anywhere;
 }
 
 #decks #betaResults .v3-card-series[data-series="topper"] {
@@ -2531,7 +2531,7 @@ header nav button.active {
 }
 
 #decks #betaResults .beta-card-meta {
-  margin-top: 0px; padding-top: 3px;
+  margin-top: 0px; padding-top: var(--sp-2);
 }
 
 @media (max-width: 700px) {
@@ -2541,7 +2541,7 @@ header nav button.active {
 }
 
 #decks #betaResults .v3-no-results {
-  grid-column: 1 / -1; margin: 12px 0px; padding: 20px 22px; color: rgb(232, 209, 210); background: rgba(248, 80, 74, 0.055); border-width: 1px 1px 1px 2px; border-style: solid; border-color: rgba(248, 80, 74, 0.28) rgba(248, 80, 74, 0.28) rgba(248, 80, 74, 0.28) rgb(248, 80, 74); border-image: none; border-radius: 5px; font-size:var(--t-small); line-height: var(--lh-body);
+  grid-column: 1 / -1; margin: var(--sp-5) 0px; padding: 20px 22px; color: rgb(232, 209, 210); background: rgba(248, 80, 74, 0.055); border-width: 1px 1px 1px 2px; border-style: solid; border-color: rgba(248, 80, 74, 0.28) rgba(248, 80, 74, 0.28) rgba(248, 80, 74, 0.28) rgb(248, 80, 74); border-image: none; border-radius: 5px; font-size:var(--t-small); line-height: var(--lh-body);
 }
 
 #decks .beta-filters .v3-search-field {
@@ -2549,7 +2549,7 @@ header nav button.active {
 }
 
 #decks .beta-filters .v3-search-field input {
-  width: 100%; padding-right: 48px;
+  width: 100%; padding-right: var(--sp-9);
 }
 
 #decks .beta-filters .v3-search-field input::-webkit-search-cancel-button {
@@ -2565,7 +2565,7 @@ header nav button.active {
 }
 
 #decks #betaCardCollection .v3-filter-heading {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 22px 0px 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: var(--sp-5); margin: 22px 0px 14px;
 }
 
 #decks #betaCardCollection .v3-filter-title {
@@ -2573,7 +2573,7 @@ header nav button.active {
 }
 
 #decks #v3FiltersReset {
-  border: 1px solid rgb(66, 96, 106); border-radius: 4px; background: transparent; color: rgb(171, 196, 201); font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size:var(--t-small); padding: 9px 12px; cursor: pointer;
+  border: 1px solid rgb(66, 96, 106); border-radius: 4px; background: transparent; color: rgb(171, 196, 201); font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size:var(--t-small); padding: var(--sp-4) var(--sp-5); cursor: pointer;
 }
 
 #decks #v3FiltersReset:hover {
@@ -2581,15 +2581,15 @@ header nav button.active {
 }
 
 #decks #betaCardCollection .beta-filters {
-  display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 16px 14px; margin: 0px 0px 22px;
+  display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: var(--sp-6) 14px; margin: 0px 0px 22px;
 }
 
 #decks #betaCardCollection .beta-filters label {
-  min-width: 0px; grid-column: auto; gap: 5px;
+  min-width: 0px; grid-column: auto; gap: var(--sp-2);
 }
 
 #decks #betaCardCollection .beta-filters .v3-search-row {
-  grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0px, 1fr) auto; align-items: end; gap: 12px; min-width: 0px;
+  grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0px, 1fr) auto; align-items: end; gap: var(--sp-5); min-width: 0px;
 }
 
 #decks #betaCardCollection .beta-filters .v3-filter-search {
@@ -2634,7 +2634,7 @@ header nav button.active {
 }
 
 #decks #betaCardCollection .v3-search-row #v3FiltersReset {
-  position: absolute; right: 0px; top: -4px; height: 30px; min-height: 30px; padding: 4px 0px 4px 10px; border: 0px; background: transparent; line-height: 22px;
+  position: absolute; right: 0px; top: -4px; height: 30px; min-height: 30px; padding: var(--sp-2) 0px var(--sp-2) 10px; border: 0px; background: transparent; line-height: 22px;
 }
 
 #decks #betaCardCollection .beta-filters .v3-filter-series, #decks #betaCardCollection .beta-filters .v3-filter-sort {
@@ -2644,7 +2644,7 @@ header nav button.active {
 
 @media (min-width: 900px) {
 #decks #betaCardCollection .beta-filters {
-  grid-template-columns: repeat(4, minmax(0px, 1fr)); gap: 12px 14px;
+  grid-template-columns: repeat(4, minmax(0px, 1fr)); gap: var(--sp-5) 14px;
 }
 
 #decks #betaCardCollection .beta-filters .v3-search-row {
@@ -2652,7 +2652,7 @@ header nav button.active {
 }
 
 #decks #betaCardCollection .beta-filters label {
-  gap: 5px;
+  gap: var(--sp-2);
 }
 }
 
@@ -2669,21 +2669,21 @@ header nav button.active {
 }
 
 #decks #betaCardCollection .beta-filters .v3-search-row {
-  padding-bottom: 23px; margin-bottom: 5px; border-bottom: 1px solid rgba(171, 196, 201, 0.24);
+  padding-bottom: 23px; margin-bottom: var(--sp-2); border-bottom: 1px solid rgba(171, 196, 201, 0.24);
 }
 
 @media (max-width: 650px) {
 #decks #betaCardCollection .beta-filters .v3-search-row {
-  padding-bottom: 21px; margin-bottom: 9px;
+  padding-bottom: 21px; margin-bottom: var(--sp-4);
 }
 }
 
 #preGameChecklist .pregame-steps {
-  display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 32px 44px; margin: 32px 0px 30px;
+  display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: var(--sp-8) 44px; margin: var(--sp-8) 0px 30px;
 }
 
 #preGameChecklist .pregame-step {
-  min-width: 0px; padding: 2px 0px 6px;
+  min-width: 0px; padding: var(--sp-1) 0px var(--sp-3);
 }
 
 #preGameChecklist .pregame-step:nth-child(2) {
@@ -2691,11 +2691,11 @@ header nav button.active {
 }
 
 #preGameChecklist .pregame-step-last {
-  grid-column: 1 / -1; border-top: 1px solid rgba(174, 188, 192, 0.2); padding-top: 30px; margin-top: 2px;
+  grid-column: 1 / -1; border-top: 1px solid rgba(174, 188, 192, 0.2); padding-top: 30px; margin-top: var(--sp-1);
 }
 
 #preGameChecklist .pregame-step h3 {
-  font-size: 21px; line-height: var(--lh-ui); margin: 0px 0px 16px; color: rgb(232, 237, 239); font-weight: 600;
+  font-size: 21px; line-height: var(--lh-ui); margin: 0px 0px var(--sp-6); color: rgb(232, 237, 239); font-weight: 600;
 }
 
 #preGameChecklist .pregame-step p {
@@ -2724,7 +2724,7 @@ header nav button.active {
 }
 
 #preGameChecklist .pregame-step h3 {
-  font-size: 19px; margin-bottom: 12px;
+  font-size: 19px; margin-bottom: var(--sp-5);
 }
 
 #preGameChecklist .pregame-step p {
@@ -2733,7 +2733,7 @@ header nav button.active {
 }
 
 #preGameChecklist .pregame-heading {
-  display: flex; align-items: center; gap: 12px; margin-bottom: 17px;
+  display: flex; align-items: center; gap: var(--sp-5); margin-bottom: var(--sp-6);
 }
 
 #preGameChecklist .pregame-symbol {
@@ -2745,7 +2745,7 @@ header nav button.active {
 }
 
 #preGameChecklist .pregame-index {
-  font-size:var(--t-caption); color: rgb(248, 80, 74); letter-spacing: var(--ls-label); margin-right: 12px; font-weight: 600;
+  font-size:var(--t-caption); color: rgb(248, 80, 74); letter-spacing: var(--ls-label); margin-right: var(--sp-5); font-weight: 600;
 }
 
 #preGameChecklist .pregame-heading h3 {
@@ -2753,15 +2753,15 @@ header nav button.active {
 }
 
 #preGameChecklist .pregame-setup-flow {
-  display: grid; grid-template-columns: repeat(3, minmax(0px, 1fr)); gap: 24px;
+  display: grid; grid-template-columns: repeat(3, minmax(0px, 1fr)); gap: var(--sp-7);
 }
 
 #preGameChecklist .pregame-setup-flow > div + div {
-  border-left: 1px solid rgba(174, 188, 192, 0.15); padding-left: 24px;
+  border-left: 1px solid rgba(174, 188, 192, 0.15); padding-left: var(--sp-7);
 }
 
 #preGameChecklist .pregame-mini-label {
-  display: block; color: rgb(248, 80, 74); font-size:var(--t-caption); letter-spacing: var(--ls-eyebrow); margin-bottom: 9px;
+  display: block; color: rgb(248, 80, 74); font-size:var(--t-caption); letter-spacing: var(--ls-eyebrow); margin-bottom: var(--sp-4);
 }
 
 #preGameChecklist .pregame-step-last .pregame-setup-flow p {
@@ -2797,15 +2797,15 @@ header nav button.active {
 }
 
 #tableOrientation {
-  margin: 20px 0px 24px;
+  margin: 20px 0px var(--sp-7);
 }
 
 #tableOrientation > .number {
-  margin-bottom: 9px;
+  margin-bottom: var(--sp-4);
 }
 
 #tableOrientation h2 {
-  margin: 0px 0px 12px;
+  margin: 0px 0px var(--sp-5);
 }
 
 #tableOrientation > p {
@@ -2813,11 +2813,11 @@ header nav button.active {
 }
 
 .table-orientation-grid {
-  display: grid; grid-template-columns: repeat(3, minmax(0px, 1fr)); gap: 0px; margin: 24px 0px;
+  display: grid; grid-template-columns: repeat(3, minmax(0px, 1fr)); gap: 0px; margin: var(--sp-7) 0px;
 }
 
 .table-orientation-grid > div {
-  padding: 16px 21px; border-top: 1px solid rgba(174, 188, 192, 0.17); min-width: 0px;
+  padding: var(--sp-6) 21px; border-top: 1px solid rgba(174, 188, 192, 0.17); min-width: 0px;
 }
 
 .table-orientation-grid > div:nth-child(3n+1) {
@@ -2833,7 +2833,7 @@ header nav button.active {
 }
 
 .table-orientation-grid p {
-  margin: 6px 0px 0px; font-size:var(--t-small); line-height: var(--lh-read);
+  margin: var(--sp-3) 0px 0px; font-size:var(--t-small); line-height: var(--lh-read);
 }
 
 @media (max-width: 800px) {
@@ -2842,7 +2842,7 @@ header nav button.active {
 }
 
 .table-orientation-grid > div:nth-child(n) {
-  padding: 15px 18px; border-left: 0px;
+  padding: var(--sp-6) 18px; border-left: 0px;
 }
 
 .table-orientation-grid > div:nth-child(2n+1) {
@@ -2860,20 +2860,20 @@ header nav button.active {
 }
 
 .table-orientation-grid > div:nth-child(n) {
-  padding: 13px 0px; border-left: 0px;
+  padding: var(--sp-5) 0px; border-left: 0px;
 }
 }
 
 #tableOrientation {
-  margin: 20px 0px 24px;
+  margin: 20px 0px var(--sp-7);
 }
 
 #tableOrientation > .number {
-  margin-bottom: 9px;
+  margin-bottom: var(--sp-4);
 }
 
 #tableOrientation h2 {
-  margin: 0px 0px 12px;
+  margin: 0px 0px var(--sp-5);
 }
 
 #tableOrientation > p {
@@ -2881,15 +2881,15 @@ header nav button.active {
 }
 
 #tableOrientation .field-map-scroll {
-  overflow-x: auto; overscroll-behavior-x: contain; margin-top: 24px; padding: 4px 2px 12px;
+  overflow-x: auto; overscroll-behavior-x: contain; margin-top: var(--sp-7); padding: var(--sp-2) var(--sp-1) var(--sp-5);
 }
 
 #tableOrientation .field-map-board {
-  display: grid; grid-template: ". rival gigs ." 108px "fixer field field deck" 208px "fixer legends eddies trash" 174px / 108px minmax(160px, 1fr) minmax(160px, 1fr) 112px; gap: 9px; min-width: 600px; padding: 16px; border: 1px solid rgba(41, 255, 255, 0.24); background: linear-gradient(145deg, rgba(23, 38, 44, 0.7), rgba(8, 16, 20, 0.96)); border-radius: 4px;
+  display: grid; grid-template: ". rival gigs ." 108px "fixer field field deck" 208px "fixer legends eddies trash" 174px / 108px minmax(160px, 1fr) minmax(160px, 1fr) 112px; gap: var(--sp-4); min-width: 600px; padding: var(--sp-6); border: 1px solid rgba(41, 255, 255, 0.24); background: linear-gradient(145deg, rgba(23, 38, 44, 0.7), rgba(8, 16, 20, 0.96)); border-radius: 4px;
 }
 
 #tableOrientation .field-map-zone {
-  appearance: none; display: flex; flex-direction: column; justify-content: center; align-items: center; min-width: 0px; padding: 12px 7px; gap: 7px; border: 1px solid rgba(128, 153, 159, 0.35); background: rgba(5, 14, 18, 0.58); color: rgb(238, 242, 243); cursor: pointer; border-radius: 2px; transition: border-color 0.15s, background 0.15s, box-shadow 0.15s; text-align: center;
+  appearance: none; display: flex; flex-direction: column; justify-content: center; align-items: center; min-width: 0px; padding: var(--sp-5) var(--sp-4); gap: var(--sp-4); border: 1px solid rgba(128, 153, 159, 0.35); background: rgba(5, 14, 18, 0.58); color: rgb(238, 242, 243); cursor: pointer; border-radius: 2px; transition: border-color 0.15s, background 0.15s, box-shadow 0.15s; text-align: center;
 }
 
 #tableOrientation .field-map-zone:hover {
@@ -2949,7 +2949,7 @@ header nav button.active {
 }
 
 #tableOrientation .field-map-key {
-  display: grid; grid-template-columns: 190px 1fr; gap: 4px 18px; align-items: center; border-top: 1px solid rgba(174, 188, 192, 0.2); margin-top: 12px; padding: 19px 0px 0px;
+  display: grid; grid-template-columns: 190px 1fr; gap: var(--sp-2) 18px; align-items: center; border-top: 1px solid rgba(174, 188, 192, 0.2); margin-top: var(--sp-5); padding: 19px 0px 0px;
 }
 
 #tableOrientation .field-map-key > .number {
@@ -2965,20 +2965,20 @@ header nav button.active {
 }
 
 #tableOrientation .field-map-note {
-  margin: 15px 0px 0px; font-size:var(--t-caption);
+  margin: var(--sp-6) 0px 0px; font-size:var(--t-caption);
 }
 
 @media (max-width: 750px) {
 #tableOrientation .field-map-board {
-  padding: 10px; gap: 7px;
+  padding: 10px; gap: var(--sp-4);
 }
 
 #tableOrientation .field-map-key {
-  grid-template-columns: 1fr; gap: 4px;
+  grid-template-columns: 1fr; gap: var(--sp-2);
 }
 
 #tableOrientation .field-map-key p {
-  margin-top: 2px;
+  margin-top: var(--sp-1);
 }
 }
 
@@ -2993,7 +2993,7 @@ header nav button.active {
 }
 
 #tableOrientation .field-map-card-slots {
-  display: flex; width: 100%; max-width: 205px; justify-content: space-around; gap: 7px; margin-top: 6px;
+  display: flex; width: 100%; max-width: 205px; justify-content: space-around; gap: var(--sp-4); margin-top: var(--sp-3);
 }
 
 #tableOrientation .field-map-card-slots i {
@@ -3005,7 +3005,7 @@ header nav button.active {
 }
 
 #tableOrientation .field-map-hand-note {
-  padding: 11px 0px 0px; font-size:var(--t-caption); line-height: var(--lh-read); color: rgb(174, 188, 192);
+  padding: var(--sp-5) 0px 0px; font-size:var(--t-caption); line-height: var(--lh-read); color: rgb(174, 188, 192);
 }
 
 #tableOrientation .field-map-hand-note strong {
@@ -3013,11 +3013,11 @@ header nav button.active {
 }
 
 #tableOrientation .field-map-dice {
-  display: flex; flex-direction: column; gap: 3px; align-items: center; justify-content: center; width: 100%;
+  display: flex; flex-direction: column; gap: var(--sp-2); align-items: center; justify-content: center; width: 100%;
 }
 
 #tableOrientation .field-map-die {
-  display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; color: rgb(182, 206, 215); font: 600 var(--t-caption) / 1.2 system-ui, sans-serif;
+  display: flex; align-items: center; justify-content: center; gap: var(--sp-3); width: 100%; color: rgb(182, 206, 215); font: 600 var(--t-caption) / 1.2 system-ui, sans-serif;
 }
 
 #tableOrientation .field-map-die svg {
@@ -3029,11 +3029,11 @@ header nav button.active {
 }
 
 #tableOrientation .field-dice-reference {
-  padding: 17px 0px 7px; border-top: 1px solid rgba(174, 188, 192, 0.17); margin-top: 20px;
+  padding: var(--sp-6) 0px var(--sp-4); border-top: 1px solid rgba(174, 188, 192, 0.17); margin-top: 20px;
 }
 
 #tableOrientation .field-dice-reference-title {
-  display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 12px;
+  display: flex; align-items: baseline; gap: var(--sp-5); flex-wrap: wrap; margin-bottom: var(--sp-5);
 }
 
 #tableOrientation .field-dice-reference-title strong {
@@ -3045,11 +3045,11 @@ header nav button.active {
 }
 
 #tableOrientation .field-dice-reference-items {
-  display: grid; grid-template-columns: repeat(6, minmax(0px, 1fr)); gap: 8px;
+  display: grid; grid-template-columns: repeat(6, minmax(0px, 1fr)); gap: var(--sp-4);
 }
 
 #tableOrientation .field-die-label {
-  display: flex; align-items: center; justify-content: center; gap: 7px; padding: 12px 5px; background: rgba(15, 26, 31, 0.75); border: 1px solid rgba(132, 165, 176, 0.21); border-radius: 3px;
+  display: flex; align-items: center; justify-content: center; gap: var(--sp-4); padding: var(--sp-5) var(--sp-2); background: rgba(15, 26, 31, 0.75); border: 1px solid rgba(132, 165, 176, 0.21); border-radius: 3px;
 }
 
 #tableOrientation .field-die-label svg {
@@ -3057,7 +3057,7 @@ header nav button.active {
 }
 
 #tableOrientation .field-die-label > span {
-  display: flex; flex-direction: column; gap: 3px; min-width: 0px;
+  display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0px;
 }
 
 #tableOrientation .field-die-label strong {
@@ -3081,7 +3081,7 @@ header nav button.active {
 }
 
 #tableOrientation .field-map-key {
-  background: rgba(41, 255, 255, 0.043); border-width: 1px 1px 1px 3px; border-style: solid; border-color: rgba(41, 255, 255, 0.3) rgba(41, 255, 255, 0.3) rgba(41, 255, 255, 0.3) rgb(41, 255, 255); border-image: none; padding: 15px 18px; margin: 4px 0px 18px;
+  background: rgba(41, 255, 255, 0.043); border-width: 1px 1px 1px 3px; border-style: solid; border-color: rgba(41, 255, 255, 0.3) rgba(41, 255, 255, 0.3) rgba(41, 255, 255, 0.3) rgb(41, 255, 255); border-image: none; padding: var(--sp-6) 18px; margin: var(--sp-2) 0px 18px;
 }
 
 #tableOrientation .field-map-key strong {
@@ -3108,15 +3108,15 @@ header nav button.active {
 }
 
 #learn .lesson-references {
-  margin: 30px 0px 24px; padding-top: 20px; border-top: 1px solid rgb(48, 64, 68);
+  margin: 30px 0px var(--sp-7); padding-top: 20px; border-top: 1px solid rgb(48, 64, 68);
 }
 
 #learn .lesson-references > h2 {
-  font-size: 22px; margin: 8px 0px 3px;
+  font-size: 22px; margin: var(--sp-4) 0px var(--sp-2);
 }
 
 #learn .lesson-references > p {
-  margin: 0px 0px 16px;
+  margin: 0px 0px var(--sp-6);
 }
 
 #learn .lesson-ref {
@@ -3124,7 +3124,7 @@ header nav button.active {
 }
 
 #learn .lesson-ref > summary {
-  cursor: pointer; list-style: none; padding: 18px 4px; display: flex; justify-content: space-between; align-items: center; gap: 16px; color: rgb(220, 230, 232);
+  cursor: pointer; list-style: none; padding: 18px var(--sp-2); display: flex; justify-content: space-between; align-items: center; gap: var(--sp-6); color: rgb(220, 230, 232);
 }
 
 #learn .lesson-ref > summary::-webkit-details-marker {
@@ -3140,7 +3140,7 @@ header nav button.active {
 }
 
 #learn .lesson-ref > summary span {
-  display: flex; flex-direction: column; gap: 4px;
+  display: flex; flex-direction: column; gap: var(--sp-2);
 }
 
 #learn .lesson-ref > summary b {
@@ -3164,11 +3164,11 @@ header nav button.active {
 }
 
 #learn .lesson-ref-body .learning-overview {
-  margin: 0px; gap: 12px;
+  margin: 0px; gap: var(--sp-5);
 }
 
 #learn .lesson-ref-body .learning-overview .panel {
-  border-width: 0px 0px 0px 2px; border-style: none none none solid; border-color: currentcolor currentcolor currentcolor rgb(54, 81, 90); border-image: none; background: rgb(14, 27, 33); padding: 14px 16px;
+  border-width: 0px 0px 0px 2px; border-style: none none none solid; border-color: currentcolor currentcolor currentcolor rgb(54, 81, 90); border-image: none; background: rgb(14, 27, 33); padding: 14px var(--sp-6);
 }
 
 #learn .lesson-ref-body .learning-overview h2 {
@@ -3180,7 +3180,7 @@ header nav button.active {
 }
 
 #learn .chapter-learning h3 {
-  font-size:var(--t-small); letter-spacing: var(--ls-label); color: rgb(148, 163, 167); font-weight: 500; margin-bottom: 6px;
+  font-size:var(--t-small); letter-spacing: var(--ls-label); color: rgb(148, 163, 167); font-weight: 500; margin-bottom: var(--sp-3);
 }
 
 #learn .chapter-learning p {
@@ -3192,11 +3192,11 @@ header nav button.active {
 }
 
 #learn .lesson-colors {
-  margin: 16px 0px 12px;
+  margin: var(--sp-6) 0px var(--sp-5);
 }
 
 #learn .lesson-colors-label {
-  font-size:var(--t-small); color: rgb(184, 203, 208); font-weight: 500; margin: 0px 0px 12px;
+  font-size:var(--t-small); color: rgb(184, 203, 208); font-weight: 500; margin: 0px 0px var(--sp-5);
 }
 
 #learn .lesson-colors-row {
@@ -3204,7 +3204,7 @@ header nav button.active {
 }
 
 #learn .lesson-colors-row button {
-  font-size:var(--t-small); text-align: center; padding: 12px 6px; border-width: 4px 1px 1px; border-style: solid; border-color: rgb(248, 80, 74) rgb(48, 64, 68) rgb(48, 64, 68); border-image: none; background: rgb(16, 32, 39); color: rgb(228, 237, 237); cursor: pointer;
+  font-size:var(--t-small); text-align: center; padding: var(--sp-5) var(--sp-3); border-width: 4px 1px 1px; border-style: solid; border-color: rgb(248, 80, 74) rgb(48, 64, 68) rgb(48, 64, 68); border-image: none; background: rgb(16, 32, 39); color: rgb(228, 237, 237); cursor: pointer;
 }
 
 #learn .lesson-colors-row button:hover, #learn .lesson-colors-row button[aria-pressed="true"] {
@@ -3220,7 +3220,7 @@ header nav button.active {
 }
 
 #learn .lesson-color-description {
-  margin: 6px 0px 0px; color: rgb(206, 220, 223); font-size:var(--t-small); line-height: var(--lh-body);
+  margin: var(--sp-3) 0px 0px; color: rgb(206, 220, 223); font-size:var(--t-small); line-height: var(--lh-body);
 }
 
 #learn .lesson-colors-note {
@@ -3252,11 +3252,11 @@ header nav button.active {
 }
 
 #learn .pregame-colors h3 {
-  margin: 0px 0px 12px; color: rgb(185, 212, 216); font-size: 19px; font-weight: 400;
+  margin: 0px 0px var(--sp-5); color: rgb(185, 212, 216); font-size: 19px; font-weight: 400;
 }
 
 #learn .pregame-colors-bars {
-  display: flex; gap: 14px; flex-wrap: wrap; margin: 0px 0px 11px;
+  display: flex; gap: 14px; flex-wrap: wrap; margin: 0px 0px var(--sp-5);
 }
 
 #learn .pregame-colors-bars span {
@@ -3276,7 +3276,7 @@ header nav button.active {
 }
 
 #learn .lesson-references > h2 {
-  margin: 12px 0px 8px;
+  margin: var(--sp-5) 0px var(--sp-4);
 }
 
 #learn .lesson-ref > summary, #learn .lesson-ref > summary * {
@@ -3316,12 +3316,12 @@ header nav button.active {
 }
 
 #learn #referenceSetup #preGameChecklist .pregame-step .pregame-setup-flow {
-  margin-top: 12px;
+  margin-top: var(--sp-5);
 }
 
 @media (max-width: 750px) {
 #learn #referenceSetup #preGameChecklist .pregame-steps {
-  grid-template-columns: minmax(0px, 1fr); gap: 12px;
+  grid-template-columns: minmax(0px, 1fr); gap: var(--sp-5);
 }
 
 #learn #referenceSetup #preGameChecklist .pregame-step-last {
@@ -3329,7 +3329,7 @@ header nav button.active {
 }
 
 #learn #referenceSetup #preGameChecklist > .pregame-colors, #learn #referenceSetup #preGameChecklist .pregame-step, #learn #referenceSetup #preGameChecklist .pregame-step:nth-child(2), #learn #referenceSetup #preGameChecklist .pregame-step-last {
-  padding: 17px 16px;
+  padding: var(--sp-6) var(--sp-6);
 }
 }
 
@@ -3378,11 +3378,11 @@ header nav button.active {
 }
 
 #learn #labStage .chapter-actions {
-  display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 16px;
+  display: flex; align-items: center; gap: var(--sp-5); flex-wrap: wrap; margin-top: var(--sp-6);
 }
 
 #learn #labStage .chapter-actions .btn {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 11px 17px; white-space: nowrap;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: var(--sp-5) var(--sp-6); white-space: nowrap;
 }
 
 #learn #labStage .chapter-actions .btn.primary {
@@ -3411,7 +3411,7 @@ header nav button.active {
 }
 
 #learn #labStage .chapter-actions {
-  gap: 8px;
+  gap: var(--sp-4);
 }
 
 #learn #labStage .chapter-actions .btn {
@@ -3428,7 +3428,7 @@ header nav button.active {
 }
 
 #learn #labStage .chapter-learning {
-  margin: 12px 0px 18px;
+  margin: var(--sp-5) 0px 18px;
 }
 
 #learn #labStage .chapter-learning p {
@@ -3440,7 +3440,7 @@ header nav button.active {
 }
 
 #learn #tableOrientation .field-map-die {
-  font-family: var(--learn-font,system-ui,sans-serif); font-size:var(--t-small); font-weight: 600; line-height: var(--lh-ui); gap: 8px;
+  font-family: var(--learn-font,system-ui,sans-serif); font-size:var(--t-small); font-weight: 600; line-height: var(--lh-ui); gap: var(--sp-4);
 }
 
 #learn #tableOrientation .field-map-die span {
@@ -3448,7 +3448,7 @@ header nav button.active {
 }
 
 #learn #tableOrientation .field-die-label {
-  gap: 10px; padding: 13px 8px; min-width: 0px;
+  gap: 10px; padding: var(--sp-5) var(--sp-4); min-width: 0px;
 }
 
 #learn #tableOrientation .field-die-label strong {
@@ -3465,7 +3465,7 @@ header nav button.active {
 }
 
 #learn #tableOrientation .field-die-label {
-  gap: 8px; padding: 12px 7px;
+  gap: var(--sp-4); padding: var(--sp-5) var(--sp-4);
 }
 
 #learn #tableOrientation .field-die-label svg {
@@ -3474,7 +3474,7 @@ header nav button.active {
 }
 
 #learn #referenceSetup .pregame-ram-example {
-  margin: 16px 0px; padding: 15px 17px; border-left: 2px solid rgb(54, 81, 90); background: rgb(9, 23, 28);
+  margin: var(--sp-6) 0px; padding: var(--sp-6) var(--sp-6); border-left: 2px solid rgb(54, 81, 90); background: rgb(9, 23, 28);
 }
 
 #learn #referenceSetup .pregame-ram-example-title {
@@ -3482,11 +3482,11 @@ header nav button.active {
 }
 
 #learn #referenceSetup .pregame-ram-example-line {
-  display: flex; gap: 9px; flex-wrap: wrap; margin: 12px 0px;
+  display: flex; gap: var(--sp-4); flex-wrap: wrap; margin: var(--sp-5) 0px;
 }
 
 #learn #referenceSetup .pregame-ram-color {
-  display: inline-block; padding: 6px 10px; border: 1px solid rgb(54, 81, 90); font-size:var(--t-small); font-weight: 600; line-height: var(--lh-body);
+  display: inline-block; padding: var(--sp-3) 10px; border: 1px solid rgb(54, 81, 90); font-size:var(--t-small); font-weight: 600; line-height: var(--lh-body);
 }
 
 #learn #referenceSetup .pregame-ram-green {
@@ -3518,15 +3518,15 @@ header nav button.active {
 }
 
 #home .grid .panel, #rules > .panel {
-  background: rgba(19, 19, 20, 0.6); border-width: 1px 1px 1px 2px; border-style: solid; border-color: rgb(89, 10, 17) rgb(89, 10, 17) rgb(89, 10, 17) rgb(248, 80, 74); border-image: none; border-radius: 3px; padding: 22px 24px;
+  background: rgba(19, 19, 20, 0.6); border-width: 1px 1px 1px 2px; border-style: solid; border-color: rgb(89, 10, 17) rgb(89, 10, 17) rgb(89, 10, 17) rgb(248, 80, 74); border-image: none; border-radius: 3px; padding: 22px var(--sp-7);
 }
 
 #home .grid .panel h2, #rules > .panel h2, #rules > h2 {
-  font-size: var(--v3-subheading); line-height: var(--lh-ui); font-weight: 600; margin: 10px 0px 12px;
+  font-size: var(--v3-subheading); line-height: var(--lh-ui); font-weight: 600; margin: 10px 0px var(--sp-5);
 }
 
 #rules > h2 {
-  font-size: var(--v3-section); font-weight: 700; margin: 32px 0px 16px;
+  font-size: var(--v3-section); font-weight: 700; margin: var(--sp-8) 0px var(--sp-6);
 }
 
 #home .grid .panel p, #rules > .panel p, #rules .term-entry > div p, #rules .terminology-compare p {
@@ -3546,7 +3546,7 @@ header nav button.active {
 }
 
 #rules .terminology-list {
-  gap: 16px;
+  gap: var(--sp-6);
 }
 
 #rules .term-column {
@@ -3558,7 +3558,7 @@ header nav button.active {
 }
 
 #rules .term-entry > summary {
-  display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; padding: 18px 4px; cursor: pointer; list-style: none; font-size: var(--v3-subheading); line-height: var(--lh-ui); font-weight: 600; color: rgb(220, 230, 232); user-select: none; -webkit-tap-highlight-color: transparent;
+  display: flex; align-items: center; justify-content: space-between; gap: var(--sp-6); min-height: 68px; padding: 18px var(--sp-2); cursor: pointer; list-style: none; font-size: var(--v3-subheading); line-height: var(--lh-ui); font-weight: 600; color: rgb(220, 230, 232); user-select: none; -webkit-tap-highlight-color: transparent;
 }
 
 #rules .term-entry > summary::-webkit-details-marker {
@@ -3590,7 +3590,7 @@ header nav button.active {
 }
 
 #rules .term-entry > div {
-  border-top: 0px; padding: 0px 4px 20px;
+  border-top: 0px; padding: 0px var(--sp-2) 20px;
 }
 
 #rules .term-entry > div p {
@@ -3598,7 +3598,7 @@ header nav button.active {
 }
 
 #rules .term-example {
-  font-size: var(--v3-caption); line-height: var(--lh-read); padding: 14px 16px; background: rgb(14, 27, 33); border-left: 2px solid rgb(54, 81, 90);
+  font-size: var(--v3-caption); line-height: var(--lh-read); padding: 14px var(--sp-6); background: rgb(14, 27, 33); border-left: 2px solid rgb(54, 81, 90);
 }
 
 #decks > .card-guide-tabs, #decks > .beta-browser {
@@ -3624,11 +3624,11 @@ header nav button.active {
 }
 
 #rules .rules-official-link {
-  margin: 24px 0px 8px;
+  margin: var(--sp-7) 0px var(--sp-4);
 }
 
 #rules .rules-official-link .btn {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 11px 17px; text-decoration: none; font-size:var(--t-body); font-weight: 600; line-height: var(--lh-ui);
+  display: inline-flex; align-items: center; min-height: 44px; padding: var(--sp-5) var(--sp-6); text-decoration: none; font-size:var(--t-body); font-weight: 600; line-height: var(--lh-ui);
 }
 
 #rules .rules-official-link .btn:hover {
@@ -3640,11 +3640,11 @@ header nav button.active {
 }
 
 #rules .rules-official-link {
-  display: flex; justify-content: flex-end; margin: 24px 0px 8px;
+  display: flex; justify-content: flex-end; margin: var(--sp-7) 0px var(--sp-4);
 }
 
 #rules .rules-official-link > a {
-  display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 6px 0px; border: 0px; background: transparent; border-radius: 0px; color: rgb(185, 213, 218); text-decoration: none; font-size:var(--t-body); font-weight: 600; line-height: var(--lh-body);
+  display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 40px; padding: var(--sp-3) 0px; border: 0px; background: transparent; border-radius: 0px; color: rgb(185, 213, 218); text-decoration: none; font-size:var(--t-body); font-weight: 600; line-height: var(--lh-body);
 }
 
 #rules .rules-official-link > a:hover, #rules .rules-official-link > a:focus-visible {
@@ -3674,11 +3674,11 @@ a[target="_blank"]:hover .external-arrow, a[target="_blank"]:focus-visible .exte
 }
 
 #decks #betaCardDetail .beta-errata-notice {
-  margin: 14px 0px 0px; padding: 12px 14px; border-left: 2px solid rgb(248, 80, 74); background: rgba(80, 24, 32, 0.24); color: rgb(225, 198, 200); font-size:var(--t-small); line-height: var(--lh-read);
+  margin: 14px 0px 0px; padding: var(--sp-5) 14px; border-left: 2px solid rgb(248, 80, 74); background: rgba(80, 24, 32, 0.24); color: rgb(225, 198, 200); font-size:var(--t-small); line-height: var(--lh-read);
 }
 
 #decks #betaCardCollection .beta-filters .v3-search-row {
-  grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0px, 1fr) auto; align-items: end; gap: 12px; width: 100%;
+  grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0px, 1fr) auto; align-items: end; gap: var(--sp-5); width: 100%;
 }
 
 #decks #betaCardCollection .beta-filters .v3-search-row .v3-filter-search {
@@ -3771,7 +3771,7 @@ a[target="_blank"]:hover .external-arrow, a[target="_blank"]:focus-visible .exte
 }
 
 #decks #betaCardDetail .beta-detail-stat {
-  min-height: 60px; padding: 7px 5px; background: linear-gradient(135deg, rgb(10, 11, 14), rgb(22, 24, 29) 58%, rgb(5, 7, 10)); box-shadow: none; gap: 3px;
+  min-height: 60px; padding: var(--sp-4) var(--sp-2); background: linear-gradient(135deg, rgb(10, 11, 14), rgb(22, 24, 29) 58%, rgb(5, 7, 10)); box-shadow: none; gap: var(--sp-2);
 }
 
 #decks #betaCardDetail .beta-detail-stat strong {
@@ -3797,12 +3797,12 @@ a[target="_blank"]:hover .external-arrow, a[target="_blank"]:focus-visible .exte
 }
 
 #decks #betaCardDetail .beta-card-kind {
-  font-size:var(--t-small); line-height: var(--lh-title); margin-top: 7px; letter-spacing: 0;
+  font-size:var(--t-small); line-height: var(--lh-title); margin-top: var(--sp-4); letter-spacing: 0;
 }
 
 @media (max-width: 650px) {
 #decks #betaCardDetail .beta-card-kind {
-  font-size:var(--t-small); margin-top: 6px;
+  font-size:var(--t-small); margin-top: var(--sp-3);
 }
 }
 
@@ -3850,22 +3850,22 @@ a[target="_blank"]:hover .external-arrow, a[target="_blank"]:focus-visible .exte
 
 @media (min-width: 900px) {
 #decks #betaCardDetail .beta-detail-stat {
-  background: transparent; min-height: 58px; padding: 7px 6px; box-shadow: none;
+  background: transparent; min-height: 58px; padding: var(--sp-4) var(--sp-3); box-shadow: none;
 }
 }
 
 @media (min-width: 900px) {
 #decks #betaCardDetail .beta-detail-effect {
-  padding-top: 15px;
+  padding-top: var(--sp-6);
 }
 
 #decks #betaCardDetail .beta-detail-stat {
-  background: transparent; min-height: 58px; padding: 7px 6px; box-shadow: none;
+  background: transparent; min-height: 58px; padding: var(--sp-4) var(--sp-3); box-shadow: none;
 }
 }
 
 #decks #betaCardDetail .beta-detail-effect {
-  border-top: 1px solid rgba(var(--card-accent-rgb),.22); padding-top: 15px;
+  border-top: 1px solid rgba(var(--card-accent-rgb),.22); padding-top: var(--sp-6);
 }
 
 #decks #betaCardDetail .beta-detail-effect h4.beta-detail-section-label {
@@ -3890,7 +3890,7 @@ a[target="_blank"]:hover .external-arrow, a[target="_blank"]:focus-visible .exte
 }
 
 #decks #betaCardDetail .beta-detail-art {
-  width: 100%; max-width: none; padding: 8px 28px 0px; box-sizing: border-box;
+  width: 100%; max-width: none; padding: var(--sp-4) 28px 0px; box-sizing: border-box;
 }
 
 #decks #betaCardDetail .beta-detail-image-frame {
@@ -3902,7 +3902,7 @@ a[target="_blank"]:hover .external-arrow, a[target="_blank"]:focus-visible .exte
 }
 
 #decks #betaCardDetail .beta-printings {
-  width: 100%; max-width: none; margin: 12px 0px 0px; box-sizing: border-box; padding-top: 11px;
+  width: 100%; max-width: none; margin: var(--sp-5) 0px 0px; box-sizing: border-box; padding-top: var(--sp-5);
 }
 
 #decks #betaCardDetail .beta-printings h4 {
@@ -3914,7 +3914,7 @@ a[target="_blank"]:hover .external-arrow, a[target="_blank"]:focus-visible .exte
 }
 
 #decks #betaCardDetail .beta-detail-copy {
-  padding-top: 15px;
+  padding-top: var(--sp-6);
 }
 }
 
@@ -3933,7 +3933,7 @@ a[target="_blank"]:hover .external-arrow, a[target="_blank"]:focus-visible .exte
 }
 
 #decks #betaCardDetail .beta-detail-meta-line {
-  display: inline-flex; width: max-content; max-width: 100%; justify-content: flex-start; align-items: baseline; flex-wrap: nowrap; gap: 6px;
+  display: inline-flex; width: max-content; max-width: 100%; justify-content: flex-start; align-items: baseline; flex-wrap: nowrap; gap: var(--sp-3);
 }
 
 #decks #betaCardDetail .beta-detail-meta-line > strong, #decks #betaCardDetail .beta-detail-meta-line > span {
@@ -3941,22 +3941,22 @@ a[target="_blank"]:hover .external-arrow, a[target="_blank"]:focus-visible .exte
 }
 
 #decks #betaCardDetail .beta-detail-meta-line > span + span::before {
-  margin-right: 6px;
+  margin-right: var(--sp-3);
 }
 
 @media (max-width: 380px) {
 #decks #betaCardDetail .beta-detail-meta-line {
-  gap: 5px;
+  gap: var(--sp-2);
 }
 
 #decks #betaCardDetail .beta-detail-meta-line > span + span::before {
-  margin-right: 5px;
+  margin-right: var(--sp-2);
 }
 }
 
 @media (max-width: 899px) {
 #decks #betaCardDetail .beta-detail-body {
-  gap: 8px;
+  gap: var(--sp-4);
 }
 
 #decks #betaCardDetail .beta-detail-art {
@@ -3964,7 +3964,7 @@ a[target="_blank"]:hover .external-arrow, a[target="_blank"]:focus-visible .exte
 }
 
 #decks #betaCardDetail .beta-detail-copy {
-  padding-top: 4px;
+  padding-top: var(--sp-2);
 }
 }
 

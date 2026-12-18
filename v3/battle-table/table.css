@@ -8,7 +8,7 @@ button{font-family:inherit}
 .bt-app{height:100dvh;min-height:620px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 4px),radial-gradient(ellipse 70% 60% at 50% 55%,#1a1a1d 0%,var(--c-bg) 75%);overflow:clip} /* same 4px scan lines as the site background */
 
 /* ---------- buttons: site chip + primary ---------- */
-.bt-chip{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;background:var(--c-bg);border:1px solid var(--c-line);border-radius:0;color:var(--c-body-strong);font:600 var(--t-small)/var(--lh-tight) "Chakra Petch","PingFang TC","Noto Sans TC",sans-serif;letter-spacing:.56px;text-decoration:none;cursor:pointer}
+.bt-chip{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-3);min-height:44px;padding:0 18px;background:var(--c-bg);border:1px solid var(--c-line);border-radius:0;color:var(--c-body-strong);font:600 var(--t-small)/var(--lh-tight) "Chakra Petch","PingFang TC","Noto Sans TC",sans-serif;letter-spacing:.56px;text-decoration:none;cursor:pointer}
 .bt-chip:hover{border-color:#6a6264;color:var(--ink)}
 .bt-chip:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset);border-color:var(--y)}
 .bt-hcard:focus-visible,button.bt-die:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
@@ -20,24 +20,24 @@ button{font-family:inherit}
 .bt-primary:disabled{background:#2a2817;color:#bdb27a;cursor:not-allowed}
 
 /* ---------- top: one row ---------- */
-.bt-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;padding:12px 16px 0}
-.bt-tools{display:flex;gap:8px}
+.bt-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--sp-6);padding:var(--sp-5) var(--sp-6) 0}
+.bt-tools{display:flex;gap:var(--sp-4)}
 .bt-phase{display:flex;align-items:center;justify-content:flex-start;gap:14px;min-width:0;padding-left:clamp(0px,4vw,72px)}
 .bt-steps{flex:none}
-.bt-steps{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:6px}
-.bt-steps li{padding:7px 12px;border:1px solid var(--line);color:var(--mute);font-size:var(--t-small);white-space:nowrap}
-.bt-steps .bt-round{border:0;padding:0 6px 0 0;font:600 var(--t-small) "Chakra Petch",sans-serif;letter-spacing:var(--ls-label)}
+.bt-steps{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:var(--sp-3)}
+.bt-steps li{padding:var(--sp-4) var(--sp-5);border:1px solid var(--line);color:var(--mute);font-size:var(--t-small);white-space:nowrap}
+.bt-steps .bt-round{border:0;padding:0 var(--sp-3) 0 0;font:600 var(--t-small) "Chakra Petch",sans-serif;letter-spacing:var(--ls-label)}
 .bt-steps .is-current{background:var(--y);border-color:var(--y);color:#141402;font-weight:700}
 .bt-steps .is-done{color:#6d675f;border-color:#262427}
 .bt-hint{margin:0;min-width:0;max-width:560px;font-size:var(--t-small);line-height:var(--lh-ui);color:#b8b2a8;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .bt-hint.is-select{color:var(--y)}
-.bt-plate{display:flex;align-items:center;gap:14px;padding:6px 14px 6px 8px;background:var(--c-surface);border:1px solid var(--line)}
+.bt-plate{display:flex;align-items:center;gap:14px;padding:var(--sp-3) 14px var(--sp-3) var(--sp-4);background:var(--c-surface);border:1px solid var(--line)}
 .bt-plate p{margin:0}
 .bt-plate-rival{justify-self:end;border-top:2px solid var(--red)}
 .bt-plate-me{border-bottom:2px solid var(--y)}
 .bt-plate-name{font-size:var(--t-small);font-weight:700}
-.bt-plate-sub{margin-top:2px;font-size:var(--t-caption);color:var(--mute)}
-.bt-tag-rival{margin-left:4px;color:var(--red);font-size:var(--t-caption);font-weight:500}
+.bt-plate-sub{margin-top:var(--sp-1);font-size:var(--t-caption);color:var(--mute)}
+.bt-tag-rival{margin-left:var(--sp-2);color:var(--red);font-size:var(--t-caption);font-weight:500}
 .bt-mini-hand{display:flex;--cw:26px;--ch:36px}
 .bt-mini-hand i+i{margin-left:-14px}
 
@@ -49,7 +49,7 @@ button{font-family:inherit}
 .bt-slot{width:var(--cw);height:var(--ch);border:1px solid var(--c-line);border-radius:5px;background:rgba(0,0,0,.25)}
 .bt-card{position:relative;margin:0;width:var(--cw);height:var(--ch);flex:none;overflow:hidden;border-radius:5px;background:#1b1b1e;border:1px solid var(--c-line-strong)}
 .bt-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.bt-card figcaption{padding:6px;font-size:11px;font-weight:700;line-height:var(--lh-ui)}
+.bt-card figcaption{padding:var(--sp-3);font-size:11px;font-weight:700;line-height:var(--lh-ui)}
 .bt-card.is-spent{width:var(--ch);height:var(--cw);opacity:.6}
 .bt-card.is-spent img{inset:auto;left:50%;top:50%;width:var(--cw);height:var(--ch);transform:translate(-50%,-50%) rotate(90deg)}
 
@@ -59,7 +59,7 @@ button{font-family:inherit}
   background:#161618 radial-gradient(rgba(255,255,255,.035) 1px,transparent 1.2px) 0 0/5px 5px;
   border:1px solid #3a383c;border-top:2px solid rgba(255,80,72,.55);border-bottom:2px solid rgba(247,224,23,.6);
   box-shadow:0 0 0 10px #1f1e21,0 0 0 11px #3a373b,0 14px 0 10px #0e0d10,0 14px 0 11px #2a282b,0 46px 70px rgba(0,0,0,.75);
-  padding:16px;display:grid;grid-template-columns:62px minmax(0,1fr);grid-template-rows:calc(var(--ch) + 32px) minmax(0,1fr) 60px minmax(0,1fr) calc(var(--ch) + 32px);grid-template-areas:"rd rr" "rd rf" "band band" "md mf" "md mr";gap:8px}
+  padding:var(--sp-6);display:grid;grid-template-columns:62px minmax(0,1fr);grid-template-rows:calc(var(--ch) + 32px) minmax(0,1fr) 60px minmax(0,1fr) calc(var(--ch) + 32px);grid-template-areas:"rd rr" "rd rf" "band band" "md mf" "md mr";gap:var(--sp-4)}
 .bt-zone{position:relative;margin:0;min-width:0;border:1px solid #29272b;background:#121214}
 .bt-field{background:#1c1c1f;border-color:#2e2c30}
 .bt-z-eddies{background:#18171a}
@@ -67,22 +67,22 @@ button{font-family:inherit}
 .bt-row-rival .bt-lbl,.bt-field-rival .bt-lbl{color:var(--red-soft)}
 .bt-row-me .bt-lbl,.bt-field-me .bt-lbl{color:var(--y-soft)}
 .bt-count{font:600 var(--t-small) "Chakra Petch",sans-serif;color:var(--c-body-strong)}
-.bt-lbl .bt-count{margin-left:6px;font-size:var(--t-caption);color:var(--c-body-strong)}
+.bt-lbl .bt-count{margin-left:var(--sp-3);font-size:var(--t-caption);color:var(--c-body-strong)}
 .bt-count.is-dim{color:#6d675f}
-.bt-row{display:grid;gap:8px;min-height:0}
+.bt-row{display:grid;gap:var(--sp-4);min-height:0}
 .bt-row-rival{grid-area:rr;grid-template-columns:230px minmax(0,1fr) 360px}
 .bt-row-me{grid-area:mr;grid-template-columns:360px minmax(0,1fr) 230px}
-.bt-z-deck,.bt-z-legends{display:flex;align-items:center;justify-content:center;gap:10px;padding-top:16px}
-.bt-z-eddies{display:flex;align-items:center;padding:16px 0 0 16px}
+.bt-z-deck,.bt-z-legends{display:flex;align-items:center;justify-content:center;gap:10px;padding-top:var(--sp-6)}
+.bt-z-eddies{display:flex;align-items:center;padding:var(--sp-6) 0 0 var(--sp-6)}
 .bt-pile{position:relative}
-.bt-pile .bt-count{position:absolute;right:-6px;bottom:-6px;min-width:24px;padding:1px 6px;background:var(--c-bg);border:1px solid var(--c-line);font-size:var(--t-caption);text-align:center}
+.bt-pile .bt-count{position:absolute;right:-6px;bottom:-6px;min-width:24px;padding:1px var(--sp-3);background:var(--c-bg);border:1px solid var(--c-line);font-size:var(--t-caption);text-align:center}
 .bt-field-rival{grid-area:rf}
 .bt-field-me{grid-area:mf}
 .bt-empty{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;font-size:var(--t-small);color:#6d675f}
 .bt-empty[hidden]{display:none}
 
 /* dice: polygon per die type, coloured by side */
-.bt-dice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.bt-dice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp-3)}
 .bt-dice-rival{grid-area:rd}
 .bt-dice-me{grid-area:md}
 .bt-die{position:relative;width:var(--die);height:var(--die);flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;background:none;color:#8a847c}
@@ -105,11 +105,11 @@ button.bt-die{cursor:default}
 .bt-dice.is-choosing button.bt-die:not(:disabled) polygon{fill-opacity:.28}
 .bt-dice.is-choosing button.bt-die:not(:disabled):hover polygon{fill-opacity:.45}
 
-.bt-band{grid-area:band;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;border-top:1px solid #2a282b;border-bottom:1px solid #2a282b}
-.bt-gig{display:flex;align-items:center;gap:12px;min-width:0}
+.bt-band{grid-area:band;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:var(--sp-6);border-top:1px solid #2a282b;border-bottom:1px solid #2a282b}
+.bt-gig{display:flex;align-items:center;gap:var(--sp-5);min-width:0}
 .bt-gig-rival{padding-left:80px}
 .bt-gig-rival .bt-score{margin-left:auto}
-.bt-gig-me{padding-right:16px}
+.bt-gig-me{padding-right:var(--sp-6)}
 .bt-gig-me .bt-gig-lbl{margin-left:auto}
 .bt-gig-lbl,.bt-cred{font-size:var(--t-caption);color:var(--mute);white-space:nowrap}
 .bt-gig-rival .bt-gig-lbl{color:var(--red-soft)}
@@ -117,14 +117,14 @@ button.bt-die{cursor:default}
 .bt-cred b{font:600 var(--t-small) "Chakra Petch",sans-serif;color:var(--c-body-strong)}
 .bt-score{font:600 26px "Chakra Petch",sans-serif;white-space:nowrap}
 .bt-score small{font-size:var(--t-body);color:#6d675f}
-.bt-gig-dice{display:flex;gap:6px}
+.bt-gig-dice{display:flex;gap:var(--sp-3)}
 .bt-gig-dice:empty{display:none}
 
 /* ---------- bottom: plates + hand ---------- */
-.bt-bottom{position:relative;height:var(--bottom,140px);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;padding:0 16px 16px}
+.bt-bottom{position:relative;height:var(--bottom,140px);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;padding:0 var(--sp-6) var(--sp-6)}
 .bt-plate-me{justify-self:start;position:relative;z-index:3;padding-left:14px}
-.bt-turn{padding:5px 10px;background:var(--y);color:#141402;font-size:var(--t-caption);font-weight:700;white-space:nowrap}
-.bt-utils{grid-column:3;justify-self:end;display:flex;gap:8px;position:relative;z-index:3}
+.bt-turn{padding:var(--sp-2) 10px;background:var(--y);color:#141402;font-size:var(--t-caption);font-weight:700;white-space:nowrap}
+.bt-utils{grid-column:3;justify-self:end;display:flex;gap:var(--sp-4);position:relative;z-index:3}
 .bt-hand{position:absolute;left:50%;bottom:32px;transform:translateX(-50%);display:flex;z-index:2}
 .bt-hcard{--r:0deg;--dy:0px;position:relative;width:var(--hw,130px);height:var(--hh,182px);flex:none;padding:0;overflow:hidden;border-radius:8px;background:#1b1b1e;border:1px solid var(--c-line-strong);color:var(--ink);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.5);transform:translateY(var(--dy)) rotate(var(--r));transition:transform .32s cubic-bezier(.2,.7,.2,1)}
 .bt-hcard+.bt-hcard{margin-left:-22px}
@@ -142,15 +142,15 @@ button.bt-die{cursor:default}
 .bt-hcard .bt-cost{position:absolute;left:8px;bottom:8px;min-width:22px;height:22px;display:flex;align-items:center;justify-content:center;background:var(--y);color:#141402;font:700 var(--t-caption) "Chakra Petch",sans-serif;font-style:normal}
 .bt-hcard.is-dragging{opacity:.35}
 .bt-units{position:absolute;inset:6px 12px 6px 130px;display:flex;align-items:stretch;gap:14px;overflow-x:auto}
-.bt-unit{position:relative;display:flex;padding:3px;cursor:default}
+.bt-unit{position:relative;display:flex;padding:var(--sp-2);cursor:default}
 .bt-unit .bt-card{height:100%;width:auto;aspect-ratio:5 / 7}
-.bt-unit .bt-card figcaption{position:absolute;inset:0;padding:6px}
+.bt-unit .bt-card figcaption{position:absolute;inset:0;padding:var(--sp-3)}
 .bt-power{position:absolute;right:4px;bottom:4px;min-width:22px;height:22px;display:flex;align-items:center;justify-content:center;background:var(--c-bg);border:1px solid var(--y);color:var(--y);font:700 var(--t-small) "Chakra Petch",sans-serif;font-style:normal}
 .bt-unit .bt-gear{position:absolute;left:3px;right:3px;max-width:none;bottom:calc(3px - var(--gi,0) * 20px);z-index:1}
-.bt-gear{max-width:120px;padding:2px 6px;border:1px solid var(--c-line-strong);background:var(--c-surface);color:var(--c-body-strong);font-size:11px;line-height:var(--lh-ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:help}
+.bt-gear{max-width:120px;padding:var(--sp-1) var(--sp-3);border:1px solid var(--c-line-strong);background:var(--c-surface);color:var(--c-body-strong);font-size:11px;line-height:var(--lh-ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:help}
 .bt-eddies{display:flex;flex-wrap:nowrap;align-items:center;min-width:0}
 .bt-eddie{flex:none}
-.bt-eddie+.bt-eddie{margin-left:8px}
+.bt-eddie+.bt-eddie{margin-left:var(--sp-4)}
 .bt-eddies.is-crowded .bt-eddie+.bt-eddie{margin-left:calc(var(--ch) * -0.4)}
 .bt-drop-hint{display:none;margin:0 16px 0 auto;font-size:var(--t-caption);color:#6d675f;max-width:220px;text-align:right}
 .bt-z-eddies.can-sell .bt-drop-hint{display:block}
@@ -165,20 +165,20 @@ button.bt-die{cursor:default}
 /* ---------- card preview ---------- */
 .bt-preview{position:fixed;left:16px;top:72px;width:300px;max-height:calc(100dvh - 96px);overflow:hidden;padding:14px;background:var(--c-bg);border:1px solid var(--line);box-shadow:0 18px 48px rgba(0,0,0,.6);z-index:15;pointer-events:none}
 .bt-preview[hidden]{display:none}
-.bt-preview.has-pic{width:540px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:start}
+.bt-preview.has-pic{width:540px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:var(--sp-6);align-items:start}
 .bt-pv-pic{width:200px;aspect-ratio:5 / 7;border-radius:8px;overflow:hidden;background:#1b1b1e}
 .bt-pv-img{display:block;width:100%;height:100%;object-fit:cover}
 .bt-pv-info{min-width:0}
 .bt-preview h2{margin:0;font-size:var(--t-lead);line-height:var(--lh-ui)}
-.bt-pv-en{margin:2px 0 0;font:500 var(--t-caption) "Chakra Petch",sans-serif;color:var(--mute)}
-.bt-preview dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:4px 14px;margin:10px 0;font-size:var(--t-caption)}
+.bt-pv-en{margin:var(--sp-1) 0 0;font:500 var(--t-caption) "Chakra Petch",sans-serif;color:var(--mute)}
+.bt-preview dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:var(--sp-2) 14px;margin:10px 0;font-size:var(--t-caption)}
 .bt-preview dl{grid-template-columns:auto auto auto auto;}
 .bt-preview dt{color:var(--mute)}
 .bt-preview dd{margin:0;font:600 var(--t-small) "Chakra Petch","PingFang TC",sans-serif;color:var(--ink)}
 .bt-pv-text{margin:0;font-size:var(--t-small);line-height:var(--lh-read);color:#e3ddd5}
-.bt-pv-state{margin:10px 0 0;padding:6px 10px;border:1px solid var(--line);font-size:var(--t-caption);color:var(--c-body-strong)}
+.bt-pv-state{margin:10px 0 0;padding:var(--sp-3) 10px;border:1px solid var(--line);font-size:var(--t-caption);color:var(--c-body-strong)}
 .bt-pv-state.is-ok{border-color:var(--y);color:var(--y)}
-.bt-pv-note{margin:8px 0 0;font-size:var(--t-caption);color:var(--mute)}
+.bt-pv-note{margin:var(--sp-4) 0 0;font-size:var(--t-caption);color:var(--mute)}
 
 .bt-deal-layer{position:fixed;inset:0;pointer-events:none;z-index:30}
 .bt-deal-card{position:fixed;overflow:hidden;border-radius:8px;background:#1b1b1e;border:1px solid var(--c-line-strong);box-shadow:0 10px 24px rgba(0,0,0,.55)}
@@ -195,24 +195,24 @@ button.bt-die{cursor:default}
 /* one fixed spot so the buttons never move between steps (anchored at the bottom) */
 .bt-tour{position:fixed;right:60px;bottom:118px;width:364px;padding:18px;background:var(--c-bg);border:1px solid var(--line);border-top:2px solid var(--y);box-shadow:0 18px 48px rgba(0,0,0,.6);z-index:26}
 .bt-tour-intro{left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);width:min(420px,calc(100vw - 32px));z-index:28;box-shadow:0 0 0 9999px rgba(5,5,7,.55),0 18px 48px rgba(0,0,0,.6)}
-.bt-tour-count{margin:0 0 6px;font:600 var(--t-caption) "Chakra Petch",sans-serif;letter-spacing:var(--ls-eyebrow);color:var(--y)}
-.bt-tour h2{margin:0 0 8px;font-size:var(--t-lead);line-height:var(--lh-ui)}
+.bt-tour-count{margin:0 0 var(--sp-3);font:600 var(--t-caption) "Chakra Petch",sans-serif;letter-spacing:var(--ls-eyebrow);color:var(--y)}
+.bt-tour h2{margin:0 0 var(--sp-4);font-size:var(--t-lead);line-height:var(--lh-ui)}
 .bt-tour h2:focus{outline:none}
 .bt-tour p{margin:0 0 10px;font-size:var(--t-small);line-height:var(--lh-read);color:var(--c-body-strong)}
-.bt-tour .bt-tour-action{padding:8px 10px;border-left:0;background:rgba(247,224,23,.08);color:var(--ink)}
+.bt-tour .bt-tour-action{padding:var(--sp-4) 10px;border-left:0;background:rgba(247,224,23,.08);color:var(--ink)}
 .bt-tour .bt-tour-detail{font-size:var(--t-caption);color:var(--mute)}
-.bt-tour-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:12px}
+.bt-tour-nav{display:flex;flex-wrap:wrap;gap:var(--sp-4);justify-content:flex-end;margin-top:var(--sp-5)}
 .bt-tour-nav .bt-primary{height:44px}
 .bt-tour-nav .bt-chip:disabled{opacity:.45;cursor:not-allowed}
 
 /* ---------- engine-driven states ---------- */
-.bt-actions{display:flex;gap:6px;flex:none}
+.bt-actions{display:flex;gap:var(--sp-3);flex:none}
 .bt-actions:empty{display:none}
-.bt-sm{min-height:34px;height:34px;padding:0 12px;font-size:var(--t-small)}
+.bt-sm{min-height:34px;height:34px;padding:0 var(--sp-5);font-size:var(--t-small)}
 .bt-primary.bt-sm{clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,0 100%)}
 .bt-hint.is-error{color:var(--red-soft)}
 .bt-turn.is-rival{background:var(--red);color:#fff}
-.bt-lag{position:absolute;left:4px;top:4px;padding:1px 5px;background:var(--c-bg);border:1px solid var(--mute);color:var(--mute);font:600 var(--t-caption) "Chakra Petch",sans-serif;font-style:normal;letter-spacing:var(--ls-label)}
+.bt-lag{position:absolute;left:4px;top:4px;padding:1px var(--sp-2);background:var(--c-bg);border:1px solid var(--mute);color:var(--mute);font:600 var(--t-caption) "Chakra Petch",sans-serif;font-style:normal;letter-spacing:var(--ls-label)}
 .bt-unit.is-spent{aspect-ratio:1 / 1;justify-content:center;align-items:center}
 .bt-unit.is-spent .bt-card{transform:rotate(90deg);opacity:.75}
 .bt-unit.is-selected{outline:2px solid var(--y);outline-offset:0;background:rgba(247,224,23,.1)}
@@ -222,7 +222,7 @@ button.bt-die{cursor:default}
 #myLegends .is-selected{outline:2px solid var(--y);outline-offset:3px}
 .bt-z-legends .bt-card.is-spent{width:var(--ch);height:var(--cw)}
 .bt-z-legends .bt-card.is-spent img{inset:auto;left:50%;top:50%;width:var(--cw);height:var(--ch);transform:translate(-50%,-50%) rotate(90deg)}
-.bt-z-legends .bt-card figcaption{position:absolute;inset:0;padding:6px}
+.bt-z-legends .bt-card figcaption{position:absolute;inset:0;padding:var(--sp-3)}
 .bt-gig{cursor:default}
 .bt-gig.is-target{cursor:pointer;outline-offset:2px}
 .bt-dice-me button.bt-die:disabled{cursor:default}
@@ -233,28 +233,28 @@ button.bt-die{cursor:default}
 .bt-dialog.is-soft{top:38%;box-shadow:0 18px 48px rgba(0,0,0,.65)}
 .bt-dialog h2{margin:0 0 10px;font-size:19px;line-height:var(--lh-ui)}
 .bt-dialog h2:focus{outline:none}
-.bt-dialog h3{margin:12px 0 6px;font:600 var(--t-caption) "Chakra Petch","PingFang TC",sans-serif;letter-spacing:var(--ls-label);color:var(--mute)}
+.bt-dialog h3{margin:var(--sp-5) 0 var(--sp-3);font:600 var(--t-caption) "Chakra Petch","PingFang TC",sans-serif;letter-spacing:var(--ls-label);color:var(--mute)}
 .bt-dialog p{margin:0 0 10px;font-size:var(--t-small);line-height:var(--lh-read);color:var(--c-body-strong)}
-.bt-choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:6px 0 4px}
-.bt-choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px;background:var(--c-surface);border:1px solid var(--c-line);color:#e3ddd5;font:500 var(--t-small)/var(--lh-ui) "PingFang TC","Noto Sans TC",sans-serif;text-align:center;cursor:pointer}
+.bt-choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:var(--sp-4);margin:var(--sp-3) 0 var(--sp-2)}
+.bt-choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp-3);min-height:44px;padding:var(--sp-3);background:var(--c-surface);border:1px solid var(--c-line);color:#e3ddd5;font:500 var(--t-small)/var(--lh-ui) "PingFang TC","Noto Sans TC",sans-serif;text-align:center;cursor:pointer}
 .bt-choice img{width:100%;aspect-ratio:5 / 7;object-fit:cover;border-radius:5px}
 .bt-choice[aria-pressed="true"]{border-color:var(--y);background:rgba(247,224,23,.1);color:var(--ink)}
 .bt-choice:disabled{opacity:.45;cursor:not-allowed}
 .bt-choices.is-static{grid-template-columns:repeat(6,minmax(0,1fr))}
 .bt-choices.is-static .bt-choice{cursor:default;font-size:var(--t-caption)}
-.bt-dialog .bt-tour-nav{margin-top:16px}
+.bt-dialog .bt-tour-nav{margin-top:var(--sp-6)}
 
 /* ---------- log ---------- */
-.bt-log-tab{position:fixed;right:0;top:50%;transform:translateY(-50%);width:44px;min-height:0;padding:16px 0;border-right:0;writing-mode:vertical-rl;letter-spacing:var(--ls-eyebrow);z-index:10}
+.bt-log-tab{position:fixed;right:0;top:50%;transform:translateY(-50%);width:44px;min-height:0;padding:var(--sp-6) 0;border-right:0;writing-mode:vertical-rl;letter-spacing:var(--ls-eyebrow);z-index:10}
 .bt-log-tab b{color:var(--y)}
-.bt-log{position:fixed;top:0;right:0;bottom:0;width:min(340px,90vw);padding:16px 18px;overflow:auto;background:var(--c-bg);border-left:1px solid var(--line);z-index:20}
+.bt-log{position:fixed;top:0;right:0;bottom:0;width:min(340px,90vw);padding:var(--sp-6) 18px;overflow:auto;background:var(--c-bg);border-left:1px solid var(--line);z-index:20}
 .bt-log[hidden]{display:none}
 .bt-log-mask{position:fixed;inset:0;z-index:19;background:rgba(0,0,0,.6)}
 .bt-log-mask[hidden]{display:none}
-.bt-log header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.bt-log header{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--sp-5)}
 .bt-log h2{margin:0;font-size:var(--t-body)}
 .bt-log ol{margin:0;padding:0;list-style:none;font-size:var(--t-small);line-height:var(--lh-body);color:var(--c-body-strong)}
-.bt-log li{padding:8px 0;border-bottom:1px solid #222}
+.bt-log li{padding:var(--sp-4) 0;border-bottom:1px solid #222}
 
 /* ---------- shorter screens: smaller cards so the fields keep room ---------- */
 @media (min-width:761px) and (max-height:820px){:root{--cw:62px;--ch:86px;--hw:110px;--hh:154px;--bottom:120px;--die:38px}}
@@ -262,11 +262,11 @@ button.bt-die{cursor:default}
 
 /* ---------- narrower desktops ---------- */
 @media (max-width:1300px){
-  .bt-phase{flex-direction:column;align-items:flex-start;gap:6px}
+  .bt-phase{flex-direction:column;align-items:flex-start;gap:var(--sp-3)}
 }
 @media (max-width:1100px){
   :root{--cw:66px;--ch:92px}
-  .bt-stage{padding:22px 24px 14px}
+  .bt-stage{padding:22px var(--sp-7) 14px}
   .bt-row-rival{grid-template-columns:200px minmax(0,1fr) 310px}
   .bt-row-me{grid-template-columns:310px minmax(0,1fr) 200px}
   .bt-gig-rival{padding-left:70px}
@@ -276,24 +276,24 @@ button.bt-die{cursor:default}
 @media (max-width:760px){
   :root{--cw:46px;--ch:64px;--die:44px}
   .bt-app{height:auto;min-height:100dvh;overflow:visible;grid-template-rows:auto auto auto}
-  .bt-top{grid-template-columns:minmax(0,1fr);gap:10px;padding:12px 12px 0}
+  .bt-top{grid-template-columns:minmax(0,1fr);gap:10px;padding:var(--sp-5) var(--sp-5) 0}
   .bt-tools{flex-wrap:wrap}
   .bt-tools .bt-chip{flex:1 1 auto;padding:0 10px}
-  .bt-phase{flex-direction:column;gap:8px}
+  .bt-phase{flex-direction:column;gap:var(--sp-4)}
   .bt-hint{white-space:normal;text-align:center}
   .bt-plate-rival{justify-self:stretch}
-  .bt-steps{gap:4px}
-  .bt-steps li{padding:7px 9px}
+  .bt-steps{gap:var(--sp-2)}
+  .bt-steps li{padding:var(--sp-4) var(--sp-4)}
   .bt-stage{padding:14px 18px 18px;perspective:none}
-  .bt-mat{height:auto;transform:none;padding:10px;gap:8px;box-shadow:0 0 0 6px #1f1e21,0 0 0 7px #3a373b;grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"rr" "rd" "rf" "band" "mf" "md" "mr"}
-  .bt-dice{flex-direction:row;gap:6px}
+  .bt-mat{height:auto;transform:none;padding:10px;gap:var(--sp-4);box-shadow:0 0 0 6px #1f1e21,0 0 0 7px #3a373b;grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"rr" "rd" "rf" "band" "mf" "md" "mr"}
+  .bt-dice{flex-direction:row;gap:var(--sp-3)}
   .bt-dice-rival{--die:36px}
-  .bt-row-rival,.bt-row-me{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  .bt-row-rival,.bt-row-me{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-4)}
   .bt-row .bt-z-legends{grid-column:1 / -1}
-  .bt-row .bt-zone{padding:26px 8px 8px;justify-content:center}
+  .bt-row .bt-zone{padding:26px var(--sp-4) var(--sp-4);justify-content:center}
   .bt-field{min-height:84px}
   .bt-band{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"rg mg" "btn btn";padding:10px 0;gap:10px}
-  .bt-gig{flex-wrap:wrap;gap:6px 8px;align-content:flex-start}
+  .bt-gig{flex-wrap:wrap;gap:var(--sp-3) var(--sp-4);align-content:flex-start}
   .bt-gig .bt-gig-lbl{order:0;flex-basis:100%}
   .bt-gig .bt-score{order:1}
   .bt-gig .bt-die,.bt-gig .bt-gig-dice{order:2}
@@ -302,8 +302,8 @@ button.bt-die{cursor:default}
   .bt-gig-me{grid-area:mg;padding-right:0;justify-content:flex-end;text-align:right}
   .bt-gig-rival .bt-score,.bt-gig-me .bt-gig-lbl{margin-left:0}
   .bt-primary{grid-area:btn;width:100%;height:var(--ctl-md);font-size:var(--t-body)}
-  .bt-bottom{position:sticky;bottom:0;height:auto;z-index:5;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--c-bg);border-top:1px solid var(--line)}
-  .bt-hand{position:static;transform:none;grid-column:1 / -1;order:-1;gap:8px;overflow-x:auto;padding:4px 2px}
+  .bt-bottom{position:sticky;bottom:0;height:auto;z-index:5;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-4);padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--c-bg);border-top:1px solid var(--line)}
+  .bt-hand{position:static;transform:none;grid-column:1 / -1;order:-1;gap:var(--sp-4);overflow-x:auto;padding:var(--sp-2) var(--sp-1)}
   .bt-hcard{width:84px;height:118px;transform:none}
   .bt-hcard+.bt-hcard{margin-left:0}
   .bt-hcard:hover,.bt-hcard:focus-visible{transform:none}
@@ -315,7 +315,7 @@ button.bt-die{cursor:default}
 @media (prefers-reduced-motion:reduce){.bt-hcard{transition:none}}
 @media (max-width:760px){
   .bt-preview{left:12px;right:12px;top:auto;bottom:calc(210px + env(safe-area-inset-bottom));width:auto;max-height:45vh}
-  .bt-preview.has-pic{width:auto;grid-template-columns:110px minmax(0,1fr);gap:12px}
+  .bt-preview.has-pic{width:auto;grid-template-columns:110px minmax(0,1fr);gap:var(--sp-5)}
   .bt-pv-pic{width:110px}
   .bt-units{position:static;padding-top:22px;overflow-x:auto}
   /* the field row has no fixed height on phones, so cards take their size from --ch instead of the row */
@@ -332,8 +332,8 @@ button.bt-die{cursor:default}
 .bt-roll polygon{fill:currentColor;fill-opacity:.22;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 .bt-roll b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 20px "Chakra Petch",sans-serif;color:var(--ink)}
 .bt-roll.is-landed b{color:#fff}
-.bt-d20-duel{display:flex;justify-content:center;gap:56px;margin:8px 0 14px}
-.bt-d20-duel figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:var(--t-small);color:var(--mute)}
+.bt-d20-duel{display:flex;justify-content:center;gap:56px;margin:var(--sp-4) 0 14px}
+.bt-d20-duel figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:var(--sp-4);font-size:var(--t-small);color:var(--mute)}
 .bt-d20-duel .bt-big-die{position:relative;width:84px;height:84px;color:var(--y)}
 .bt-d20-duel .bt-big-die.is-rival{color:var(--red)}
 .bt-d20-duel .bt-big-die svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -385,7 +385,7 @@ body.is-hand-preview .bt-hand{z-index:16}
 /* playability note: inside the preview, pinned to its bottom-right corner */
 .bt-preview.has-pic .bt-pv-info{display:flex;flex-direction:column;align-self:stretch;min-height:100%}
 .bt-pv-info .bt-pv-state{margin-top:auto;align-self:flex-end;max-width:100%}
-.bt-pv-info .bt-pv-text{margin-bottom:12px}
+.bt-pv-info .bt-pv-text{margin-bottom:var(--sp-5)}
 
 /* ---------- dice column: shrink to fit instead of overflowing the zone ---------- */
 .bt-dice{justify-content:space-evenly;min-height:0}
@@ -395,28 +395,28 @@ body.is-hand-preview .bt-hand{z-index:16}
 .bt-dialog.is-soft{left:auto;right:64px;top:42%;transform:translateY(-50%);width:min(460px,calc(100vw - 600px))}
 
 /* ---------- log: who did what ---------- */
-.bt-log li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:8px;align-items:baseline}
-.bt-log-who{font:700 var(--t-caption)/var(--lh-body) "PingFang TC","Noto Sans TC",sans-serif;text-align:center;padding:0 4px;border:1px solid currentColor}
+.bt-log li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:var(--sp-4);align-items:baseline}
+.bt-log-who{font:700 var(--t-caption)/var(--lh-body) "PingFang TC","Noto Sans TC",sans-serif;text-align:center;padding:0 var(--sp-2);border:1px solid currentColor}
 .bt-log-me .bt-log-who{color:var(--y)}
 .bt-log-ai .bt-log-who{color:var(--red-soft)}
 .bt-log-sys .bt-log-who{color:var(--mute)}
 .bt-log-ai span{color:#e3c9c6}
-.bt-log li.bt-log-round{display:block;margin-top:10px;padding:6px 0;border-bottom:1px solid var(--line);font:600 var(--t-caption) "Chakra Petch",sans-serif;letter-spacing:var(--ls-eyebrow);color:var(--mute)}
+.bt-log li.bt-log-round{display:block;margin-top:10px;padding:var(--sp-3) 0;border-bottom:1px solid var(--line);font:600 var(--t-caption) "Chakra Petch",sans-serif;letter-spacing:var(--ls-eyebrow);color:var(--mute)}
 
 /* ---------- preview stats: one row of labelled tiles ---------- */
-.bt-pv-stats{display:flex;flex-wrap:nowrap;gap:6px;margin:12px 0}
-.bt-pv-stat{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px;border:1px solid var(--c-line);background:var(--c-surface)}
+.bt-pv-stats{display:flex;flex-wrap:nowrap;gap:var(--sp-3);margin:var(--sp-5) 0}
+.bt-pv-stat{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:var(--sp-3) var(--sp-2);border:1px solid var(--c-line);background:var(--c-surface)}
 .bt-pv-stat span{font-size:var(--t-caption);letter-spacing:var(--ls-label);color:var(--mute)}
 .bt-pv-stat b{font:700 var(--t-lead)/var(--lh-title) "Chakra Petch","PingFang TC","Noto Sans TC",sans-serif;color:var(--ink)}
-.bt-pv-sell{display:inline-block;align-self:flex-start;margin:0 0 6px;color:var(--y);font-size:var(--t-small);font-weight:700;letter-spacing:var(--ls-label)}
+.bt-pv-sell{display:inline-block;align-self:flex-start;margin:0 0 var(--sp-3);color:var(--y);font-size:var(--t-small);font-weight:700;letter-spacing:var(--ls-label)}
 .bt-die:has(polygon[points^="20,4 "]) b{top:11%}
 @media (max-width:760px){.bt-dialog.is-soft{left:12px;right:12px;width:auto}}
 
-.bt-log li.is-cont{border-top:0;padding-top:7px}
+.bt-log li.is-cont{border-top:0;padding-top:var(--sp-4)}
 .bt-log li.is-cont .bt-log-who{visibility:hidden}
-.bt-log li.is-grouped{border-bottom:1px solid #1a191c;padding-bottom:7px}
+.bt-log li.is-grouped{border-bottom:1px solid #1a191c;padding-bottom:var(--sp-4)}
 .bt-ghost{position:fixed;margin:0;z-index:40;pointer-events:none;overflow:hidden}
-.bt-ghost-tag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);padding:2px 8px;border:2px solid var(--red);background:rgba(20,10,12,.85);color:var(--red);font:700 var(--t-small) "Chakra Petch","PingFang TC",sans-serif;letter-spacing:var(--ls-label);white-space:nowrap}
+.bt-ghost-tag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);padding:var(--sp-1) var(--sp-4);border:2px solid var(--red);background:rgba(20,10,12,.85);color:var(--red);font:700 var(--t-small) "Chakra Petch","PingFang TC",sans-serif;letter-spacing:var(--ls-label);white-space:nowrap}
 .bt-fly{position:fixed;margin:0;z-index:40;pointer-events:none}
 .bt-unit.is-new .bt-card,.bt-card.is-flash,.bt-back.is-flash{animation:bt-new 1.2s ease-out}
 @keyframes bt-new{0%{box-shadow:0 0 0 2px var(--red),0 0 22px rgba(255,80,72,.8)}100%{box-shadow:0 0 0 0 transparent}}
@@ -437,32 +437,32 @@ body.is-hand-preview .bt-hand{z-index:16}
 .bt-pay-count{align-self:center;font:600 var(--t-small) "Chakra Petch","PingFang TC",sans-serif;color:var(--y);letter-spacing:var(--ls-label)}
 body.is-paying .bt-hcard[aria-pressed="true"]{transform:translateY(var(--dy)) rotate(var(--r))}
 body.is-paying .is-target:not(.is-pay){outline:none;background:none}
-.bt-settings{position:fixed;right:16px;bottom:72px;z-index:30;width:300px;padding:16px 18px;background:#121114;border:1px solid var(--line);border-top:2px solid var(--y);box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.bt-settings{position:fixed;right:16px;bottom:72px;z-index:30;width:300px;padding:var(--sp-6) 18px;background:#121114;border:1px solid var(--line);border-top:2px solid var(--y);box-shadow:0 18px 40px rgba(0,0,0,.6)}
 .bt-settings[hidden]{display:none}
-.bt-settings h2{margin:0 0 12px;font:600 var(--t-small) "Chakra Petch","PingFang TC",sans-serif;letter-spacing:var(--ls-eyebrow);color:var(--y)}
-.bt-set-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #222;font-size:var(--t-small);color:var(--c-body-strong)}
+.bt-settings h2{margin:0 0 var(--sp-5);font:600 var(--t-small) "Chakra Petch","PingFang TC",sans-serif;letter-spacing:var(--ls-eyebrow);color:var(--y)}
+.bt-set-row{display:flex;align-items:center;gap:10px;padding:var(--sp-4) 0;border-top:1px solid #222;font-size:var(--t-small);color:var(--c-body-strong)}
 .bt-set-row>span{width:64px;flex:none;color:var(--mute)}
 .bt-set-row input[type=range]{flex:1;accent-color:var(--y)}
 .bt-set-row output{width:28px;text-align:right;font:600 var(--t-small) "Chakra Petch",sans-serif;color:var(--ink)}
 .bt-seg{display:flex;flex:1}
-.bt-seg button{flex:1;min-height:32px;padding:0 6px;background:var(--c-surface);border:1px solid var(--c-line);color:var(--c-body-strong);font:500 var(--t-small) "PingFang TC","Noto Sans TC",sans-serif;cursor:pointer}
+.bt-seg button{flex:1;min-height:32px;padding:0 var(--sp-3);background:var(--c-surface);border:1px solid var(--c-line);color:var(--c-body-strong);font:500 var(--t-small) "PingFang TC","Noto Sans TC",sans-serif;cursor:pointer}
 .bt-seg button{position:relative}
 .bt-seg button+button{margin-left:-1px}
 .bt-seg button[aria-pressed="true"]{z-index:1}
 .bt-seg button[aria-pressed="true"]{background:rgba(247,224,23,.12);border-color:var(--y);color:var(--y)}
 .bt-seg button:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset);border-color:var(--y);z-index:1}
 .bt-decks{display:grid;gap:10px;margin:0 0 14px}
-.bt-deck-row{display:flex;align-items:center;gap:12px}
+.bt-deck-row{display:flex;align-items:center;gap:var(--sp-5)}
 .bt-deck-lbl{width:64px;flex:none;font-size:var(--t-small);color:var(--mute)}
-.bt-deck-opts{display:flex;gap:8px;flex:1;min-width:0}
-.bt-deck-opt{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:8px;min-height:52px;padding:5px 10px 5px 5px;background:var(--c-surface);border:1px solid var(--c-line);color:var(--c-body-strong);font:500 13px "PingFang TC","Noto Sans TC",sans-serif;text-align:left;cursor:pointer}
+.bt-deck-opts{display:flex;gap:var(--sp-4);flex:1;min-width:0}
+.bt-deck-opt{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:var(--sp-4);min-height:52px;padding:var(--sp-2) 10px var(--sp-2) var(--sp-2);background:var(--c-surface);border:1px solid var(--c-line);color:var(--c-body-strong);font:500 13px "PingFang TC","Noto Sans TC",sans-serif;text-align:left;cursor:pointer}
 .bt-deck-opt img{width:30px;height:42px;object-fit:cover;object-position:top;border-radius:3px;flex:none}
 .bt-deck-opt span{line-height:var(--lh-title);overflow-wrap:anywhere}
 .bt-deck-rand{width:30px;height:42px;flex:none;display:grid;place-items:center;border:1px dashed #5a5450;border-radius:3px;font:600 var(--t-body) "Chakra Petch",sans-serif;font-style:normal;color:var(--mute)}
 .bt-deck-opt:hover{border-color:#6d675f}
 .bt-deck-opt[aria-pressed="true"]{border-color:var(--y);background:rgba(247,224,23,.1);color:var(--y)}
 .bt-deck-opt:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset);border-color:var(--y)}
-@media (max-width:760px){.bt-deck-row{flex-direction:column;align-items:stretch;gap:6px}.bt-deck-opt img,.bt-deck-rand{display:none}.bt-deck-opt{min-height:var(--ctl-md);justify-content:center;padding:5px}}
+@media (max-width:760px){.bt-deck-row{flex-direction:column;align-items:stretch;gap:var(--sp-3)}.bt-deck-opt img,.bt-deck-rand{display:none}.bt-deck-opt{min-height:var(--ctl-md);justify-content:center;padding:var(--sp-2)}}
 button:focus,[tabindex]:focus,.bt-card:focus{outline:none}
 .bt-dialog.is-soft{box-shadow:0 0 0 9999px rgba(5,5,7,.62),0 18px 48px rgba(0,0,0,.65)}
 body.is-soft-dialog .bt-hand{z-index:28}
@@ -475,27 +475,27 @@ body.is-soft-dialog .bt-preview{z-index:29}
 @media (prefers-reduced-motion:reduce){.bt-log,.bt-log-mask{transition:none}}
 
 /* deck builder */
-.bt-builder{position:fixed;inset:16px;z-index:26;display:flex;flex-direction:column;gap:10px;padding:16px 18px;background:var(--c-bg);border:1px solid var(--line);border-top:2px solid var(--y);box-shadow:0 0 0 9999px rgba(5,5,7,.7)}
+.bt-builder{position:fixed;inset:16px;z-index:26;display:flex;flex-direction:column;gap:10px;padding:var(--sp-6) 18px;background:var(--c-bg);border:1px solid var(--line);border-top:2px solid var(--y);box-shadow:0 0 0 9999px rgba(5,5,7,.7)}
 .bt-builder[hidden]{display:none}
 body.is-building .bt-preview{z-index:30}
 @media (max-width:760px){body.is-building .bt-preview.has-pic{width:calc(100vw - 24px);bottom:auto;max-height:calc(100dvh - 24px)}}
 .bt-bd-head{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .bt-bd-kicker{margin:0;font:600 var(--t-caption) "Chakra Petch",sans-serif;letter-spacing:var(--ls-eyebrow);color:var(--y)}
-.bt-bd-head h2{margin:2px 0 0;font-size:20px;outline:none}
+.bt-bd-head h2{margin:var(--sp-1) 0 0;font-size:20px;outline:none}
 .bt-bd-count{margin:0;font-size:var(--t-caption);color:var(--mute)}
-.bt-bd-count b{font:700 24px "Chakra Petch",sans-serif;color:var(--y);margin:0 2px}
+.bt-bd-count b{font:700 24px "Chakra Petch",sans-serif;color:var(--y);margin:0 var(--sp-1)}
 .bt-bd-count.is-bad b{color:var(--red)}
-.bt-bd-caps{display:flex;gap:6px;flex-wrap:wrap}
-.bt-cap{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border:1px solid var(--c-line);font-size:var(--t-caption);color:var(--c-body-strong)}
+.bt-bd-caps{display:flex;gap:var(--sp-3);flex-wrap:wrap}
+.bt-cap{display:inline-flex;align-items:center;gap:var(--sp-2);padding:var(--sp-2) var(--sp-4);border:1px solid var(--c-line);font-size:var(--t-caption);color:var(--c-body-strong)}
 .bt-cap i{width:8px;height:8px;border-radius:50%;background:currentColor}
 .bt-cap.is-red i{background:#e2524a}.bt-cap.is-green i{background:#4fbf6a}.bt-cap.is-blue i{background:#42acda}.bt-cap.is-yellow i{background:var(--c-action)}
 .bt-cap.is-zero{opacity:.45}
-.bt-bd-tools{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
-.bt-bd-legrow{display:flex;align-items:center;gap:12px}
+.bt-bd-tools{margin-left:auto;display:flex;gap:var(--sp-3);flex-wrap:wrap}
+.bt-bd-legrow{display:flex;align-items:center;gap:var(--sp-5)}
 .bt-bd-lbl{width:96px;flex:none;font-size:var(--t-small);color:var(--mute)}
-.bt-bd-legends{display:flex;gap:8px;flex-wrap:wrap}
-.bt-bd-leg{display:flex;align-items:center;gap:6px;padding:4px 5px 4px 4px;background:var(--c-surface);border:1px solid var(--c-line)}
-.bt-bd-legpic{display:flex;align-items:center;gap:8px;min-width:0;padding:0;background:none;border:0;color:var(--c-body-strong);font:500 var(--t-caption) "PingFang TC","Noto Sans TC",sans-serif;text-align:left;cursor:pointer}
+.bt-bd-legends{display:flex;gap:var(--sp-4);flex-wrap:wrap}
+.bt-bd-leg{display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-2);background:var(--c-surface);border:1px solid var(--c-line)}
+.bt-bd-legpic{display:flex;align-items:center;gap:var(--sp-4);min-width:0;padding:0;background:none;border:0;color:var(--c-body-strong);font:500 var(--t-caption) "PingFang TC","Noto Sans TC",sans-serif;text-align:left;cursor:pointer}
 .bt-bd-legpic:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
 .bt-bd-leg img{width:30px;height:42px;object-fit:cover;object-position:top;border-radius:3px;flex:none}
 .bt-bd-leg span{line-height:var(--lh-title);max-width:96px}
@@ -503,35 +503,35 @@ body.is-building .bt-preview{z-index:30}
 .bt-bd-leg.is-on{border-color:var(--y);background:rgba(247,224,23,.1)}
 .bt-bd-leg.is-on .bt-bd-legpic{color:var(--y)}
 .bt-bd-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:14px}
-.bt-bd-poolwrap{min-height:0;display:flex;flex-direction:column;gap:8px}
+.bt-bd-poolwrap{min-height:0;display:flex;flex-direction:column;gap:var(--sp-4)}
 .bt-bd-filter{display:flex;align-items:center;gap:0}
 .bt-bd-filter button{min-height:30px;padding:0 14px;background:var(--c-surface);border:1px solid var(--c-line);color:var(--c-body-strong);font:500 var(--t-small) "PingFang TC","Noto Sans TC",sans-serif;cursor:pointer;position:relative}
 .bt-bd-filter button+button{margin-left:-1px}
 .bt-bd-filter button[aria-pressed="true"]{z-index:1;border-color:var(--y);color:var(--y);background:rgba(247,224,23,.1)}
-.bt-bd-tip{margin-left:12px;font-size:var(--t-caption);color:var(--mute)}
-.bt-bd-pool{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;align-content:start;padding:2px 4px 2px 0}
-.bt-bd-card{display:flex;flex-direction:column;gap:4px}
+.bt-bd-tip{margin-left:var(--sp-5);font-size:var(--t-caption);color:var(--mute)}
+.bt-bd-pool{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;align-content:start;padding:var(--sp-1) var(--sp-2) var(--sp-1) 0}
+.bt-bd-card{display:flex;flex-direction:column;gap:var(--sp-2)}
 .bt-bd-pic{position:relative;padding:0;border:1px solid var(--c-line);border-radius:6px;background:#1b1b1e;overflow:hidden;cursor:pointer;aspect-ratio:5/7}
 .bt-bd-pic img{width:100%;height:100%;object-fit:cover;display:block}
 .bt-bd-card.has-qty .bt-bd-pic{border-color:var(--y)}
 .bt-bd-card.is-over .bt-bd-pic img{filter:grayscale(1) brightness(.45)}
-.bt-bd-qty{position:absolute;right:4px;bottom:4px;padding:1px 7px;background:var(--y);color:#111;font:700 var(--t-small) "Chakra Petch",sans-serif}
-.bt-bd-flag{position:absolute;left:0;right:0;top:42%;padding:3px 0;background:rgba(20,10,12,.85);color:var(--red);font:700 var(--t-caption) "PingFang TC",sans-serif;font-style:normal;text-align:center}
-.bt-bd-ctl{display:flex;align-items:center;gap:4px}
+.bt-bd-qty{position:absolute;right:4px;bottom:4px;padding:1px var(--sp-4);background:var(--y);color:#111;font:700 var(--t-small) "Chakra Petch",sans-serif}
+.bt-bd-flag{position:absolute;left:0;right:0;top:42%;padding:var(--sp-2) 0;background:rgba(20,10,12,.85);color:var(--red);font:700 var(--t-caption) "PingFang TC",sans-serif;font-style:normal;text-align:center}
+.bt-bd-ctl{display:flex;align-items:center;gap:var(--sp-2)}
 .bt-bd-ctl span{flex:1;min-width:0;font-size:11px;line-height:var(--lh-title);color:var(--c-body-strong);text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .bt-bd-ctl .bt-chip{min-height:26px;min-width:26px;padding:0;font-size:var(--t-small)}
-.bt-bd-side{min-height:0;display:flex;flex-direction:column;gap:8px;border-left:1px solid var(--line);padding-left:14px}
+.bt-bd-side{min-height:0;display:flex;flex-direction:column;gap:var(--sp-4);border-left:1px solid var(--line);padding-left:14px}
 .bt-bd-side h3{margin:0;font-size:var(--t-small);color:var(--mute);font-weight:500}
 .bt-bd-list{flex:1;min-height:0;overflow:auto;margin:0;padding:0;list-style:none;font-size:var(--t-small)}
-.bt-bd-list li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;padding:5px 6px;border-left:3px solid var(--c-line);border-bottom:1px solid #1d1c1f}
+.bt-bd-list li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:var(--sp-4);align-items:center;padding:var(--sp-2) var(--sp-3);border-left:3px solid var(--c-line);border-bottom:1px solid #1d1c1f}
 .bt-bd-list li.is-red{border-left-color:#e2524a}.bt-bd-list li.is-green{border-left-color:#4fbf6a}.bt-bd-list li.is-blue{border-left-color:#42acda}.bt-bd-list li.is-yellow{border-left-color:var(--c-action)}
 .bt-bd-list b{font:700 var(--t-small) "Chakra Petch",sans-serif;color:var(--y);text-align:center}
 .bt-bd-list em{font-style:normal;font:600 var(--t-small) "Chakra Petch",sans-serif;color:var(--c-body-strong)}
 .bt-bd-errs{margin:0;padding:0;list-style:none;font-size:var(--t-caption);line-height:var(--lh-body);color:var(--red)}
 .bt-bd-errs li.is-ok{color:var(--y)}
 .bt-bd-msg{margin:0;min-height:18px;font-size:var(--t-caption);color:var(--y)}
-.bt-bd-nav{display:flex;gap:8px;justify-content:flex-end}
-.bt-deck-edit{margin-top:2px;justify-self:start}
+.bt-bd-nav{display:flex;gap:var(--sp-4);justify-content:flex-end}
+.bt-deck-edit{margin-top:var(--sp-1);justify-self:start}
 .bt-builder::after{content:"";position:fixed;inset:0;background:rgba(4,4,6,.68);z-index:5;opacity:0;pointer-events:none;transition:opacity .28s ease}
 body.is-building.is-hand-preview .bt-builder::after{opacity:1;pointer-events:auto;cursor:pointer;transition-duration:.16s}
 .bt-bd-card.is-peek,.bt-bd-pic.is-peek,.bt-bd-leg.is-peek,.bt-bd-legpic.is-peek,.bt-bd-list li.is-peek{position:relative;z-index:6}
@@ -544,62 +544,62 @@ body.is-building.is-hand-preview .bt-builder::after{opacity:1;pointer-events:aut
 
 /* ---------- deck builder: collapsible Legends, search + filters, bigger cards, grouped list ---------- */
 .bt-bd-legrow{align-items:center}
-.bt-bd-lbl{display:flex;flex-direction:column;gap:2px;width:80px;font-size:var(--t-small);color:var(--c-body-strong)}
+.bt-bd-lbl{display:flex;flex-direction:column;gap:var(--sp-1);width:80px;font-size:var(--t-small);color:var(--c-body-strong)}
 .bt-bd-lbl small{font:600 var(--t-caption) "Chakra Petch",sans-serif;color:var(--y)}
 .bt-bd-legends{flex:1;min-width:0;flex-direction:column;flex-wrap:nowrap;gap:10px}
-.bt-bd-legslots,.bt-bd-legpool{display:flex;flex-wrap:wrap;gap:8px}
+.bt-bd-legslots,.bt-bd-legpool{display:flex;flex-wrap:wrap;gap:var(--sp-4)}
 .bt-bd-legpool{padding:10px;border:1px solid var(--c-line);background:rgba(0,0,0,.25)}
-.bt-bd-legnote{flex-basis:100%;margin:0 0 2px;font-size:var(--t-caption);color:var(--y-soft)}
+.bt-bd-legnote{flex-basis:100%;margin:0 0 var(--sp-1);font-size:var(--t-caption);color:var(--y-soft)}
 .bt-bd-legpool.is-full .bt-bd-leg:not(.is-on){opacity:.45}
 .bt-bd-legpool.is-full .bt-bd-leg:not(.is-on) .bt-chip{pointer-events:none}
 .bt-bd-legrow:has(.bt-bd-legpool){align-items:flex-start}
-.bt-bd-legrow:has(.bt-bd-legpool) .bt-bd-lbl,.bt-bd-legrow:has(.bt-bd-legpool) .bt-bd-legmore{margin-top:12px}
+.bt-bd-legrow:has(.bt-bd-legpool) .bt-bd-lbl,.bt-bd-legrow:has(.bt-bd-legpool) .bt-bd-legmore{margin-top:var(--sp-5)}
 .bt-bd-leg.is-empty{justify-content:center;min-width:180px;min-height:52px;border-style:dashed;color:var(--mute);font:500 var(--t-caption) "PingFang TC","Noto Sans TC",sans-serif;cursor:pointer}
 .bt-bd-leg.is-empty:hover{color:var(--y);border-color:var(--y)}
 .bt-bd-legmore{flex:none;align-self:center}
-.bt-bd-tools2{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.bt-bd-tools2{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-4) 10px}
 .bt-bd-search{flex:1 1 200px;max-width:280px;min-height:30px;padding:0 10px;background:#0d0c0e;border:1px solid var(--c-line);color:var(--c-text);font:500 var(--t-small) "PingFang TC","Noto Sans TC",sans-serif}
 .bt-bd-search:focus{outline:none;border-color:var(--y)}
-.bt-bd-filter button{padding:0 11px}
-.bt-bd-filter button i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px}
+.bt-bd-filter button{padding:0 var(--sp-5)}
+.bt-bd-filter button i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:var(--sp-2);vertical-align:1px}
 .bt-bd-filter i.is-red{background:#e2524a}.bt-bd-filter i.is-green{background:#4fbf6a}.bt-bd-filter i.is-blue{background:#42acda}.bt-bd-filter i.is-yellow{background:var(--c-action)}
 .bt-bd-usable[aria-pressed="true"]{border-color:var(--y);color:var(--y);background:rgba(247,224,23,.1)}
 .bt-bd-tools2 .bt-bd-tip{margin-left:auto}
-.bt-bd-pool{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:14px 12px}
+.bt-bd-pool{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:14px var(--sp-5)}
 .bt-bd-ctl span{font-size:var(--t-caption);color:#e6e1de}
 .bt-bd-none{grid-column:1/-1;margin:30px 0;text-align:center;color:var(--mute);font-size:var(--t-small)}
 .bt-bd-main{grid-template-columns:minmax(0,1fr) 280px}
-.bt-bd-list li.bt-bd-grp{display:flex;justify-content:space-between;margin-top:10px;padding:4px 2px;border:0;border-bottom:1px solid var(--line);cursor:default;font-size:var(--t-caption);letter-spacing:var(--ls-label);color:var(--mute)}
+.bt-bd-list li.bt-bd-grp{display:flex;justify-content:space-between;margin-top:10px;padding:var(--sp-2) var(--sp-1);border:0;border-bottom:1px solid var(--line);cursor:default;font-size:var(--t-caption);letter-spacing:var(--ls-label);color:var(--mute)}
 .bt-bd-list li.bt-bd-grp:first-child{margin-top:0}
 .bt-bd-list li.bt-bd-grp em{font:700 var(--t-small) "Chakra Petch",sans-serif;color:var(--c-text)}
-.bt-bd-list li:not(.bt-bd-grp){grid-template-columns:24px minmax(0,1fr) auto;padding:6px 8px}
+.bt-bd-list li:not(.bt-bd-grp){grid-template-columns:24px minmax(0,1fr) auto;padding:var(--sp-3) var(--sp-4)}
 .bt-bd-list li:not(.bt-bd-grp) b{display:grid;place-items:center;width:22px;height:22px;background:rgba(247,224,23,.12);border:1px solid rgba(247,224,23,.4);font-size:var(--t-caption)}
 .bt-bd-list li:not(.bt-bd-grp) em{font-size:var(--t-small);color:var(--c-body-strong)}
 .bt-bd-list li:not(.bt-bd-grp):hover{background:rgba(255,255,255,.04)}
 
 /* ---------- deck builder on phones: one scrolling column, save bar pinned at the bottom ---------- */
 @media (max-width:760px){
-  .bt-builder{inset:0;padding:14px 14px calc(76px + env(safe-area-inset-bottom));gap:12px;overflow-y:auto;overscroll-behavior:contain;border:0;border-top:2px solid var(--y)}
+  .bt-builder{inset:0;padding:14px 14px calc(76px + env(safe-area-inset-bottom));gap:var(--sp-5);overflow-y:auto;overscroll-behavior:contain;border:0;border-top:2px solid var(--y)}
   .bt-bd-head{gap:10px 14px}
   .bt-bd-head>div:first-child{flex:1}
   .bt-bd-caps{order:3;width:100%}
   .bt-bd-tools{order:4;margin-left:0;width:100%}
   .bt-bd-tools .bt-chip{flex:1 1 auto}
-  .bt-bd-legrow{flex-direction:column;align-items:stretch;gap:6px}
+  .bt-bd-legrow{flex-direction:column;align-items:stretch;gap:var(--sp-3)}
   .bt-bd-lbl{width:auto}
-  .bt-bd-legends{display:flex;gap:8px}
-  .bt-bd-legslots,.bt-bd-legpool{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .bt-bd-legends{display:flex;gap:var(--sp-4)}
+  .bt-bd-legslots,.bt-bd-legpool{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3)}
   .bt-bd-legnote{grid-column:1 / -1}
   .bt-bd-leg{min-width:0}
   .bt-bd-legpic{flex:1}
   .bt-bd-leg span{max-width:none;font-size:11px}
   .bt-bd-main{flex:none;display:flex;flex-direction:column;gap:14px}
   .bt-bd-poolwrap{min-height:auto}
-  .bt-bd-filter{flex-wrap:wrap;row-gap:6px}
-  .bt-bd-filter button{flex:1;padding:0 8px}
-  .bt-bd-tip{flex-basis:100%;margin:2px 0 0}
-  .bt-bd-pool{flex:none;overflow:visible;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0}
-  .bt-bd-side{border-left:0;border-top:1px solid var(--line);padding:12px 0 0}
+  .bt-bd-filter{flex-wrap:wrap;row-gap:var(--sp-3)}
+  .bt-bd-filter button{flex:1;padding:0 var(--sp-4)}
+  .bt-bd-tip{flex-basis:100%;margin:var(--sp-1) 0 0}
+  .bt-bd-pool{flex:none;overflow:visible;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-4);padding:0}
+  .bt-bd-side{border-left:0;border-top:1px solid var(--line);padding:var(--sp-5) 0 0}
   .bt-bd-list{flex:none;overflow:visible}
   .bt-bd-nav{position:fixed;left:0;right:0;bottom:0;z-index:4;margin:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--c-bg);border-top:1px solid var(--line)}
   .bt-bd-nav>*{flex:1}
@@ -609,19 +609,19 @@ body.is-building.is-hand-preview .bt-builder::after{opacity:1;pointer-events:aut
   .bt-bd-tools2 .bt-bd-tip{margin-left:0;flex-basis:100%}
   .bt-bd-legmore{align-self:stretch}
   .bt-bd-leg.is-empty{min-width:0}
-  .bt-bd-pool{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px}
+  .bt-bd-pool{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px var(--sp-4)}
   .bt-bd-ctl span{font-size:11px}
 }
 @media (max-width:760px){
   .bt-bd-tools2 .bt-bd-filter{width:100%;flex-wrap:nowrap}
-  .bt-bd-tools2 .bt-bd-filter button{flex:1 1 auto;padding:0 4px;white-space:nowrap;font-size:var(--t-caption)}
+  .bt-bd-tools2 .bt-bd-filter button{flex:1 1 auto;padding:0 var(--sp-2);white-space:nowrap;font-size:var(--t-caption)}
   .bt-bd-usable{width:100%}
 }
 
 /* ---------- effect dialogs: source card on top, clearer actions; table FX stay under an open dialog ---------- */
-.bt-eff-src{display:flex;gap:12px;align-items:flex-start;margin:0 0 14px;padding:10px;background:var(--c-surface);border:1px solid #2a2729;border-left:3px solid var(--y)}
+.bt-eff-src{display:flex;gap:var(--sp-5);align-items:flex-start;margin:0 0 14px;padding:10px;background:var(--c-surface);border:1px solid #2a2729;border-left:3px solid var(--y)}
 .bt-eff-src img{width:46px;height:64px;flex:none;object-fit:cover;object-position:top;border-radius:3px}
-.bt-eff-src div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.bt-eff-src div{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
 .bt-eff-src b{font-size:var(--t-small);color:var(--c-text)}
 .bt-eff-src span{font-size:var(--t-caption);line-height:var(--lh-body);color:#b9b2ae;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .bt-dialog .bt-tour-nav .bt-primary{min-width:132px}
@@ -650,8 +650,8 @@ body:has(#dialog:not([hidden])) :is(.bt-ghost,.bt-fly,.bt-roll-layer,.bt-burst){
 
 /* problem report row in the settings panel */
 .bt-report{flex-wrap:wrap}
-.bt-report-btns{display:flex;gap:6px;margin-left:auto}
-.bt-report-msg{margin:4px 0 0;font-size:var(--t-caption);line-height:var(--lh-body);color:var(--mute)}
+.bt-report-btns{display:flex;gap:var(--sp-3);margin-left:auto}
+.bt-report-msg{margin:var(--sp-2) 0 0;font-size:var(--t-caption);line-height:var(--lh-body);color:var(--mute)}
 
 /* a die that just landed keeps its glow for a moment, then cools into the table */
 .bt-die.is-fresh svg{animation:btDieFresh 1.2s ease-out}
@@ -663,12 +663,12 @@ body:has(#dialog:not([hidden])) :is(.bt-ghost,.bt-fly,.bt-roll-layer,.bt-burst){
 
 /* ---------- deck builder legends: slot tiles, list + details ---------- */
 .bt-bd-legends{flex:1;min-width:0;display:flex;flex-direction:column;flex-wrap:nowrap;gap:10px}
-.bt-bd-legslots{display:grid;grid-template-columns:repeat(3,minmax(0,250px));gap:8px}
+.bt-bd-legslots{display:grid;grid-template-columns:repeat(3,minmax(0,250px));gap:var(--sp-4)}
 .bt-bd-slot{position:relative;display:flex;align-items:stretch;min-height:64px;background:linear-gradient(90deg,#1d1b20,var(--c-surface));border:1px solid #34303a;border-left:3px solid var(--slot,#6d675f)}
 .bt-bd-slot.is-red{--slot:#e2524a}.bt-bd-slot.is-green{--slot:#4fbf6a}.bt-bd-slot.is-blue{--slot:#42acda}.bt-bd-slot.is-yellow{--slot:#f2e21a}
-.bt-bd-slotpic{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:5px 34px 5px 6px;background:none;border:0;color:inherit;text-align:left;cursor:pointer}
+.bt-bd-slotpic{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:var(--sp-2) 34px var(--sp-2) var(--sp-3);background:none;border:0;color:inherit;text-align:left;cursor:pointer}
 .bt-bd-slotpic img,.bt-bd-legline img{width:36px;height:50px;object-fit:cover;object-position:top;border-radius:3px;flex:none;box-shadow:0 2px 6px rgba(0,0,0,.5)}
-.bt-bd-slottxt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.bt-bd-slottxt{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
 .bt-bd-slottxt b{font:600 var(--t-small)/var(--lh-ui) "PingFang TC","Noto Sans TC",sans-serif;color:var(--c-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bt-bd-slottxt small{font-size:var(--t-caption);line-height:var(--lh-ui);color:var(--c-muted);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .bt-bd-slotx{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:28px;height:28px;padding:0;border:0;border-radius:50%;background:transparent;color:#8a837c;font:400 20px/var(--lh-tight) sans-serif;cursor:pointer}
@@ -679,13 +679,13 @@ body:has(#dialog:not([hidden])) :is(.bt-ghost,.bt-fly,.bt-roll-layer,.bt-burst){
 .bt-bd-slot.is-empty:hover{color:var(--y);border-color:var(--y)}
 .bt-bd-legpool{display:grid;grid-template-columns:minmax(440px,560px) minmax(0,1fr);gap:14px;padding:10px;border:1px solid var(--c-line);background:rgba(0,0,0,.25)}
 .bt-bd-legnote{grid-column:1 / -1;margin:0;font-size:var(--t-small);color:var(--y-soft)}
-.bt-bd-leglist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:2px 6px;max-height:min(46vh,420px);overflow-y:auto;padding-right:4px}
-.bt-bd-legitem{display:flex;align-items:center;gap:6px;padding-right:6px;border:1px solid transparent;border-left:3px solid transparent}
+.bt-bd-leglist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:var(--sp-1) var(--sp-3);max-height:min(46vh,420px);overflow-y:auto;padding-right:var(--sp-2)}
+.bt-bd-legitem{display:flex;align-items:center;gap:var(--sp-3);padding-right:var(--sp-3);border:1px solid transparent;border-left:3px solid transparent}
 .bt-bd-legitem:hover{background:#18171b}
 .bt-bd-legitem.is-view{background:#1d1b20;border-color:var(--c-line)}
 .bt-bd-legitem.is-on{border-left-color:var(--y)}
 .bt-bd-legitem.is-on .bt-bd-slottxt b{color:var(--y)}
-.bt-bd-legline{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:4px 4px 4px 6px;background:none;border:0;color:inherit;text-align:left;cursor:pointer}
+.bt-bd-legline{flex:1;min-width:0;display:flex;align-items:center;gap:var(--sp-4);padding:var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-3);background:none;border:0;color:inherit;text-align:left;cursor:pointer}
 .bt-bd-legline img{width:30px;height:42px}
 .bt-bd-legline em{margin-left:auto;font:600 var(--t-caption) "Chakra Petch",sans-serif;font-style:normal;color:var(--c-muted);white-space:nowrap}
 .bt-dot{flex:none;width:8px;height:8px;border-radius:50%;background:#6d675f}
@@ -693,7 +693,7 @@ body:has(#dialog:not([hidden])) :is(.bt-ghost,.bt-fly,.bt-roll-layer,.bt-burst){
 .bt-bd-legitem .bt-chip{flex:none;min-width:28px;min-height:28px;padding:0;font-size:var(--t-small)}
 .bt-bd-legitem .bt-chip:disabled{opacity:.45;cursor:not-allowed}
 .bt-bd-legpool.is-full .bt-bd-legitem:not(.is-on) .bt-bd-legline{opacity:.55}
-.bt-bd-legdetail{display:grid;grid-template-columns:minmax(150px,210px) minmax(0,1fr);gap:16px;align-items:start;align-self:start;padding:4px}
+.bt-bd-legdetail{display:grid;grid-template-columns:minmax(150px,210px) minmax(0,1fr);gap:var(--sp-6);align-items:start;align-self:start;padding:var(--sp-2)}
 .bt-bd-legdpic img{width:100%;aspect-ratio:5 / 7;object-fit:cover;border-radius:8px;box-shadow:0 10px 28px rgba(0,0,0,.6)}
 .bt-bd-legdinfo h3{margin:0;font-size:20px;line-height:var(--lh-ui)}
 .bt-bd-legdinfo .bt-pv-en{font-size:var(--t-small)}
@@ -709,7 +709,7 @@ body:has(#dialog:not([hidden])) :is(.bt-ghost,.bt-fly,.bt-roll-layer,.bt-burst){
   .bt-bd-legslots{grid-template-columns:1fr}
   .bt-bd-legpool{grid-template-columns:1fr}
   .bt-bd-leglist{max-height:none;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .bt-bd-legline{gap:6px;padding-left:4px}
+  .bt-bd-legline{gap:var(--sp-3);padding-left:var(--sp-2)}
   .bt-bd-legline img{display:none}
   .bt-bd-legdetail{display:none}
 }
@@ -718,7 +718,7 @@ body:has(#dialog:not([hidden])) :is(.bt-ghost,.bt-fly,.bt-roll-layer,.bt-burst){
 .bt-builder.is-legopen::after{background:rgba(4,4,6,.72);opacity:1;pointer-events:auto;cursor:pointer;transition-duration:.16s}
 .bt-builder.is-legopen .bt-bd-legrow{position:relative;z-index:6}
 .bt-bd-legslots{grid-template-columns:repeat(3,minmax(0,250px)) max-content;justify-content:start}
-.bt-bd-legslots .bt-bd-legmore{align-self:center;justify-self:start;min-width:120px;margin:0 0 0 4px}
+.bt-bd-legslots .bt-bd-legmore{align-self:center;justify-self:start;min-width:120px;margin:0 0 0 var(--sp-2)}
 .bt-bd-legrow:has(.bt-bd-legpool) .bt-bd-legslots .bt-bd-legmore{margin-top:0}
 @media (max-width:760px){.bt-bd-legslots{grid-template-columns:1fr}.bt-bd-legslots .bt-bd-legmore{margin:0;align-self:stretch}}
 /* ×1 / ×2 / ×3 badges share one width */
@@ -728,24 +728,24 @@ body:has(#dialog:not([hidden])) :is(.bt-ghost,.bt-fly,.bt-roll-layer,.bt-burst){
 /* scrollbars: a thin dark rail that keeps its own lane instead of covering the cards and buttons */
 .bt-builder,.bt-builder *,.bt-dialog,.bt-log,.bt-hand{scrollbar-width:thin;scrollbar-color:#5c5660 transparent}
 .bt-bd-pool,.bt-bd-list,.bt-bd-leglist,.bt-log,.bt-dialog{scrollbar-gutter:stable}
-@media (min-width:761px){.bt-bd-pool{padding-right:6px}}
-.bt-bd-leglist{padding-right:8px}
+@media (min-width:761px){.bt-bd-pool{padding-right:var(--sp-3)}}
+.bt-bd-leglist{padding-right:var(--sp-4)}
 :is(.bt-builder,.bt-dialog,.bt-log,.bt-hand) ::-webkit-scrollbar,:is(.bt-builder,.bt-dialog,.bt-log,.bt-hand)::-webkit-scrollbar{width:8px;height:8px}
 :is(.bt-builder,.bt-dialog,.bt-log,.bt-hand) ::-webkit-scrollbar-track,:is(.bt-builder,.bt-dialog,.bt-log,.bt-hand)::-webkit-scrollbar-track{background:transparent}
 :is(.bt-builder,.bt-dialog,.bt-log,.bt-hand) ::-webkit-scrollbar-thumb,:is(.bt-builder,.bt-dialog,.bt-log,.bt-hand)::-webkit-scrollbar-thumb{background:#3d393f;border-radius:4px;border:2px solid transparent;background-clip:padding-box}
 :is(.bt-builder,.bt-dialog,.bt-log,.bt-hand) ::-webkit-scrollbar-thumb:hover{background-color:#6d675f}
 
 /* ---------- deck builder filter bar: one strip, labelled groups, text tabs with an underline, a switch for RAM ---------- */
-.bt-bd-tools2{gap:0;padding:6px 0;border-top:1px solid var(--c-line);border-bottom:1px solid var(--c-line)}
-.bt-bd-tools2 .bt-bd-search{flex:0 1 230px;min-height:34px;margin-right:14px;padding:0 10px 0 32px;background:#0d0c0e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%238a837c' stroke-width='2'%3E%3Ccircle cx='6' cy='6' r='4.5'/%3E%3Cpath d='M9.5 9.5 13 13'/%3E%3C/svg%3E") 10px 50%/14px no-repeat;border:1px solid #34303a;font-size:var(--t-small)}
-.bt-bd-tools2 .bt-bd-filter{gap:2px;padding:0 14px;border-left:1px solid var(--c-line)}
-.bt-bd-flbl{margin-right:8px;font:600 var(--t-caption) "PingFang TC","Noto Sans TC",sans-serif;letter-spacing:var(--ls-eyebrow);color:#6d675f}
+.bt-bd-tools2{gap:0;padding:var(--sp-3) 0;border-top:1px solid var(--c-line);border-bottom:1px solid var(--c-line)}
+.bt-bd-tools2 .bt-bd-search{flex:0 1 230px;min-height:34px;margin-right:14px;padding:0 10px 0 var(--sp-8);background:#0d0c0e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%238a837c' stroke-width='2'%3E%3Ccircle cx='6' cy='6' r='4.5'/%3E%3Cpath d='M9.5 9.5 13 13'/%3E%3C/svg%3E") 10px 50%/14px no-repeat;border:1px solid #34303a;font-size:var(--t-small)}
+.bt-bd-tools2 .bt-bd-filter{gap:var(--sp-1);padding:0 14px;border-left:1px solid var(--c-line)}
+.bt-bd-flbl{margin-right:var(--sp-4);font:600 var(--t-caption) "PingFang TC","Noto Sans TC",sans-serif;letter-spacing:var(--ls-eyebrow);color:#6d675f}
 .bt-bd-tools2 .bt-bd-filter button{min-height:34px;margin:0;padding:0 10px;background:transparent;border:0;color:#a9a294;font-size:var(--t-small);font-weight:600;font-variant-numeric:tabular-nums}
 .bt-bd-tools2 .bt-bd-filter button:hover{color:var(--c-text);background:rgba(255,255,255,.04)}
 .bt-bd-tools2 .bt-bd-filter button[aria-pressed="true"]{color:var(--y);background:rgba(247,224,23,.08);box-shadow:inset 0 -2px 0 var(--y)}
 .bt-bd-tools2 .bt-bd-filter button:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
-#bdCost button:not([data-c="all"]){min-width:30px;padding:0 6px}
-.bt-bd-usable{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 4px 0 14px;border:0;border-left:1px solid var(--c-line);background:none;color:#a9a294;font:600 var(--t-small) "PingFang TC","Noto Sans TC",sans-serif;cursor:pointer}
+#bdCost button:not([data-c="all"]){min-width:30px;padding:0 var(--sp-3)}
+.bt-bd-usable{display:inline-flex;align-items:center;gap:var(--sp-4);min-height:34px;padding:0 var(--sp-2) 0 14px;border:0;border-left:1px solid var(--c-line);background:none;color:#a9a294;font:600 var(--t-small) "PingFang TC","Noto Sans TC",sans-serif;cursor:pointer}
 .bt-bd-usable i{position:relative;width:32px;height:18px;border-radius:9px;background:var(--c-line);box-shadow:inset 0 0 0 1px var(--c-line);transition:background .15s}
 .bt-bd-usable i::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#8a837c;transition:transform .15s,background .15s}
 .bt-bd-usable[aria-pressed="true"]{color:var(--y)}
@@ -754,11 +754,11 @@ body:has(#dialog:not([hidden])) :is(.bt-ghost,.bt-fly,.bt-roll-layer,.bt-burst){
 .bt-bd-usable:hover{color:var(--c-text)}
 .bt-bd-usable:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
 @media (max-width:760px){
-  .bt-bd-tools2{gap:6px 0;padding:8px 0}
-  .bt-bd-tools2 .bt-bd-search{flex-basis:100%;max-width:none;margin:0 0 4px}
+  .bt-bd-tools2{gap:var(--sp-3) 0;padding:var(--sp-4) 0}
+  .bt-bd-tools2 .bt-bd-search{flex-basis:100%;max-width:none;margin:0 0 var(--sp-2)}
   .bt-bd-tools2 .bt-bd-filter{width:100%;padding:0;border-left:0}
   .bt-bd-flbl{flex:none;width:34px;margin:0}
-  .bt-bd-tools2 .bt-bd-filter button{flex:1 1 auto;padding:0 4px;font-size:var(--t-small)}
+  .bt-bd-tools2 .bt-bd-filter button{flex:1 1 auto;padding:0 var(--sp-2);font-size:var(--t-small)}
   .bt-bd-usable{padding-left:0;border-left:0}
 }
 
@@ -797,20 +797,20 @@ body:has(#dialog:not([hidden])) :is(.bt-ghost,.bt-fly,.bt-roll-layer,.bt-burst){
   .bt-bd-legpool{grid-template-columns:minmax(420px,1fr) minmax(0,1.05fr)}
   .bt-bd-legdetail{grid-template-columns:minmax(200px,236px) minmax(0,1fr)}
 }
-.bt-bd-legleft{display:flex;flex-direction:column;gap:8px;min-width:0}
-.bt-bd-legtabs{display:flex;gap:2px;border-bottom:1px solid var(--c-line)}
-.bt-bd-legtabs button{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;background:none;border:0;color:#a9a294;font:600 var(--t-small) "PingFang TC","Noto Sans TC",sans-serif;cursor:pointer}
+.bt-bd-legleft{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
+.bt-bd-legtabs{display:flex;gap:var(--sp-1);border-bottom:1px solid var(--c-line)}
+.bt-bd-legtabs button{display:inline-flex;align-items:center;gap:var(--sp-3);min-height:32px;padding:0 10px;background:none;border:0;color:#a9a294;font:600 var(--t-small) "PingFang TC","Noto Sans TC",sans-serif;cursor:pointer}
 .bt-bd-legtabs button small{font:600 var(--t-caption) "Chakra Petch",sans-serif;color:#6d675f}
 .bt-bd-legtabs button:hover{color:var(--c-text)}
 .bt-bd-legtabs button[aria-pressed="true"]{color:var(--y);box-shadow:inset 0 -2px 0 var(--y)}
 .bt-bd-legtabs button[aria-pressed="true"] small{color:var(--y-soft)}
 .bt-bd-legtabs button:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
-@media (max-width:760px){.bt-bd-legtabs button{flex:1;justify-content:center;padding:0 4px}}
+@media (max-width:760px){.bt-bd-legtabs button{flex:1;justify-content:center;padding:0 var(--sp-2)}}
 /* phone: one Legend per row, with its art back */
 @media (max-width:760px){
   .bt-bd-leglist{grid-template-columns:1fr}
   .bt-bd-legline img{display:block;width:30px;height:42px}
-  .bt-bd-legline{gap:10px;padding-left:6px}
+  .bt-bd-legline{gap:10px;padding-left:var(--sp-3)}
 }
 @media (max-width:760px){.bt-bd-legrow,.bt-bd-legrow:has(.bt-bd-legpool){align-items:stretch}.bt-bd-legrow:has(.bt-bd-legpool) .bt-bd-lbl{margin-top:0}}
 /* phone: while a card is open, the builder behind it stays put; a tap anywhere closes it */
@@ -832,7 +832,7 @@ body.is-hand-preview .bt-hand{transition-delay:0s}
 
 /* ---------- combat staging: lunge, clash, units leaving, gig counters, turn banner, end screen ---------- */
 .bt-fly.bt-lunge{z-index:41;box-shadow:0 18px 30px rgba(0,0,0,.6),0 0 0 2px var(--y),0 0 22px rgba(247,224,23,.45)}
-.bt-clash{position:fixed;z-index:42;display:flex;align-items:center;gap:10px;padding:6px 16px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(10,10,12,.92) 18%,rgba(10,10,12,.92) 82%,transparent);font:700 34px/var(--lh-tight) "Chakra Petch",sans-serif;white-space:nowrap}
+.bt-clash{position:fixed;z-index:42;display:flex;align-items:center;gap:10px;padding:var(--sp-3) var(--sp-6);pointer-events:none;background:linear-gradient(90deg,transparent,rgba(10,10,12,.92) 18%,rgba(10,10,12,.92) 82%,transparent);font:700 34px/var(--lh-tight) "Chakra Petch",sans-serif;white-space:nowrap}
 .bt-clash i{font:700 var(--t-small) "Chakra Petch",sans-serif;font-style:normal;letter-spacing:var(--ls-eyebrow);color:var(--mute)}
 .bt-clash b{min-width:1.2em;text-align:center}
 .bt-clash b.is-me{color:var(--y)}
