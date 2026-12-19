@@ -114,3 +114,128 @@ body:not(.battle-wide) #learn #referenceCards .rf-pay-row .rf-gain {font-size:va
  body:not(.battle-wide) #learn #referenceCards .rf-pay-row {grid-template-columns:32px minmax(0,1fr)}
  body:not(.battle-wide) #learn #referenceCards .rf-pay-row .rf-gain {grid-column:2;justify-self:start}
 }
+
+/* ==========================================================================
+ * Learn / rules layout patterns (batch 7). Four shared patterns:
+ *  1 stat row  — three figures side by side at every width
+ *  2 step grid — chronological steps, gaps instead of rules between columns
+ *  3 term list — icon + English + Chinese on one line, text indented under it
+ *  4 timeline  — phase label with one accent rule, plain step rows under it
+ * One divider per group at most; spacing does the grouping inside a group.
+ * ========================================================================== */
+
+/* 3 — card types: no inner grid lines, one rule above the panel only. */
+body:not(.battle-wide) #learn #referenceCards .rf-types {border-top:0;column-gap:var(--sp-7);row-gap:var(--sp-7)}
+body:not(.battle-wide) #learn #referenceCards .rf-types .rf-type,
+body:not(.battle-wide) #learn #referenceCards .rf-types .rf-type:nth-child(odd) {padding:0;border:0}
+
+/* 2 — setup steps: no column rules. */
+body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-step .pregame-setup-flow {column-gap:var(--sp-7)}
+body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-step .pregame-setup-flow>div {padding:0;border:0}
+
+/* 4 — anatomy: tapping a marker or a key item lights both. */
+body:not(.battle-wide) #learn .ref-anatomy .ca-mk {cursor:pointer;pointer-events:auto}
+body:not(.battle-wide) #learn .ref-anatomy .ca-mk::after {content:"";position:absolute;inset:-12px;border-radius:50%}
+body:not(.battle-wide) #learn .ref-anatomy-key li {cursor:pointer;scroll-margin:140px 0 var(--sp-8)}
+body:not(.battle-wide) #learn .ref-anatomy.has-on .ca-mk {opacity:.55}
+body:not(.battle-wide) #learn .ref-anatomy.has-on .ca-mk.is-on {opacity:1;scale:1.35;background:var(--c-accent);color:#140302;box-shadow:0 0 0 2px var(--c-bg),0 0 0 5px rgba(255,80,72,.45)}
+body:not(.battle-wide) #learn .ref-anatomy-key li.is-on .ca-n {background:var(--c-accent);color:#140302}
+body:not(.battle-wide) #learn .ref-anatomy-key li.is-on b {color:var(--c-accent)}
+
+/* 1 — rules setup strips: same figure + caption cell as the lesson stat row. */
+body:not(.battle-wide) #rules #rulesFlow .rules-setup .rr-strip {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-6);align-items:end}
+body:not(.battle-wide) #rules #rulesFlow .rules-setup>div:nth-child(2) .rr-strip {grid-template-columns:repeat(2,minmax(0,1fr))}
+body:not(.battle-wide) #rules #rulesFlow .rr-group {min-width:0;gap:var(--sp-3)}
+body:not(.battle-wide) #rules #rulesFlow .rr-group>span {display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--sp-2);min-height:44px}
+body:not(.battle-wide) #rules #rulesFlow .rr-group em {font-size:var(--t-small);line-height:var(--lh-ui)}
+
+/* 4 — turn timeline. */
+body:not(.battle-wide) #rules #rulesFlow .rules-turn-flow:has(.rr-phase) {column-gap:var(--sp-7);row-gap:0}
+body:not(.battle-wide) #rules #rulesFlow .rules-turn-flow>li.rr-phase {
+ flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:var(--sp-2) var(--sp-4);
+ padding:0 0 var(--sp-4);background:none;box-shadow:none;border:0;border-bottom:1px solid var(--c-accent);
+}
+body:not(.battle-wide) #rules #rulesFlow .rules-turn-flow>li.rr-phase::before,
+body:not(.battle-wide) #rules #rulesFlow .rules-turn-flow>li.rr-phase::after {display:none}
+body:not(.battle-wide) #rules #rulesFlow .rr-phase b {font:700 var(--t-body)/var(--lh-ui) "Chakra Petch",sans-serif;letter-spacing:var(--ls-label)}
+body:not(.battle-wide) #rules #rulesFlow .rr-phase small {display:inline;font-size:var(--t-small);line-height:var(--lh-ui)}
+body:not(.battle-wide) #rules #rulesFlow .rules-turn-flow:has(.rr-phase)>li:not(.rr-phase) {
+ display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:var(--sp-5);row-gap:var(--sp-2);align-items:start;align-content:start;
+ padding:var(--sp-6) 0;background:none;box-shadow:none;border:0;
+}
+body:not(.battle-wide) #rules #rulesFlow .rules-turn-flow>li:not(.rr-phase)::after {display:none}
+body:not(.battle-wide) #rules #rulesFlow .rules-turn-flow:has(.rr-phase)>li:not(.rr-phase)>.rr-step-icon {grid-column:1;grid-row:1/4;width:28px;height:28px;margin:0}
+body:not(.battle-wide) #rules #rulesFlow .rules-turn-flow:has(.rr-phase)>li:not(.rr-phase)>span:not(.rr-step-icon) {
+ grid-column:2;grid-row:1;font:600 var(--t-caption)/var(--lh-ui) var(--ff-label);letter-spacing:var(--ls-eyebrow);color:var(--site-accent);
+}
+body:not(.battle-wide) #rules #rulesFlow .rules-turn-flow>li:not(.rr-phase)>span:not(.rr-step-icon)::before {margin-right:var(--sp-2);font:inherit;letter-spacing:inherit;color:inherit}
+body:not(.battle-wide) #rules #rulesFlow .rules-turn-flow:has(.rr-phase)>li:not(.rr-phase)>strong {grid-column:2;grid-row:2;font-size:var(--t-body);line-height:var(--lh-ui)}
+body:not(.battle-wide) #rules #rulesFlow .rules-turn-flow:has(.rr-phase)>li:not(.rr-phase)>small {grid-column:2;grid-row:3;margin:0;text-align:left;font-size:var(--t-small);line-height:var(--lh-body)}
+
+/* 3 — triggers and keywords share one term list. */
+body:not(.battle-wide) #rules #rulesActions .rules-timing {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--sp-8)}
+body:not(.battle-wide) #rules #rulesActions .rules-timing>div {
+ display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:var(--sp-4);row-gap:var(--sp-2);align-items:start;padding:var(--sp-5) 0;
+}
+body:not(.battle-wide) #rules #rulesActions .rules-timing dt {
+ grid-column:1/-1;display:grid;grid-template-columns:24px auto minmax(0,1fr);column-gap:var(--sp-4);align-items:center;
+}
+body:not(.battle-wide) #rules #rulesActions .rules-timing dt .rr-kw {grid-row:auto;width:24px;height:24px}
+body:not(.battle-wide) #rules #rulesActions .rules-timing dt .rr-kw svg {width:22px;height:22px}
+body:not(.battle-wide) #rules #rulesActions .rules-timing dt span {grid-column:3}
+body:not(.battle-wide) #rules #rulesActions .rules-timing dd {grid-column:2;padding:0;margin:0;line-height:var(--lh-body)}
+body:not(.battle-wide) #rules #rulesActions .rr-kw-title {margin:var(--sp-8) 0 0}
+
+@media(max-width:800px) {
+ body:not(.battle-wide) #rules #rulesActions .rules-timing {grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:1200px) {
+ body:not(.battle-wide) #rules #rulesFlow .rules-turn-flow:has(.rr-phase) {grid-template-columns:minmax(0,1fr)}
+ body:not(.battle-wide) #rules #rulesFlow .rules-turn-flow>.rr-phase-main {margin-top:var(--sp-6)}
+ body:not(.battle-wide) #rules #rulesFlow .rules-turn-flow:has(.rr-phase)>li:not(.rr-phase) {padding:var(--sp-5) 0}
+ body:not(.battle-wide) #rules #rulesFlow .rules-turn-flow:has(.rr-phase)>li:not(.rr-phase)+li:not(.rr-phase) {border-top:1px solid var(--site-line)}
+}
+@media(max-width:500px) {
+ /* 1 — stat row stays three across on phones. */
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-deck {grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--sp-5)}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-metric,
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-metric:first-child {display:block;padding:0;border:0}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-deck .rf-visual {display:flex;align-items:flex-end;height:44px;margin:0 0 var(--sp-4)}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-metric .rf-cards.is-step {gap:var(--sp-1)}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-metric .rf-cards.is-step .vf-card {width:22px;height:32px}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-deck .rf-stack {transform:scale(.7);transform-origin:left bottom}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-value {margin:0 0 var(--sp-2)}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-value b {font-size:24px}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-metric>strong {display:block;font-size:var(--t-small);line-height:var(--lh-ui)}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-metric>small {display:block;margin-top:var(--sp-1);font-size:var(--t-caption);line-height:var(--lh-ui)}
+ /* 2 — steps two across. */
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-step .pregame-setup-flow {grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-7) var(--sp-6)}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-step .pregame-setup-flow>div,
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-step .pregame-setup-flow>div:first-child {grid-template-rows:auto auto 60px auto;gap:var(--sp-3);padding:0;border:0}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-step-visual {height:60px;justify-content:flex-end}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-dice-mini {grid-template-columns:repeat(3,24px);gap:var(--sp-2)}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-dice-mini .vf-die {width:24px;height:24px}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-opening-hand {grid-template-columns:repeat(3,18px);gap:var(--sp-2)}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-opening-hand .vf-card {width:18px;height:26px}
+ /* rules strips */
+ body:not(.battle-wide) #rules #rulesFlow .rules-setup .rr-strip {gap:var(--sp-5)}
+ body:not(.battle-wide) #rules #rulesFlow .rr-group .vf-card {width:20px;height:29px}
+ body:not(.battle-wide) #rules #rulesFlow .rr-group .vf-card.is-spent {width:29px;height:20px}
+ body:not(.battle-wide) #rules #rulesFlow .rr-group .rr-dice.is-small {display:grid;grid-template-columns:repeat(3,20px);gap:var(--sp-2)}
+ body:not(.battle-wide) #rules #rulesFlow .rr-group .rr-dice.is-small .vf-die {width:20px;height:20px}
+ body:not(.battle-wide) #rules #rulesFlow .rules-setup>div:nth-child(2) .rr-group:last-child .vf-card {width:16px;height:23px}
+}
+body:not(.battle-wide) #rules #rulesFlow .rules-turn-flow:has(.rr-phase)>li:not(.rr-phase)>span:not(.rr-step-icon) {display:flex;align-items:baseline;font-weight:700}
+body:not(.battle-wide) #rules #rulesFlow .rules-turn-flow>li:not(.rr-phase)>span:not(.rr-step-icon)::before {display:inline;font-weight:700;line-height:inherit;vertical-align:baseline}
+@media(max-width:500px) {
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-step-visual .rf-cards .vf-card {width:22px;height:32px}
+}
+body:not(.battle-wide) #rules #rulesActions .rules-timing>div {align-content:start}
+body:not(.battle-wide) #rules #rulesFlow .rr-phase small {flex-basis:100%}
+@media(min-width:501px) {
+ body:not(.battle-wide) #rules #rulesFlow .rules-setup .rr-strip,
+ body:not(.battle-wide) #rules #rulesFlow .rules-setup>div:nth-child(2) .rr-strip {display:flex;flex-wrap:wrap;gap:var(--sp-6) var(--sp-8)}
+ body:not(.battle-wide) #rules #rulesFlow .rr-group>span {flex-wrap:nowrap}
+}
+body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-deck {border-bottom:0}
+body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-metric+.rf-metric {border-left:0}

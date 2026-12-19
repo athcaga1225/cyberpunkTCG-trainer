@@ -776,3 +776,16 @@ document.body.dataset.loadingScreen=window.NCT_FEATURES?.loadingScreen?'on':'off
 })();
 
 
+
+// Card anatomy: tapping a marker on the card jumps to its explanation; tapping an explanation lights its marker.
+(()=>{'use strict';
+ document.querySelectorAll('#learn .ref-anatomy').forEach(box=>{
+  box.addEventListener('click',e=>{
+   const mk=e.target.closest('.ca-mk'),li=e.target.closest('.ref-anatomy-key li');const k=(mk||li)?.dataset.k;if(!k)return;
+   box.querySelectorAll('.is-on').forEach(x=>x.classList.remove('is-on'));box.classList.add('has-on');
+   const m=box.querySelector('.ca-mk[data-k="'+k+'"]'),item=box.querySelector('.ref-anatomy-key li[data-k="'+k+'"]');
+   m?.classList.add('is-on');item?.classList.add('is-on');
+   if(mk&&item){const r=item.getBoundingClientRect();if(r.top<120||r.bottom>innerHeight-40)item.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+  });
+ });
+})();
