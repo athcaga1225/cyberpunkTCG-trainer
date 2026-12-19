@@ -239,3 +239,50 @@ body:not(.battle-wide) #rules #rulesFlow .rr-phase small {flex-basis:100%}
 }
 body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-deck {border-bottom:0}
 body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-metric+.rf-metric {border-left:0}
+
+/* Phone reading blocks: running text always gets the full column width;
+ * only short labels and numbers sit side by side. */
+@media(max-width:500px) {
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-deck {column-gap:var(--sp-6);padding-bottom:var(--sp-7)}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-deck .rf-visual {height:28px;margin:0 0 var(--sp-4)}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-metric .rf-cards.is-step .vf-card {width:16px;height:23px}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-deck .rf-stack {transform:scale(.5)}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-value b {font-size:22px}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-note {margin-top:0}
+
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-step .pregame-setup-flow {grid-template-columns:minmax(0,1fr);gap:var(--sp-7)}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-step .pregame-setup-flow>div,
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-step .pregame-setup-flow>div:first-child {
+  grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto;column-gap:var(--sp-6);row-gap:var(--sp-2);
+ }
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-setup-flow>div>.pregame-mini-label {grid-column:1;grid-row:1}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-setup-flow>div>.pregame-step-title {grid-column:1;grid-row:2}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-setup-flow>div>.rf-step-visual {grid-column:2;grid-row:1/3;height:auto;align-self:center;justify-content:flex-end}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .pregame-setup-flow>div>p {grid-column:1/-1;grid-row:3;margin-top:var(--sp-2)}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-step-visual .rf-cards .vf-card {width:18px;height:26px}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-dice-mini {grid-template-columns:repeat(3,20px)}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-dice-mini .vf-die {width:20px;height:20px}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-order-dice .vf-die {width:30px;height:30px}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-opening-hand {grid-template-columns:repeat(3,16px)}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-opening-hand .vf-card {width:16px;height:23px}
+}
+@media(max-width:500px) {
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-deck {grid-template-columns:repeat(3,auto);justify-content:space-between;column-gap:var(--sp-5)}
+}
+@media(max-width:500px) {
+ /* Stat row on phones: one compact line per figure — picture, number, name. */
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-deck {grid-template-columns:minmax(0,1fr);row-gap:var(--sp-5)}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-metric,
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-metric:first-child {
+  display:grid;grid-template-columns:64px 104px minmax(0,1fr);grid-template-areas:"visual value title" "visual value note";
+  column-gap:var(--sp-4);row-gap:0;align-items:center;
+ }
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-deck .rf-visual {grid-area:visual;height:32px;margin:0}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-value {grid-area:value;margin:0}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-metric>strong {grid-area:title;align-self:end}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-metric>small {grid-area:note;align-self:start;margin:0}
+}
+@media(max-width:500px) {
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-metric .rf-cards.is-step .vf-card {width:18px;height:26px}
+ body:not(.battle-wide) #learn #referenceSetup #preGameChecklist .rf-deck .rf-stack {transform:scale(.6)}
+}
