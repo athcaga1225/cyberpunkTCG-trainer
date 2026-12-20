@@ -226,3 +226,14 @@ button.tour-skip {background:none;border:0;cursor:pointer}
 .tour-face.is-lg::before,.tour-face.is-lg::after {display:none}
 .tour-face.is-lg>i::before {content:"";position:absolute;inset:0;background:rgba(255,80,72,.28);mix-blend-mode:color}
 .tour-face.is-lg>i::after {content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(11,11,13,.35) 0 2px,transparent 2px 5px)}
+
+/* Chooser: fit four guides on short phone screens (Safari bars leave ~660px). */
+.tour.is-choosing .tour-stage {align-items:start}
+.pick {gap:var(--sp-4)}
+.pick-btn {padding:var(--sp-5) var(--sp-3);gap:var(--sp-2)}
+.tour-face.is-md {width:min(88px,12dvh);height:min(88px,12dvh)}
+/* Processed look on every portrait: same tint and scanlines at all sizes. */
+.tour-face>i {filter:grayscale(.45) contrast(1.05)}
+.tour-face>i::before {content:"";position:absolute;inset:0;background:rgba(255,80,72,.24);mix-blend-mode:color}
+.tour-face>i::after {content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(11,11,13,.3) 0 1px,transparent 1px 4px)}
+.tour-face.is-lg>i::after {background:repeating-linear-gradient(0deg,rgba(11,11,13,.35) 0 2px,transparent 2px 5px)}

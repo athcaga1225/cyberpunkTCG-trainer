@@ -107,7 +107,7 @@ function chooser(){
  stage.classList.remove('is-card');
  stage.innerHTML=`<div class="pick">${ORDER.map(k=>`<button type="button" class="pick-btn${k===guide?' is-on':''}" data-k="${k}"><span class="tour-face is-md"><i style="${crop(WHO[k])}"></i></span><b>${WHO[k].name}</b><small>${TAG[k]}</small></button>`).join('')}</div>`;
  talk.classList.remove('is-intro');talk.classList.add('is-plain');who.textContent='規則導覽';title.textContent='選一個人帶你';title.hidden=false;
- text.innerHTML=bubbles(['四個人講的規則都一樣，只是講法不同。','選你喜歡的，之後也可以隨時換人。']);
+ text.innerHTML='';
  chap.innerHTML='開始之前';[...prog.children].forEach(li=>li.firstChild.style.width='0');
  back.disabled=true;next.disabled=!guide;next.textContent=guide?`跟${WHO[guide].name.split('・')[0]}走`:'先選一個人';
  history.replaceState(null,'',location.pathname);
