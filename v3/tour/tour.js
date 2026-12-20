@@ -1,0 +1,104 @@
+/* Rules walkthrough (beta). Text is condensed from the site's rules and
+ * reference pages; rulings follow the official English rules. */
+(()=>{'use strict';
+const ART='../retail-art/';
+const SHAPE={4:'50,6 94,90 6,90',6:'14,14 86,14 86,86 14,86',8:'50,4 94,50 50,96 6,50',10:'50,4 92,42 50,96 8,42',12:'50,4 95,37 78,92 22,92 5,37',20:'50,4 92,27 92,73 50,96 8,73 8,27'};
+const die=(s,val='',cls='')=>`<span class="die ${cls}"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="${SHAPE[s]}" fill="rgba(255,80,72,.1)" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg><b>${val||'d'+s}</b></span>`;
+const dice=(cls='')=>[4,6,8,10,12,20].map(s=>die(s,'',cls)).join('');
+const backs=(n,cls='')=>Array.from({length:n},()=>`<span class="cb ${cls}"></span>`).join('');
+const group=(inner,label)=>`<div class="v-group"><div class="v-set">${inner}</div>${label?`<small>${label}</small>`:''}</div>`;
+const card=(no,spot,cls='')=>`<div class="v-card ${cls}"><img src="${ART}${no}.webp" alt="" width="733" height="1024">${spot?`<span class="spot" style="left:${spot[0]}%;top:${spot[1]}%;width:${spot[2]}%;height:${spot[3]}%"></span>`:''}</div>`;
+const flow=on=>`<ol class="flow">${[['重置','開始階段'],['抽牌','開始階段'],['取得委託骰','開始階段'],['主要階段','變賣・出牌・呼叫・攻擊']].map(([t,s],i)=>`<li class="${i===on?'is-on':''}"><b>0${i+1}</b><span>${t}<br><small>${s}</small></span></li>`).join('')}</ol>`;
+const kw=rows=>`<ul class="kw">${rows.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>`;
+
+/* Spotlight boxes on 043 (left, top, width, height in %). */
+const A={cost:[2,1,20,12],type:[74,2,24,7],ram:[79,8,17,9],name:[7,57,80,7],tags:[8,67,38,5],kw:[8,72.5,23,4.5],effect:[8,72,86,16],power:[79,86,19,10],no:[0,71,8,28]};
+
+const CH=['目標','準備','讀卡面','卡牌類型','回合','資源','攻擊','時機'];
+const S=[
+ // 目標
+ {c:0,t:'勝利看骰子的「數量」',v:`<div class="v-big"><strong>7</strong><span>顆委託骰</span></div>`,
+  x:'自己回合開始時，委託區有至少 <b>7 顆委託骰</b>就獲勝。看的是骰子幾顆，不是點數多大。'},
+ {c:0,t:'點數加總是街頭聲望',v:`<div class="v-row">${die(4,2,'is-lg')}${die(6,4,'is-lg')}${die(8,6,'is-lg')}</div><div class="v-sum" style="margin-top:24px"><span>2+4+6</span><em>=</em><b>12</b></div>`,
+  x:'三顆骰子擲出 2、4、6：<b>街頭聲望</b>是 12，但委託骰只有 3 顆。聲望常是卡牌能力的條件。'},
+ {c:0,t:'牌庫抽光就輸',v:group(`<span class="cb is-empty" style="width:72px;height:100px"></span>`,'牌庫 0 張'),
+  x:'需要抽牌時牌庫已空，<b>對手立即獲勝</b>。'},
+ {c:0,t:'加時賽',v:`<div class="v-big"><strong>7</strong><span>回合後・驟死賽</span></div>`,
+  x:'最後行動玩家的第 7 回合結束後進入加時賽：任一方委託區的委託骰<b>過半</b>，立即獲勝。'},
+ // 準備
+ {c:1,t:'每人帶上桌',v:`<div class="v-row">${group(backs(3,'is-legend is-sm'),'3 張傳奇卡')}${group(`<span class="cb"></span>`,'40–50 主牌組')}${group(dice(),'六顆委託骰')}</div>`,
+  x:'3 張<b>不同名</b>的傳奇卡、40～50 張主牌組、d4～d20 各一顆。主牌組裡同名同副標題最多 3 張。'},
+ {c:1,t:'RAM 決定能放哪些顏色',v:`<div class="ram"><div class="ram-row"><span class="chip g">綠 2</span><span class="chip g">綠 2</span><span class="chip r">紅 2</span></div><span class="ram-arrow">↓</span><div class="ram-row"><span class="chip g">綠 ≤4</span><span class="chip r">紅 ≤2</span><span class="chip b off">藍 0</span><span class="chip y off">黃 0</span></div></div>`,
+  x:'三張傳奇卡的 RAM 依顏色相加，就是主牌組該色卡的<b>單張上限</b>：綠色卡 RAM 不超過 4、紅色不超過 2，藍黃不能放。'},
+ {c:1,t:'開局擺放',v:`<div class="v-row">${group(backs(3,'is-legend is-sm'),'傳奇卡隨機蓋放')}${group(dice(),'放進合事佬區')}</div>`,
+  x:'洗勻主牌組，3 張傳奇卡<b>隨機蓋放</b>；六顆委託骰放進<b>合事佬區</b>。'},
+ {c:1,t:'決定先後手、抽起始手牌',v:`<div class="v-row">${group(die(20,17,'is-lg'),'你')}${group(die(20,9,'is-lg is-dim'),'對手')}${group(backs(6,'is-sm'),'起始手牌 6 張')}</div>`,
+  x:'雙方擲 d20，<b>高者選擇</b>先後手，同點重擲。各抽 6 張起始手牌，可以整手調度一次。'},
+ {c:1,t:'先手的限制',v:group(`${backs(2,'is-legend is-spent')}${backs(1,'is-legend')}`,'最左 2 張已使用'),
+  x:'先手玩家最左邊 2 張傳奇卡開局就是<b>已使用</b>，第一回合不會重置。'},
+ // 讀卡面
+ {c:2,t:'費用',v:card('043',A.cost),x:'以單位卡「義體強化談判員」為例。左上角是<b>費用</b>：打出這張卡要付的 <i>€$</i>。'},
+ {c:2,t:'類型',v:card('043',A.type),x:'右上角標示<b>類型</b>：單位、裝備、程式或傳奇。'},
+ {c:2,t:'RAM',v:card('043',A.ram),x:'<b>RAM</b> 是組牌門檻：不能超過傳奇卡提供的同色上限。出牌時不消耗 RAM。'},
+ {c:2,t:'卡名',v:card('043',A.name),x:'同名同副標題的卡，主牌組<b>最多 3 張</b>。'},
+ {c:2,t:'標籤',v:card('043',A.tags),x:'<b>標籤</b>是陣營與身分；有些能力只對特定標籤生效。'},
+ {c:2,t:'關鍵字',v:card('043',A.kw),x:'<b>關鍵字</b>，例如攔截（Blocker），後面「攻擊」章節會講。'},
+ {c:2,t:'能力',v:card('043',A.effect),x:'<b>能力</b>就是卡牌效果。卡面文字和教學說明不同時，以卡面為準。'},
+ {c:2,t:'戰力',v:card('043',A.power),x:'<b>戰力</b>是交戰時比較的數值，也決定攻擊委託區能搶幾顆骰子。'},
+ {c:2,t:'卡號',v:card('043',A.no),x:'<b>卡號</b>是系列與編號，查卡或比對版本時用。'},
+ // 卡牌類型
+ {c:3,t:'傳奇卡 LEGEND',v:card('001',null),x:'每副牌 3 張，開局蓋著放。決定 <b>RAM</b>；可以<b>呼叫</b>翻開，也能橫置來付錢。'},
+ {c:3,t:'單位卡 UNIT',v:card('043',A.type),x:'出牌後<b>留在場上</b>，可以交戰，也能攻擊對手委託區搶骰子。'},
+ {c:3,t:'裝備卡 GEAR',v:card('061',A.type),x:'裝在己方角色或符合條件的傳奇上，<b>強化角色</b>。例如「喜呂志光學義眼」。'},
+ {c:3,t:'程式卡 PROGRAM',v:card('031',A.type),x:'支付費用、結算效果，<b>通常結算後放入棄牌區</b>。'},
+ // 回合
+ {c:4,t:'重置',v:flow(0),x:'回合開始，把自己<b>已使用</b>的卡牌重置成就緒。'},
+ {c:4,t:'抽牌',v:flow(1),x:'從主牌組<b>抽 1 張</b>。'},
+ {c:4,t:'取得委託骰',v:flow(2),x:'從合事佬區選 1 顆骰子擲出，放進自己的委託區；<b>d20 必須最後才擲</b>。'},
+ {c:4,t:'主要階段',v:flow(3),x:'接著是主要階段：可以<b>變賣、出牌、呼叫與攻擊</b>。'},
+ // 資源
+ {c:5,t:'變賣換 €$',v:card('061',[4,13,15,9]),
+  x:'出牌要付 <i>€$</i>。費用下方有 <i>€$</i> 標記的牌可以變賣：每回合<b>最多 1 張</b>，面朝下放到歐元區，之後每回合提供 1 <i>€$</i>。'},
+ {c:5,t:'傳奇卡也能付錢',v:group(`${backs(1,'is-legend is-spent')}<span class="ram-arrow" style="align-self:center">=</span><span class="chip y" style="align-self:center">1 €$</span>`,''),
+  x:'橫置一張就緒的傳奇卡，可以支付 1 <i>€$</i>；但傳奇卡<b>不算歐元</b>。'},
+ {c:5,t:'新登場限制',v:group(`<span class="cb" style="width:72px;height:100px"></span>`,'剛打出・LAG'),
+  x:'剛打出的單位即使就緒，<b>當回合也不能攻擊</b>，回合結束後才解除。'},
+ // 攻擊
+ {c:6,t:'攻擊委託區：搶骰子',v:`<div class="steal">${[['戰力 1–9',1],['戰力 10–19',2],['戰力 20+',3]].map(([a,n])=>`<div><b>${a}</b><span>${Array.from({length:n},()=>die(6,'','is-blank')).join('')}</span></div>`).join('')}<div><b>戰力 0</b><span style="color:var(--c-muted)">搶不到</span></div></div>`,
+  x:'單位攻擊時會橫置。攻擊對手委託區，依<b>戰力</b>搶骰子。'},
+ {c:6,t:'攻擊單位：交戰',v:`<div class="fight"><div class="unit"><span class="cb"></span><strong>4</strong></div><span class="vs">VS</span><div class="unit is-out"><span class="cb is-spent" style="margin:14px 0"></span><strong>2</strong></div></div>`,
+  x:'只能攻擊對手<b>已使用</b>的單位。比戰力，低的被擊敗；相同則雙方都被擊敗。'},
+ {c:6,t:'攔截 BLOCKER',v:card('043',A.kw),x:'對手有<b>攔截</b>的就緒單位，可以橫置自己，把攻擊轉向它；改成交戰，這次攻擊<b>不能搶骰子</b>。'},
+ // 時機
+ {c:7,t:'卡牌上的時機',v:kw([['PLAY','打出時'],['ATTACK','攻擊宣告時，對手反應前'],['DEFEATED','被擊敗時']]),
+  x:'能力前面的詞告訴你<b>何時生效</b>。'},
+ {c:7,t:'呼叫 CALL',v:card('002',null),
+  x:'每回合<b>最多一次</b>：支付 1 <i>€$</i> 翻開一張蓋著的傳奇卡，觸發它的 CALL 能力。對手攻擊的反應時機也能呼叫。'},
+ {c:7,t:'常見關鍵字',v:kw([['ADRENALINE','打出當回合就能攻擊'],['GO SOLO','付傳奇卡費用，當作單位部署'],['QUICK','對手攻擊時也能使用']]),
+  x:'看到這些詞，就知道它<b>打破了哪條一般規則</b>。'},
+ {c:7,t:'導覽完成',end:true,v:`<div class="end"><a href="../#learn">到新手教學實際操作</a><a href="../battle-table/">直接進入對戰</a><a href="../#rules">查完整規則</a></div>`,
+  x:'規則摘要以官方英文版本為準。接下來用實際對局練習一次。'},
+];
+
+const $=id=>document.getElementById(id);
+const prog=$('tourProgress'),chap=$('tourChapter'),stage=$('tourStage'),title=$('tourTitle'),text=$('tourText'),back=$('tourBack'),next=$('tourNext');
+prog.innerHTML=CH.map(c=>`<li title="${c}"><span></span></li>`).join('');
+let i=Math.min(S.length-1,Math.max(0,parseInt(location.hash.slice(1),10)-1||0));
+function show(){
+ const s=S[i],inCh=S.filter(x=>x.c===s.c),k=inCh.indexOf(s);
+ stage.innerHTML=s.v;title.textContent=s.t;text.innerHTML=s.x;
+ chap.innerHTML=`${String(s.c+1).padStart(2,'0')} ${CH[s.c]}<b>${k+1} / ${inCh.length}</b>`;
+ [...prog.children].forEach((li,c)=>{li.firstChild.style.width=c<s.c?'100%':c>s.c?'0':`${(k+1)/inCh.length*100}%`});
+ back.disabled=i===0;next.textContent=s.end?'從頭開始':'下一步';
+ history.replaceState(null,'','#'+(i+1));
+ S[i+1]?.v.match(/[0-9A-Z]+\.webp/g)?.forEach(f=>{const im=new Image();im.src=ART+f});
+}
+const go=d=>{const n=i+d;if(n<0)return;i=n>=S.length?0:n;show()};
+back.addEventListener('click',()=>go(-1));
+next.addEventListener('click',()=>go(1));
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1)});
+let x0=null;
+stage.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+stage.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)go(dx<0?1:-1)});
+show();
+})();
