@@ -1537,7 +1537,7 @@
     "retailImageUrl": "v3/retail-art/067.webp"
   },
   {
-    "nameZh": "帕娜・帕瑪：家族的力量",
+    "nameZh": "帕娜・琵爾莫：家族的力量",
     "type": "Unit",
     "color": "Green",
     "tags": [
@@ -1838,7 +1838,7 @@
     "goSolo": true
   },
   {
-    "nameZh": "帕娜・帕瑪：遊牧騎兵",
+    "nameZh": "帕娜・琵爾莫：遊牧騎兵",
     "type": "Legend",
     "color": "Green",
     "tags": [

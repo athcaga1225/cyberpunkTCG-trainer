@@ -158,3 +158,33 @@ button,a {font:inherit;color:inherit}
 .tour-hi {margin:0 0 var(--sp-4);color:var(--c-text);font-size:var(--t-body);line-height:var(--lh-body)}
 .tour-hi::before {content:"「"}.tour-hi::after {content:"」"}
 @media (min-width:900px) {.tour-talk {grid-template-columns:72px minmax(0,1fr)} .tour-face {width:72px;height:72px}}
+
+/* ---- go-solo style pass: fixed-height screen, big card, stacked one-line bubbles ---- */
+html,body,button,a {touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body {-webkit-user-select:none;user-select:none}
+.tour {height:100dvh;min-height:0}
+.tour-stage {min-height:0;padding:var(--sp-5) 0}
+.tour-stage.is-card {padding:var(--sp-3) 0}
+.tour-stage.is-card .v-card {height:100%;width:auto;max-width:92vw;max-height:100%}
+.tour-stage.is-card .v-cards {height:100%}
+.tour-panel {padding-top:var(--sp-5)}
+.tour-talk {grid-template-columns:48px minmax(0,1fr);gap:var(--sp-4);align-items:center;margin-bottom:var(--sp-4)}
+.tour-face {width:48px;height:48px}
+.tour-talk.is-intro .tour-face {visibility:hidden}
+.tour-who {margin:0}
+.tour-title {margin:0;font-size:var(--t-body)}
+.tour-text {display:grid;gap:var(--sp-3);min-height:0}
+.bubble {margin:0;padding:var(--sp-4) var(--sp-5);background:var(--c-surface);border:1px solid var(--c-line);border-left:3px solid var(--c-accent);
+  color:var(--c-body-strong);font-size:var(--t-body);line-height:var(--lh-body);animation:tour-in var(--dur) var(--ease-out) both}
+.bubble:nth-child(2) {animation-delay:.12s}.bubble:nth-child(3) {animation-delay:.24s}
+.bubble b {color:var(--c-accent)}.bubble i {color:var(--c-action);font-style:normal;font-weight:700}
+.tour-nav {margin-top:var(--sp-5)}
+.v-guide {display:grid;justify-items:center;gap:var(--sp-5)}
+.v-guide b {color:var(--c-accent);font:var(--fw-label) var(--t-small)/1 var(--ff-label);letter-spacing:var(--ls-eyebrow)}
+.tour-face.is-lg {width:132px;height:132px;clip-path:polygon(22px 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%,0 22px)}
+@media (min-width:900px) {
+  .tour {height:auto;min-height:100dvh}
+  .tour-stage.is-card .v-card {height:auto;width:min(380px,calc((100dvh - 200px) * .716))}
+  .tour-talk {grid-template-columns:64px minmax(0,1fr)} .tour-face {width:64px;height:64px}
+  .tour-face.is-lg {width:180px;height:180px}
+}

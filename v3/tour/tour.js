@@ -20,7 +20,7 @@ const CH=['目標','準備','讀卡面','卡牌類型','回合','資源','攻擊
 const WHO={
  vik:{name:'維克・威科特',art:'057',crop:[.52,.32,.5]},
  judy:{name:'茱蒂・艾法瑞茲',art:'116',crop:[.45,.4,.56]},
- panam:{name:'帕娜・帕瑪',art:'085',crop:[.52,.3,.5]},
+ panam:{name:'帕娜・琵爾莫',art:'085',crop:[.52,.3,.5]},
  johnny:{name:'強尼',art:'003',crop:[.44,.25,.36]},
 };
 const GUIDE=['vik','vik','judy','judy','panam','panam','johnny','johnny'];
@@ -90,17 +90,22 @@ const S=[
   x:'規則摘要以官方英文版本為準。接下來用實際對局練習一次。'},
 ];
 
+const portrait=g=>{const [cx,cy,w]=g.crop,h=w*733/1024;return `<div class="v-guide"><span class="tour-face is-lg" style="background-image:url(${ART}${g.art}.webp);background-size:${100/w}% auto;background-position:${(cx-w/2)/(1-w)*100}% ${(cy-h/2)/(1-h)*100}%"></span><b>${g.name}</b></div>`};
+for(const c of [6,4,2,0]){const at=S.findIndex(s=>s.c===c);S.splice(at,0,{c,intro:true,t:'',v:portrait(WHO[GUIDE[c]]),x:HI[c]})}
 const $=id=>document.getElementById(id);
-const face=$('tourFace'),who=$('tourWho'),hi=$('tourHi'),prog=$('tourProgress'),chap=$('tourChapter'),stage=$('tourStage'),title=$('tourTitle'),text=$('tourText'),back=$('tourBack'),next=$('tourNext');
+const talk=$('tourTalk'),face=$('tourFace'),who=$('tourWho'),prog=$('tourProgress'),chap=$('tourChapter'),stage=$('tourStage'),title=$('tourTitle'),text=$('tourText'),back=$('tourBack'),next=$('tourNext');
 prog.innerHTML=CH.map(c=>`<li title="${c}"><span></span></li>`).join('');
 let i=Math.min(S.length-1,Math.max(0,parseInt(location.hash.slice(1),10)-1||0));
 function show(){
  const s=S[i],inCh=S.filter(x=>x.c===s.c),k=inCh.indexOf(s);
- stage.innerHTML=s.v;title.textContent=s.t;text.innerHTML=s.x;
+ stage.innerHTML=s.v;stage.classList.toggle('is-card',/v-card/.test(s.v));
  const g=WHO[s.end?'vik':GUIDE[s.c]],[cx,cy,w]=g.crop,h=w*733/1024;
  face.style.backgroundImage=`url(${ART}${g.art}.webp)`;face.style.backgroundSize=`${100/w}% auto`;
  face.style.backgroundPosition=`${(cx-w/2)/(1-w)*100}% ${(cy-h/2)/(1-h)*100}%`;
- who.textContent=g.name;const line=k===0&&!s.end?HI[s.c]:s.end?'辛苦了。規則都在這，接下來去實際打一場。':'';hi.textContent=line||'';hi.hidden=!line;
+ talk.classList.toggle('is-intro',!!s.intro);who.textContent=g.name;
+ title.textContent=s.t;title.hidden=!s.t;
+ const lines=(s.end?['辛苦了。規則都在這，接下來去實際打一場。']:[]).concat(s.x.split(/(?<=。)(?=[^」])/).map(x=>x.trim()).filter(Boolean));
+ text.innerHTML=lines.map(l=>`<p class="bubble">${l}</p>`).join('');
  chap.innerHTML=`${String(s.c+1).padStart(2,'0')} ${CH[s.c]}<b>${k+1} / ${inCh.length}</b>`;
  [...prog.children].forEach((li,c)=>{li.firstChild.style.width=c<s.c?'100%':c>s.c?'0':`${(k+1)/inCh.length*100}%`});
  back.disabled=i===0;next.textContent=s.end?'從頭開始':'下一步';

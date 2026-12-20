@@ -583,7 +583,7 @@ next.addEventListener('click',()=>{if((page+1)*PAGE_SIZE<filtered.length){page++
 // Phones on flaky connections: retry the main data a few times before showing the failure.
 const fetchJSON=(url,tries=3)=>fetch(url,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()})
  .catch(err=>tries>1?new Promise(res=>setTimeout(res,700*(4-tries))).then(()=>fetchJSON(url,tries-1)):Promise.reject(err));
-fetchJSON('./beta-cards.json?v=32').then(data=>{
+fetchJSON('./beta-cards.json?v=33').then(data=>{
  const cards=(data.cards||[]).map(card=>({...card,abilityZh:localizedAbilityForCard(card)}));
  // Validate the actual Beta numbering: B005 has two printings (A/B);
  // B172 is not part of this 178-card index. The six T cards are Box Toppers.
