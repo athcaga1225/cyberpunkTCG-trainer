@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Chakra+Petch:wght@600;700&display=swap">
 <link rel="stylesheet" href="../tokens.css?v=4">
-<link rel="stylesheet" href="tour.css?v=1">
+<link rel="stylesheet" href="tour.css?v=2">
 </head>
 <body>
 <div class="tour" id="tour">
@@ -25,14 +25,21 @@
   </header>
   <main class="tour-stage" id="tourStage" aria-live="polite"></main>
   <section class="tour-panel">
-    <h1 class="tour-title" id="tourTitle"></h1>
-    <p class="tour-text" id="tourText"></p>
+    <div class="tour-talk">
+      <span class="tour-face" id="tourFace" aria-hidden="true"></span>
+      <div class="tour-bubble">
+        <p class="tour-who" id="tourWho"></p>
+        <p class="tour-hi" id="tourHi" hidden></p>
+        <h1 class="tour-title" id="tourTitle"></h1>
+        <p class="tour-text" id="tourText"></p>
+      </div>
+    </div>
     <div class="tour-nav">
       <button type="button" class="tour-back" id="tourBack">上一步</button>
       <button type="button" class="tour-next" id="tourNext">下一步</button>
     </div>
   </section>
 </div>
-<script src="tour.js?v=1"></script>
+<script src="tour.js?v=2"></script>
 </body>
 </html>

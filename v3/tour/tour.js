@@ -15,6 +15,16 @@ const kw=rows=>`<ul class="kw">${rows.map(([a,b])=>`<li><b>${a}</b><span>${b}</s
 const A={cost:[2,1,20,12],type:[74,2,24,7],ram:[79,8,17,9],name:[7,57,80,7],tags:[8,67,38,5],kw:[8,72.5,23,4.5],effect:[8,72,86,16],power:[79,86,19,10],no:[0,71,8,28]};
 
 const CH=['目標','準備','讀卡面','卡牌類型','回合','資源','攻擊','時機'];
+/* Guides: names follow the site's card list; portraits are crops of their own card art.
+ * crop = [centre x, centre y, width] as fractions of the card. */
+const WHO={
+ vik:{name:'維克・威科特',art:'057',crop:[.52,.32,.5]},
+ judy:{name:'茱蒂・艾法瑞茲',art:'116',crop:[.45,.4,.56]},
+ panam:{name:'帕娜・帕瑪',art:'085',crop:[.52,.3,.5]},
+ johnny:{name:'強尼',art:'003',crop:[.44,.25,.36]},
+};
+const GUIDE=['vik','vik','judy','judy','panam','panam','johnny','johnny'];
+const HI={0:'我是維克。先別急著出牌，搞清楚怎麼贏。',2:'茱蒂。卡面我一格一格帶你看，看完就不會亂了。',4:'帕娜。一個回合怎麼跑，跟著走一遍。',6:'強尼。要搶骰子？那就來真的。'};
 const S=[
  // 目標
  {c:0,t:'勝利看骰子的「數量」',v:`<div class="v-big"><strong>7</strong><span>顆委託骰</span></div>`,
@@ -81,12 +91,16 @@ const S=[
 ];
 
 const $=id=>document.getElementById(id);
-const prog=$('tourProgress'),chap=$('tourChapter'),stage=$('tourStage'),title=$('tourTitle'),text=$('tourText'),back=$('tourBack'),next=$('tourNext');
+const face=$('tourFace'),who=$('tourWho'),hi=$('tourHi'),prog=$('tourProgress'),chap=$('tourChapter'),stage=$('tourStage'),title=$('tourTitle'),text=$('tourText'),back=$('tourBack'),next=$('tourNext');
 prog.innerHTML=CH.map(c=>`<li title="${c}"><span></span></li>`).join('');
 let i=Math.min(S.length-1,Math.max(0,parseInt(location.hash.slice(1),10)-1||0));
 function show(){
  const s=S[i],inCh=S.filter(x=>x.c===s.c),k=inCh.indexOf(s);
  stage.innerHTML=s.v;title.textContent=s.t;text.innerHTML=s.x;
+ const g=WHO[s.end?'vik':GUIDE[s.c]],[cx,cy,w]=g.crop,h=w*733/1024;
+ face.style.backgroundImage=`url(${ART}${g.art}.webp)`;face.style.backgroundSize=`${100/w}% auto`;
+ face.style.backgroundPosition=`${(cx-w/2)/(1-w)*100}% ${(cy-h/2)/(1-h)*100}%`;
+ who.textContent=g.name;const line=k===0&&!s.end?HI[s.c]:s.end?'辛苦了。規則都在這，接下來去實際打一場。':'';hi.textContent=line||'';hi.hidden=!line;
  chap.innerHTML=`${String(s.c+1).padStart(2,'0')} ${CH[s.c]}<b>${k+1} / ${inCh.length}</b>`;
  [...prog.children].forEach((li,c)=>{li.firstChild.style.width=c<s.c?'100%':c>s.c?'0':`${(k+1)/inCh.length*100}%`});
  back.disabled=i===0;next.textContent=s.end?'從頭開始':'下一步';

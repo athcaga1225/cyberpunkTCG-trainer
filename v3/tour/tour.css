@@ -149,3 +149,12 @@ button,a {font:inherit;color:inherit}
 }
 .die.is-blank {width:32px;height:32px}
 .die.is-blank b {display:none}
+
+/* guide speaking */
+.tour-talk {display:grid;grid-template-columns:56px minmax(0,1fr);gap:var(--sp-5);align-items:start}
+.tour-face {width:56px;height:56px;background:var(--c-surface) no-repeat;border:2px solid var(--c-accent);
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.tour-who {margin:0 0 var(--sp-2);color:var(--c-accent);font:var(--fw-label) var(--t-caption)/var(--lh-ui) var(--ff-label);letter-spacing:var(--ls-eyebrow)}
+.tour-hi {margin:0 0 var(--sp-4);color:var(--c-text);font-size:var(--t-body);line-height:var(--lh-body)}
+.tour-hi::before {content:"「"}.tour-hi::after {content:"」"}
+@media (min-width:900px) {.tour-talk {grid-template-columns:72px minmax(0,1fr)} .tour-face {width:72px;height:72px}}
