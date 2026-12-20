@@ -213,3 +213,16 @@ button.tour-skip {background:none;border:0;cursor:pointer}
 .v-guide {align-self:start;padding-top:var(--sp-6)}
 .tour-text {justify-items:start}
 .bubble {width:fit-content;max-width:100%}
+
+/* Portrait frame: the accent shows through a 2px gap so the border
+ * follows the cut corners too (a CSS border is clipped away there). */
+.tour-face {--cut:10px;position:relative;padding:2px;border:0;background:var(--c-accent);
+  clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+.tour-face>i {position:relative;display:block;width:100%;height:100%;background-repeat:no-repeat;
+  clip-path:polygon(calc(var(--cut) - 1px) 0,100% 0,100% calc(100% - var(--cut) + 1px),calc(100% - var(--cut) + 1px) 100%,0 100%,0 calc(var(--cut) - 1px))}
+.tour-face.is-md {--cut:14px;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+.tour-face.is-lg {--cut:22px;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut));filter:none}
+.tour-face.is-lg>i {filter:grayscale(.55) contrast(1.05)}
+.tour-face.is-lg::before,.tour-face.is-lg::after {display:none}
+.tour-face.is-lg>i::before {content:"";position:absolute;inset:0;background:rgba(255,80,72,.28);mix-blend-mode:color}
+.tour-face.is-lg>i::after {content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(11,11,13,.35) 0 2px,transparent 2px 5px)}

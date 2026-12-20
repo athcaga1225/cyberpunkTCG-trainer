@@ -101,11 +101,11 @@ let guide=ORDER.includes(store.get())?store.get():null;
 const h0=parseInt(location.hash.slice(1),10);
 let i=guide?(h0>0?Math.min(S.length-1,h0-1):-1):-2;
 const bubbles=lines=>lines.map(l=>`<p class="bubble">${l}</p>`).join('');
-function setFace(g){face.setAttribute('style',crop(g));who.textContent=g.name}
+function setFace(g){face.innerHTML=`<i style="${crop(g)}"></i>`;who.textContent=g.name}
 function chooser(){
  tour.classList.add('is-choosing');
  stage.classList.remove('is-card');
- stage.innerHTML=`<div class="pick">${ORDER.map(k=>`<button type="button" class="pick-btn${k===guide?' is-on':''}" data-k="${k}"><span class="tour-face is-md" style="${crop(WHO[k])}"></span><b>${WHO[k].name}</b><small>${TAG[k]}</small></button>`).join('')}</div>`;
+ stage.innerHTML=`<div class="pick">${ORDER.map(k=>`<button type="button" class="pick-btn${k===guide?' is-on':''}" data-k="${k}"><span class="tour-face is-md"><i style="${crop(WHO[k])}"></i></span><b>${WHO[k].name}</b><small>${TAG[k]}</small></button>`).join('')}</div>`;
  talk.classList.remove('is-intro');talk.classList.add('is-plain');who.textContent='規則導覽';title.textContent='選一個人帶你';title.hidden=false;
  text.innerHTML=bubbles(['四個人講的規則都一樣，只是講法不同。','選你喜歡的，之後也可以隨時換人。']);
  chap.innerHTML='開始之前';[...prog.children].forEach(li=>li.firstChild.style.width='0');
@@ -119,7 +119,7 @@ function show(){
  const g=WHO[guide],L=LINES[guide];setFace(g);
  if(i===-1){
   stage.classList.remove('is-card');
-  stage.innerHTML=`<div class="v-guide"><span class="tour-face is-lg" style="${crop(g)}"></span><b>${g.name}</b></div>`;
+  stage.innerHTML=`<div class="v-guide"><span class="tour-face is-lg"><i style="${crop(g)}"></i></span><b>${g.name}</b></div>`;
   talk.classList.add('is-intro');title.hidden=true;text.innerHTML=bubbles(L.hi);
   chap.innerHTML='開始';[...prog.children].forEach(li=>li.firstChild.style.width='0');
   back.disabled=false;next.textContent='開始';history.replaceState(null,'',location.pathname);return;
