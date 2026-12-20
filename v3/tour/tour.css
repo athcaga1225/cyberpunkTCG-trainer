@@ -237,3 +237,11 @@ button.tour-skip {background:none;border:0;cursor:pointer}
 .tour-face>i::before {content:"";position:absolute;inset:0;background:rgba(255,80,72,.24);mix-blend-mode:color}
 .tour-face>i::after {content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(11,11,13,.3) 0 1px,transparent 1px 4px)}
 .tour-face.is-lg>i::after {background:repeating-linear-gradient(0deg,rgba(11,11,13,.35) 0 2px,transparent 2px 5px)}
+
+/* Chooser shows the portraits as supplied; the call screen keeps a light
+ * treatment (about half strength, finer lines). Layout stays top-aligned. */
+.tour-face>i {filter:none}
+.tour-face>i::before,.tour-face>i::after {display:none}
+.tour-face.is-lg>i {filter:grayscale(.25)}
+.tour-face.is-lg>i::before {display:block;background:rgba(255,80,72,.14)}
+.tour-face.is-lg>i::after {display:block;background:repeating-linear-gradient(0deg,rgba(11,11,13,.18) 0 1px,transparent 1px 4px)}
