@@ -15,13 +15,13 @@ const kw=rows=>`<ul class="kw">${rows.map(([a,b])=>`<li><b>${a}</b><span>${b}</s
 const A={cost:[2,1,20,12],type:[74,2,24,7],ram:[79,8,17,9],name:[7,57,80,7],tags:[8,67,38,5],kw:[8,72.5,23,4.5],effect:[8,72,86,16],power:[79,86,19,10],no:[0,71,8,28]};
 
 const CH=['目標','準備','讀卡面','卡牌類型','回合','資源','攻擊','時機'];
-/* Guides: names follow the site's card list; portraits are crops of their own card art.
- * crop = [centre x, centre y, width] as fractions of the card. */
+/* Guides: names follow the site's card list; portraits (faces/) are cropped from
+ * their cards chosen by the user: 058, B157, 075, B159. */
 const WHO={
- vik:{name:'維克・威科特',art:'057',crop:[.52,.32,.5]},
- judy:{name:'茱蒂・艾法瑞茲',art:'116',crop:[.45,.4,.56]},
- panam:{name:'帕娜・琵爾莫',art:'085',crop:[.52,.3,.5]},
- johnny:{name:'強尼',art:'168-hq',crop:[.28,.36,.34]},
+ vik:{name:'維克・威科特',face:'vik'},
+ judy:{name:'茱蒂・艾法瑞茲',face:'judy'},
+ panam:{name:'帕娜・琵爾莫',face:'panam'},
+ johnny:{name:'強尼',face:'johnny'},
 };
 const S=[
  // 目標
@@ -91,7 +91,7 @@ const S=[
 const ORDER=['vik','judy','panam','johnny'];
 const TAG={vik:'冷靜、會叮嚀',judy:'精準、講重點',panam:'直接、手腳快',johnny:'嗆、口無遮攔'};
 const LINES=window.NCT_TOUR_LINES;
-const crop=g=>{const [cx,cy,w]=g.crop,h=w*733/1024;return `background-image:url(${ART}${g.art}.webp);background-size:${100/w}% auto;background-position:${(cx-w/2)/(1-w)*100}% ${(cy-h/2)/(1-h)*100}%`};
+const crop=g=>`background-image:url(faces/${g.face}.webp);background-size:cover;background-position:center`;
 const store={get(){try{return localStorage.getItem('nctTourGuide')}catch(e){return null}},set(v){try{localStorage.setItem('nctTourGuide',v)}catch(e){}}};
 const $=id=>document.getElementById(id);
 const tour=$('tour'),talk=$('tourTalk'),face=$('tourFace'),who=$('tourWho'),prog=$('tourProgress'),chap=$('tourChapter'),stage=$('tourStage'),title=$('tourTitle'),text=$('tourText'),back=$('tourBack'),next=$('tourNext'),swap=$('tourSwap');
