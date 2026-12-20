@@ -245,3 +245,6 @@ button.tour-skip {background:none;border:0;cursor:pointer}
 .tour-face.is-lg>i {filter:grayscale(.25)}
 .tour-face.is-lg>i::before {display:block;background:rgba(255,80,72,.14)}
 .tour-face.is-lg>i::after {display:block;background:repeating-linear-gradient(0deg,rgba(11,11,13,.18) 0 1px,transparent 1px 4px)}
+/* Not a phone call: intro portrait shown plain. */
+.tour-face.is-lg>i {filter:none}
+.tour-face.is-lg>i::before,.tour-face.is-lg>i::after {display:none}

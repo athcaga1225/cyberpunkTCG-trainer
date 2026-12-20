@@ -21,7 +21,7 @@ const WHO={
  vik:{name:'維克・威科特',face:'vik'},
  judy:{name:'茱蒂・艾法瑞茲',face:'judy'},
  panam:{name:'帕娜・琵爾莫',face:'panam'},
- johnny:{name:'強尼',face:'johnny'},
+ johnny:{name:'銀手強尼',face:'johnny'},
 };
 const S=[
  // 目標
