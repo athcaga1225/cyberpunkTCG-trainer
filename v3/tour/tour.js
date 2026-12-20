@@ -106,7 +106,7 @@ function chooser(){
  tour.classList.add('is-choosing');
  stage.classList.remove('is-card');
  stage.innerHTML=`<div class="pick">${ORDER.map(k=>`<button type="button" class="pick-btn${k===guide?' is-on':''}" data-k="${k}"><span class="tour-face is-md" style="${crop(WHO[k])}"></span><b>${WHO[k].name}</b><small>${TAG[k]}</small></button>`).join('')}</div>`;
- talk.classList.add('is-intro');who.textContent='規則導覽';title.textContent='選一個人帶你';title.hidden=false;
+ talk.classList.remove('is-intro');talk.classList.add('is-plain');who.textContent='規則導覽';title.textContent='選一個人帶你';title.hidden=false;
  text.innerHTML=bubbles(['四個人講的規則都一樣，只是講法不同。','選你喜歡的，之後也可以隨時換人。']);
  chap.innerHTML='開始之前';[...prog.children].forEach(li=>li.firstChild.style.width='0');
  back.disabled=true;next.disabled=!guide;next.textContent=guide?`跟${WHO[guide].name.split('・')[0]}走`:'先選一個人';
@@ -115,7 +115,7 @@ function chooser(){
 }
 function show(){
  if(i===-2)return chooser();
- tour.classList.remove('is-choosing');next.disabled=false;
+ tour.classList.remove('is-choosing');talk.classList.remove('is-plain');next.disabled=false;
  const g=WHO[guide],L=LINES[guide];setFace(g);
  if(i===-1){
   stage.classList.remove('is-card');

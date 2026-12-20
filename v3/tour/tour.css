@@ -200,3 +200,7 @@ button.tour-skip {background:none;border:0;cursor:pointer}
 .pick-btn:hover,.pick-btn.is-on {border-color:var(--c-accent);background:rgba(255,80,72,.08)}
 .tour-face.is-md {width:88px;height:88px;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
 .tour-next:disabled {opacity:.45;cursor:not-allowed}
+/* Intro screens already show the name under the big portrait. */
+.tour-talk.is-intro {display:none}
+.tour-talk.is-plain .tour-face {display:none}
+.tour-talk.is-plain {grid-template-columns:minmax(0,1fr)}
