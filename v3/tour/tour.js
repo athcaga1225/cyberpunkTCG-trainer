@@ -21,10 +21,8 @@ const WHO={
  vik:{name:'維克・威科特',art:'057',crop:[.52,.32,.5]},
  judy:{name:'茱蒂・艾法瑞茲',art:'116',crop:[.45,.4,.56]},
  panam:{name:'帕娜・琵爾莫',art:'085',crop:[.52,.3,.5]},
- johnny:{name:'強尼',art:'003',crop:[.44,.25,.36]},
+ johnny:{name:'強尼',art:'168-hq',crop:[.28,.36,.34]},
 };
-const GUIDE=['vik','vik','judy','judy','panam','panam','johnny','johnny'];
-const HI={0:'我是維克。先別急著出牌，搞清楚怎麼贏。',2:'茱蒂。卡面我一格一格帶你看，看完就不會亂了。',4:'帕娜。一個回合怎麼跑，跟著走一遍。',6:'強尼。要搶骰子？那就來真的。'};
 const S=[
  // 目標
  {c:0,t:'勝利看骰子的「數量」',v:`<div class="v-big"><strong>7</strong><span>顆委託骰</span></div>`,
@@ -90,34 +88,59 @@ const S=[
   x:'規則摘要以官方英文版本為準。接下來用實際對局練習一次。'},
 ];
 
-const portrait=g=>{const [cx,cy,w]=g.crop,h=w*733/1024;return `<div class="v-guide"><span class="tour-face is-lg" style="background-image:url(${ART}${g.art}.webp);background-size:${100/w}% auto;background-position:${(cx-w/2)/(1-w)*100}% ${(cy-h/2)/(1-h)*100}%"></span><b>${g.name}</b></div>`};
-for(const c of [6,4,2,0]){const at=S.findIndex(s=>s.c===c);S.splice(at,0,{c,intro:true,t:'',v:portrait(WHO[GUIDE[c]]),x:HI[c]})}
+const ORDER=['vik','judy','panam','johnny'];
+const TAG={vik:'冷靜、會叮嚀',judy:'精準、講重點',panam:'直接、手腳快',johnny:'嗆、口無遮攔'};
+const LINES=window.NCT_TOUR_LINES;
+const crop=g=>{const [cx,cy,w]=g.crop,h=w*733/1024;return `background-image:url(${ART}${g.art}.webp);background-size:${100/w}% auto;background-position:${(cx-w/2)/(1-w)*100}% ${(cy-h/2)/(1-h)*100}%`};
+const store={get(){try{return localStorage.getItem('nctTourGuide')}catch(e){return null}},set(v){try{localStorage.setItem('nctTourGuide',v)}catch(e){}}};
 const $=id=>document.getElementById(id);
-const talk=$('tourTalk'),face=$('tourFace'),who=$('tourWho'),prog=$('tourProgress'),chap=$('tourChapter'),stage=$('tourStage'),title=$('tourTitle'),text=$('tourText'),back=$('tourBack'),next=$('tourNext');
+const tour=$('tour'),talk=$('tourTalk'),face=$('tourFace'),who=$('tourWho'),prog=$('tourProgress'),chap=$('tourChapter'),stage=$('tourStage'),title=$('tourTitle'),text=$('tourText'),back=$('tourBack'),next=$('tourNext'),swap=$('tourSwap');
 prog.innerHTML=CH.map(c=>`<li title="${c}"><span></span></li>`).join('');
-let i=Math.min(S.length-1,Math.max(0,parseInt(location.hash.slice(1),10)-1||0));
+let guide=ORDER.includes(store.get())?store.get():null;
+/* i = -2 chooser, -1 guide's hello, 0.. steps */
+const h0=parseInt(location.hash.slice(1),10);
+let i=guide?(h0>0?Math.min(S.length-1,h0-1):-1):-2;
+const bubbles=lines=>lines.map(l=>`<p class="bubble">${l}</p>`).join('');
+function setFace(g){face.setAttribute('style',crop(g));who.textContent=g.name}
+function chooser(){
+ tour.classList.add('is-choosing');
+ stage.classList.remove('is-card');
+ stage.innerHTML=`<div class="pick">${ORDER.map(k=>`<button type="button" class="pick-btn${k===guide?' is-on':''}" data-k="${k}"><span class="tour-face is-md" style="${crop(WHO[k])}"></span><b>${WHO[k].name}</b><small>${TAG[k]}</small></button>`).join('')}</div>`;
+ talk.classList.add('is-intro');who.textContent='規則導覽';title.textContent='選一個人帶你';title.hidden=false;
+ text.innerHTML=bubbles(['四個人講的規則都一樣，只是講法不同。','選你喜歡的，之後也可以隨時換人。']);
+ chap.innerHTML='開始之前';[...prog.children].forEach(li=>li.firstChild.style.width='0');
+ back.disabled=true;next.disabled=!guide;next.textContent=guide?`跟${WHO[guide].name.split('・')[0]}走`:'先選一個人';
+ history.replaceState(null,'',location.pathname);
+ stage.querySelectorAll('.pick-btn').forEach(b=>b.addEventListener('click',()=>{guide=b.dataset.k;store.set(guide);i=-1;show()}));
+}
 function show(){
+ if(i===-2)return chooser();
+ tour.classList.remove('is-choosing');next.disabled=false;
+ const g=WHO[guide],L=LINES[guide];setFace(g);
+ if(i===-1){
+  stage.classList.remove('is-card');
+  stage.innerHTML=`<div class="v-guide"><span class="tour-face is-lg" style="${crop(g)}"></span><b>${g.name}</b></div>`;
+  talk.classList.add('is-intro');title.hidden=true;text.innerHTML=bubbles(L.hi);
+  chap.innerHTML='開始';[...prog.children].forEach(li=>li.firstChild.style.width='0');
+  back.disabled=false;next.textContent='開始';history.replaceState(null,'',location.pathname);return;
+ }
  const s=S[i],inCh=S.filter(x=>x.c===s.c),k=inCh.indexOf(s);
  stage.innerHTML=s.v;stage.classList.toggle('is-card',/v-card/.test(s.v));
- const g=WHO[s.end?'vik':GUIDE[s.c]],[cx,cy,w]=g.crop,h=w*733/1024;
- face.style.backgroundImage=`url(${ART}${g.art}.webp)`;face.style.backgroundSize=`${100/w}% auto`;
- face.style.backgroundPosition=`${(cx-w/2)/(1-w)*100}% ${(cy-h/2)/(1-h)*100}%`;
- talk.classList.toggle('is-intro',!!s.intro);who.textContent=g.name;
- title.textContent=s.t;title.hidden=!s.t;
- const lines=(s.end?['辛苦了。規則都在這，接下來去實際打一場。']:[]).concat(s.x.split(/(?<=。)(?=[^」])/).map(x=>x.trim()).filter(Boolean));
- text.innerHTML=lines.map(l=>`<p class="bubble">${l}</p>`).join('');
+ talk.classList.remove('is-intro');title.textContent=s.t;title.hidden=false;
+ text.innerHTML=bubbles(L.steps[i]||[s.x]);
  chap.innerHTML=`${String(s.c+1).padStart(2,'0')} ${CH[s.c]}<b>${k+1} / ${inCh.length}</b>`;
  [...prog.children].forEach((li,c)=>{li.firstChild.style.width=c<s.c?'100%':c>s.c?'0':`${(k+1)/inCh.length*100}%`});
- back.disabled=i===0;next.textContent=s.end?'從頭開始':'下一步';
+ back.disabled=false;next.textContent=s.end?'從頭開始':'下一步';
  history.replaceState(null,'','#'+(i+1));
  S[i+1]?.v.match(/[0-9A-Z]+\.webp/g)?.forEach(f=>{const im=new Image();im.src=ART+f});
 }
-const go=d=>{const n=i+d;if(n<0)return;i=n>=S.length?0:n;show()};
+const go=d=>{if(i===-2&&!guide)return;const n=i+d;if(n<-2)return;i=n>=S.length?-1:n;show()};
 back.addEventListener('click',()=>go(-1));
 next.addEventListener('click',()=>go(1));
+swap.addEventListener('click',()=>{i=-2;show()});
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1)});
 let x0=null;
 stage.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
-stage.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)go(dx<0?1:-1)});
+stage.addEventListener('touchend',e=>{if(x0==null||i===-2)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)go(dx<0?1:-1)});
 show();
 })();

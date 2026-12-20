@@ -188,3 +188,15 @@ body {-webkit-user-select:none;user-select:none}
   .tour-talk {grid-template-columns:64px minmax(0,1fr)} .tour-face {width:64px;height:64px}
   .tour-face.is-lg {width:180px;height:180px}
 }
+
+/* guide chooser */
+.tour-acts {display:flex;gap:var(--sp-2)}
+button.tour-skip {background:none;border:0;cursor:pointer}
+.tour.is-choosing #tourSwap {visibility:hidden}
+.pick {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-5);width:min(100%,400px)}
+.pick-btn {display:grid;justify-items:center;gap:var(--sp-3);padding:var(--sp-6) var(--sp-4);background:var(--c-surface);border:1px solid var(--c-line);cursor:pointer;color:var(--c-text)}
+.pick-btn b {font:700 var(--t-small)/var(--lh-ui) var(--ff-text)}
+.pick-btn small {color:var(--c-muted);font-size:var(--t-caption)}
+.pick-btn:hover,.pick-btn.is-on {border-color:var(--c-accent);background:rgba(255,80,72,.08)}
+.tour-face.is-md {width:88px;height:88px;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.tour-next:disabled {opacity:.45;cursor:not-allowed}

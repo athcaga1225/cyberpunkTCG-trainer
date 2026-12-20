@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Chakra+Petch:wght@600;700&display=swap">
 <link rel="stylesheet" href="../tokens.css?v=4">
-<link rel="stylesheet" href="tour.css?v=3">
+<link rel="stylesheet" href="tour.css?v=4">
 </head>
 <body>
 <div class="tour" id="tour">
@@ -19,7 +19,7 @@
       <span class="tour-logo" aria-hidden="true">N</span>
       <span>規則導覽 <em>測試版</em></span>
     </a>
-    <a class="tour-skip" href="../#rules">離開導覽</a>
+    <span class="tour-acts"><button type="button" class="tour-skip" id="tourSwap">換人</button><a class="tour-skip" href="../#rules">離開</a></span>
     <ol class="tour-progress" id="tourProgress" aria-label="章節進度"></ol>
     <p class="tour-chapter" id="tourChapter" aria-live="polite"></p>
   </header>
@@ -39,6 +39,7 @@
     </div>
   </section>
 </div>
-<script src="tour.js?v=3"></script>
+<script src="tour-lines.js?v=1"></script>
+<script src="tour.js?v=4"></script>
 </body>
 </html>
