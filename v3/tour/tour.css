@@ -319,3 +319,13 @@ button.tour-skip {background:none;border:0;cursor:pointer}
 .v-big span {font-size:var(--t-h4);color:var(--c-text)}
 /* The number is only a little bigger than its label. */
 .v-big strong,html .v-big strong {font-size:calc(var(--t-h4) * 1.5)}
+
+/* No bounce: lines and pictures fade in place; nothing slides or resizes. */
+.tour-stage>* {animation:tour-fade var(--dur) var(--ease-out)}
+.bubble {animation:none;transition:opacity var(--dur) var(--ease-out)}
+.bubble.is-pending {opacity:0}
+@keyframes tour-fade {from {opacity:0}}
+/* Same text height on every step (up to three lines), so the picture above
+ * keeps its size and position from step to step. */
+.tour-text:not(.is-chat) {min-height:calc(3 * var(--lh-body) * 1em + 2 * var(--sp-2));align-content:start}
+.tour-title {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

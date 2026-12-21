@@ -105,13 +105,14 @@ function thread(old,lines){
  text.innerHTML=old.map(l=>`<p class="bubble is-old">${l}</p>`).join('');
  const end=()=>{text.scrollTop=text.scrollHeight};
  if(!fwd||calm.matches){text.insertAdjacentHTML('beforeend',bubbles(lines));end();return}
- let k=0;next.classList.add('is-wait');
+ /* Every line takes its space up front (hidden), then fades in one by one:
+  * nothing moves when a line appears. */
+ text.insertAdjacentHTML('beforeend',lines.map(l=>`<p class="bubble is-pending">${l}</p>`).join(''));end();
+ const items=[...text.querySelectorAll('.is-pending')];let k=0;
  (function step(){
-  if(my!==ticket)return;
-  if(k>=lines.length){next.classList.remove('is-wait');return}
-  const dots=document.createElement('p');dots.className='bubble is-typing';dots.innerHTML='<span></span><span></span><span></span>';
-  text.append(dots);end();
-  setTimeout(()=>{if(my!==ticket)return;const b=document.createElement('p');b.className='bubble';b.innerHTML=lines[k++];dots.replaceWith(b);end();setTimeout(step,140)},Math.min(900,320+lines[k].length*9));
+  if(my!==ticket||k>=items.length)return;
+  items[k++].classList.remove('is-pending');
+  setTimeout(step,Math.min(700,260+((items[k-1].textContent||'').length*8)));
  })();
 }
 function setFace(g){face.innerHTML=`<i style="${crop(g)}"></i>`;who.textContent=g.name}
