@@ -69,6 +69,7 @@ on:
       - 'tests/v3-opening.test.js'
       - 'tests/v3-opening-matrix.test.js'
       - 'tests/v3-outcomes.test.js'
+      - 'tests/v3-p0-rules.test.js'
       - 'tests/v3-full-match.test.js'
       - 'tests/v3-ai-strategy.test.js'
       - 'tests/v3-ai-opening.test.js'
@@ -127,6 +128,8 @@ jobs:
         run: node tests/v3-opening-matrix.test.js
       - name: Verify Overtime and match outcomes
         run: node tests/v3-outcomes.test.js
+      - name: Verify P0 rule boundaries
+        run: node tests/v3-p0-rules.test.js
       - name: Verify 100 complete seeded desktop match state flows
         run: node tests/v3-full-match.test.js
       - name: Verify Embracing Power abilities and timing
