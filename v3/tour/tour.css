@@ -302,26 +302,6 @@ button.tour-skip {background:none;border:0;cursor:pointer}
 /* Big numbers stay readable without shouting. */
 .v-big strong {font-size:clamp(56px,16vw,88px)}
 
-/* Wide screens: picture left, guide right, no divider between them. */
-@media (min-width:900px) {
-  .tour {width:min(960px,calc(100vw - 96px));grid-template-columns:55fr 45fr;grid-template-rows:auto minmax(0,1fr);column-gap:var(--sp-8);padding:var(--sp-6) var(--sp-8) var(--sp-7)}
-  .tour-top {grid-column:1/-1}
-  .tour-stage {grid-column:1;grid-row:2}
-  .tour-panel {grid-column:2;grid-row:2;align-self:center;border-top:0;padding:0}
-  .tour-text {max-height:46vh}
-  .tour-text:not(.is-chat) {padding-left:calc(48px + var(--sp-4))}
-  /* Chooser uses the whole frame: four guides in a row, bigger portraits. */
-  .tour.is-choosing .tour-stage {grid-column:1/-1}
-  .tour.is-choosing .tour-panel {grid-column:1/-1;grid-row:3;align-self:end;justify-self:end;width:400px}
-  .tour.is-choosing {grid-template-rows:auto minmax(0,1fr) auto}
-  .tour.is-choosing .pick {grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:var(--sp-5)}
-  .tour.is-choosing .pick-btn {padding:var(--sp-7) var(--sp-4)}
-  .tour.is-choosing .pick-btn b {font-size:var(--t-body)}
-  .tour.is-choosing .tour-face.is-md {width:min(150px,18vh);height:min(150px,18vh);--cut:20px;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
-  .tour.is-choosing .pick-title {font-size:var(--t-h3)}
-  .v-big strong {font-size:96px}
-}
-@media (min-width:900px) {.tour.is-choosing .tour-stage {align-items:center}}
 
 /* Chooser without boxes: the portraits are the buttons. The picked guide
  * lights up, the others step back. */
@@ -334,10 +314,8 @@ button.tour-skip {background:none;border:0;cursor:pointer}
 .pick-btn.is-on .tour-face {transform:translateY(-3px);box-shadow:var(--glow-accent)}
 .pick-btn.is-on b {color:var(--c-accent)}
 .tour-face:not(.pick-btn.is-on .tour-face) {}
-@media (min-width:900px) {.tour.is-choosing .pick-btn {padding:var(--sp-4) var(--sp-2)}}
 /* "7 顆委託骰" reads as one line. */
 .v-big {display:flex;align-items:baseline;gap:var(--sp-4)}
 .v-big span {font-size:var(--t-h4);color:var(--c-text)}
 /* The number is only a little bigger than its label. */
 .v-big strong,html .v-big strong {font-size:calc(var(--t-h4) * 1.5)}
-@media (min-width:900px) {.v-big strong {font-size:calc(var(--t-h4) * 1.5)}}
