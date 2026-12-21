@@ -338,3 +338,6 @@ button.tour-skip {background:none;border:0;cursor:pointer}
 /* "7 顆委託骰" reads as one line. */
 .v-big {display:flex;align-items:baseline;gap:var(--sp-4)}
 .v-big span {font-size:var(--t-h4);color:var(--c-text)}
+/* The number is only a little bigger than its label. */
+.v-big strong,html .v-big strong {font-size:calc(var(--t-h4) * 1.5)}
+@media (min-width:900px) {.v-big strong {font-size:calc(var(--t-h4) * 1.5)}}
