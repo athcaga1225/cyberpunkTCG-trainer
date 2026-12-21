@@ -259,3 +259,8 @@ button.tour-skip {background:none;border:0;cursor:pointer}
 @keyframes tour-dot {0%,60%,100% {opacity:.3;transform:none} 30% {opacity:1;transform:translateY(-3px)}}
 .tour-next.is-wait {opacity:.85}
 @media (min-width:900px) {.tour-text {max-height:46vh}}
+@media (max-height:700px) and (max-width:899px) {
+  .tour-text {max-height:24dvh}
+  .flow {gap:var(--sp-2)}
+  .flow li {padding:var(--sp-2) var(--sp-4)}
+}
