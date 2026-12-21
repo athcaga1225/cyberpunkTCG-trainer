@@ -479,3 +479,40 @@ button.tour-skip {background:none;border:0;cursor:pointer}
 .die.d4 b {top:12%}
 .die.d12 b {top:5%}
 .die.d10 b {top:-6%}
+
+/* Small portraits: no scanlines or signal (too busy at 48px); the big intro portrait keeps them. */
+.tour-talk .tour-face>i,.pick-btn .tour-face>i {animation:none}
+.tour-talk .tour-face>i::before,.tour-talk .tour-face>i::after,.pick-btn .tour-face>i::before,.pick-btn .tour-face>i::after {display:none}
+
+/* Mini cards carry their own spotlight; spent ones rotate as a whole. */
+.mini-card {position:relative;display:block;width:100%}
+.mini-card .spot {border-width:2px}
+.mini.is-spent img {transform:none}
+.mini.is-spent .mini-card {transform:rotate(90deg) scale(.8)}
+.mini.is-spent {padding:0}
+.mini.is-big {flex-basis:128px}
+.mini.is-big.is-spent {flex-basis:150px}
+.mini.is-out .mini-card {filter:brightness(.6)}
+.field .vs {color:var(--c-muted);font:700 var(--t-small)/1 var(--ff-label);flex:none}
+.field .cb.is-big {width:78px;height:120px}
+.field .cb.is-spent.is-big {margin:0 22px}
+.field .zone-empty {display:block;padding:var(--sp-5) var(--sp-7)}
+/* Steal table inside the field. */
+.field .steal {display:grid;gap:var(--sp-3);width:100%}
+.field .steal>div {display:grid;grid-template-columns:96px 1fr;align-items:center;min-height:30px}
+.field .steal b {color:var(--c-body);font:var(--fw-label) var(--t-small)/1 var(--ff-label)}
+.field .steal span {display:flex;align-items:center;gap:var(--sp-2)}
+.field .steal i {font-style:normal;color:var(--c-muted);font:var(--fw-label) var(--t-caption)/1 var(--ff-label)}
+.field .steal .die.is-gig {width:28px;height:28px}
+.field .steal .is-zero span {color:var(--c-muted);font:var(--fw-label) var(--t-small)/1 var(--ff-label)}
+.mini.is-spent .mini-card {width:70%;transform:rotate(90deg)}
+.mini.is-big.is-spent {flex-basis:140px}
+.field .cb.is-spent.is-big {width:96px;height:148px;margin:0 30px}
+/* Keep the card's true ratio so spotlights land where they should (was stretched by max-width). */
+.tour-stage.is-card {container-type:size}
+.tour-stage.is-card .v-card,.tour-stage.is-card .v-cards {height:auto;max-height:none;max-width:none}
+.tour-stage.is-card .v-card {width:min(100cqw,100cqh * .716,400px);aspect-ratio:733/1024}
+.v-card img {object-fit:fill}
+.field-body:has(.vs) {gap:var(--sp-2)}
+.field-body:has(.vs) .mini.is-big:not(.is-spent) {flex-basis:118px}
+.field-body:has(.vs) .mini.is-big.is-spent {flex-basis:166px}
