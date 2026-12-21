@@ -329,3 +329,35 @@ button.tour-skip {background:none;border:0;cursor:pointer}
  * keeps its size and position from step to step. */
 .tour-text:not(.is-chat) {min-height:calc(3 * var(--lh-body) * 1em + 2 * var(--sp-2));align-content:start}
 .tour-title {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ===== Layout pass after the reference (go-solo tutorial) =====
+ * Thin header (progress + two links), big picture, one speaker row:
+ * portrait on the left, name and words on the right, then the two buttons. */
+.tour-top {grid-template-columns:minmax(0,1fr);gap:var(--sp-4)}
+.tour-label {justify-self:center;color:var(--c-muted);text-decoration:none;font:var(--fw-label) var(--t-caption)/1 var(--ff-label);letter-spacing:var(--ls-eyebrow)}
+.tour-label span {margin:0 var(--sp-2)}
+.tour-label em {font-style:normal;color:var(--c-accent)}
+.tour-bar {display:flex;align-items:center;gap:var(--sp-5)}
+.tour-bar .tour-progress {flex:1;grid-column:auto}
+.tour-progress li {height:3px}
+.tour-acts .tour-skip {min-height:var(--ctl-md);padding:0 var(--sp-2);font-size:var(--t-small)}
+.tour-chapter {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.tour-stage {padding:var(--sp-5) 0}
+.tour-stage.is-card .v-card {max-width:100%}
+.spot {box-shadow:0 0 0 2px rgba(247,224,23,.25),0 0 18px rgba(247,224,23,.35);border-width:2px}
+
+.tour-panel {margin:0 calc(-1 * var(--sp-6));padding:var(--sp-5) var(--sp-6) 0;background:var(--c-surface);border-top:1px solid var(--c-line)}
+.tour-talk {grid-template-columns:48px minmax(0,1fr);align-items:start;gap:var(--sp-4);margin:0}
+.tour-bubble {display:grid;gap:var(--sp-2);min-width:0}
+.tour-title {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tour-text:not(.is-chat) {padding-left:0;min-height:calc(3 * var(--lh-body) * 1em + 2 * var(--sp-2))}
+.tour-who {font-size:var(--t-caption);letter-spacing:var(--ls-eyebrow)}
+/* Intro and chooser: no speaker row, just the words. */
+.tour-talk.is-intro {display:block}
+.tour-talk.is-intro .tour-face,.tour-talk.is-intro .tour-who {display:none}
+.tour-nav {padding-bottom:max(var(--sp-6),env(safe-area-inset-bottom))}
+.tour-back:disabled {display:none}
+.tour-nav:has(.tour-back:disabled) {grid-template-columns:minmax(0,1fr)}
+.tour {padding-bottom:0}
+.tour-text {max-height:none}
