@@ -474,3 +474,8 @@ button.tour-skip {background:none;border:0;cursor:pointer}
 @keyframes face-signal {0%{transform:translateY(-110%)} 70%,100%{transform:translateY(320%)}}
 @keyframes face-flicker {0%,100%{opacity:1;transform:none} 91%{opacity:.7;transform:translateX(2px)} 92%{opacity:1;transform:none} 94%{opacity:.82;transform:translateX(-1px)} 95%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce) {.tour-face>i,.tour-face>i::before {animation:none} .tour-face>i::before {display:none}}
+/* Number at each shape's visual centre, not the box centre. */
+.die b {top:0;line-height:1}
+.die.d4 b {top:12%}
+.die.d12 b {top:5%}
+.die.d10 b {top:-6%}

@@ -5,7 +5,7 @@ const ART='../retail-art/';
 /* Same dice as the battle table (v3/battle-table/table.js). */
 const SHAPE={4:'20,4 37,35 3,35',6:'6,6 34,6 34,34 6,34',8:'20,2 38,20 20,38 2,20',10:'20,2 37,16 20,38 3,16',12:'20,2 38,15 31,37 9,37 2,15',20:'20,2 37,11 37,29 20,38 3,29 3,11'};
 const FACET={10:'M3,16 L20,31 L37,16 M20,31 L20,38'};
-const die=(s,val='',cls='')=>`<span class="die ${cls}${FACET[s]?' has-facet':''}"><svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="${SHAPE[s]}"/>${FACET[s]?`<path class="facet" d="${FACET[s]}"/>`:''}</svg><b>${val||'d'+s}</b></span>`;
+const die=(s,val='',cls='')=>`<span class="die d${s} ${cls}"><svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="${SHAPE[s]}"/>${FACET[s]?`<path class="facet" d="${FACET[s]}"/>`:''}</svg><b>${val||'d'+s}</b></span>`;
 /* Mini board: the same zones as on the table, labelled the way the table labels them. */
 const zone=(label,inner,cls='',count='')=>`<section class="zone ${cls}"><h3>${label}${count?`<span>${count}</span>`:''}</h3><div class="zone-body">${inner}</div></section>`;
 const board=(...z)=>`<div class="board">${z.join('')}</div>`;
