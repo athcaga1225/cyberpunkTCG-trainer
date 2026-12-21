@@ -264,3 +264,27 @@ button.tour-skip {background:none;border:0;cursor:pointer}
   .flow {gap:var(--sp-2)}
   .flow li {padding:var(--sp-2) var(--sp-4)}
 }
+
+/* Desktop and tablet: the same phone-sized frame, centred, like a chat app.
+ * The page around it uses the site's horizontal-line background. */
+@media (min-width:600px) {
+  html {min-height:100%;background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 4px),var(--c-bg)}
+  body {display:grid;place-items:center;min-height:100dvh;background:transparent}
+  .tour {
+    width:420px;height:min(860px,calc(100dvh - 48px));min-height:0;margin:0;
+    grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;column-gap:0;
+    padding:var(--sp-5) var(--sp-6) var(--sp-6);
+    background:var(--c-bg);border:1px solid var(--c-line);box-shadow:var(--shadow-3);
+  }
+  .tour-top {grid-column:auto}
+  .tour-stage {grid-row:auto;min-height:0}
+  .tour-panel {grid-row:auto;align-self:auto;border-left:0;border-top:1px solid var(--c-line);padding:var(--sp-5) 0 0}
+  .tour-title {font-size:var(--t-body)}
+  .tour-text {max-height:min(34dvh,300px)}
+  .bubble {font-size:var(--t-body)}
+  .tour-talk {grid-template-columns:48px minmax(0,1fr)}
+  .tour-talk .tour-face {width:48px;height:48px}
+  .tour-face.is-lg {width:132px;height:132px}
+  .tour-face.is-md {width:min(88px,12dvh);height:min(88px,12dvh)}
+  .tour-stage.is-card .v-card {height:100%;width:auto;max-width:100%}
+}
