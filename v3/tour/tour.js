@@ -2,8 +2,17 @@
  * reference pages; rulings follow the official English rules. */
 (()=>{'use strict';
 const ART='../retail-art/';
-const SHAPE={4:'50,6 94,90 6,90',6:'14,14 86,14 86,86 14,86',8:'50,4 94,50 50,96 6,50',10:'50,4 92,42 50,96 8,42',12:'50,4 95,37 78,92 22,92 5,37',20:'50,4 92,27 92,73 50,96 8,73 8,27'};
-const die=(s,val='',cls='')=>`<span class="die ${cls}"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="${SHAPE[s]}" fill="rgba(255,80,72,.1)" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg><b>${val||'d'+s}</b></span>`;
+/* Same dice as the battle table (v3/battle-table/table.js). */
+const SHAPE={4:'20,4 37,35 3,35',6:'6,6 34,6 34,34 6,34',8:'20,2 38,20 20,38 2,20',10:'20,2 37,16 20,38 3,16',12:'20,2 38,15 31,37 9,37 2,15',20:'20,2 37,11 37,29 20,38 3,29 3,11'};
+const FACET={10:'M3,16 L20,31 L37,16 M20,31 L20,38'};
+const die=(s,val='',cls='')=>`<span class="die ${cls}${FACET[s]?' has-facet':''}"><svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="${SHAPE[s]}"/>${FACET[s]?`<path class="facet" d="${FACET[s]}"/>`:''}</svg><b>${val||'d'+s}</b></span>`;
+/* Mini board: the same zones as on the table, labelled the way the table labels them. */
+const zone=(label,inner,cls='',count='')=>`<section class="zone ${cls}"><h3>${label}${count?`<span>${count}</span>`:''}</h3><div class="zone-body">${inner}</div></section>`;
+const board=(...z)=>`<div class="board">${z.join('')}</div>`;
+/* go-solo style: one faint field, real cards with a small tag under each. */
+const field=(label,inner,foot='')=>`<section class="field"><h3>${label}</h3><div class="field-body">${inner}</div>${foot?`<p class="field-foot">${foot}</p>`:''}</section>`;
+const mini=(no,tag='',cls='')=>`<span class="mini ${cls}"><img src="${ART}${no}.webp" alt="" width="733" height="1024">${tag?`<em>${tag}</em>`:''}</span>`;
+const gig=vals=>vals.map(([s,v])=>die(s,v,'is-gig')).join('');
 const dice=(cls='')=>[4,6,8,10,12,20].map(s=>die(s,'',cls)).join('');
 const backs=(n,cls='')=>Array.from({length:n},()=>`<span class="cb ${cls}"></span>`).join('');
 const group=(inner,label)=>`<div class="v-group"><div class="v-set">${inner}</div>${label?`<small>${label}</small>`:''}</div>`;
@@ -25,20 +34,20 @@ const WHO={
 };
 const S=[
  // 目標
- {c:0,t:'勝利看骰子的「數量」',v:`<div class="v-big"><strong>7</strong><span>顆委託骰</span></div>`,
+ {c:0,t:'勝利看骰子的「數量」',v:field('你的委託區',gig([[4,3],[6,5],[8,2],[10,7],[12,4],[6,6],[8,1]]),'<b>7</b> 顆 → 獲勝'),
   x:'自己回合開始時，委託區有至少 <b>7 顆委託骰</b>就獲勝。看的是骰子幾顆，不是點數多大。'},
- {c:0,t:'點數加總是街頭聲望',v:`<div class="v-row">${die(4,2,'is-lg')}${die(6,4,'is-lg')}${die(8,6,'is-lg')}</div><div class="v-sum" style="margin-top:24px"><span>2+4+6</span><em>=</em><b>12</b></div>`,
+ {c:0,t:'點數加總是街頭聲望',v:field('你的委託區',gig([[4,2],[6,4],[8,6]]),'2 + 4 + 6 = <b>12</b> 街頭聲望'),
   x:'三顆骰子擲出 2、4、6：<b>街頭聲望</b>是 12，但委託骰只有 3 顆。聲望常是卡牌能力的條件。'},
- {c:0,t:'沒牌可抽就輸',v:group(`<span class="cb is-empty" style="width:72px;height:100px"></span>`,'牌庫 0 張'),x:'需要抽牌時牌庫沒牌可抽，<b>對手立即獲勝</b>。'},
- {c:0,t:'加時賽',v:group(dice('is-dim'),'合事佬區：空'),x:'合事佬區連續兩個回合開始時都是空的，就進入<b>加時賽</b>；任何時候有至少 7 顆委託骰立即獲勝。'},
+ {c:0,t:'沒牌可抽就輸',v:field('你的牌庫','<span class="cb is-empty"></span>','<b>0</b> 張 → 對手獲勝'),x:'需要抽牌時牌庫沒牌可抽，<b>對手立即獲勝</b>。'},
+ {c:0,t:'加時賽',v:field('合事佬區','<span class="cb is-empty die-slot"></span>','連續兩回合開始時是空的 → <b>加時賽</b>'),x:'合事佬區連續兩個回合開始時都是空的，就進入<b>加時賽</b>；任何時候有至少 7 顆委託骰立即獲勝。'},
  // 準備
- {c:1,t:'每人帶上桌',v:`<div class="v-row">${group(backs(3,'is-legend is-sm'),'3 張傳奇卡')}${group(`<span class="cb"></span>`,'40–50 主牌組')}${group(dice(),'六顆委託骰')}</div>`,
+ {c:1,t:'每人帶上桌',v:field('每人帶上桌',`${mini('071')}${mini('075')}${mini('001')}<span class="cb deck"></span>`,'3 張傳奇　＋　40–50 張主牌組　＋　6 顆委託骰'),
   x:'3 張<b>不同名</b>的傳奇卡、40～50 張主牌組、d4～d20 各一顆。主牌組裡同名同副標題最多 3 張。'},
- {c:1,t:'RAM 決定能放哪些顏色',v:`<div class="ram"><div class="ram-row"><span class="chip g">綠 2</span><span class="chip g">綠 2</span><span class="chip r">紅 2</span></div><span class="ram-arrow">↓</span><div class="ram-row"><span class="chip g">綠 ≤4</span><span class="chip r">紅 ≤2</span><span class="chip b off">藍 0</span><span class="chip y off">黃 0</span></div></div>`,
+ {c:1,t:'RAM 決定能放哪些顏色',v:field('傳奇區',`${mini('071','綠 2','g')}${mini('075','綠 2','g')}${mini('001','紅 2','r')}`,'綠色卡 RAM ≤ <b class="g">4</b>　紅色卡 RAM ≤ <b>2</b>　藍・黃 ✕'),
   x:'三張傳奇卡的 RAM 依顏色相加，就是主牌組該色卡的<b>單張上限</b>：綠色卡 RAM 不超過 4、紅色不超過 2，藍黃不能放。'},
- {c:1,t:'決定先後手',v:`<div class="v-row">${group(die(20,17,'is-lg'),'你')}${group(die(20,9,'is-lg is-dim'),'對手')}</div>`,x:'用隨機方式（例如擲 d20）決定由誰選擇先後手。'},
- {c:1,t:'開局擺放',v:`<div class="v-row">${group(backs(3,'is-legend is-sm'),'傳奇卡隨機蓋放')}${group(dice(),'放進合事佬區')}</div>`,x:'洗勻主牌組，3 張傳奇卡隨機蓋放；六顆委託骰放進合事佬區。'},
- {c:1,t:'先手限制、起始手牌',v:`<div class="v-row">${group(`${backs(2,'is-legend is-spent')}${backs(1,'is-legend')}`,'先手：最左 2 張已使用')}${group(backs(6,'is-sm'),'各抽 6 張')}</div>`,x:'先手最左 2 張傳奇開局已使用。各抽 6 張，先手先決定是否調度。'},
+ {c:1,t:'決定先後手',v:field('擲 d20',`${group(die(20,17,'is-lg'),'你')}${group(die(20,9,'is-lg is-dim'),'對手')}`),x:'用隨機方式（例如擲 d20）決定由誰選擇先後手。'},
+ {c:1,t:'開局擺放',v:field('開局擺放',`${backs(3,'is-legend')}`,'傳奇卡隨機蓋放・6 顆骰子放進合事佬區'),x:'洗勻主牌組，3 張傳奇卡隨機蓋放；六顆委託骰放進合事佬區。'},
+ {c:1,t:'先手限制、起始手牌',v:field('先手的傳奇區',`${backs(2,'is-legend is-spent')}${backs(1,'is-legend')}`,'最左 2 張已使用・各抽 <b>6</b> 張'),x:'先手最左 2 張傳奇開局已使用。各抽 6 張，先手先決定是否調度。'},
  // 讀卡面
  {c:2,t:'費用',v:card('043',A.cost),x:'以單位卡「義體強化談判員」為例。左上角是<b>費用</b>：打出這張卡要付的 <i>€$</i>。'},
  {c:2,t:'類型',v:card('043',A.type),x:'右上角標示<b>類型</b>：單位、裝備、程式或傳奇。'},
@@ -62,9 +71,9 @@ const S=[
  // 資源
  {c:5,t:'變賣換 €$',v:card('061',[4,13,15,9]),
   x:'出牌要付 <i>€$</i>。費用下方有 <i>€$</i> 標記的牌可以變賣：每回合<b>最多 1 張</b>，面朝下放到歐元區，之後每回合提供 1 <i>€$</i>。'},
- {c:5,t:'傳奇卡也能付錢',v:group(`${backs(1,'is-legend is-spent')}<span class="ram-arrow" style="align-self:center">=</span><span class="chip y" style="align-self:center">1 €$</span>`,''),
+ {c:5,t:'傳奇卡也能付錢',v:field('傳奇區',`${backs(1,'is-legend is-spent')}`,'橫置一張就緒傳奇 = <b class="y">1 €$</b>'),
   x:'橫置一張就緒的傳奇卡，可以支付 1 <i>€$</i>；但傳奇卡<b>不算歐元</b>。'},
- {c:5,t:'新登場限制',v:group(`<span class="cb" style="width:72px;height:100px"></span>`,'剛打出・LAG'),
+ {c:5,t:'新登場限制',v:field('剛打出的單位',`${mini('043','LAG')}`,'當回合<b>不能攻擊</b>'),
   x:'剛打出的單位即使就緒，<b>當回合也不能攻擊</b>，回合結束後才解除。'},
  // 攻擊
  {c:6,t:'攻擊委託區：搶骰子',v:`<div class="steal">${[['戰力 1–9',1],['戰力 10–19',2],['戰力 20–29',3],['之後每 +10',1]].map(([a,n])=>`<div><b>${a}</b><span>${Array.from({length:n},()=>die(6,'','is-blank')).join('')}</span></div>`).join('')}<div><b>戰力 0</b><span style="color:var(--c-muted)">搶不到</span></div></div>`,
@@ -119,7 +128,7 @@ function setFace(g){face.innerHTML=`<i style="${crop(g)}"></i>`;who.textContent=
 function chooser(){
  tour.classList.add('is-choosing');
  stage.classList.remove('is-card');
- stage.innerHTML=`<div class="pick-wrap"><h1 class="pick-title">選一個人帶你</h1><div class="pick">${ORDER.map(k=>`<button type="button" class="pick-btn${k===guide?' is-on':''}" data-k="${k}"><span class="tour-face is-md"><i style="${crop(WHO[k])}"></i></span><b>${WHO[k].name}</b><small>${TAG[k]}</small></button>`).join('')}</div></div>`;
+ stage.innerHTML=`<div class="pick-wrap"><h1 class="pick-title">選一個人帶你</h1><p class="pick-sub">規則都一樣，挑你想聽誰講。點了就開始。</p><div class="pick">${ORDER.map(k=>`<button type="button" class="pick-btn${k===guide?' is-on':''}" data-k="${k}"><span class="tour-face is-md"><i style="${crop(WHO[k])}"></i></span><span class="pick-txt"><b>${WHO[k].name}</b><small>${TAG[k]}</small></span><span class="pick-go" aria-hidden="true">›</span></button>`).join('')}</div></div>`;
  talk.classList.add('is-intro');
  text.innerHTML='';
  chap.innerHTML='開始之前';[...prog.children].forEach(li=>li.firstChild.style.width='0');

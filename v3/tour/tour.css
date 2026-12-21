@@ -361,3 +361,116 @@ button.tour-skip {background:none;border:0;cursor:pointer}
 .tour-nav:has(.tour-back:disabled) {grid-template-columns:minmax(0,1fr)}
 .tour {padding-bottom:0}
 .tour-text {max-height:none}
+
+/* ===== Chooser as a list =====
+ * No progress bar, no empty panel, no disabled button: four rows, tap one to start. */
+.tour.is-choosing .tour-progress {visibility:hidden}
+.tour.is-choosing .tour-panel {display:none}
+.tour.is-choosing .tour-stage {align-items:center;padding:var(--sp-6) 0 max(var(--sp-7),env(safe-area-inset-bottom))}
+.pick-wrap {justify-items:stretch;gap:var(--sp-6)}
+.pick-title {font-size:var(--t-h3);text-align:left}
+.pick-sub {margin:calc(-1 * var(--sp-4)) 0 0;color:var(--c-muted);font-size:var(--t-small)}
+.pick,.tour.is-choosing .pick {display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-3);width:100%}
+.pick-btn,.tour.is-choosing .pick-btn {
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;justify-items:start;gap:var(--sp-5);
+  padding:var(--sp-3);text-align:left;background:var(--c-surface);border:0;
+  clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
+}
+.pick-btn:hover,.pick-btn.is-on {background:#1c1c20}
+.pick-btn .tour-face,.tour.is-choosing .tour-face.is-md {width:72px;height:72px;--cut:12px}
+.pick-txt {display:grid;gap:var(--sp-1)}
+.pick-txt b,.tour.is-choosing .pick-btn b {font:700 var(--t-body)/var(--lh-ui) var(--ff-text);color:var(--c-text)}
+.pick-txt small {color:var(--c-muted);font-size:var(--t-small)}
+.pick-go {padding-right:var(--sp-3);color:var(--c-muted);font:700 var(--t-h3)/1 var(--ff-label)}
+.pick-btn:hover .pick-go,.pick-btn.is-on .pick-go {color:var(--c-accent)}
+.pick:has(.is-on) .pick-btn:not(.is-on) {opacity:1}
+.pick:has(.is-on) .pick-btn:not(.is-on) .tour-face {filter:none}
+.pick-btn.is-on .tour-face,.pick-btn:hover .tour-face {transform:none;box-shadow:none}
+.pick-btn.is-on b {color:var(--c-accent)}
+
+/* ===== Mini board =====
+ * Steps show the real table zones (labelled panels) with dice and cards in
+ * them, instead of loose icons floating in the middle of the screen. */
+.board {display:grid;gap:var(--sp-4);width:100%;align-self:center}
+.zone {position:relative;padding:var(--sp-6) var(--sp-5) var(--sp-5);background:var(--c-surface);border:1px solid var(--c-line)}
+.zone h3 {position:absolute;top:var(--sp-3);left:var(--sp-5);margin:0;color:var(--c-muted);font:var(--fw-label) var(--t-caption)/1 var(--ff-label);letter-spacing:var(--ls-eyebrow)}
+.zone-body {display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3);min-height:52px;padding-top:var(--sp-3)}
+.zone.is-dim .zone-body {justify-content:center}
+.zone-empty {padding:var(--sp-3) var(--sp-7);border:1px dashed var(--c-line-strong);color:var(--c-muted);font:var(--fw-label) var(--t-small)/1 var(--ff-label)}
+.zone-count {margin-left:auto;color:var(--c-muted);font:700 var(--t-body)/1 var(--ff-label)}
+.zone-count.is-win {color:var(--c-accent)}
+.die.is-gig {width:38px;height:38px}
+.die.is-gig b {font-size:var(--t-small)}
+.board-note {margin:0;text-align:center;color:var(--c-body);font:var(--fw-label) var(--t-body)/var(--lh-ui) var(--ff-label)}
+.board-note b {color:var(--c-accent)}
+.zone .cb {width:40px;height:56px}
+.zone .cb.is-empty {border-style:dashed}
+.leg {display:grid;justify-items:center;gap:var(--sp-2)}
+.ram {padding:var(--sp-2) var(--sp-3);border:1px solid currentColor;font:700 var(--t-small)/1 var(--ff-label);font-style:normal}
+.ram.g {color:#53d17c}.ram.r {color:var(--c-accent)}.ram.off {color:var(--c-line-strong)}
+.zone h3 {right:var(--sp-5);display:flex;justify-content:space-between}
+.zone h3 span {color:var(--c-text);letter-spacing:var(--ls-label)}
+.zone.is-on {border-color:var(--c-accent);box-shadow:inset 3px 0 0 var(--c-accent)}
+.zone.is-on h3 {color:var(--c-accent)}
+.zone.is-on h3 span {color:var(--c-accent)}
+.zone.is-dim {opacity:.45}
+.zone.is-dim .zone-body {justify-content:flex-start}
+.die.is-gig {width:44px;height:44px}
+.die.is-gig b {font-size:var(--t-body)}
+.zone-body {gap:var(--sp-2) var(--sp-3)}
+.board-note {font-size:var(--t-h4)}
+.zone-count {display:none}
+.die.is-gig {width:36px;height:36px}
+.die.is-gig b {font-size:var(--t-small)}
+.zone-body {gap:var(--sp-2) var(--sp-2)}
+
+/* go-solo style field: one faint panel, small label, centred content, real cards. */
+.field {position:relative;align-self:center;width:100%;padding:var(--sp-7) var(--sp-4) var(--sp-5);background:var(--c-surface);border:1px solid var(--c-line)}
+.field h3 {position:absolute;top:var(--sp-3);left:var(--sp-4);margin:0;color:var(--c-muted);font:var(--fw-label) var(--t-caption)/1 var(--ff-label);letter-spacing:var(--ls-label)}
+.field-body {display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:var(--sp-2);min-height:64px}
+.field-foot {margin:var(--sp-5) 0 0;text-align:center;color:var(--c-body);font:var(--fw-label) var(--t-small)/var(--lh-ui) var(--ff-label)}
+.field-foot b {color:var(--c-accent);font-size:var(--t-body)}
+.field-foot b.g {color:#5fd38a}
+.field-foot b.y {color:var(--c-action)}
+.field .die.is-gig {width:38px;height:38px}
+.mini {position:relative;display:flex;flex-direction:column;align-items:center;gap:var(--sp-2);flex:0 1 78px;min-width:0}
+.mini img {display:block;width:100%;height:auto;border-radius:3px;box-shadow:0 2px 10px rgb(0 0 0/.5)}
+.mini em {font:700 var(--t-caption)/1 var(--ff-label);font-style:normal;color:var(--c-text);padding:3px 6px;border:1px solid var(--c-line-strong)}
+.mini.g em {color:#5fd38a;border-color:#5fd38a}
+.mini.r em {color:var(--c-accent);border-color:var(--c-accent)}
+.mini.is-spent img {transform:rotate(90deg) scale(.72)}
+.field .cb {width:48px;height:67px;flex:none}
+.field .cb.deck {width:56px;height:78px;margin-left:var(--sp-3);box-shadow:3px 3px 0 var(--c-line-strong),6px 6px 0 var(--c-line)}
+.field .cb.is-spent {margin:0 var(--sp-4)}
+.field .v-group {margin:0 var(--sp-4)}
+.mini {flex-basis:96px}
+.mini.is-spent {flex-basis:110px;padding:22px 0}
+.mini.is-spent img {transform:rotate(90deg) scale(1)}
+/* Dice three to a row, bigger, like dice on a table. */
+.field-body:has(.die.is-gig) {flex-wrap:wrap;max-width:204px;margin:0 auto;gap:var(--sp-3)}
+.field .die.is-gig {width:56px;height:56px}
+.field .die.is-gig b {font-size:var(--t-h4)}
+/* Battle-table dice: thin outline, light fill; your dice yellow like on the table. */
+.die svg {overflow:visible}
+.die polygon {fill:currentColor;fill-opacity:.1;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.die .facet {fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round;opacity:.8}
+.die.has-facet b {top:-3px}
+.die b {font-family:"Chakra Petch",var(--ff-label);font-weight:600}
+.die.is-gig {color:var(--c-action)}
+.field-body:has(.die.is-gig) {max-width:262px}
+/* Real card backs (same art as the battle table). */
+.cb:not(.is-empty) {border:0;border-radius:3px;background:url(../battle-table/art/back-normal.webp) center/cover;box-shadow:0 2px 8px rgb(0 0 0/.5)}
+.cb.is-legend {background:url(../battle-table/art/back-legend.webp) center/cover}
+.field .cb {width:52px;height:80px}
+.field .cb.deck {width:60px;height:92px;box-shadow:3px 3px 0 #2a2627,6px 6px 0 #1d1a1b}
+.field .cb.is-spent {margin:0 18px}
+
+/* Portraits: original colour + scanlines, with a moving signal band and a rare flicker (like the reference site). */
+.tour-face>i,.tour-face.is-lg>i {filter:none;overflow:hidden}
+.tour-face>i::after,.tour-face.is-lg>i::after {display:block;content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgb(0 0 0/.27) 0 2px,transparent 2px 4px)}
+.tour-face>i::before,.tour-face.is-lg>i::before {display:block;content:"";position:absolute;left:0;right:0;top:0;height:35%;mix-blend-mode:normal;
+  background:linear-gradient(180deg,transparent,rgb(255 255 255/.16) 55%,rgb(255 255 255/.28) 60%,transparent);transform:translateY(-110%);animation:face-signal 3.6s linear infinite}
+.tour-face>i {animation:face-flicker 5.2s steps(1) infinite}
+@keyframes face-signal {0%{transform:translateY(-110%)} 70%,100%{transform:translateY(320%)}}
+@keyframes face-flicker {0%,100%{opacity:1;transform:none} 91%{opacity:.7;transform:translateX(2px)} 92%{opacity:1;transform:none} 94%{opacity:.82;transform:translateX(-1px)} 95%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce) {.tour-face>i,.tour-face>i::before {animation:none} .tour-face>i::before {display:none}}
