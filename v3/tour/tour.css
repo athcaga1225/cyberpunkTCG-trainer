@@ -516,3 +516,19 @@ button.tour-skip {background:none;border:0;cursor:pointer}
 .field-body:has(.vs) {gap:var(--sp-2)}
 .field-body:has(.vs) .mini.is-big:not(.is-spent) {flex-basis:118px}
 .field-body:has(.vs) .mini.is-big.is-spent {flex-basis:166px}
+
+/* One card size for every multi-card field, upright or spent. */
+.field {--fc:78px}
+.field .cb,.field .cb.is-legend {width:var(--fc);height:calc(var(--fc) * 1.397)}
+.field .cb.is-spent {margin:0 calc(var(--fc) * .2)}
+.field .cb.deck {width:var(--fc);height:calc(var(--fc) * 1.397)}
+.field .mini {flex:0 0 var(--fc)}
+.field-body:has(.cb.is-legend:not(.is-big)) {gap:var(--sp-3)}
+/* RAM: three columns, card / tag / limit line up. */
+.field .cols {display:grid;grid-template-columns:repeat(3,var(--fc));column-gap:var(--sp-6);row-gap:var(--sp-4);justify-content:center}
+.field .cols p {margin:0;text-align:center;color:var(--c-body);font:var(--fw-label) var(--t-caption)/1.5 var(--ff-label)}
+.field .cols p b {font-size:var(--t-body);color:var(--c-accent)}
+.field .cols p b.g {color:#5fd38a}
+.field .cols p b.off {font-size:var(--t-caption);color:var(--c-muted)}
+.field .cols p.span2 {grid-column:span 2;border-top:1px solid #5fd38a;padding-top:var(--sp-2)}
+.field .cols p:not(.span2) {border-top:1px solid var(--c-accent);padding-top:var(--sp-2)}
