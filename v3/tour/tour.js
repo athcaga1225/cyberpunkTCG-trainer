@@ -133,15 +133,14 @@ function show(){
  if(i===-1){
   stage.classList.remove('is-card');
   stage.innerHTML=`<div class="v-guide"><span class="tour-face is-lg"><i style="${crop(g)}"></i></span><b>${g.name}</b></div>`;
-  talk.classList.add('is-intro');title.hidden=true;thread([],L.hi);
+  talk.classList.add('is-intro');title.hidden=true;text.classList.add('is-chat');thread([],L.hi);
   chap.innerHTML='開始';[...prog.children].forEach(li=>li.firstChild.style.width='0');
   back.disabled=false;next.textContent='開始';history.replaceState(null,'',location.pathname);return;
  }
  const s=S[i],inCh=S.filter(x=>x.c===s.c),k=inCh.indexOf(s);
  stage.innerHTML=s.v;stage.classList.toggle('is-card',/v-card/.test(s.v));
  talk.classList.remove('is-intro');title.textContent=s.t;title.hidden=false;
- const prev=S.slice(0,i).map((x,j)=>x.c===s.c?(L.steps[j]||[x.x]):[]).flat().slice(-4);
- thread(prev,L.steps[i]||[s.x]);
+ text.classList.remove('is-chat');thread([],L.steps[i]||[s.x]);
  chap.innerHTML=`${String(s.c+1).padStart(2,'0')} ${CH[s.c]}<b>${k+1} / ${inCh.length}</b>`;
  [...prog.children].forEach((li,c)=>{li.firstChild.style.width=c<s.c?'100%':c>s.c?'0':`${(k+1)/inCh.length*100}%`});
  back.disabled=false;next.textContent=s.end?'從頭開始':'下一步';

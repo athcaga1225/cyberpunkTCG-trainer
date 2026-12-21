@@ -288,3 +288,10 @@ button.tour-skip {background:none;border:0;cursor:pointer}
   .tour-face.is-md {width:min(88px,12dvh);height:min(88px,12dvh)}
   .tour-stage.is-card .v-card {height:100%;width:auto;max-width:100%}
 }
+
+/* Fewer lines: step text is plain copy under the speaker (no box per line).
+ * Only the opening hello keeps chat bubbles. */
+.tour-text:not(.is-chat) {gap:var(--sp-2);padding-left:calc(48px + var(--sp-4))}
+.tour-text:not(.is-chat) .bubble {padding:0;background:none;border:0;width:auto;color:var(--c-body-strong);line-height:var(--lh-body)}
+.tour-text:not(.is-chat) .bubble.is-typing {min-height:calc(var(--lh-body) * 1em)}
+.tour-talk {margin-bottom:var(--sp-2)}
