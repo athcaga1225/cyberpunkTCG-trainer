@@ -322,3 +322,19 @@ button.tour-skip {background:none;border:0;cursor:pointer}
   .v-big strong {font-size:96px}
 }
 @media (min-width:900px) {.tour.is-choosing .tour-stage {align-items:center}}
+
+/* Chooser without boxes: the portraits are the buttons. The picked guide
+ * lights up, the others step back. */
+.pick-btn {background:none;border:0;padding:var(--sp-4) var(--sp-2);transition:opacity var(--dur) var(--ease-out)}
+.pick-btn:hover,.pick-btn.is-on {background:none}
+.pick-btn .tour-face {transition:transform var(--dur) var(--ease-out),filter var(--dur) var(--ease-out)}
+.pick-btn:hover .tour-face {transform:translateY(-3px)}
+.pick:has(.is-on) .pick-btn:not(.is-on) {opacity:.45}
+.pick:has(.is-on) .pick-btn:not(.is-on) .tour-face {filter:grayscale(1)}
+.pick-btn.is-on .tour-face {transform:translateY(-3px);box-shadow:var(--glow-accent)}
+.pick-btn.is-on b {color:var(--c-accent)}
+.tour-face:not(.pick-btn.is-on .tour-face) {}
+@media (min-width:900px) {.tour.is-choosing .pick-btn {padding:var(--sp-4) var(--sp-2)}}
+/* "7 顆委託骰" reads as one line. */
+.v-big {display:flex;align-items:baseline;gap:var(--sp-4)}
+.v-big span {font-size:var(--t-h4);color:var(--c-text)}
