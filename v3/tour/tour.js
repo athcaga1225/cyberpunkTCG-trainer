@@ -101,6 +101,24 @@ let guide=ORDER.includes(store.get())?store.get():null;
 const h0=parseInt(location.hash.slice(1),10);
 let i=guide?(h0>0?Math.min(S.length-1,h0-1):-1):-2;
 const bubbles=lines=>lines.map(l=>`<p class="bubble">${l}</p>`).join('');
+/* Message thread: earlier lines of the chapter stay above (dimmed); new lines
+ * arrive one by one after a short typing indicator, like a chat. */
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+let fwd=false,ticket=0;
+function thread(old,lines){
+ const my=++ticket;
+ text.innerHTML=old.map(l=>`<p class="bubble is-old">${l}</p>`).join('');
+ const end=()=>{text.scrollTop=text.scrollHeight};
+ if(!fwd||calm.matches){text.insertAdjacentHTML('beforeend',bubbles(lines));end();return}
+ let k=0;next.classList.add('is-wait');
+ (function step(){
+  if(my!==ticket)return;
+  if(k>=lines.length){next.classList.remove('is-wait');return}
+  const dots=document.createElement('p');dots.className='bubble is-typing';dots.innerHTML='<span></span><span></span><span></span>';
+  text.append(dots);end();
+  setTimeout(()=>{if(my!==ticket)return;const b=document.createElement('p');b.className='bubble';b.innerHTML=lines[k++];dots.replaceWith(b);end();setTimeout(step,140)},Math.min(900,320+lines[k].length*9));
+ })();
+}
 function setFace(g){face.innerHTML=`<i style="${crop(g)}"></i>`;who.textContent=g.name}
 function chooser(){
  tour.classList.add('is-choosing');
@@ -111,7 +129,7 @@ function chooser(){
  chap.innerHTML='開始之前';[...prog.children].forEach(li=>li.firstChild.style.width='0');
  back.disabled=true;next.disabled=!guide;next.textContent=guide?`跟${WHO[guide].name.split('・')[0]}走`:'先選一個人';
  history.replaceState(null,'',location.pathname);
- stage.querySelectorAll('.pick-btn').forEach(b=>b.addEventListener('click',()=>{guide=b.dataset.k;store.set(guide);i=-1;show()}));
+ stage.querySelectorAll('.pick-btn').forEach(b=>b.addEventListener('click',()=>{guide=b.dataset.k;store.set(guide);i=-1;fwd=true;show()}));
 }
 function show(){
  if(i===-2)return chooser();
@@ -120,21 +138,22 @@ function show(){
  if(i===-1){
   stage.classList.remove('is-card');
   stage.innerHTML=`<div class="v-guide"><span class="tour-face is-lg"><i style="${crop(g)}"></i></span><b>${g.name}</b></div>`;
-  talk.classList.add('is-intro');title.hidden=true;text.innerHTML=bubbles(L.hi);
+  talk.classList.add('is-intro');title.hidden=true;thread([],L.hi);
   chap.innerHTML='開始';[...prog.children].forEach(li=>li.firstChild.style.width='0');
   back.disabled=false;next.textContent='開始';history.replaceState(null,'',location.pathname);return;
  }
  const s=S[i],inCh=S.filter(x=>x.c===s.c),k=inCh.indexOf(s);
  stage.innerHTML=s.v;stage.classList.toggle('is-card',/v-card/.test(s.v));
  talk.classList.remove('is-intro');title.textContent=s.t;title.hidden=false;
- text.innerHTML=bubbles(L.steps[i]||[s.x]);
+ const prev=S.slice(0,i).map((x,j)=>x.c===s.c?(L.steps[j]||[x.x]):[]).flat().slice(-4);
+ thread(prev,L.steps[i]||[s.x]);
  chap.innerHTML=`${String(s.c+1).padStart(2,'0')} ${CH[s.c]}<b>${k+1} / ${inCh.length}</b>`;
  [...prog.children].forEach((li,c)=>{li.firstChild.style.width=c<s.c?'100%':c>s.c?'0':`${(k+1)/inCh.length*100}%`});
  back.disabled=false;next.textContent=s.end?'從頭開始':'下一步';
  history.replaceState(null,'','#'+(i+1));
  S[i+1]?.v.match(/[0-9A-Z]+\.webp/g)?.forEach(f=>{const im=new Image();im.src=ART+f});
 }
-const go=d=>{if(i===-2&&!guide)return;const n=i+d;if(n<-2)return;i=n>=S.length?-1:n;show()};
+const go=d=>{if(i===-2&&!guide)return;fwd=d>0;const n=i+d;if(n<-2)return;i=n>=S.length?-1:n;show()};
 back.addEventListener('click',()=>go(-1));
 next.addEventListener('click',()=>go(1));
 swap.addEventListener('click',()=>{i=-2;show()});
