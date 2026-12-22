@@ -1325,5 +1325,15 @@ function reportFile(){const r=buildReport();return {text:JSON.stringify(r,null,1
 $('reportCopy').addEventListener('click',()=>{const {text}=reportFile();const done=ok=>{$('reportMsg').textContent=ok?'已複製，直接貼給 Claude 就可以':'無法自動複製，請改按「下載」';};
   if(navigator.clipboard?.writeText)navigator.clipboard.writeText(text).then(()=>done(true),()=>done(false));else done(false);});
 $('reportSave').addEventListener('click',()=>{const {text,name}=reportFile();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);$('reportMsg').textContent='已下載 '+name;});
+/* Phone: an open hand card covers the table, so the first tap outside the hand only closes it.
+ * The card stays picked; the next tap, with the table in view, chooses the target. */
+document.addEventListener('click',e=>{const b=document.body.classList;
+  if(innerWidth>760||pv.hidden||!b.contains('is-hand-preview')||b.contains('is-building')||e.target.closest('#hand,#dialog'))return;
+  e.stopPropagation();e.preventDefault();clearTimeout(pvTimer);pv.classList.remove('is-out');pv.hidden=true;b.remove('is-hand-preview');},true);
+/* Phone: the tool buttons live in a small menu. */
+{const mb=$('menuBtn'),box=$('tools'),set=on=>{box.classList.toggle('is-open',on);mb.setAttribute('aria-expanded',String(on));};
+mb.addEventListener('click',e=>{e.stopPropagation();set(!box.classList.contains('is-open'));});
+document.addEventListener('click',e=>{if(!box.contains(e.target)||e.target.closest('#tourBtn,#concedeBtn'))set(false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false);});}
 window.__btDebug={report:buildReport,get state(){return s;},run:fn=>run(()=>fn(s,P))};
 })();

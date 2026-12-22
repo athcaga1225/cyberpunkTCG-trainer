@@ -886,3 +886,108 @@ body.is-hand-lit .bt-preview{z-index:29}
   :is(.bt-sm,.bt-bd-filter button,.bt-bd-usable,.bt-bd-leg .bt-chip,.bt-bd-ctl .bt-chip,.bt-bd-slotx)::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--ctl-md));height:max(100%,var(--ctl-md));transform:translate(-50%,-50%)}
   .bt-bd-search{min-height:var(--ctl-md)}
 }
+
+/* ---------- phone table: everything on one screen, no page scroll ----------
+ * Order: status · rival (deck, eddies, Legends) · rival field · both gig rows · my field ·
+ * Legends + eddies · fixer dice + deck · hand · primary button. Same components, new places. */
+.bt-menu{display:none}
+@media (max-width:760px){
+  :root{--cw:40px;--ch:56px;--die:40px}
+  .bt-app{height:100dvh;min-height:0;overflow:hidden;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+    grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:44px auto minmax(64px,1fr) auto auto minmax(76px,1.15fr) auto auto auto 48px;
+    grid-template-areas:"ph ph ph ph ph mn" "rp rp rr rr rr rr" "rf rf rf rf rf rf" "rg rg rg rg rg rg" "mg mg mg mg mg mg" "mf mf mf mf mf mf" "lg lg lg ed ed ed" "md md md md dk dk" "hd hd hd hd hd hd" "bt bt bt bt ut ut"}
+  .bt-top,.bt-stage,.bt-mat,.bt-band,.bt-bottom,.bt-row-me{display:contents}
+  /* status line and menu */
+  .bt-phase{grid-area:ph;flex-direction:row;align-items:center;gap:8px;padding:0;min-width:0}
+  .bt-steps li{display:none;padding:var(--sp-2) var(--sp-3);font-size:var(--t-caption)}
+  .bt-steps .bt-round,.bt-steps .is-current{display:block}
+  .bt-steps .bt-round{padding:0;font-size:var(--t-caption)}
+  .bt-hint{flex:1;text-align:left;font-size:var(--t-caption);line-height:1.35}
+  .bt-actions .bt-chip,.bt-actions .bt-primary{height:44px;padding:0 10px}
+  .bt-menu{grid-area:mn;display:flex;align-items:center;justify-content:center;padding:0}
+  .bt-tools{position:fixed;z-index:40;top:58px;right:10px;width:180px;display:none;flex-direction:column;gap:6px;padding:10px;background:var(--c-surface);border:1px solid var(--c-line)}
+  .bt-tools.is-open{display:flex}
+  .bt-tools .bt-chip{flex:none;width:100%}
+  /* rival, one strip */
+  .bt-plate-rival{grid-area:rp;justify-self:stretch;align-items:center;gap:0;padding:4px 8px;border-top-width:2px}
+  .bt-plate-rival .bt-mini-hand,#rivalDeckName,.bt-tag-rival{display:none}
+  .bt-plate-sub{font-size:var(--t-caption)}
+  .bt-row-rival{grid-area:rr;--cw:26px;--ch:36px;display:flex;gap:4px;min-width:0}
+  .bt-row-rival .bt-zone{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:6px;padding:5px 7px}
+  .bt-row-rival .bt-z-eddies{flex:1 1 0;overflow:hidden;justify-content:flex-start}
+  .bt-row-rival .bt-lbl{position:static;font-size:0;flex:none}
+  .bt-row-rival .bt-z-deck .bt-lbl,.bt-row-rival .bt-z-legends .bt-lbl{display:none}
+  .bt-row-rival .bt-lbl .bt-count{margin:0;font-size:var(--t-caption)}
+  .bt-row-rival .bt-pile .bt-count{right:-4px;bottom:-4px;min-width:18px;padding:0 3px;font-size:12px}
+  .bt-dice-rival{display:none}
+  /* fields take whatever is left */
+  .bt-field{min-height:0;overflow:hidden}
+  .bt-field-rival{grid-area:rf}.bt-field-me{grid-area:mf}
+  .bt-field .bt-lbl{top:4px;left:8px;font-size:12px}
+  .bt-units{position:absolute;inset:20px 8px 6px;padding:0;gap:8px;justify-content:safe center;align-items:center}
+  .bt-unit{height:100%;padding:2px}
+  .bt-unit .bt-card{height:100%}
+  /* gigs: one row each, dice in the middle, score on the right */
+  .bt-gig{flex-wrap:nowrap;align-items:center;gap:8px;min-height:36px;padding:0 10px;border:1px solid #29272b;background:#121214;justify-content:flex-start;text-align:left}
+  .bt-gig-rival{grid-area:rg;margin-bottom:-6px}
+  .bt-gig-me{grid-area:mg}
+  .bt-gig .bt-gig-lbl{order:0;flex:0 0 auto}
+  .bt-gig .bt-gig-dice{order:1;flex:1;gap:4px;--die:28px;min-width:0}
+  .bt-gig .bt-gig-dice:empty{display:flex}
+  .bt-gig .bt-die{order:0}
+  .bt-gig .bt-cred{order:2;flex:0 0 auto}
+  .bt-gig .bt-score{order:3;font-size:20px;flex:0 0 auto}
+  .bt-gig .bt-score small{font-size:var(--t-caption)}
+  /* my resources */
+  .bt-row-me .bt-zone{padding:20px 6px 5px;display:flex;align-items:center;justify-content:center;gap:6px;min-width:0}
+  .bt-row-me .bt-lbl{top:3px;left:7px;font-size:12px;letter-spacing:0;white-space:nowrap}
+  .bt-row-me .bt-lbl .bt-count{margin-left:4px;font-size:var(--t-caption)}
+  .bt-row-me .bt-z-legends{grid-area:lg}
+  .bt-row-me .bt-z-eddies{grid-area:ed;min-height:81px;justify-content:flex-start}
+  .bt-dice-me{grid-area:md;--die:36px;gap:2px;justify-content:space-between;padding:0 2px}
+  .bt-row-me .bt-z-deck{grid-area:dk;--cw:26px;--ch:36px;gap:12px;padding:4px 6px}
+  .bt-row-me .bt-z-deck .bt-lbl{display:none}
+  .bt-row-me .bt-pile .bt-count{font-size:12px;min-width:20px;padding:0 3px}
+  /* hand and the one button that matters */
+  .bt-hand{grid-area:hd;grid-column:1 / -1;order:0;position:static;margin:0 -10px;padding:4px 10px 2px;gap:6px;min-width:0}
+  .bt-hcard{width:78px;height:109px;flex:none}
+  .bt-plate-me{display:none}
+  .bt-primary#primary{grid-area:bt;height:48px;width:100%}
+  .bt-utils{grid-area:ut;grid-column:5 / -1;justify-self:stretch;gap:6px}
+  .bt-utils .bt-chip{flex:1;height:48px}
+  .bt-log-tab{bottom:calc(64px + 118px + env(safe-area-inset-bottom))}
+}
+@media (max-width:760px) and (max-height:700px){
+  .bt-app{gap:4px;grid-template-rows:44px auto minmax(56px,1fr) auto auto minmax(64px,1.15fr) auto auto auto 44px}
+  .bt-hcard{width:64px;height:90px}
+  .bt-primary#primary,.bt-utils .bt-chip{height:44px}
+}
+@media (max-width:760px){
+  .bt-app{grid-template-areas:"ph ph ph ph ph mn" "rp rr rr rr rr rr" "rf rf rf rf rf rf" "rg rg rg rg rg rg" "mg mg mg mg mg mg" "mf mf mf mf mf mf" "lg lg lg ed ed ed" "md md md md dk dk" "hd hd hd hd hd hd" "bt bt bt bt ut ut"}
+  .bt-plate-rival .bt-plate-sub{font-size:0}
+  #rivalHandCount{font-size:var(--t-caption)}#rivalHandCount::before{content:"手牌 "}
+  .bt-plate-rival{padding:4px 6px}
+  .bt-row-rival .bt-z-eddies{min-width:74px}
+  .bt-hcard,.bt-hcard:hover,.bt-hcard:focus-visible,.bt-hcard.is-locked:hover,.bt-hcard.is-locked:focus-visible{transform:none}
+  .bt-hcard[aria-pressed="true"],.bt-hcard[aria-pressed="true"]:hover{transform:translateY(-4px)}
+  /* sound is in the settings panel; its place goes to the action log */
+  #soundBtn{display:none}
+  .bt-utils{padding-left:calc(50% + 3px)}
+  .bt-log-tab{right:calc(10px + (100vw - 20px)/6 - 1px);bottom:calc(8px + env(safe-area-inset-bottom));width:calc((100vw - 50px)/6 + 2px);height:48px;min-height:0;padding:0 8px;border-right:1px solid var(--c-line);font-size:var(--t-caption);line-height:1.3;letter-spacing:0;white-space:normal}
+}
+@media (max-width:760px) and (max-height:700px){.bt-log-tab{height:44px}}
+@media (max-width:760px){
+  /* three spent Legends, or a row of spent eddies, still fit their half */
+  .bt-row-me .bt-z-legends,.bt-row-me .bt-z-eddies{--cw:33px;--ch:46px}
+  .bt-row-me .bt-z-legends{gap:4px}
+  .bt-row-me .bt-z-eddies{overflow:hidden}
+  .bt-row-me .bt-eddies:not(:empty)+.bt-drop-hint{display:none}
+  .bt-gig.bt-gig-rival,.bt-gig.bt-gig-me{padding:0 10px}
+  .bt-gig .bt-gig-dice:has(.bt-die:nth-child(6)){--die:21px;gap:1px}
+  .bt-log-tab{padding:0 12px}
+}
+@media (max-width:760px){
+  .bt-preview{bottom:calc(186px + env(safe-area-inset-bottom));max-height:calc(100dvh - 246px)}
+  .bt-pv-stats b,.bt-pv-stat{white-space:nowrap}
+}
+@media (max-width:760px) and (max-height:700px){.bt-preview{bottom:calc(158px + env(safe-area-inset-bottom));max-height:calc(100dvh - 214px)}}
