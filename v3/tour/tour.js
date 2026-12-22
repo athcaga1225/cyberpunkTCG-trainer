@@ -91,7 +91,7 @@ const S=[
 ];
 
 const ORDER=['vik','judy','panam','johnny'];
-const TAG={vik:'沉穩、有耐心',judy:'隨性、重細節',panam:'直率、重實戰',johnny:'叛逆、愛嘲諷'};
+const TAG={vik:'沉穩、有耐心',judy:'隨性、重細節',panam:'直率、重實戰',johnny:'狂妄、口無遮攔'};
 const LINES=window.NCT_TOUR_LINES;
 const crop=g=>`background-image:url(faces/${g.face}.webp?v=4);background-size:cover;background-position:center`;
 const store={get(){try{return localStorage.getItem('nctTourGuide')}catch(e){return null}},set(v){try{localStorage.setItem('nctTourGuide',v)}catch(e){}}};
