@@ -538,3 +538,5 @@ button.tour-skip {background:none;border:0;cursor:pointer}
 .bubble.is-typing-in,.bubble.is-typing-in * {color:transparent}
 .bubble.is-typing-in::after {content:"";position:absolute;left:var(--sp-4);top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--c-muted);box-shadow:12px 0 0 var(--c-muted),24px 0 0 var(--c-muted);animation:tour-typing .9s ease-in-out infinite}
 @keyframes tour-typing {0%,100%{opacity:.35} 50%{opacity:1}}
+/* Johnny talks longer (up to four lines): reserve it on all his steps so the picture never resizes. */
+.tour-text[data-face="johnny"]:not(.is-chat) {min-height:calc(4 * var(--lh-body) * 1em + var(--sp-2))}

@@ -122,14 +122,14 @@ function thread(old,lines){
   /* Intro: the box shows "typing…" in its reserved space first, then the words. */
   if(text.classList.contains('is-chat')){
    it.classList.replace('is-pending','is-typing-in');
-   setTimeout(()=>{if(my!==ticket)return;it.classList.remove('is-typing-in');setTimeout(step,wait)},Math.min(900,380+((it.textContent||'').length*12)));
+   setTimeout(()=>{if(my!==ticket)return;it.classList.remove('is-typing-in');setTimeout(step,650)},Math.min(1800,1000+((it.textContent||'').length*35)));
    return;
   }
   it.classList.remove('is-pending');
   setTimeout(step,wait);
  })();
 }
-function setFace(g){face.innerHTML=`<i style="${crop(g)}"></i>`;who.textContent=g.name}
+function setFace(g){text.dataset.face=g.face;face.innerHTML=`<i style="${crop(g)}"></i>`;who.textContent=g.name}
 function chooser(){
  tour.classList.add('is-choosing');
  stage.classList.remove('is-card');
