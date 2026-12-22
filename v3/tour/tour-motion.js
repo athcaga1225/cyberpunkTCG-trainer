@@ -44,7 +44,7 @@ function leave(stage,dir,from){
   el.setAttribute('aria-hidden','true');el.querySelectorAll('button,a').forEach(b=>{b.tabIndex=-1});
  });
  const old=ghosts.slice();
- if(old.length)tl.to(old,{x:from?0:-12*dir,autoAlpha:0,duration:from?.4:.2,ease:from?'power1.out':'power1.in',onComplete:()=>{old.forEach(g=>g.remove());ghosts=ghosts.filter(g=>!old.includes(g))}},0);
+ if(old.length)tl.to(old,{x:from?0:-12*dir,autoAlpha:0,duration:from?.28:.14,ease:from?'power1.out':'power1.in',onComplete:()=>{old.forEach(g=>g.remove());ghosts=ghosts.filter(g=>!old.includes(g))}},0);
 }
 
 /* Demonstrations: g(k) = pieces by name, t = start time, u = px per scene unit. */
@@ -103,31 +103,31 @@ const DEMO={
  }
 };
 function enter(items,dir,flying,keptPhase){
- const t=.16;
- if(flying)tl.from(items.flatMap(el=>[...el.children]).filter(el=>!el.classList.contains('tour-face')),{autoAlpha:0,duration:.4,clearProps:DONE},.65);
+ const t=.08;
+ if(flying)tl.from(items.flatMap(el=>[...el.children]).filter(el=>!el.classList.contains('tour-face')),{autoAlpha:0,duration:.28,clearProps:DONE},.42);
  else{
   const move=keptPhase?items.flatMap(el=>[...el.children].filter(c=>!c.matches('.phase'))):items;
-  tl.from(move,{x:28*dir,autoAlpha:0,duration:.5,ease:'power2.out',clearProps:DONE},t);
+  tl.from(move,{x:20*dir,autoAlpha:0,duration:.28,ease:'power2.out',clearProps:DONE},t);
  }
  const q=sel=>items.flatMap(el=>[...el.querySelectorAll(sel)]);
  /* The frame comes first, then what is in it, one piece after another (the seven
   * dice count themselves), then the conclusion. */
  const parts=q('.field-body>:not(.scene):not(.row):not(.cols):not(.steal):not(.tags):not(.kw),.field .row>*,.cols>*,.steal>div,.tags>div,.kw li,.end>*');
- const step=Math.min(.1,.7/(parts.length||1)),c=t+.22;
+ const step=Math.min(.06,.36/(parts.length||1)),c=t+.12;
  const flat=parts.filter(e=>e.matches('.is-spent')),up=parts.filter(e=>!flat.includes(e));
- if(up.length)tl.from(up,{y:14,autoAlpha:0,duration:.4,stagger:step,ease:'power2.out',clearProps:DONE},c+flat.length*step);
+ if(up.length)tl.from(up,{y:10,autoAlpha:0,duration:.25,stagger:step,ease:'power2.out',clearProps:DONE},c+flat.length*step);
  /* Spent Legends arrive upright and then turn sideways. */
- if(flat.length)tl.from(flat,{autoAlpha:0,duration:.4,stagger:step,clearProps:'opacity,visibility'},c).from(flat,{rotation:0,duration:.45,stagger:.12,ease:E,clearProps:'transform'},c+.55);
- const lg=q('.die.is-lg svg');if(lg.length)tl.from(lg,{rotation:-360,duration:.7,ease:'power2.out',clearProps:DONE},c);
- const foot=q('.field-foot');if(foot.length)tl.from(foot,{autoAlpha:0,duration:.4,clearProps:DONE},c+(parts.length?parts.length*step+.2:.1));
- const spots=q('.v-card .spot');if(spots.length)tl.from(spots,{scale:1.5,autoAlpha:0,duration:.35,ease:'power2.out',clearProps:DONE},t+.35);
+ if(flat.length)tl.from(flat,{autoAlpha:0,duration:.25,stagger:step,clearProps:'opacity,visibility'},c).from(flat,{rotation:0,duration:.45,stagger:.12,ease:E,clearProps:'transform'},c+.35);
+ const lg=q('.die.is-lg svg');if(lg.length)tl.from(lg,{rotation:-360,duration:.5,ease:'power2.out',clearProps:DONE},c);
+ const foot=q('.field-foot');if(foot.length)tl.from(foot,{autoAlpha:0,duration:.25,clearProps:DONE},c+(parts.length?parts.length*step+.1:.05));
+ const spots=q('.v-card .spot');if(spots.length)tl.from(spots,{scale:1.5,autoAlpha:0,duration:.25,ease:'power2.out',clearProps:DONE},t+.2);
  const sc=q('.scene')[0],play=sc&&DEMO[sc.dataset.demo];
- if(play)play(k=>[...sc.querySelectorAll(`[data-k="${k}"]`)],t+.4,sc.offsetWidth/326);
+ if(play)play(k=>[...sc.querySelectorAll(`[data-k="${k}"]`)],t+.25,sc.offsetWidth/326);
 }
 function fly(from,to){
  const b=to.getBoundingClientRect();if(!b.width)return;
- tl.from(to,{x:from.left+from.width/2-(b.left+b.width/2),y:from.top+from.height/2-(b.top+b.height/2),scale:from.width/b.width,duration:.85,ease:'power3.inOut',clearProps:'transform'},0);
- tl.from([document.querySelector('.tour-panel'),document.getElementById('tourProgress'),document.getElementById('tourSwap')].filter(Boolean),{autoAlpha:0,duration:.45,clearProps:DONE},.4);
+ tl.from(to,{x:from.left+from.width/2-(b.left+b.width/2),y:from.top+from.height/2-(b.top+b.height/2),scale:from.width/b.width,duration:.6,ease:'power3.inOut',clearProps:'transform'},0);
+ tl.from([document.querySelector('.tour-panel'),document.getElementById('tourProgress'),document.getElementById('tourSwap')].filter(Boolean),{autoAlpha:0,duration:.3,clearProps:DONE},.28);
 }
 /* html: new stage content; apply: sets classes that depend on it; dir: 1 forward, -1 back;
  * o.from: rect of the portrait to fly from; o.to: () => element it lands on. */
@@ -156,6 +156,6 @@ function swap(stage,html,apply,dir,o={}){
  if(target)fly(o.from,target);
 }
 /* Words change together with the picture. */
-function words(el){if(on()){gsap.killTweensOf(el);gsap.fromTo(el,{opacity:0},{opacity:1,duration:.5,delay:.16,ease:'power2.out',clearProps:'opacity'})}}
+function words(el){if(on()){gsap.killTweensOf(el);gsap.fromTo(el,{opacity:0},{opacity:1,duration:.28,delay:.06,ease:'power2.out',clearProps:'opacity'})}}
 return {swap,words,on,hold};
 })();
