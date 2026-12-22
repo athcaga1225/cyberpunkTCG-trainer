@@ -612,21 +612,18 @@ button.tour-skip {background:none;border:0;cursor:pointer}
 @keyframes spot-ring {0%{inset:-2px;opacity:1} 85%,100%{inset:-16px;opacity:0}}
 /* Chooser: more air, and a hover you can feel. */
 .pick,.tour.is-choosing .pick {gap:14px}
-/* Hover: the whole row turns accent, with dark text like the main button. Nothing shifts. */
+/* Hover: a see-through accent tint over the row. Nothing shifts. */
 .pick-btn,.tour.is-choosing .pick-btn {position:relative;background:var(--c-surface);transition:background-color .35s ease}
 .pick-btn b,.tour.is-choosing .pick-btn b,.pick-btn.is-on b {color:var(--c-text);transition:color .35s ease}
 .pick-btn small,.pick-btn .pick-go,.pick-btn.is-on .pick-go {color:var(--c-muted);transition:color .35s ease,transform .35s ease}
 .pick-btn .tour-face {transition:background-color .35s ease}
 @media (hover:hover) {
- .pick-btn:hover,.tour.is-choosing .pick-btn:hover {background:var(--c-accent)}
- .pick-btn:hover b,.tour.is-choosing .pick-btn:hover b,.pick-btn:hover .pick-go {color:#0b0b0d}
- .pick-btn:hover small {color:#2a0c0b}
- .pick-btn:hover .pick-go {transform:translateX(4px)}
- .pick-btn:hover .tour-face {background:#0b0b0d}
+ .pick-btn:hover,.tour.is-choosing .pick-btn:hover {background:color-mix(in srgb,var(--c-accent) 22%,transparent)}
+ .pick-btn:hover small {color:var(--c-text)}
+ .pick-btn:hover .pick-go {color:var(--c-accent);transform:translateX(4px)}
 }
-.pick-btn:focus-visible,.tour.is-choosing .pick-btn:focus-visible,.pick-btn:active,.tour.is-choosing .pick-btn:active {background:var(--c-accent);outline:none}
-:is(.pick-btn:focus-visible,.pick-btn:active) :is(b,small,.pick-go),.tour.is-choosing :is(.pick-btn:focus-visible,.pick-btn:active) b {color:#0b0b0d}
-:is(.pick-btn:focus-visible,.pick-btn:active) .tour-face {background:#0b0b0d}
+.pick-btn:active,.tour.is-choosing .pick-btn:active {background:color-mix(in srgb,var(--c-accent) 32%,transparent)}
+.pick-btn:focus-visible,.tour.is-choosing .pick-btn:focus-visible {background:color-mix(in srgb,var(--c-accent) 22%,transparent);outline:2px solid var(--c-accent);outline-offset:2px}
 /* Triggers and keywords, shown instead of listed. */
 .tx.is-key {display:grid;justify-items:center;gap:5px;color:var(--c-body)}
 .tx.is-key b {color:var(--c-accent);font-size:var(--t-small)}
