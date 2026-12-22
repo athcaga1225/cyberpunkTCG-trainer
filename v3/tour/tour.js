@@ -199,6 +199,12 @@ function thread(old,lines,delay=0){
  };
  delay?setTimeout(step,delay):step();
 }
+/* Going on while lines are still coming: show the rest first, turn the page on the next press. */
+function finish(){
+ const left=[...text.querySelectorAll('.is-pending,.is-typing-in')];if(!left.length)return false;
+ ticket++;left.forEach(p=>{p.classList.add('is-now');p.querySelector('.dots')?.remove();p.classList.remove('is-pending','is-typing-in')});
+ return true;
+}
 const M=window.NCT_TOUR_MOTION;
 const rectOf=el=>el?el.getBoundingClientRect():null;
 function setFace(g){text.dataset.face=g.face;face.innerHTML=`<i style="${crop(g)}"></i>`;who.textContent=g.name}
@@ -236,9 +242,9 @@ function show(from){
  history.replaceState(null,'','#'+(i+1));
  S[i+1]?.v.match(/[0-9A-Z]+\.webp/g)?.forEach(f=>{const im=new Image();im.src=ART+f});
 }
-const go=d=>{if(i===-2&&!guide)return;fwd=d>0;const n=i+d;if(n<-2||n>=S.length)return;i=n;show()};
+const go=d=>{if(i===-2&&!guide)return;if(d>0&&i>-2&&finish())return;fwd=d>0;const n=i+d;if(n<-2||n>=S.length)return;i=n;show()};
 back.addEventListener('click',()=>go(-1));
-next.addEventListener('click',()=>{if(S[i]?.end)location.href='../#learn';else go(1)});
+next.addEventListener('click',()=>{if(S[i]?.end&&!finish())location.href='../#learn';else if(!S[i]?.end)go(1)});
 stage.addEventListener('click',e=>{if(e.target.closest('[data-restart]')){fwd=true;i=-1;show()}});
 swap.addEventListener('click',()=>{i=-2;show()});
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1)});

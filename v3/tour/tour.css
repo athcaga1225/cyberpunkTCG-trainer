@@ -694,3 +694,4 @@ button.tour-skip {background:none;border:0;cursor:pointer}
 .tx.is-each b {font-size:var(--t-body)}
 /* Room for a closing mark that hangs into the margin. */
 .tour-text:not(.is-chat) {margin-right:-12px;padding-right:12px}
+.tour-text .bubble.is-now,.tour-text:not(.is-chat) .bubble.is-now {transition:opacity .2s ease}
