@@ -386,7 +386,7 @@ document.body.dataset.loadingScreen=window.NCT_FEATURES?.loadingScreen?'on':'off
  const mount=(sel,cls,html)=>{const el=document.querySelector(sel);if(!el)return;el.className='rf-fig '+cls;el.innerHTML=html};
  const metric=(v,value,unit,title,note,cls='')=>`<div class="rf-metric ${cls}"><div class="rf-visual">${v}</div><div class="rf-value"><b>${value}</b><i>${unit}</i></div><strong>${title}</strong><small>${note}</small></div>`;
  mount('#preGameChecklist .ref-fig-deck','rf-deck',
-  metric(`<span class="rf-cards is-step">${rep(3,()=>card('is-red'))}</span>`,'3','張','傳奇卡','不同名，另外放','is-accent')+
+  metric(`<span class="rf-cards is-step">${rep(3,()=>card('is-red'))}</span>`,'3','張','傳奇卡','不同角色，另外放','is-accent')+
   metric(`<span class="rf-stack is-step">${rep(3,()=>cardDown())}</span>`,'40<span>–</span>50','張','主牌組','不含傳奇卡')+
   metric(`<span class="rf-cards is-step">${rep(3,()=>card())}</span>`,'≤ 3','張','同名、同副標題','最多 3 張'));
 
