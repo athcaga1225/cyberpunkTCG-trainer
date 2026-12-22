@@ -625,7 +625,7 @@ button.tour-skip {background:none;border:0;cursor:pointer}
 .pick-btn:active,.tour.is-choosing .pick-btn:active {background:color-mix(in srgb,var(--c-accent) 32%,transparent)}
 .pick-btn:focus-visible,.tour.is-choosing .pick-btn:focus-visible {background:color-mix(in srgb,var(--c-accent) 22%,transparent);outline:2px solid var(--c-accent);outline-offset:2px}
 /* Triggers and keywords, shown instead of listed. */
-.tx.is-key {display:grid;justify-items:center;gap:5px;color:var(--c-body)}
+.tx.is-key {display:flex;align-items:baseline;gap:6px;color:var(--c-body);font-size:var(--t-small);letter-spacing:0}
 .tx.is-key b {color:var(--c-accent);font-size:var(--t-small)}
 .tags {display:grid;gap:var(--sp-5);width:100%}
 .tags>div {display:grid;grid-template-columns:62px 1fr;align-items:center;gap:var(--sp-6)}
@@ -684,3 +684,8 @@ button.tour-skip {background:none;border:0;cursor:pointer}
 .lens {--d:40px;--z:2.9;position:absolute;left:87.25%;top:11.8%;width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);border-radius:50%;background-color:var(--c-surface);background-repeat:no-repeat;background-size:calc(var(--fc)*var(--z)) auto;background-origin:border-box;background-position:calc(var(--d)/2 - var(--fc)*var(--z)*.8725) calc(var(--d)/2 - var(--fc)*var(--z)*1.397*.118);box-shadow:0 0 0 2px var(--c-action),0 2px 10px rgb(0 0 0/.6)}
 .field .cols p.span2 {color:#5fd38a}
 .field .cols p:not(.span2) {color:var(--c-accent)}
+
+/* Talk panel: the portrait frame is neutral, so red is left to the name and the key words. */
+.tour-talk {column-gap:16px}
+.tour-talk .tour-face {background:var(--c-line-strong)}
+.tour-talk .tour-who {font-size:14px}
