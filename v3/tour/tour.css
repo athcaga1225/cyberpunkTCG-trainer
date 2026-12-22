@@ -548,3 +548,101 @@ button.tour-skip {background:none;border:0;cursor:pointer}
 .tour-stage.has-motion .spot {transition:none}
 .tour-panel {position:relative;z-index:1}
 .flow li {transition:color var(--dur) var(--ease-out),border-color var(--dur) var(--ease-out),background-color var(--dur) var(--ease-out)}
+
+/* ---- Scenes and layout agreed with GPT, 2026-12-22 ---- */
+.bubble {text-wrap:balance;text-wrap:pretty}
+.stack {display:grid;gap:var(--sp-4);width:100%}
+.field .row {display:flex;align-items:center;justify-content:center;gap:var(--sp-2)}
+.field-body:has(>.row+.row) {flex-direction:column;gap:var(--sp-5)}
+.field-body:has(.die.is-mini) {max-width:none}
+.field .die.is-gig.is-mini {width:44px;height:44px}
+.field .die.is-gig.is-mini b {font-size:var(--t-caption)}
+.field.is-solo {--fc:150px}
+.scene {position:relative;width:100%;flex:none}
+.pc,.pd,.tx {position:absolute}
+.pc {perspective:700px;transform:rotate(var(--r,0deg))}
+.pc img {display:block;width:100%;height:100%;object-fit:fill;border-radius:4px;box-shadow:0 2px 8px rgb(0 0 0/.5)}
+.pc.is-deck img {box-shadow:3px 3px 0 #2a2627,6px 6px 0 #1d1a1b}
+.pc.is-out {filter:brightness(.6)}
+.pc .spot {border-width:2px}
+.flip {position:absolute;inset:0;transform-style:preserve-3d}
+.flip>span {position:absolute;inset:0;backface-visibility:hidden}
+.flip>.is-back {transform:rotateY(180deg)}
+.pd .die,.field .pd .die.is-gig {width:100%;height:100%}
+.field .pd .die.is-gig b {font-size:var(--t-small)}
+.pd[data-k="die"] .die.is-gig b {font-size:var(--t-h4)}
+.pd[data-k="gone"],.mark,.tx.is-pay,.arrows [data-k="tip"] {opacity:0;visibility:hidden}
+.scene[data-demo="block"] .pd .die {color:var(--c-body)}
+.tx {translate:-50% -50%;white-space:nowrap;color:var(--c-muted);font:var(--fw-label) var(--t-caption)/1 var(--ff-label);letter-spacing:var(--ls-label)}
+.tx .y {color:var(--c-action)}
+.tx.is-hot {color:var(--c-accent);font-size:var(--t-small)}
+.arrows {position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.arrows path {fill:none;stroke:var(--c-accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.arrows [data-k="to-gig"] {color:var(--c-muted);opacity:.6}
+.arrows [data-k="to-gig"] path {stroke:currentColor}
+.arrows .was {stroke-dasharray:5 7}
+.slot {position:absolute;display:grid;place-items:center;border:1px dashed var(--c-line-strong);border-radius:4px;color:var(--c-muted);text-align:center;font:var(--fw-label) var(--t-caption)/1.6 var(--ff-label)}
+.tx.is-pay,.tx.is-tag {padding:6px 10px;background:rgb(10 10 12/.88);font-size:var(--t-body)}
+.tx.is-tag {font-size:var(--t-small)}
+.field .row .cb.deck {margin-left:var(--sp-4)}
+.field .field-body:has(>.scene),.field .field-body:has(>.kw) {display:block;width:100%;max-width:none;margin:0}
+.field .field-body:has(>.kw) {padding:0 var(--sp-4)}
+.turn {display:grid;gap:var(--sp-5);width:100%}
+.turn .field {min-height:288px;display:grid;align-content:center}
+.phase {display:flex;justify-content:center;gap:var(--sp-5);margin:0;color:var(--c-muted);font:var(--fw-label) var(--t-small)/1 var(--ff-label)}
+.phase .is-on {color:var(--c-accent)}
+.field .kw {width:100%;gap:var(--sp-5)}
+.field .kw li {padding:0;border:0}
+.field .kw li b {min-width:52px}
+.end a:first-child {border-color:var(--c-line-strong);color:inherit}
+.end button {min-height:var(--ctl-lg);border:0;background:none;color:var(--c-muted);font:var(--fw-label) var(--t-body)/1 var(--ff-label);cursor:pointer}
+.tx.is-end {font-size:var(--t-body)}
+
+/* ---- User review 2026-12-22 evening ---- */
+/* Room between a field's label and what is in it, on every step. */
+.field {padding:44px var(--sp-6) 20px}
+.field h3 {top:14px;left:14px}
+.field-body,.field .row {gap:var(--sp-5)}
+.field .field-body:has(.cb.is-legend) {gap:18px}
+.field-body:has(>.row+.row) {gap:20px}
+.field .row:has(.die) {gap:var(--sp-3)}
+.field .row .cb.deck {margin-left:var(--sp-3)}
+.field {--fc:74px}
+.field.is-solo {--fc:160px}
+/* Spotlight keeps calling: a ring opens from the frame. */
+.v-card .spot::after,.pc .spot::after,.mini-card .spot::after {content:"";position:absolute;inset:-2px;border:2px solid var(--c-action);border-radius:inherit;animation:spot-ring 1.2s ease-in-out .2s 2 both}
+@keyframes spot-ring {0%{inset:-2px;opacity:1} 85%,100%{inset:-16px;opacity:0}}
+/* Chooser: more air, and a hover you can feel. */
+.pick,.tour.is-choosing .pick {gap:14px}
+.pick-btn,.tour.is-choosing .pick-btn {position:relative;transition:transform .22s var(--ease-out),background-color .22s var(--ease-out)}
+.pick-btn::before {content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--c-accent);transform:scaleY(0);transition:transform .22s var(--ease-out)}
+.pick-btn .tour-face,.pick-btn .pick-go,.pick-btn b {transition:transform .22s var(--ease-out),color .22s var(--ease-out)}
+@media (hover:hover) {
+ .pick-btn:hover,.tour.is-choosing .pick-btn:hover {transform:translateX(8px);background:#26191b}
+ .pick-btn:hover::before {transform:none}
+ .pick-btn:hover .tour-face {transform:scale(1.07)}
+ .pick-btn:hover b,.tour.is-choosing .pick-btn:hover b {color:var(--c-accent)}
+ .pick-btn:hover .pick-go {transform:translateX(5px)}
+}
+.pick-btn:focus-visible::before,.pick-btn:active::before {transform:none}
+.pick-btn:active,.tour.is-choosing .pick-btn:active {transform:scale(.985);background:#26191b}
+/* Typing: dots are typed one by one, no fading. */
+.bubble.is-typing-in::after {left:var(--sp-5);width:30px;height:6px;border-radius:0;box-shadow:none;background:radial-gradient(circle at 3px 3px,var(--c-text) 2.6px,transparent 3.1px) 0 0/12px 6px repeat-x;animation:tour-typing-dots 1s step-end infinite}
+@keyframes tour-typing-dots {0%{clip-path:inset(0 100% 0 0)} 20%{clip-path:inset(0 20px 0 0)} 42%{clip-path:inset(0 8px 0 0)} 64%,100%{clip-path:inset(0)}}
+/* Triggers and keywords, shown instead of listed. */
+.tx.is-key {display:grid;justify-items:center;gap:5px;color:var(--c-body)}
+.tx.is-key b {color:var(--c-accent);font-size:var(--t-small)}
+.tags {display:grid;gap:var(--sp-5);width:100%}
+.tags>div {display:grid;grid-template-columns:62px 1fr;align-items:center;gap:var(--sp-6)}
+.field .tags .mini {--fc:62px}
+.tags p {display:grid;gap:var(--sp-3);margin:0;color:var(--c-body);font-size:var(--t-small);line-height:var(--lh-ui)}
+.tag {display:block;--k:.68px;width:calc(var(--w) * var(--k));height:calc(var(--h) * var(--k));background-size:calc(733 * var(--k)) auto;background-position:calc(var(--x) * -1 * var(--k)) calc(var(--y) * -1 * var(--k))}
+@media (prefers-reduced-motion:reduce) {.spot::after,.bubble.is-typing-in::after {animation:none!important} .spot::after {display:none}}
+.field {--fc:72px}
+.field .row {gap:var(--sp-4)}
+.pc .spot::after,.mini-card .spot::after {animation-name:spot-ring-s}
+@keyframes spot-ring-s {0%{inset:-2px;opacity:1} 85%,100%{inset:-9px;opacity:0}}
+.spot.no-ring::after {animation:none!important;opacity:0}
+.pc.is-gone {opacity:.22}
+.tags {gap:16px}
+@media (min-height:760px) {.field.is-solo {--fc:184px}}

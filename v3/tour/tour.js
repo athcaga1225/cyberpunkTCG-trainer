@@ -10,13 +10,26 @@ const die=(s,val='',cls='')=>`<span class="die d${s} ${cls}"><svg viewBox="0 0 4
 const zone=(label,inner,cls='',count='')=>`<section class="zone ${cls}"><h3>${label}${count?`<span>${count}</span>`:''}</h3><div class="zone-body">${inner}</div></section>`;
 const board=(...z)=>`<div class="board">${z.join('')}</div>`;
 /* go-solo style: one faint field, real cards with a small tag under each. */
-const field=(label,inner,foot='')=>`<section class="field"><h3>${label}</h3><div class="field-body">${inner}</div>${foot?`<p class="field-foot">${foot}</p>`:''}</section>`;
+const field=(label,inner,foot='',cls='')=>`<section class="field ${cls}"><h3>${label}</h3><div class="field-body">${inner}</div>${foot?`<p class="field-foot">${foot}</p>`:''}</section>`;
 const mini=(no,tag='',cls='',spot)=>`<span class="mini ${cls}"><span class="mini-card"><img src="${ART}${no}.webp" alt="" width="733" height="1024">${spot?`<span class="spot" style="left:${spot[0]}%;top:${spot[1]}%;width:${spot[2]}%;height:${spot[3]}%"></span>`:''}</span>${tag?`<em>${tag}</em>`:''}</span>`;
 const gig=vals=>vals.map(([s,v])=>die(s,v,'is-gig')).join('');
 const dice=(cls='')=>[4,6,8,10,12,20].map(s=>die(s,'',cls)).join('');
 const backs=(n,cls='')=>Array.from({length:n},()=>`<span class="cb ${cls}"></span>`).join('');
 const group=(inner,label)=>`<div class="v-group"><div class="v-set">${inner}</div>${label?`<small>${label}</small>`:''}</div>`;
-const card=(no,spot,cls='')=>`<div class="v-card ${cls}"><img src="${ART}${no}.webp" alt="" width="733" height="1024">${spot?`<span class="spot" style="left:${spot[0]}%;top:${spot[1]}%;width:${spot[2]}%;height:${spot[3]}%"></span>`:''}</div>`;
+const grow=b=>b&&[b[0]-2,b[1]-1.4,b[2]+4,b[3]+2.8];
+const card=(no,sp,cls='',spot=grow(sp))=>`<div class="v-card ${cls}"><img src="${ART}${no}.webp" alt="" width="733" height="1024">${spot?`<span class="spot" style="left:${spot[0]}%;top:${spot[1]}%;width:${spot[2]}%;height:${spot[3]}%"></span>`:''}</div>`;
+/* Scene: a small table drawn on a 326-wide grid; every piece is placed by its centre.
+ * What is written here is the end state; tour-motion.js plays the way there. */
+const SW=326,CR=1024/733;
+const scene=(name,h,...it)=>`<div class="scene" data-demo="${name}" style="aspect-ratio:${SW}/${h}">${it.map(f=>f(h)).join('')}</div>`;
+const at=(x,y,w,hh,h)=>`left:${(x-w/2)/SW*100}%;top:${(y-hh/2)/h*100}%;width:${w/SW*100}%;height:${hh/h*100}%`;
+const art=no=>no==='L'||no==='N'?`<img src="../battle-table/art/back-${no==='L'?'legend':'normal'}.webp" alt="">`:`<img src="${ART}${no}.webp" alt="">`;
+const box=b=>b?`<span class="spot" style="left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%"></span>`:'';
+const pc=(k,no,x,y,w,o={})=>h=>`<span class="pc ${o.cls||''}" data-k="${k}" style="${at(x,y,w,w*CR,h)}${o.rot?`;--r:${o.rot}deg`:''}">${o.under?`<span class="flip"><span>${art(no)}</span><span class="is-back">${art(o.under)}</span></span>`:art(no)}${box(o.spot)}</span>`;
+const pd=(k,sides,val,x,y,w,cls='')=>h=>`<span class="pd" data-k="${k}" style="${at(x,y,w,w,h)}">${die(sides,val,'is-gig '+cls)}</span>`;
+const tx=(k,t,x,y,cls='')=>h=>`<span class="tx ${cls}" data-k="${k}" style="left:${x/SW*100}%;top:${y/h*100}%">${t}</span>`;
+const raw=t=>()=>t;
+const turn=(on,body)=>`<div class="turn"><p class="phase">${['重置','抽牌','擲骰','主要階段'].map((t,i)=>`<span class="${i===on?'is-on':''}">${t}</span>`).join('')}</p>${body}</div>`;
 const flow=on=>`<ol class="flow">${[['重置','開始階段'],['抽牌','開始階段'],['取得委託骰','開始階段'],['主要階段','變賣・出牌・呼叫・能力・攻擊']].map(([t,s],i)=>`<li class="${i===on?'is-on':''}"><b>0${i+1}</b><span>${t}<br><small>${s}</small></span></li>`).join('')}</ol>`;
 const kw=rows=>`<ul class="kw">${rows.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>`;
 
@@ -41,12 +54,12 @@ const S=[
  {c:0,t:'沒牌可抽就輸',v:field('你的牌庫','<span class="cb is-empty is-big"></span>','要抽牌，但只剩 <b>0</b> 張 → 對手獲勝'),x:'需要抽牌時牌庫沒牌可抽，<b>對手立即獲勝</b>。'},
  {c:0,t:'加時賽',v:field('雙方的合事佬區','<span class="zone-empty">空・沒有骰子</span>','連續兩回合開始時都是空的 → <b>加時賽</b>'),x:'合事佬區連續兩個回合開始時都是空的，就進入<b>加時賽</b>；任何時候有至少 7 顆委託骰立即獲勝。'},
  // 準備
- {c:1,t:'每人帶上桌',v:field('每人帶上桌',`${mini('071')}${mini('075')}${mini('001')}<span class="cb deck"></span>`,'3 張傳奇　＋　40–50 張主牌組　＋　6 顆委託骰'),
+ {c:1,t:'每人帶上桌',v:field('每人帶上桌',`<div class="row">${mini('071')}${mini('075')}${mini('001')}<span class="cb deck"></span></div><div class="row">${[4,6,8,10,12,20].map(n=>die(n,'','is-gig is-mini')).join('')}</div>`,'3 張傳奇　＋　40–50 張主牌組　＋　6 顆委託骰'),
   x:'3 張<b>不同名</b>的傳奇卡、40～50 張主牌組、d4～d20 各一顆。主牌組裡同名同副標題最多 3 張。'},
  {c:1,t:'RAM 決定能放哪些顏色',v:field('傳奇區',`<div class="cols">${mini('071','綠 2','g',A.ram)}${mini('075','綠 2','g',A.ram)}${mini('001','紅 2','r',A.ram)}<p class="span2">綠色卡<br>RAM ≤ <b class="g">4</b></p><p>紅色卡<br>RAM ≤ <b>2</b></p></div>`,'藍色、黃色卡 RAM 上限 0，不能放'),
   x:'三張傳奇卡的 RAM 依顏色相加，就是主牌組該色卡的<b>單張上限</b>：綠色卡 RAM 不超過 4、紅色不超過 2，藍黃不能放。'},
  {c:1,t:'決定先後手',v:field('擲 d20',`${group(die(20,17,'is-lg'),'你')}${group(die(20,9,'is-lg is-dim'),'對手')}`),x:'用隨機方式（例如擲 d20）決定由誰選擇先後手。'},
- {c:1,t:'開局擺放',v:field('開局擺放',`${backs(3,'is-legend')}`,'傳奇卡隨機蓋放・6 顆骰子放進合事佬區'),x:'洗勻主牌組，3 張傳奇卡隨機蓋放；六顆委託骰放進合事佬區。'},
+ {c:1,t:'開局擺放',v:`<div class="stack">${field('傳奇區',backs(3,'is-legend'))}${field('合事佬區',`<div class="row">${[4,6,8,10,12,20].map(n=>die(n,'','is-gig is-mini')).join('')}</div>`)}</div>`,x:'洗勻主牌組，3 張傳奇卡隨機蓋放；六顆委託骰放進合事佬區。'},
  {c:1,t:'先手限制、起始手牌',v:field('先手的傳奇區',`${backs(2,'is-legend is-spent')}${backs(1,'is-legend')}`,'第一回合不重置・各抽 <b>6</b> 張'),x:'先手最左 2 張傳奇開局已使用。各抽 6 張，先手先決定是否調度。'},
  // 讀卡面
  {c:2,t:'費用',v:card('043',A.cost),x:'以單位卡「義體強化談判員」為例。左上角是<b>費用</b>：打出這張卡要付的 <i>€$</i>。'},
@@ -64,34 +77,42 @@ const S=[
  {c:3,t:'裝備卡 GEAR',v:card('061',A.type),x:'裝在己方角色或符合條件的傳奇上，<b>強化角色</b>。例如「喜呂志光學義眼」。'},
  {c:3,t:'程式卡 PROGRAM',v:card('031',A.programType),x:'支付費用、結算效果，<b>通常結算後放入棄牌區</b>。'},
  // 回合
- {c:4,t:'重置',v:flow(0),x:'回合開始，把自己<b>已使用</b>的卡牌重置成就緒。'},
- {c:4,t:'抽牌',v:flow(1),x:'從主牌組<b>抽 1 張</b>。'},
- {c:4,t:'取得委託骰',v:flow(2),x:'從合事佬區選 1 顆骰子擲出，放進自己的委託區；<b>d20 必須最後才擲</b>。'},
- {c:4,t:'主要階段',v:flow(3),x:'接著是主要階段：可以<b>變賣、出牌、呼叫與攻擊</b>。'},
+ {c:4,t:'重置',v:turn(0,field('你的牌',scene('ready',136,pc('c','L',55,54,70),pc('c','043',163,54,70),pc('c','N',271,54,70),tx('t','傳奇',55,124),tx('t','單位',163,124),tx('t','歐元',271,124)),'已使用 → <b>就緒</b>')),x:'回合開始，把自己<b>已使用</b>的卡牌重置成就緒。'},
+ {c:4,t:'抽牌',v:turn(1,field('抽 1 張',scene('draw',160,pc('deck','N',84,64,88,{cls:'is-deck'}),pc('card','061',242,64,88,{under:'N'}),tx('t','主牌組',84,146),tx('t','手牌',242,146)))),x:'從主牌組<b>抽 1 張</b>。'},
+ {c:4,t:'取得委託骰',v:turn(2,field('擲 1 顆',scene('roll',196,tx('t','合事佬區',163,8),pd('gone',4,'',28,46,40,'is-ghost'),...[6,8,10,12,20].map((n,k)=>pd('rest',n,'',82+k*54,46,40)),tx('t','你的委託區',163,98),pd('die',4,3,163,152,66)))),x:'從合事佬區選 1 顆骰子擲出，放進自己的委託區；<b>d20 必須最後才擲</b>。'},
+ {c:4,t:'主要階段',v:turn(3,field('做什麼、什麼順序，都由你決定',kw([['變賣','有 €$ 標記的手牌換成錢'],['出牌','付 €$ 打出'],['呼叫','付 1 €$ 翻開傳奇'],['攻擊','搶骰子，或跟單位交戰']]))),x:'接著是主要階段：可以<b>變賣、出牌、呼叫與攻擊</b>。'},
  // 資源
- {c:5,t:'變賣換 €$',v:card('061',A.sell),
+ {c:5,t:'變賣換 €$',v:field('變賣',scene('sell',182,raw(`<span class="slot" data-k="slot" style="${at(78,72,100,100*CR,182)}">有 €$ 標記<br>的手牌</span>`),pc('sold','N',248,72,100,{under:'061'}),raw(`<span class="pc mark" data-k="mark" style="${at(78,72,100,100*CR,182)}">${box(A.sell)}</span>`),tx('t','手牌',78,164),tx('money','歐元區・<b class="y">1 €$</b>',248,164))),
   x:'出牌要付 <i>€$</i>。費用下方有 <i>€$</i> 標記的牌可以變賣：每回合<b>最多 1 張</b>，面朝下放到歐元區，之後每回合提供 1 <i>€$</i>。'},
- {c:5,t:'傳奇卡也能付錢',v:field('傳奇區',`${backs(1,'is-legend is-spent is-big')}`,'橫置一張就緒傳奇 = <b class="y">1 €$</b>'),
+ {c:5,t:'傳奇卡也能付錢',v:field('傳奇區',scene('pay',152,pc('p1','L',74,62,86),tx('m1','<b class="y">1 €$</b>',74,62,'is-pay'),tx('or','擇一',163,62),pc('p2','001',252,62,86,{rot:90,spot:A.sell}),tx('m2','<b class="y">1 €$</b>',252,62,'is-tag is-end'),tx('t','蓋著',74,138),tx('t','翻開・有 €$',252,138)),'橫置一張就緒傳奇 = <b class="y">1 €$</b>'),
   x:'橫置一張就緒的傳奇卡，可以支付 1 <i>€$</i>；但傳奇卡<b>不算歐元</b>。'},
- {c:5,t:'新登場限制',v:field('剛打出的單位',`${mini('043','LAG','is-big')}`,'當回合<b>不能攻擊</b>'),
+ {c:5,t:'新登場限制',v:field('剛打出的單位',`${mini('043','LAG')}`,'當回合<b>不能攻擊</b>','is-solo'),
   x:'剛打出的單位即使就緒，<b>當回合也不能攻擊</b>，回合結束後才解除。'},
  // 攻擊
  {c:6,t:'攻擊委託區：搶骰子',v:field('攻擊委託區',`<div class="steal">${[['戰力 1–9',1],['戰力 10–19',2],['戰力 20–29',3],['之後每 +10','+1']].map(([a,n])=>`<div><b>${a}</b><span>${typeof n==='number'?Array.from({length:n},()=>die(20,'','is-gig is-blank')).join(''):`${die(20,'','is-gig is-blank')}<i>再多 1 顆</i>`}</span></div>`).join('')}<div class="is-zero"><b>戰力 0</b><span>搶不到</span></div></div>`),
   x:'單位攻擊時會橫置。攻擊對手委託區，依<b>戰力</b>搶骰子。'},
- {c:6,t:'攻擊單位：交戰',v:field('交戰',`${mini('017','戰力 4','is-big',A.power)}<span class="vs">VS</span>${mini('043','戰力 2・已使用','is-big is-spent is-out',A.power)}`,'戰力低的被擊敗，相同則都被擊敗'),x:'只能攻擊對手<b>已使用</b>的單位。比戰力，低的被擊敗；相同則雙方都被擊敗。'},
- {c:6,t:'攔截 BLOCKER',v:card('043',A.kw),x:'對手有<b>攔截</b>的就緒單位，可以橫置自己，把攻擊轉向它；改成交戰，這次攻擊<b>不能搶骰子</b>。'},
+ {c:6,t:'攻擊單位：交戰',v:field('交戰',scene('fight',156,pc('a','017',74,64,88,{rot:90,spot:A.power}),raw('<svg class="arrows" viewBox="0 0 326 156" aria-hidden="true"><g data-k="hit"><path d="M143 64H181"/><path d="M173 56l9 8-9 8"/></g></svg>'),pc('b','043',252,64,88,{rot:90,cls:'is-out',spot:A.power}),tx('lose','被擊敗',252,64,'is-hot is-tag'),tx('t','攻擊方・戰力 4',74,142),tx('t','防守方・戰力 2',252,142)),'戰力低的被擊敗，相同則都被擊敗'),x:'只能攻擊對手<b>已使用</b>的單位。比戰力，低的被擊敗；相同則雙方都被擊敗。'},
+ {c:6,t:'攔截 BLOCKER',v:field('對手的委託區',scene('block',276,
+  pd('gig',6,4,56,26,46),pd('gig',8,6,112,26,46),pd('gig',10,2,168,26,46),
+  raw('<svg class="arrows" viewBox="0 0 326 276" aria-hidden="true"><g data-k="to-gig"><path class="was" d="M112 172V62"/><path data-k="tip" d="M104 74l8-12 8 12"/></g><g data-k="to-block"><path d="M112 172C112 136 140 122 176 120"/><path d="M167 111l12 9-11 11"/></g></svg>'),
+  pc('blocker','043',242,120,84,{rot:90,spot:A.kw}),tx('t','攔截單位',242,190),tx('clash','交戰',146,98,'is-hot'),
+  pc('attacker','017',112,222,80,{rot:90}),tx('t','攻擊單位',206,240))),x:'對手有<b>攔截</b>的就緒單位，可以橫置自己，把攻擊轉向它；改成交戰，這次攻擊<b>不能搶骰子</b>。'},
  // 時機
- {c:7,t:'卡牌上的時機',v:kw([['PLAY','打出時'],['ATTACK','攻擊宣告時，對手反應前'],['DEFEATED','被擊敗時']]),
+ {c:7,t:'卡牌上的時機',v:field('什麼時候生效',scene('when',272,
+  pc('play','010',82,44,61),tx('t','<b>PLAY</b>打出時',82,114,'is-key'),
+  pc('call','036',244,44,61,{under:'L'}),tx('t','<b>CALL</b>呼叫翻開時',244,114,'is-key'),
+  pc('atk','019',82,182,61,{rot:90}),tx('t','<b>ATTACK</b>宣告攻擊時',82,252,'is-key'),
+  pc('def','018',244,182,61,{cls:'is-gone'}),tx('lose','被擊敗',244,182,'is-hot is-tag'),tx('t','<b>DEFEATED</b>被擊敗時',244,252,'is-key'))),
   x:'能力前面的詞告訴你<b>何時生效</b>。'},
  {c:7,t:'呼叫 CALL',v:card('002',null),
   x:'每回合<b>最多一次</b>：支付 1 <i>€$</i> 翻開一張蓋著的傳奇卡，觸發它的 CALL 能力。對手攻擊的反應時機也能呼叫。'},
- {c:7,t:'常見關鍵字',v:kw([['ADRENALINE','新登場也能攻擊'],['GO SOLO','付費部署為就緒單位，當回合可攻擊'],['QUICK','對手攻擊時也能使用']]),
+ {c:7,t:'常見關鍵字',v:field('卡面上長這樣',`<div class="tags">${[['087',[71,829,179,33],'新登場也能攻擊'],['073',[72,663,130,33],'付費當就緒單位上場，當回合可攻擊；離場就移出遊戲'],['069',[71,790,95,32],'對手攻擊時也能使用']].map(([n,t,d])=>`<div>${mini(n,'','',[t[0]/7.33-2,t[1]/10.24-1.2,t[2]/7.33+4,t[3]/10.24+2.4])}<p><span class="tag" style="--x:${t[0]};--y:${t[1]};--w:${t[2]};--h:${t[3]};background-image:url(${ART}${n}.webp)"></span>${d}</p></div>`).join('')}</div>`),
   x:'看到這些詞，就知道它<b>打破了哪條一般規則</b>。'},
- {c:7,t:'導覽完成',end:true,v:`<div class="end"><a href="../#learn">到新手教學實際操作</a><a href="../battle-table/">直接進入對戰</a><a href="../#rules">查完整規則</a></div>`,
+ {c:7,t:'導覽完成',end:true,v:`<div class="end"><a href="../battle-table/">直接進入對戰</a><a href="../#rules">查完整規則</a><button type="button" data-restart>從頭開始</button></div>`,
   x:'規則摘要以官方英文版本為準。接下來用實際對局練習一次。'},
 ];
 
-const ORDER=['vik','judy','panam','johnny'];
+const ORDER=['johnny','vik','panam','judy'];
 const TAG={vik:'沉穩、有耐心',judy:'隨性、重細節',panam:'直率、重實戰',johnny:'狂妄、口無遮攔'};
 const LINES=window.NCT_TOUR_LINES;
 const crop=g=>`background-image:url(faces/${g.face}.webp?v=4);background-size:cover;background-position:center`;
@@ -144,33 +165,33 @@ function chooser(){
  stage.querySelectorAll('.pick-btn').forEach(b=>b.addEventListener('click',()=>{guide=b.dataset.k;store.set(guide);i=-1;fwd=true;show(rectOf(b.querySelector('.tour-face')))}));
 }
 function show(from){
- const dir=fwd?1:-1,big=rectOf(stage.querySelector('.tour-face.is-lg'));
+ const dir=fwd?1:-1;
  if(i===-2)return chooser();
  tour.classList.remove('is-choosing');talk.classList.remove('is-plain');next.disabled=false;
  const g=WHO[guide],L=LINES[guide];setFace(g);
  if(i===-1){
-  const small=from||(talk.classList.contains('is-intro')?null:rectOf(face));
   const html=`<div class="v-guide"><span class="tour-face is-lg"><i style="${crop(g)}"></i></span><b>${g.name}</b></div>`;
   talk.classList.add('is-intro');
-  M.swap(stage,html,()=>stage.classList.remove('is-card'),dir,{from:small,to:()=>[...stage.querySelectorAll('.tour-face.is-lg')].pop()});
+  M.swap(stage,html,()=>stage.classList.remove('is-card'),dir,{from,to:()=>[...stage.querySelectorAll('.tour-face.is-lg')].pop()});
   title.hidden=true;text.classList.add('is-chat');thread([],L.hi);
   chap.innerHTML='開始';[...prog.children].forEach(li=>li.firstChild.style.width='0');
   back.disabled=false;next.textContent='開始';history.replaceState(null,'',location.pathname);return;
  }
  const s=S[i],inCh=S.filter(x=>x.c===s.c),k=inCh.indexOf(s);
  talk.classList.remove('is-intro');
- M.swap(stage,s.v,()=>stage.classList.toggle('is-card',/v-card/.test(s.v)),dir,{from:big,to:()=>face});
+ M.swap(stage,s.v,()=>stage.classList.toggle('is-card',/v-card/.test(s.v)),dir);
  title.textContent=s.t;title.hidden=false;
  text.classList.remove('is-chat');thread([],L.steps[i]||[s.x]);M.words(text,dir);
  chap.innerHTML=`${String(s.c+1).padStart(2,'0')} ${CH[s.c]}<b>${k+1} / ${inCh.length}</b>`;
  [...prog.children].forEach((li,c)=>{li.firstChild.style.width=c<s.c?'100%':c>s.c?'0':`${(k+1)/inCh.length*100}%`});
- back.disabled=false;next.textContent=s.end?'從頭開始':'下一步';
+ back.disabled=false;next.textContent=s.end?'開始實際操作':'下一步';
  history.replaceState(null,'','#'+(i+1));
  S[i+1]?.v.match(/[0-9A-Z]+\.webp/g)?.forEach(f=>{const im=new Image();im.src=ART+f});
 }
-const go=d=>{if(i===-2&&!guide)return;fwd=d>0;const n=i+d;if(n<-2)return;i=n>=S.length?-1:n;show()};
+const go=d=>{if(i===-2&&!guide)return;fwd=d>0;const n=i+d;if(n<-2||n>=S.length)return;i=n;show()};
 back.addEventListener('click',()=>go(-1));
-next.addEventListener('click',()=>go(1));
+next.addEventListener('click',()=>{if(S[i]?.end)location.href='../#learn';else go(1)});
+stage.addEventListener('click',e=>{if(e.target.closest('[data-restart]')){fwd=true;i=-1;show()}});
 swap.addEventListener('click',()=>{i=-2;show()});
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1)});
 let x0=null;
