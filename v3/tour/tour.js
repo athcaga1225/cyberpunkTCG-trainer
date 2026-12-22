@@ -129,9 +129,12 @@ let i=guide?(h0>0?Math.min(S.length-1,h0-1):-1):-2;
 const bubbles=lines=>lines.map(l=>`<p class="bubble">${l}</p>`).join('');
 /* Message thread: earlier lines of the chapter stay above (dimmed); new lines
  * arrive one by one after a short typing indicator, like a chat. */
-/* Line breaks: first try breaking only after sentence and clause marks, then after any mark. If that takes more lines
- * than the text needs, allow breaks between words too, never inside one. */
-const TERM=/都是空的|被擊敗|付\u00a01|合事佬區|委託區|委託骰|歐元區|資源區|棄牌區|主牌組|街頭聲望|義體強化談判員|主要階段|加時賽|副標題|關鍵字|快速反應|傳奇|就緒|已使用|先手|後手|呼叫|攔截|變賣|橫置|重置|單位|裝備|程式|手牌|回合|骰子|能力|擊敗|搶/g;
+/* Line breaks are worked out here, not left to the browser (Safari and Chrome
+ * disagree about breaking after ，。？ in Chinese). The text is cut into words,
+ * measured, and set as fixed lines: as few lines as possible, broken after a
+ * sentence if it can be, then a clause, then a list mark, then between words;
+ * among equals the earlier line is kept full. */
+const TERM=/雙方的|都是空的|被擊敗|主牌組卡牌|合事佬區|委託區|委託骰|歐元區|資源區|棄牌區|主牌組|街頭聲望|主要階段|加時賽|副標題|關鍵字|快速反應|傳奇卡|單位卡|裝備卡|程式卡|傳奇|就緒|已使用|先手|後手|呼叫|攔截|變賣|橫置|重置|單位|裝備|程式|手牌|回合|骰子|能力|擊敗|搶骰子/g;
 const seg=window.Intl&&Intl.Segmenter?new Intl.Segmenter('zh-Hant',{granularity:'word'}):null;
 function words(s){
  const out=[];let at=0;
@@ -139,15 +142,34 @@ function words(s){
  for(const m of s.matchAll(TERM)){cut(s.slice(at,m.index));out.push(m[0]);at=m.index+m[0].length}
  cut(s.slice(at));return out;
 }
+const NB='\u00a0';
+function units(src){
+ const box=document.createElement('p');
+ box.innerHTML=src.replace(/ (?=\d)/g,NB).replace(/(\d) (?=[張顆])/g,'$1'+NB).replace(/ ?(<i>[^<]*<\/i>) ?/g,(m,a,o,all)=>(m[0]===' '?NB:'')+a+(m.endsWith(' ')?NB:'')).replace(/40～50/g,'<span>40～50</span>');
+ const raw=[];
+ box.childNodes.forEach(n=>{if(n.nodeType===3)words(n.data).forEach(w=>raw.push([w,w]));else raw.push([n.tagName==='SPAN'?n.textContent:n.outerHTML,n.textContent])});
+ const out=[];
+ raw.forEach(([h,x])=>{const p=out[out.length-1];
+  if(p&&(/^[，。、？！：；」）\u00a0]/.test(x)||/[「（\u00a0]$/.test(p.x))){p.h+=h;p.x+=x}else out.push({h,x})});
+ return out;
+}
+const COST=x=>/[。？！]」?$/.test(x)?0:/[，：；]$/.test(x)?1:/、$/.test(x)?3:6;
 function wrap(p){
- const src=p.dataset.src||(p.dataset.src=p.innerHTML.replace(/(\d) (?=<i>)/g,'$1\u00a0').replace(/(\d) (?=[張顆])/g,'$1\u00a0').replace(/付 (?=1)/g,'付\u00a0').replace(/40～50/g,'<span class="nb">40～50</span>'));
- const rows=()=>{const r=document.createRange();r.selectNodeContents(p);return new Set([...r.getClientRects()].filter(b=>b.width>1).map(b=>Math.round(b.bottom/8))).size};
- p.innerHTML=src;p.style.wordBreak='break-all';const least=rows();p.style.wordBreak='';
- const fits=()=>{p.style.overflowWrap='normal';const ok=rows()<=least&&p.scrollWidth<=p.clientWidth+1;p.style.overflowWrap='';return ok};
- p.innerHTML=src.replace(/、/g,'、\u2060');if(fits())return; /* keep a list on one line */
- p.innerHTML=src;if(fits())return;
- const w=document.createTreeWalker(p,4),nodes=[];while(w.nextNode())if(!w.currentNode.parentElement.closest('i,b,.nb'))nodes.push(w.currentNode);
- nodes.forEach(n=>{const f=document.createDocumentFragment(),ws=words(n.data);ws.forEach((x,k)=>{if(k||n.previousSibling)if(!/^[，。、？！：；」）\s\u00a0]/.test(x)&&!/[「（\u00a0]$/.test(k?ws[k-1]:''))f.append(document.createElement('wbr'));f.append(x)});if(n.nextSibling&&!/[「（\s\u00a0]$/.test(n.data))f.append(document.createElement('wbr'));n.replaceWith(f)});
+ const src=p.dataset.src||(p.dataset.src=p.innerHTML),u=units(src),cs=getComputedStyle(p);
+ const pad=['paddingLeft','paddingRight','borderLeftWidth','borderRightWidth'].reduce((a,k)=>a+parseFloat(cs[k]),0),em=parseFloat(cs.fontSize);
+ const room=p.parentElement.clientWidth-parseFloat(getComputedStyle(p.parentElement).paddingRight)-pad+(pad?0:em*.6); /* a closing mark may hang a little into the margin */
+ p.innerHTML=`<span class="ln">${u.map(w=>`<span>${w.h}</span>`).join('')}</span>`;
+ const r=[...p.firstChild.children].map(e=>e.getBoundingClientRect()),n=u.length;
+ const w=(a,b)=>r[b].right-r[a].left;
+ /* best[i] = cheapest way to set words i.. : [lines, cost, next] */
+ const best=Array(n+1);best[n]=[0,0,n];
+ for(let a=n-1;a>=0;a--)for(let b=a;b<n&&(b===a||w(a,b)<=room);b++){
+  const last=b===n-1,wide=w(a,b),short=!last&&a===0&&wide<em*5.2?2:0;
+  const c=[best[b+1][0]+1,best[b+1][1]+(last?0:COST(u[b].x)+short+(room-wide)/room*.5),b+1];
+  if(!best[a]||c[0]<best[a][0]||c[0]===best[a][0]&&c[1]<best[a][1])best[a]=c;
+ }
+ let html='';for(let a=0;a<n;a=best[a][2])html+=`<span class="ln">${u.slice(a,best[a][2]).map(x=>x.h).join('')}</span>`;
+ p.innerHTML=html;
 }
 const wrapAll=()=>text.querySelectorAll('.bubble').forEach(wrap);
 addEventListener('resize',()=>{if(!text.querySelector('.dots'))wrapAll()});

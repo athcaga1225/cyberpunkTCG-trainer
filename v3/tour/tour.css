@@ -548,9 +548,8 @@ button.tour-skip {background:none;border:0;cursor:pointer}
 .flow li {transition:color var(--dur) var(--ease-out),border-color var(--dur) var(--ease-out),background-color var(--dur) var(--ease-out)}
 
 /* ---- Scenes and layout agreed with GPT, 2026-12-22 ---- */
-/* Lines break after punctuation, or between words when that would cost a line (tour.js wrap()). */
-.bubble {word-break:keep-all;overflow-wrap:anywhere}
-.bubble i,.bubble b,.nb {white-space:nowrap}
+/* Lines are set by tour.js wrap(), the same way in every browser. */
+.ln {display:block;white-space:nowrap}
 .stack {display:grid;gap:var(--sp-4);width:100%}
 .field .row {display:flex;align-items:center;justify-content:center;gap:var(--sp-2)}
 .field-body:has(>.row+.row) {flex-direction:column;gap:var(--sp-5)}
@@ -693,3 +692,5 @@ button.tour-skip {background:none;border:0;cursor:pointer}
 .tour-talk .tour-who {font-size:14px}
 .tx.is-each {display:grid;justify-items:center;gap:6px;color:var(--c-body);font-size:var(--t-small);letter-spacing:0}
 .tx.is-each b {font-size:var(--t-body)}
+/* Room for a closing mark that hangs into the margin. */
+.tour-text:not(.is-chat) {margin-right:-12px;padding-right:12px}
