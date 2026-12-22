@@ -29,15 +29,22 @@ function sameCard(stage,frag){
  else if(sa)sa.remove();
  return true;
 }
-function leave(stage,dir){
- [...stage.children].forEach(el=>{
-  const box={left:el.offsetLeft,top:el.offsetTop,width:el.offsetWidth,height:el.offsetHeight};
+/* Called before the page around the stage changes (header and panel appear):
+ * remembers where the old content is on screen, so it fades out in place, and
+ * which portrait flies, so it is never seen twice. */
+let held=null;
+function hold(stage,flying){if(on())held={at:[...stage.children].map(el=>el.getBoundingClientRect()),flying}}
+function leave(stage,dir,from){
+ const h=from&&held,home=stage.getBoundingClientRect();held=null;
+ if(h)h.flying.style.visibility='hidden';
+ [...stage.children].forEach((el,k)=>{
+  const a=h&&h.at[k],box=a?{left:a.left-home.left,top:a.top-home.top,width:a.width,height:a.height}:{left:el.offsetLeft,top:el.offsetTop,width:el.offsetWidth,height:el.offsetHeight};
   ghosts.push(el);
   Object.assign(el.style,{position:'absolute',placeSelf:'start',margin:'0',maxWidth:'none',pointerEvents:'none',...Object.fromEntries(BOX.map(k=>[k,box[k]+'px']))});
   el.setAttribute('aria-hidden','true');el.querySelectorAll('button,a').forEach(b=>{b.tabIndex=-1});
  });
  const old=ghosts.slice();
- if(old.length)tl.to(old,{x:-12*dir,autoAlpha:0,duration:.12,ease:'power1.in',onComplete:()=>{old.forEach(g=>g.remove());ghosts=ghosts.filter(g=>!old.includes(g))}},0);
+ if(old.length)tl.to(old,{x:from?0:-12*dir,autoAlpha:0,duration:from?.4:.12,ease:from?'power1.out':'power1.in',onComplete:()=>{old.forEach(g=>g.remove());ghosts=ghosts.filter(g=>!old.includes(g))}},0);
 }
 
 /* Demonstrations: g(k) = pieces by name, t = start time, u = px per scene unit. */
@@ -97,7 +104,7 @@ const DEMO={
 };
 function enter(items,dir,flying,keptPhase){
  const t=.06;
- if(flying)tl.from(items.flatMap(el=>[...el.children]).filter(el=>!el.classList.contains('tour-face')),{autoAlpha:0,duration:.25,clearProps:DONE},.2);
+ if(flying)tl.from(items.flatMap(el=>[...el.children]).filter(el=>!el.classList.contains('tour-face')),{autoAlpha:0,duration:.4,clearProps:DONE},.65);
  else{
   const move=keptPhase?items.flatMap(el=>[...el.children].filter(c=>!c.matches('.phase'))):items;
   tl.from(move,{x:16*dir,autoAlpha:0,duration:.24,ease:'power2.out',clearProps:DONE},t);
@@ -112,7 +119,8 @@ function enter(items,dir,flying,keptPhase){
 }
 function fly(from,to){
  const b=to.getBoundingClientRect();if(!b.width)return;
- tl.from(to,{x:from.left+from.width/2-(b.left+b.width/2),y:from.top+from.height/2-(b.top+b.height/2),scale:from.width/b.width,duration:.38,ease:E,clearProps:'transform'},0);
+ tl.from(to,{x:from.left+from.width/2-(b.left+b.width/2),y:from.top+from.height/2-(b.top+b.height/2),scale:from.width/b.width,duration:.85,ease:'power3.inOut',clearProps:'transform'},0);
+ tl.from([document.querySelector('.tour-panel'),document.getElementById('tourProgress'),document.getElementById('tourSwap')].filter(Boolean),{autoAlpha:0,duration:.45,clearProps:DONE},.4);
 }
 /* html: new stage content; apply: sets classes that depend on it; dir: 1 forward, -1 back;
  * o.from: rect of the portrait to fly from; o.to: () => element it lands on. */
@@ -124,7 +132,7 @@ function swap(stage,html,apply,dir,o={}){
  if(sameCard(stage,frag)){apply();return}
  tl=gsap.timeline();
  const phase=one(stage,'.turn')&&one(frag,'.turn');
- leave(stage,dir);
+ leave(stage,dir,o.from);
  if(phase)ghosts.forEach(g=>{g.querySelector('.phase').style.visibility='hidden'});
  const items=[...frag.children];
  stage.append(frag);apply();
@@ -134,5 +142,5 @@ function swap(stage,html,apply,dir,o={}){
 }
 /* Words change together with the picture. */
 function words(el){if(on()){gsap.killTweensOf(el);gsap.fromTo(el,{opacity:0},{opacity:1,duration:.24,delay:.06,ease:'power2.out',clearProps:'opacity'})}}
-return {swap,words,on};
+return {swap,words,on,hold};
 })();

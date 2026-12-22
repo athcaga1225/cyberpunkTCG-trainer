@@ -129,7 +129,7 @@ const bubbles=lines=>lines.map(l=>`<p class="bubble">${l}</p>`).join('');
  * arrive one by one after a short typing indicator, like a chat. */
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
 let fwd=false,ticket=0;
-function thread(old,lines){
+function thread(old,lines,delay=0){
  const my=++ticket;
  text.innerHTML=old.map(l=>`<p class="bubble is-old">${l}</p>`).join('');
  const end=()=>{text.scrollTop=text.scrollHeight};
@@ -138,7 +138,7 @@ function thread(old,lines){
   * nothing moves when a line appears. */
  text.insertAdjacentHTML('beforeend',lines.map(l=>`<p class="bubble is-pending">${l}</p>`).join(''));end();
  const items=[...text.querySelectorAll('.is-pending')];let k=0;
- (function step(){
+ const step=()=>{
   if(my!==ticket||k>=items.length)return;
   const it=items[k++],wait=Math.min(700,260+((it.textContent||'').length*8));
   /* Intro: the box shows "typing…" in its reserved space first, then the words. */
@@ -149,7 +149,8 @@ function thread(old,lines){
   }
   it.classList.remove('is-pending');
   setTimeout(step,wait);
- })();
+ };
+ delay?setTimeout(step,delay):step();
 }
 const M=window.NCT_TOUR_MOTION;
 const rectOf=el=>el?el.getBoundingClientRect():null;
@@ -162,7 +163,7 @@ function chooser(){
  chap.innerHTML='開始之前';[...prog.children].forEach(li=>li.firstChild.style.width='0');
  back.disabled=true;next.disabled=!guide;next.textContent=guide?`跟${WHO[guide].name.split('・')[0]}走`:'先選一個人';
  history.replaceState(null,'',location.pathname);
- stage.querySelectorAll('.pick-btn').forEach(b=>b.addEventListener('click',()=>{guide=b.dataset.k;store.set(guide);i=-1;fwd=true;show(rectOf(b.querySelector('.tour-face')))}));
+ stage.querySelectorAll('.pick-btn').forEach(b=>b.addEventListener('click',()=>{guide=b.dataset.k;store.set(guide);i=-1;fwd=true;const f=b.querySelector('.tour-face');M.hold(stage,f);show(rectOf(f))}));
 }
 function show(from){
  const dir=fwd?1:-1;
@@ -173,7 +174,7 @@ function show(from){
   const html=`<div class="v-guide"><span class="tour-face is-lg"><i style="${crop(g)}"></i></span><b>${g.name}</b></div>`;
   talk.classList.add('is-intro');
   M.swap(stage,html,()=>stage.classList.remove('is-card'),dir,{from,to:()=>[...stage.querySelectorAll('.tour-face.is-lg')].pop()});
-  title.hidden=true;text.classList.add('is-chat');thread([],L.hi);
+  title.hidden=true;text.classList.add('is-chat');thread([],L.hi,from&&M.on()?650:0);
   chap.innerHTML='開始';[...prog.children].forEach(li=>li.firstChild.style.width='0');
   back.disabled=false;next.textContent='開始';history.replaceState(null,'',location.pathname);return;
  }

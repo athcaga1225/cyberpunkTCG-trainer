@@ -612,22 +612,21 @@ button.tour-skip {background:none;border:0;cursor:pointer}
 @keyframes spot-ring {0%{inset:-2px;opacity:1} 85%,100%{inset:-16px;opacity:0}}
 /* Chooser: more air, and a hover you can feel. */
 .pick,.tour.is-choosing .pick {gap:14px}
-/* Hover: a thin frame along the cut shape, the others step back. Nothing shifts. */
-.pick-btn,.tour.is-choosing .pick-btn {position:relative;isolation:isolate;background:var(--c-surface);transition:opacity .2s var(--ease-out),background-color .2s var(--ease-out)}
-.pick-btn::before {content:"";position:absolute;z-index:-1;inset:2px;background:#1b1b1f;opacity:0;clip-path:polygon(11px 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%,0 11px);transition:opacity .2s var(--ease-out)}
+/* Hover: a thin frame along the cut shape, the others step back. Nothing shifts.
+ * The inner plate is always there, so the accent only ever shows as a frame (no red flash).
+ * Leaving waits a moment, so crossing the gap between rows does not blink. */
+.pick-btn,.tour.is-choosing .pick-btn {position:relative;isolation:isolate;background:var(--c-surface);transition:opacity .45s ease .1s,background-color .45s ease .1s}
+.pick-btn::before {content:"";position:absolute;z-index:-1;inset:2px;background:var(--c-surface);clip-path:polygon(11px 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%,0 11px);transition:background-color .45s ease .1s}
 .pick-btn b,.tour.is-choosing .pick-btn b {color:var(--c-text)}
-.pick-btn .tour-face {transition:background-color .2s var(--ease-out)}
-.pick-btn .pick-go {transition:transform .2s var(--ease-out),color .2s var(--ease-out)}
+.pick-btn .pick-go {transition:transform .45s ease .1s,color .45s ease .1s}
 @media (hover:hover) {
- .pick-btn:hover,.tour.is-choosing .pick-btn:hover {background:var(--c-accent)}
- .pick-btn:hover::before {opacity:1}
- .pick-btn:hover .pick-go {transform:translateX(4px)}
- .pick:has(.pick-btn:hover) .pick-btn:not(:hover) {opacity:.45}
- .pick-btn:hover .tour-face {background:#1b1b1f}
- .pick-btn:hover .tour-face>i::before {display:block;animation:face-signal 1.1s linear 1 both}
+ .pick-btn:hover,.tour.is-choosing .pick-btn:hover {background:var(--c-accent);transition-delay:0s}
+ .pick-btn:hover::before {background:#1b1b1f;transition-delay:0s}
+ .pick-btn:hover .pick-go {transform:translateX(4px);transition-delay:0s}
+ .pick:has(.pick-btn:hover) .pick-btn:not(:hover) {opacity:.55}
 }
 .pick-btn:focus-visible,.tour.is-choosing .pick-btn:focus-visible,.pick-btn:active,.tour.is-choosing .pick-btn:active {background:var(--c-accent);outline:none}
-.pick-btn:focus-visible::before,.pick-btn:active::before {opacity:1}
+.pick-btn:focus-visible::before,.pick-btn:active::before {background:#1b1b1f}
 /* Triggers and keywords, shown instead of listed. */
 .tx.is-key {display:grid;justify-items:center;gap:5px;color:var(--c-body)}
 .tx.is-key b {color:var(--c-accent);font-size:var(--t-small)}
