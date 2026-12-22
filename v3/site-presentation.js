@@ -346,7 +346,7 @@ document.body.dataset.loadingScreen=window.NCT_FEATURES?.loadingScreen?'on':'off
    +'<div class="vf-phase is-prep">準備階段・01–03</div><div class="vf-phase is-main">主要階段・04</div>','','is-turn'),
   '歐元與傳奇卡都能支付':()=>fig('兩種付款方式',[
    node(card(),'變賣 1 張手牌','有變賣標籤・每回合 1 張・面朝下放到歐元區')+arrow('成為')+node(coin('is-gold'),'1 €$','真正的歐元','is-gold'),
-   node(cardSpent('is-red'),'橫置傳奇卡','傳奇區內，翻開或蓋著都可以')+arrow('支付')+node(coin('is-dim'),'1 €$','可以付款，但不算歐元')]),
+   node(cardSpent('is-red'),'橫置傳奇卡','蓋著的，或翻開且有 €$ 標記')+arrow('支付')+node(coin('is-dim'),'1 €$','可以付款，但不算歐元')]),
   '呼叫傳奇，就是翻開蓋牌':()=>fig('呼叫傳奇：支付 1 歐元翻開一張蓋著的傳奇卡',
    node(cardDown(),'蓋著的傳奇卡','傳奇區・隨機一張')+arrow('支付 1 €$')+node(card('is-red'),'翻開','有 CALL 能力就在此時觸發','is-accent'),
    '每回合最多呼叫 1 次；對手攻擊時也能用來反應。'),
