@@ -44,7 +44,7 @@ function leave(stage,dir,from){
   el.setAttribute('aria-hidden','true');el.querySelectorAll('button,a').forEach(b=>{b.tabIndex=-1});
  });
  const old=ghosts.slice();
- if(old.length)tl.to(old,{x:from?0:-12*dir,autoAlpha:0,duration:from?.4:.12,ease:from?'power1.out':'power1.in',onComplete:()=>{old.forEach(g=>g.remove());ghosts=ghosts.filter(g=>!old.includes(g))}},0);
+ if(old.length)tl.to(old,{x:from?0:-12*dir,autoAlpha:0,duration:from?.4:.2,ease:from?'power1.out':'power1.in',onComplete:()=>{old.forEach(g=>g.remove());ghosts=ghosts.filter(g=>!old.includes(g))}},0);
 }
 
 /* Demonstrations: g(k) = pieces by name, t = start time, u = px per scene unit. */
@@ -103,19 +103,26 @@ const DEMO={
  }
 };
 function enter(items,dir,flying,keptPhase){
- const t=.06;
+ const t=.16;
  if(flying)tl.from(items.flatMap(el=>[...el.children]).filter(el=>!el.classList.contains('tour-face')),{autoAlpha:0,duration:.4,clearProps:DONE},.65);
  else{
   const move=keptPhase?items.flatMap(el=>[...el.children].filter(c=>!c.matches('.phase'))):items;
-  tl.from(move,{x:16*dir,autoAlpha:0,duration:.24,ease:'power2.out',clearProps:DONE},t);
+  tl.from(move,{x:28*dir,autoAlpha:0,duration:.5,ease:'power2.out',clearProps:DONE},t);
  }
  const q=sel=>items.flatMap(el=>[...el.querySelectorAll(sel)]);
- /* Deciding who goes first is a real roll; spent Legends turn sideways. */
- const lg=q('.die.is-lg svg');if(lg.length)tl.from(lg,{rotation:-360,duration:.5,ease:'power2.out',clearProps:DONE},t);
- const spent=q('.field>.field-body>.cb.is-spent');if(spent.length)tl.from(spent,{rotation:0,duration:.4,ease:E,clearProps:DONE},t+.3);
- const spots=q('.v-card .spot');if(spots.length)tl.from(spots,{scale:1.5,autoAlpha:0,duration:.35,ease:'power2.out',clearProps:DONE},t+.15);
+ /* The frame comes first, then what is in it, one piece after another (the seven
+  * dice count themselves), then the conclusion. */
+ const parts=q('.field-body>:not(.scene):not(.row):not(.cols):not(.steal):not(.tags):not(.kw),.field .row>*,.cols>*,.steal>div,.tags>div,.kw li,.end>*');
+ const step=Math.min(.1,.7/(parts.length||1)),c=t+.22;
+ const flat=parts.filter(e=>e.matches('.is-spent')),up=parts.filter(e=>!flat.includes(e));
+ if(up.length)tl.from(up,{y:14,autoAlpha:0,duration:.4,stagger:step,ease:'power2.out',clearProps:DONE},c+flat.length*step);
+ /* Spent Legends arrive upright and then turn sideways. */
+ if(flat.length)tl.from(flat,{autoAlpha:0,duration:.4,stagger:step,clearProps:'opacity,visibility'},c).from(flat,{rotation:0,duration:.45,stagger:.12,ease:E,clearProps:'transform'},c+.55);
+ const lg=q('.die.is-lg svg');if(lg.length)tl.from(lg,{rotation:-360,duration:.7,ease:'power2.out',clearProps:DONE},c);
+ const foot=q('.field-foot');if(foot.length)tl.from(foot,{autoAlpha:0,duration:.4,clearProps:DONE},c+(parts.length?parts.length*step+.2:.1));
+ const spots=q('.v-card .spot');if(spots.length)tl.from(spots,{scale:1.5,autoAlpha:0,duration:.35,ease:'power2.out',clearProps:DONE},t+.35);
  const sc=q('.scene')[0],play=sc&&DEMO[sc.dataset.demo];
- if(play)play(k=>[...sc.querySelectorAll(`[data-k="${k}"]`)],t+.15,sc.offsetWidth/326);
+ if(play)play(k=>[...sc.querySelectorAll(`[data-k="${k}"]`)],t+.4,sc.offsetWidth/326);
 }
 function fly(from,to){
  const b=to.getBoundingClientRect();if(!b.width)return;
@@ -124,9 +131,17 @@ function fly(from,to){
 }
 /* html: new stage content; apply: sets classes that depend on it; dir: 1 forward, -1 back;
  * o.from: rect of the portrait to fly from; o.to: () => element it lands on. */
+/* On short screens a tall picture is scaled as a whole, so it never touches the talk panel. */
+function fit(stage){
+ const el=stage.lastElementChild;if(!el||stage.classList.contains('is-card')||el.matches('.pick-wrap'))return;
+ el.style.zoom='';el.style.width='';
+ const cs=getComputedStyle(stage),room=stage.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),need=el.offsetHeight;
+ if(need>room+.5){const z=Math.max(.6,room/need);el.style.zoom=z;el.style.width=z*100+'%'}
+}
+addEventListener('resize',()=>{const stage=document.getElementById('tourStage');if(stage&&!ghosts.length)fit(stage)});
 function swap(stage,html,apply,dir,o={}){
  settle();
- if(!on()||!stage.children.length){stage.innerHTML=html;apply();return}
+ if(!on()||!stage.children.length){stage.innerHTML=html;apply();fit(stage);return}
  stage.classList.add('has-motion');
  const frag=parse(html);
  if(sameCard(stage,frag)){apply();return}
@@ -135,12 +150,12 @@ function swap(stage,html,apply,dir,o={}){
  leave(stage,dir,o.from);
  if(phase)ghosts.forEach(g=>{g.querySelector('.phase').style.visibility='hidden'});
  const items=[...frag.children];
- stage.append(frag);apply();
+ stage.append(frag);apply();fit(stage);
  const target=o.from&&o.to?o.to():null;
  enter(items,dir,!!target,!!phase);
  if(target)fly(o.from,target);
 }
 /* Words change together with the picture. */
-function words(el){if(on()){gsap.killTweensOf(el);gsap.fromTo(el,{opacity:0},{opacity:1,duration:.24,delay:.06,ease:'power2.out',clearProps:'opacity'})}}
+function words(el){if(on()){gsap.killTweensOf(el);gsap.fromTo(el,{opacity:0},{opacity:1,duration:.5,delay:.16,ease:'power2.out',clearProps:'opacity'})}}
 return {swap,words,on,hold};
 })();

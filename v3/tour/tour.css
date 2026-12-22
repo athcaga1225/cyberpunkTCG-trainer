@@ -653,3 +653,16 @@ button.tour-skip {background:none;border:0;cursor:pointer}
 .bubble .dots i:nth-child(2) {animation-delay:.18s}
 .bubble .dots i:nth-child(3) {animation-delay:.36s}
 @keyframes tour-dots {40%{opacity:1}}
+
+/* Short screens: tighten first; tour-motion.js fit() scales whatever is still too tall. */
+@media (max-height:720px) {
+ .field {padding:38px var(--sp-6) 14px}
+ .field h3 {top:12px}
+ .field-foot {margin-top:var(--sp-4)}
+ .turn .field {min-height:262px}
+ .tags {gap:10px}
+}
+@media (max-height:620px) {
+ .turn .field {min-height:0}
+ .field.is-solo {--fc:112px}
+}
