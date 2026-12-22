@@ -569,7 +569,7 @@ button.tour-skip {background:none;border:0;cursor:pointer}
 .pd .die,.field .pd .die.is-gig {width:100%;height:100%}
 .field .pd .die.is-gig b {font-size:var(--t-small)}
 .pd[data-k="die"] .die.is-gig b {font-size:var(--t-h4)}
-.pd[data-k="gone"],.mark,.tx.is-pay,.arrows [data-k="tip"] {opacity:0;visibility:hidden}
+.pd[data-k="gone"],.mark,.arrows [data-k="tip"] {opacity:0;visibility:hidden}
 .scene[data-demo="block"] .pd .die {color:var(--c-body)}
 .tx {translate:-50% -50%;white-space:nowrap;color:var(--c-muted);font:var(--fw-label) var(--t-caption)/1 var(--ff-label);letter-spacing:var(--ls-label)}
 .tx .y {color:var(--c-action)}
@@ -580,7 +580,7 @@ button.tour-skip {background:none;border:0;cursor:pointer}
 .arrows [data-k="to-gig"] path {stroke:currentColor}
 .arrows .was {stroke-dasharray:5 7}
 .slot {position:absolute;display:grid;place-items:center;border:1px dashed var(--c-line-strong);border-radius:4px;color:var(--c-muted);text-align:center;font:var(--fw-label) var(--t-caption)/1.6 var(--ff-label)}
-.tx.is-pay,.tx.is-tag {padding:6px 10px;background:rgb(10 10 12/.88);font-size:var(--t-body)}
+.tx.is-tag {padding:6px 10px;background:rgb(10 10 12/.88);font-size:var(--t-body)}
 .tx.is-tag {font-size:var(--t-small)}
 .field .row .cb.deck {margin-left:var(--sp-4)}
 .field .field-body:has(>.scene),.field .field-body:has(>.kw) {display:block;width:100%;max-width:none;margin:0}
@@ -689,3 +689,5 @@ button.tour-skip {background:none;border:0;cursor:pointer}
 .tour-talk {column-gap:16px}
 .tour-talk .tour-face {background:var(--c-line-strong)}
 .tour-talk .tour-who {font-size:14px}
+.tx.is-each {display:grid;justify-items:center;gap:6px;color:var(--c-body);font-size:var(--t-small);letter-spacing:0}
+.tx.is-each b {font-size:var(--t-body)}

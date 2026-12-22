@@ -85,14 +85,11 @@ const DEMO={
     .from(b,{filter:'brightness(1)',duration:.25,clearProps:'filter'},t+.85)
     .from(g('lose'),{autoAlpha:0,duration:.2,clearProps:DONE},t+.9);
  },
- /* Two separate ways to pay: one after the other, not together. */
+ /* Two ways to pay: one Legend turns, then the other, then what each is worth. */
  pay(g,t){
-  tl.to(g('p1'),{rotation:90,duration:.3,ease:E},t+.2)
-    .to(g('m1'),{autoAlpha:1,duration:.15},t+.45)
-    .to(g('m1'),{autoAlpha:0,duration:.15,clearProps:DONE},t+.95)
-    .to(g('p1'),{rotation:0,duration:.3,ease:E,clearProps:DONE},t+1)
-    .from(g('p2'),{rotation:0,duration:.3,ease:E,clearProps:DONE},t+1.35)
-    .from(g('m2'),{autoAlpha:0,duration:.15,clearProps:DONE},t+1.6);
+  tl.from(g('p1'),{rotation:0,duration:.55,ease:E,clearProps:DONE},t+.3)
+    .from(g('p2'),{rotation:0,duration:.55,ease:E,clearProps:DONE},t+1.05)
+    .from(g('m'),{autoAlpha:0,duration:.4,ease:'power1.out',clearProps:DONE},t+1.75);
  },
  block(g,t){
   tl.from(g('to-gig'),{opacity:1,color:'#ff5a52',duration:.2,clearProps:'opacity,color'},t+.75)

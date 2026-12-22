@@ -86,14 +86,14 @@ const S=[
  // 資源
  {c:5,t:'變賣換 €$',v:field('變賣',scene('sell',182,raw(`<span class="slot" data-k="slot" style="${at(78,72,100,100*CR,182)}">有 €$ 標記<br>的手牌</span>`),pc('sold','N',248,72,100,{under:'061'}),raw(`<span class="pc mark" data-k="mark" style="${at(78,72,100,100*CR,182)}">${box(A.sell)}</span>`),tx('t','手牌',78,164),tx('money','歐元區・<b class="y">1 €$</b>',248,164))),
   x:'出牌要付 <i>€$</i>。費用下方有 <i>€$</i> 標記的牌可以變賣：每回合<b>最多 1 張</b>，面朝下放到歐元區，之後每回合提供 1 <i>€$</i>。'},
- {c:5,t:'傳奇卡也能付錢',v:field('傳奇區',scene('pay',152,pc('p1','L',74,62,86),tx('m1','<b class="y">1 €$</b>',74,62,'is-pay'),tx('or','擇一',163,62),pc('p2','001',252,62,86,{rot:90,spot:A.sell}),tx('m2','<b class="y">1 €$</b>',252,62,'is-tag is-end'),tx('t','蓋著',74,138),tx('t','翻開・有 €$',252,138)),'橫置一張就緒傳奇 = <b class="y">1 €$</b>'),
+ {c:5,t:'傳奇卡也能付錢',v:field('傳奇區',scene('pay',160,pc('p1','L',66,66,92,{rot:90}),tx('m','各付<b class="y">1 €$</b>',163,66,'is-each'),pc('p2','001',260,66,92,{rot:90,spot:A.sell}),tx('t','蓋著',66,148),tx('t','翻開・有 €$',260,148)),'橫置一張就緒傳奇 = <b class="y">1 €$</b>'),
   x:'橫置一張就緒的傳奇卡，可以支付 1 <i>€$</i>；但傳奇卡<b>不算歐元</b>。'},
  {c:5,t:'新登場限制',v:field('剛打出的單位',`${mini('043','LAG')}`,'當回合<b>不能攻擊</b>','is-solo'),
   x:'剛打出的單位即使就緒，<b>當回合也不能攻擊</b>，回合結束後才解除。'},
  // 攻擊
  {c:6,t:'攻擊委託區：搶骰子',v:field('攻擊委託區',`<div class="steal">${[['戰力 1–9',1],['戰力 10–19',2],['戰力 20–29',3],['之後每 +10','+1']].map(([a,n])=>`<div><b>${a}</b><span>${typeof n==='number'?Array.from({length:n},()=>die(20,'','is-gig is-blank')).join(''):`${die(20,'','is-gig is-blank')}<i>再多 1 顆</i>`}</span></div>`).join('')}<div class="is-zero"><b>戰力 0</b><span>搶不到</span></div></div>`),
   x:'單位攻擊時會橫置。攻擊對手委託區，依<b>戰力</b>搶骰子。'},
- {c:6,t:'攻擊單位：交戰',v:field('交戰',scene('fight',156,pc('a','017',74,64,88,{rot:90,spot:A.power}),raw('<svg class="arrows" viewBox="0 0 326 156" aria-hidden="true"><g data-k="hit"><path d="M143 64H181"/><path d="M173 56l9 8-9 8"/></g></svg>'),pc('b','043',252,64,88,{rot:90,cls:'is-out',spot:A.power}),tx('lose','被擊敗',252,64,'is-hot is-tag'),tx('t','攻擊方・戰力 4',74,142),tx('t','防守方・戰力 2',252,142)),'戰力低的被擊敗，相同則都被擊敗'),x:'只能攻擊對手<b>已使用</b>的單位。比戰力，低的被擊敗；相同則雙方都被擊敗。'},
+ {c:6,t:'攻擊單位：交戰',v:field('交戰',scene('fight',170,pc('a','017',74,74,104,{rot:90,spot:A.power}),raw('<svg class="arrows" viewBox="0 0 326 170" aria-hidden="true"><g data-k="hit"><path d="M152 74H174"/><path d="M167 66l8 8-8 8"/></g></svg>'),pc('b','043',252,74,104,{rot:90,cls:'is-out',spot:A.power}),tx('lose','被擊敗',252,74,'is-hot is-tag'),tx('t','攻擊方・戰力 4',74,158),tx('t','防守方・戰力 2',252,158)),'戰力低的被擊敗，相同則都被擊敗'),x:'只能攻擊對手<b>已使用</b>的單位。比戰力，低的被擊敗；相同則雙方都被擊敗。'},
  {c:6,t:'攔截 BLOCKER',v:field('對手的委託區',scene('block',276,
   pd('gig',6,4,56,26,46),pd('gig',8,6,112,26,46),pd('gig',10,2,168,26,46),
   raw('<svg class="arrows" viewBox="0 0 326 276" aria-hidden="true"><g data-k="to-gig"><path class="was" d="M112 172V62"/><path data-k="tip" d="M104 74l8-12 8 12"/></g><g data-k="to-block"><path d="M112 172C112 136 140 122 176 120"/><path d="M167 111l12 9-11 11"/></g></svg>'),
