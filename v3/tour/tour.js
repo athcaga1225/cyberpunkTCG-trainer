@@ -143,8 +143,8 @@ function thread(old,lines){
   const it=items[k++],wait=Math.min(700,260+((it.textContent||'').length*8));
   /* Intro: the box shows "typing…" in its reserved space first, then the words. */
   if(text.classList.contains('is-chat')){
-   it.classList.replace('is-pending','is-typing-in');
-   setTimeout(()=>{if(my!==ticket)return;it.classList.remove('is-typing-in');setTimeout(step,650)},Math.min(1800,1000+((it.textContent||'').length*35)));
+   it.classList.replace('is-pending','is-typing-in');it.insertAdjacentHTML('beforeend','<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>');
+   setTimeout(()=>{if(my!==ticket)return;it.classList.remove('is-typing-in');it.querySelector('.dots')?.remove();setTimeout(step,600)},Math.min(2300,1300+((it.textContent||'').length*40)));
    return;
   }
   it.classList.remove('is-pending');
