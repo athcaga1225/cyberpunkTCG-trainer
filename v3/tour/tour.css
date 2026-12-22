@@ -666,3 +666,6 @@ button.tour-skip {background:none;border:0;cursor:pointer}
  .turn .field {min-height:0}
  .field.is-solo {--fc:112px}
 }
+
+/* Each line of talk fades in calmly. */
+.tour-text:not(.is-chat) .bubble {transition:opacity .6s ease}
