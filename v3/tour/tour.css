@@ -540,3 +540,11 @@ button.tour-skip {background:none;border:0;cursor:pointer}
 @keyframes tour-typing {0%,100%{opacity:.35} 50%{opacity:1}}
 /* Johnny talks longer (up to four lines): reserve it on all his steps so the picture never resizes. */
 .tour-text[data-face="johnny"]:not(.is-chat) {min-height:calc(4 * var(--lh-body) * 1em + var(--sp-2))}
+
+/* GSAP page changes (tour-motion.js): it owns entrances, so the CSS fade is off. */
+.tour {overflow:clip}
+.tour-stage {position:relative}
+.tour-stage.has-motion>* {animation:none}
+.tour-stage.has-motion .spot {transition:none}
+.tour-panel {position:relative;z-index:1}
+.flow li {transition:color var(--dur) var(--ease-out),border-color var(--dur) var(--ease-out),background-color var(--dur) var(--ease-out)}

@@ -78,7 +78,8 @@ const S=[
  // 攻擊
  {c:6,t:'攻擊委託區：搶骰子',v:field('攻擊委託區',`<div class="steal">${[['戰力 1–9',1],['戰力 10–19',2],['戰力 20–29',3],['之後每 +10','+1']].map(([a,n])=>`<div><b>${a}</b><span>${typeof n==='number'?Array.from({length:n},()=>die(20,'','is-gig is-blank')).join(''):`${die(20,'','is-gig is-blank')}<i>再多 1 顆</i>`}</span></div>`).join('')}<div class="is-zero"><b>戰力 0</b><span>搶不到</span></div></div>`),
   x:'單位攻擊時會橫置。攻擊對手委託區，依<b>戰力</b>搶骰子。'},
- {c:6,t:'攻擊單位：交戰',v:field('交戰',`${mini('017','戰力 4','is-big',A.power)}<span class="vs">VS</span>${mini('043','戰力 2・已使用','is-big is-spent is-out',A.power)}`,'戰力低的被擊敗，相同則都被擊敗'),x:'對手有<b>攔截</b>的就緒單位，可以橫置自己，把攻擊轉向它；改成交戰，這次攻擊<b>不能搶骰子</b>。'},
+ {c:6,t:'攻擊單位：交戰',v:field('交戰',`${mini('017','戰力 4','is-big',A.power)}<span class="vs">VS</span>${mini('043','戰力 2・已使用','is-big is-spent is-out',A.power)}`,'戰力低的被擊敗，相同則都被擊敗'),x:'只能攻擊對手<b>已使用</b>的單位。比戰力，低的被擊敗；相同則雙方都被擊敗。'},
+ {c:6,t:'攔截 BLOCKER',v:card('043',A.kw),x:'對手有<b>攔截</b>的就緒單位，可以橫置自己，把攻擊轉向它；改成交戰，這次攻擊<b>不能搶骰子</b>。'},
  // 時機
  {c:7,t:'卡牌上的時機',v:kw([['PLAY','打出時'],['ATTACK','攻擊宣告時，對手反應前'],['DEFEATED','被擊敗時']]),
   x:'能力前面的詞告訴你<b>何時生效</b>。'},
@@ -129,33 +130,38 @@ function thread(old,lines){
   setTimeout(step,wait);
  })();
 }
+const M=window.NCT_TOUR_MOTION;
+const rectOf=el=>el?el.getBoundingClientRect():null;
 function setFace(g){text.dataset.face=g.face;face.innerHTML=`<i style="${crop(g)}"></i>`;who.textContent=g.name}
 function chooser(){
  tour.classList.add('is-choosing');
- stage.classList.remove('is-card');
- stage.innerHTML=`<div class="pick-wrap"><h1 class="pick-title">選一個人帶你</h1><p class="pick-sub">規則都一樣，挑你想聽誰講。點了就開始。</p><div class="pick">${ORDER.map(k=>`<button type="button" class="pick-btn${k===guide?' is-on':''}" data-k="${k}"><span class="tour-face is-md"><i style="${crop(WHO[k])}"></i></span><span class="pick-txt"><b>${WHO[k].name}</b><small>${TAG[k]}</small></span><span class="pick-go" aria-hidden="true">›</span></button>`).join('')}</div></div>`;
+ M.swap(stage,`<div class="pick-wrap"><h1 class="pick-title">選一個人帶你</h1><p class="pick-sub">規則都一樣，挑你想聽誰講。點了就開始。</p><div class="pick">${ORDER.map(k=>`<button type="button" class="pick-btn${k===guide?' is-on':''}" data-k="${k}"><span class="tour-face is-md"><i style="${crop(WHO[k])}"></i></span><span class="pick-txt"><b>${WHO[k].name}</b><small>${TAG[k]}</small></span><span class="pick-go" aria-hidden="true">›</span></button>`).join('')}</div></div>`,()=>stage.classList.remove('is-card'),-1);
  talk.classList.add('is-intro');
  text.innerHTML='';
  chap.innerHTML='開始之前';[...prog.children].forEach(li=>li.firstChild.style.width='0');
  back.disabled=true;next.disabled=!guide;next.textContent=guide?`跟${WHO[guide].name.split('・')[0]}走`:'先選一個人';
  history.replaceState(null,'',location.pathname);
- stage.querySelectorAll('.pick-btn').forEach(b=>b.addEventListener('click',()=>{guide=b.dataset.k;store.set(guide);i=-1;fwd=true;show()}));
+ stage.querySelectorAll('.pick-btn').forEach(b=>b.addEventListener('click',()=>{guide=b.dataset.k;store.set(guide);i=-1;fwd=true;show(rectOf(b.querySelector('.tour-face')))}));
 }
-function show(){
+function show(from){
+ const dir=fwd?1:-1,big=rectOf(stage.querySelector('.tour-face.is-lg'));
  if(i===-2)return chooser();
  tour.classList.remove('is-choosing');talk.classList.remove('is-plain');next.disabled=false;
  const g=WHO[guide],L=LINES[guide];setFace(g);
  if(i===-1){
-  stage.classList.remove('is-card');
-  stage.innerHTML=`<div class="v-guide"><span class="tour-face is-lg"><i style="${crop(g)}"></i></span><b>${g.name}</b></div>`;
-  talk.classList.add('is-intro');title.hidden=true;text.classList.add('is-chat');thread([],L.hi);
+  const small=from||(talk.classList.contains('is-intro')?null:rectOf(face));
+  const html=`<div class="v-guide"><span class="tour-face is-lg"><i style="${crop(g)}"></i></span><b>${g.name}</b></div>`;
+  talk.classList.add('is-intro');
+  M.swap(stage,html,()=>stage.classList.remove('is-card'),dir,{from:small,to:()=>[...stage.querySelectorAll('.tour-face.is-lg')].pop()});
+  title.hidden=true;text.classList.add('is-chat');thread([],L.hi);
   chap.innerHTML='開始';[...prog.children].forEach(li=>li.firstChild.style.width='0');
   back.disabled=false;next.textContent='開始';history.replaceState(null,'',location.pathname);return;
  }
  const s=S[i],inCh=S.filter(x=>x.c===s.c),k=inCh.indexOf(s);
- stage.innerHTML=s.v;stage.classList.toggle('is-card',/v-card/.test(s.v));
- talk.classList.remove('is-intro');title.textContent=s.t;title.hidden=false;
- text.classList.remove('is-chat');thread([],L.steps[i]||[s.x]);
+ talk.classList.remove('is-intro');
+ M.swap(stage,s.v,()=>stage.classList.toggle('is-card',/v-card/.test(s.v)),dir,{from:big,to:()=>face});
+ title.textContent=s.t;title.hidden=false;
+ text.classList.remove('is-chat');thread([],L.steps[i]||[s.x]);M.words(text,dir);
  chap.innerHTML=`${String(s.c+1).padStart(2,'0')} ${CH[s.c]}<b>${k+1} / ${inCh.length}</b>`;
  [...prog.children].forEach((li,c)=>{li.firstChild.style.width=c<s.c?'100%':c>s.c?'0':`${(k+1)/inCh.length*100}%`});
  back.disabled=false;next.textContent=s.end?'從頭開始':'下一步';
@@ -170,5 +176,6 @@ addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);else if(e.key==='Ar
 let x0=null;
 stage.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
 stage.addEventListener('touchend',e=>{if(x0==null||i===-2)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)go(dx<0?1:-1)});
+if(S.length!==LINES.vik.steps.length)console.error('tour: steps and lines are out of step');
 show();
 })();
