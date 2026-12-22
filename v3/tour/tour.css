@@ -677,7 +677,10 @@ button.tour-skip {background:none;border:0;cursor:pointer}
 /* Small cards: a thin outline around the mark instead of covering it. */
 .mini-card .spot,.pc .spot {border:0;outline:1.5px solid var(--c-action);outline-offset:2px;box-shadow:none}
 /* RAM: green pair and red apart, each limit in its own colour. */
-.field .cols {grid-template-columns:var(--fc) var(--fc) calc(var(--fc) + 30px);column-gap:14px}
-.field .cols>:nth-child(3),.field .cols>p:not(.span2) {margin-left:30px}
+.field:has(.cols) {--fc:min(100px,calc((100vw - 104px)/3))}
+.field .cols {grid-template-columns:var(--fc) var(--fc) calc(var(--fc) + 20px);column-gap:10px}
+.field .cols>:nth-child(3),.field .cols>p:not(.span2) {margin-left:20px}
+/* Magnifier on the RAM mark (centre 87.25% / 11.8% of the card), 2.9 times. */
+.lens {--d:40px;--z:2.9;position:absolute;left:87.25%;top:11.8%;width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);border-radius:50%;background-color:var(--c-surface);background-repeat:no-repeat;background-size:calc(var(--fc)*var(--z)) auto;background-origin:border-box;background-position:calc(var(--d)/2 - var(--fc)*var(--z)*.8725) calc(var(--d)/2 - var(--fc)*var(--z)*1.397*.118);box-shadow:0 0 0 2px var(--c-action),0 2px 10px rgb(0 0 0/.6)}
 .field .cols p.span2 {color:#5fd38a}
 .field .cols p:not(.span2) {color:var(--c-accent)}

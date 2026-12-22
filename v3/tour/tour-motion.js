@@ -24,7 +24,7 @@ function sameCard(stage,frag){
  const ia=a.querySelector('img'),ib=b.querySelector('img');
  if(!ia||!ib||ia.getAttribute('src')!==ib.getAttribute('src'))return false;
  const sa=a.querySelector('.spot'),sb=b.querySelector('.spot');
- if(sa&&sb)tl=gsap.timeline().to(sa,{...Object.fromEntries(BOX.map(k=>[k,sb.style[k]])),duration:.32,ease:'power2.inOut'}).fromTo(sa,{scale:1},{scale:1.14,duration:.12,ease:'power1.out',yoyo:true,repeat:1,clearProps:'transform'}).add(()=>{sa.classList.add('no-ring');void sa.offsetWidth;sa.classList.remove('no-ring')});
+ if(sa&&sb)tl=gsap.timeline().to(sa,{...Object.fromEntries(BOX.map(k=>[k,sb.style[k]])),duration:.32,ease:'power2.inOut'}).add(()=>{sa.classList.add('no-ring');void sa.offsetWidth;sa.classList.remove('no-ring')});
  else if(sb){a.append(sb);tl=gsap.timeline().from(sb,{autoAlpha:0,duration:.2})}
  else if(sa)sa.remove();
  return true;
