@@ -118,8 +118,15 @@ function thread(old,lines){
  const items=[...text.querySelectorAll('.is-pending')];let k=0;
  (function step(){
   if(my!==ticket||k>=items.length)return;
-  items[k++].classList.remove('is-pending');
-  setTimeout(step,Math.min(700,260+((items[k-1].textContent||'').length*8)));
+  const it=items[k++],wait=Math.min(700,260+((it.textContent||'').length*8));
+  /* Intro: the box shows "typing…" in its reserved space first, then the words. */
+  if(text.classList.contains('is-chat')){
+   it.classList.replace('is-pending','is-typing-in');
+   setTimeout(()=>{if(my!==ticket)return;it.classList.remove('is-typing-in');setTimeout(step,wait)},Math.min(900,380+((it.textContent||'').length*12)));
+   return;
+  }
+  it.classList.remove('is-pending');
+  setTimeout(step,wait);
  })();
 }
 function setFace(g){face.innerHTML=`<i style="${crop(g)}"></i>`;who.textContent=g.name}
