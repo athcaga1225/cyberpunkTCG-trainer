@@ -13,6 +13,8 @@ function settle(){
  if(tl){tl.progress(1);tl.kill();tl=null}
  ghosts.forEach(g=>g.remove());ghosts=[];
 }
+/* The ring grows by the same number of pixels on every side. */
+function ring(s,to){const grow=s.closest('.v-card')?28:14,w=(to?to.w:s.offsetWidth)+4,h=(to?to.h:s.offsetHeight)+4;s.style.setProperty('--rx',(w+grow)/w);s.style.setProperty('--ry',(h+grow)/h)}
 const parse=html=>{const t=document.createElement('template');t.innerHTML=html;return t.content};
 const one=(root,sel)=>root.children.length===1&&root.firstElementChild.matches(sel)?root.firstElementChild:null;
 const BOX=['left','top','width','height'];
@@ -24,8 +26,8 @@ function sameCard(stage,frag){
  const ia=a.querySelector('img'),ib=b.querySelector('img');
  if(!ia||!ib||ia.getAttribute('src')!==ib.getAttribute('src'))return false;
  const sa=a.querySelector('.spot'),sb=b.querySelector('.spot');
- if(sa&&sb)tl=gsap.timeline().to(sa,{...Object.fromEntries(BOX.map(k=>[k,sb.style[k]])),duration:.32,ease:'power2.inOut'}).add(()=>{sa.classList.add('no-ring');void sa.offsetWidth;sa.classList.remove('no-ring')});
- else if(sb){a.append(sb);tl=gsap.timeline().from(sb,{autoAlpha:0,duration:.2})}
+ if(sa&&sb){sa.classList.add('no-ring');tl=gsap.timeline().to(sa,{...Object.fromEntries(BOX.map(k=>[k,sb.style[k]])),duration:.32,ease:'power2.inOut',onComplete:()=>{ring(sa);void sa.offsetWidth;sa.classList.remove('no-ring')}});}
+ else if(sb){a.append(sb);ring(sb);tl=gsap.timeline().from(sb,{autoAlpha:0,duration:.2})}
  else if(sa)sa.remove();
  return true;
 }
@@ -138,7 +140,7 @@ function fit(stage){
 addEventListener('resize',()=>{const stage=document.getElementById('tourStage');if(stage&&!ghosts.length)fit(stage)});
 function swap(stage,html,apply,dir,o={}){
  settle();
- if(!on()||!stage.children.length){stage.innerHTML=html;apply();fit(stage);return}
+ if(!on()||!stage.children.length){stage.innerHTML=html;apply();fit(stage);stage.querySelectorAll('.spot').forEach(s=>ring(s));return}
  stage.classList.add('has-motion');
  const frag=parse(html);
  if(sameCard(stage,frag)){apply();return}
@@ -147,7 +149,7 @@ function swap(stage,html,apply,dir,o={}){
  leave(stage,dir,o.from);
  if(phase)ghosts.forEach(g=>{g.querySelector('.phase').style.visibility='hidden'});
  const items=[...frag.children];
- stage.append(frag);apply();fit(stage);
+ stage.append(frag);apply();fit(stage);stage.querySelectorAll('.spot').forEach(s=>ring(s));
  const target=o.from&&o.to?o.to():null;
  enter(items,dir,!!target,!!phase);
  if(target)fly(o.from,target);

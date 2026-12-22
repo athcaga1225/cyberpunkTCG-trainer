@@ -129,16 +129,39 @@ let i=guide?(h0>0?Math.min(S.length-1,h0-1):-1):-2;
 const bubbles=lines=>lines.map(l=>`<p class="bubble">${l}</p>`).join('');
 /* Message thread: earlier lines of the chapter stay above (dimmed); new lines
  * arrive one by one after a short typing indicator, like a chat. */
+/* Line breaks: first try breaking only after sentence and clause marks, then after any mark. If that takes more lines
+ * than the text needs, allow breaks between words too, never inside one. */
+const TERM=/都是空的|被擊敗|付\u00a01|合事佬區|委託區|委託骰|歐元區|資源區|棄牌區|主牌組|街頭聲望|義體強化談判員|主要階段|加時賽|副標題|關鍵字|快速反應|傳奇|就緒|已使用|先手|後手|呼叫|攔截|變賣|橫置|重置|單位|裝備|程式|手牌|回合|骰子|能力|擊敗|搶/g;
+const seg=window.Intl&&Intl.Segmenter?new Intl.Segmenter('zh-Hant',{granularity:'word'}):null;
+function words(s){
+ const out=[];let at=0;
+ const cut=p=>{if(p)out.push(...(seg?[...seg.segment(p)].map(x=>x.segment):[...p]))};
+ for(const m of s.matchAll(TERM)){cut(s.slice(at,m.index));out.push(m[0]);at=m.index+m[0].length}
+ cut(s.slice(at));return out;
+}
+function wrap(p){
+ const src=p.dataset.src||(p.dataset.src=p.innerHTML.replace(/(\d) (?=<i>)/g,'$1\u00a0').replace(/(\d) (?=[張顆])/g,'$1\u00a0').replace(/付 (?=1)/g,'付\u00a0').replace(/40～50/g,'<span class="nb">40～50</span>'));
+ const rows=()=>{const r=document.createRange();r.selectNodeContents(p);return new Set([...r.getClientRects()].filter(b=>b.width>1).map(b=>Math.round(b.bottom/8))).size};
+ p.innerHTML=src;p.style.wordBreak='break-all';const least=rows();p.style.wordBreak='';
+ const fits=()=>{p.style.overflowWrap='normal';const ok=rows()<=least&&p.scrollWidth<=p.clientWidth+1;p.style.overflowWrap='';return ok};
+ p.innerHTML=src.replace(/、/g,'、\u2060');if(fits())return; /* keep a list on one line */
+ p.innerHTML=src;if(fits())return;
+ const w=document.createTreeWalker(p,4),nodes=[];while(w.nextNode())if(!w.currentNode.parentElement.closest('i,b,.nb'))nodes.push(w.currentNode);
+ nodes.forEach(n=>{const f=document.createDocumentFragment(),ws=words(n.data);ws.forEach((x,k)=>{if(k||n.previousSibling)if(!/^[，。、？！：；」）\s\u00a0]/.test(x)&&!/[「（\u00a0]$/.test(k?ws[k-1]:''))f.append(document.createElement('wbr'));f.append(x)});if(n.nextSibling&&!/[「（\s\u00a0]$/.test(n.data))f.append(document.createElement('wbr'));n.replaceWith(f)});
+}
+const wrapAll=()=>text.querySelectorAll('.bubble').forEach(wrap);
+addEventListener('resize',()=>{if(!text.querySelector('.dots'))wrapAll()});
+document.fonts?.ready.then(()=>{if(!text.querySelector('.dots'))wrapAll()});
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
 let fwd=false,ticket=0;
 function thread(old,lines,delay=0){
  const my=++ticket;
  text.innerHTML=old.map(l=>`<p class="bubble is-old">${l}</p>`).join('');
  const end=()=>{text.scrollTop=text.scrollHeight};
- if(!fwd||calm.matches){text.insertAdjacentHTML('beforeend',bubbles(lines));end();return}
+ if(!fwd||calm.matches){text.insertAdjacentHTML('beforeend',bubbles(lines));wrapAll();end();return}
  /* Every line takes its space up front (hidden), then fades in one by one:
   * nothing moves when a line appears. */
- text.insertAdjacentHTML('beforeend',lines.map(l=>`<p class="bubble is-pending">${l}</p>`).join(''));end();
+ text.insertAdjacentHTML('beforeend',lines.map(l=>`<p class="bubble is-pending">${l}</p>`).join(''));wrapAll();end();
  const items=[...text.querySelectorAll('.is-pending')];let k=0;
  const step=()=>{
   if(my!==ticket||k>=items.length)return;
@@ -146,7 +169,7 @@ function thread(old,lines,delay=0){
   /* Intro: the box shows "typing…" in its reserved space first, then the words. */
   if(text.classList.contains('is-chat')){
    it.classList.replace('is-pending','is-typing-in');it.insertAdjacentHTML('beforeend','<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>');
-   setTimeout(()=>{if(my!==ticket)return;it.classList.remove('is-typing-in');it.querySelector('.dots')?.remove();setTimeout(step,1000)},Math.min(2300,1300+((it.textContent||'').length*40)));
+   setTimeout(()=>{if(my!==ticket)return;it.classList.remove('is-typing-in');it.querySelector('.dots')?.remove();step()},1000);
    return;
   }
   it.classList.remove('is-pending');

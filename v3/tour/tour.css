@@ -548,7 +548,9 @@ button.tour-skip {background:none;border:0;cursor:pointer}
 .flow li {transition:color var(--dur) var(--ease-out),border-color var(--dur) var(--ease-out),background-color var(--dur) var(--ease-out)}
 
 /* ---- Scenes and layout agreed with GPT, 2026-12-22 ---- */
-.bubble {text-wrap:balance;text-wrap:pretty}
+/* Lines break after punctuation, or between words when that would cost a line (tour.js wrap()). */
+.bubble {word-break:keep-all;overflow-wrap:anywhere}
+.bubble i,.bubble b,.nb {white-space:nowrap}
 .stack {display:grid;gap:var(--sp-4);width:100%}
 .field .row {display:flex;align-items:center;justify-content:center;gap:var(--sp-2)}
 .field-body:has(>.row+.row) {flex-direction:column;gap:var(--sp-5)}
@@ -608,8 +610,10 @@ button.tour-skip {background:none;border:0;cursor:pointer}
 .field {--fc:74px}
 .field.is-solo {--fc:160px}
 /* Spotlight keeps calling: a ring opens from the frame. */
-.v-card .spot::after,.pc .spot::after,.mini-card .spot::after {content:"";position:absolute;inset:-2px;border:2px solid var(--c-action);border-radius:inherit;animation:spot-ring 1.2s ease-in-out .2s 2 both}
-@keyframes spot-ring {0%{inset:-2px;opacity:1} 85%,100%{inset:-16px;opacity:0}}
+.v-card .spot::after,.pc .spot::after,.mini-card .spot::after {content:"";position:absolute;inset:-2px;border:2px solid var(--c-action);border-radius:inherit;opacity:0;animation:spot-ring 1.1s ease-out 2 both}
+/* Only transform and opacity move, and every pulse starts and ends invisible:
+ * iOS showed the full-size ring for a few frames when the pulse restarted. */
+@keyframes spot-ring {0%{transform:scale(1);opacity:0} 15%{opacity:.9} 90%,100%{transform:scale(var(--rx,1.2),var(--ry,1.3));opacity:0}}
 /* Chooser: more air, and a hover you can feel. */
 .pick,.tour.is-choosing .pick {gap:14px}
 /* Hover: a see-through accent tint over the row. Nothing shifts. */
@@ -634,8 +638,6 @@ button.tour-skip {background:none;border:0;cursor:pointer}
 @media (prefers-reduced-motion:reduce) {.spot::after,.dots i {animation:none!important} .spot::after {display:none}}
 .field {--fc:72px}
 .field .row {gap:var(--sp-4)}
-.pc .spot::after,.mini-card .spot::after {animation-name:spot-ring-s}
-@keyframes spot-ring-s {0%{inset:-2px;opacity:1} 85%,100%{inset:-9px;opacity:0}}
 .spot.no-ring::after {animation:none!important;opacity:0}
 .pc.is-gone {opacity:.22}
 .tags {gap:16px}
