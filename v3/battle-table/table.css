@@ -948,8 +948,9 @@ body.is-hand-lit .bt-preview{z-index:29}
   .bt-row-me .bt-z-deck{grid-area:dk;--cw:26px;--ch:36px;gap:12px;padding:4px 6px}
   .bt-row-me .bt-z-deck .bt-lbl{display:none}
   .bt-row-me .bt-pile .bt-count{font-size:12px;min-width:20px;padding:0 3px}
-  /* hand and the one button that matters */
-  .bt-hand{grid-area:hd;grid-column:1 / -1;order:0;position:static;margin:0 -10px;padding:4px 10px 2px;gap:6px;min-width:0}
+  /* hand and the one button that matters. The hand scrolls sideways, so it cuts whatever leaves its box:
+     the padding is room for a selected card's lift and yellow frame, and the margins give that height back */
+  .bt-hand{grid-area:hd;grid-column:1 / -1;order:0;position:static;margin:-6px -10px -4px;padding:10px 10px 6px;gap:6px;min-width:0}
   .bt-hcard{width:78px;height:109px;flex:none}
   .bt-plate-me{display:none}
   .bt-primary#primary{grid-area:bt;height:48px;width:100%}
