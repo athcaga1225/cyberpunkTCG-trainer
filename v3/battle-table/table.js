@@ -430,7 +430,7 @@ function render(){
   $('myCred').textContent=p.gigs.reduce((t,g)=>t+g.value,0);$('rivalCred').textContent=a.gigs.reduce((t,g)=>t+g.value,0);
   // eddies
   const eddies=(list)=>list.map(e=>{const d=el('div','bt-eddie'+(e.ready?'':' is-spent'));d.dataset.id=e.id;return d;});
-  $('eddieCards').replaceChildren(...eddies(p.eddies));$('eddieCards').classList.toggle('is-crowded',p.eddies.length>5);$('rivalEddies').classList.toggle('is-crowded',a.eddies.length>5);$('eddieCount').textContent=p.eddies.filter(e=>e.ready).length+' / '+p.eddies.length;
+  $('eddieCards').replaceChildren(...eddies(p.eddies));$('eddieCards').classList.toggle('is-crowded',p.eddies.length>5);$('rivalEddies').classList.toggle('is-crowded',a.eddies.length>5);$('eddieCards').style.setProperty('--n',p.eddies.length);$('rivalEddies').style.setProperty('--n',a.eddies.length);$('eddieCount').textContent=p.eddies.filter(e=>e.ready).length+' / '+p.eddies.length;
   $('rivalEddies').replaceChildren(...eddies(a.eddies));$('rivalEddieCount').textContent=a.eddies.filter(e=>e.ready).length+' / '+a.eddies.length;
   $('myEddies').classList.toggle('can-sell',myMain()&&!p.soldThisTurn);
   // legends
