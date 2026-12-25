@@ -1005,3 +1005,19 @@ body.is-hand-lit .bt-preview{z-index:29}
   .bt-row-rival .bt-z-eddies .bt-lbl .bt-count{line-height:1}
   .bt-row-rival .bt-eddies{flex:none;height:var(--cw)}
 }
+/* shorter phones: once a field has units its caption steps aside, so the cards get the whole height */
+@media (max-width:760px) and (max-height:760px){
+  .bt-field:has(.bt-unit) .bt-lbl{opacity:0}
+  .bt-field:has(.bt-unit) .bt-units{inset:5px 8px}
+}
+/* smallest phones (iPhone SE with the browser bars): everything above the hand gives up a little, so the hand clears the button */
+@media (max-width:760px) and (max-height:610px){
+  .bt-row-me .bt-z-legends,.bt-row-me .bt-z-eddies{--cw:27px;--ch:38px}
+  .bt-row-me .bt-zone{padding:18px 6px 3px}
+  .bt-row-me .bt-z-eddies{min-height:59px}
+  .bt-gig{min-height:30px}
+  .bt-gig .bt-gig-dice{--die:24px}
+  .bt-dice-me{--die:32px}
+  .bt-row-me .bt-z-deck{--cw:23px;--ch:32px;padding:2px 6px}
+  .bt-hcard{width:58px;height:81px}
+}
