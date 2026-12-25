@@ -7,22 +7,23 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="../assets/icons/favicon.svg?v=4" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Chakra+Petch:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="../tokens.css?v=4">
-<link rel="stylesheet" href="table.css?v=74">
+<link rel="stylesheet" href="table.css?v=75">
 <link rel="preload" href="../retail-starters.json?v=1" as="fetch" crossorigin>
 </head>
 <body>
 <div class="bt-app" id="app">
 
 <header class="bt-top">
-  <button class="bt-chip bt-menu" type="button" id="menuBtn" aria-expanded="false" aria-controls="tools">選單</button>
+  <button class="bt-chip bt-menu" type="button" id="menuBtn" aria-label="開啟選單" aria-expanded="false" aria-controls="tools"><span></span><span></span><span></span></button>
   <nav class="bt-tools" id="tools" aria-label="對戰工具">
-    <a class="bt-chip" href="../">返回首頁</a>
-    <a class="bt-chip" href="../#rules">規則</a>
-    <button class="bt-chip" type="button" id="autopay" aria-pressed="true" title="開：先用就緒的 Eddies，再用蓋著的傳奇自動付費。關：付費時自己點要橫置的 Eddies 或傳奇。">自動付費</button>
-    <button class="bt-chip" type="button" id="tourBtn">導覽</button>
-    <button class="bt-chip" type="button" id="concedeBtn">認輸</button>
+    <div class="bt-tools-brand" aria-hidden="true"><svg class="wordmark-mark" viewBox="0 0 40 38" width="28" height="27" aria-hidden="true" focusable="false"><clipPath id="ncMarkBack"><path d="M0 0h13v38H0z"/></clipPath><rect x="3.5" y="6" width="21" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.6" transform="rotate(-14 14 19)" clip-path="url(#ncMarkBack)"/><path d="M13 4h18l6 6v24H13zM18.2 28V11h3.5l6.6 10.6V11h3.5v17h-3.5l-6.6-10.6V28z" fill="currentColor" fill-rule="evenodd"/></svg><span><b>NIGHT CITY</b><b>TRAINING</b></span></div>
+    <a class="bt-chip" data-en="HOME" href="../">返回首頁</a>
+    <a class="bt-chip" data-en="RULES" href="../#rules">規則</a>
+    <button class="bt-chip" type="button" data-en="PAYMENT" id="autopay" aria-pressed="true" title="開：先用就緒的 Eddies，再用蓋著的傳奇自動付費。關：付費時自己點要橫置的 Eddies 或傳奇。">自動付費</button>
+    <button class="bt-chip" type="button" data-en="GUIDE" id="tourBtn">導覽</button>
+    <button class="bt-chip" type="button" data-en="CONCEDE" id="concedeBtn">認輸</button>
   </nav>
 
   <div class="bt-phase">
@@ -204,6 +205,6 @@
 <script src="../embracing-reference.js?v=2"></script>
 <script src="extra-cards.js?v=13"></script>
 <script src="report-core.js?v=2"></script>
-<script src="table.js?v=73"></script>
+<script src="table.js?v=74"></script>
 </body>
 </html>

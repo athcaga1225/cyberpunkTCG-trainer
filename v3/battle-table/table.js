@@ -1331,7 +1331,7 @@ document.addEventListener('click',e=>{const b=document.body.classList;
   if(innerWidth>760||pv.hidden||!b.contains('is-hand-preview')||b.contains('is-building')||e.target.closest('#hand,#dialog'))return;
   e.stopPropagation();e.preventDefault();clearTimeout(pvTimer);pv.classList.remove('is-out');pv.hidden=true;b.remove('is-hand-preview');},true);
 /* Phone: the tool buttons live in a small menu. */
-{const mb=$('menuBtn'),box=$('tools'),set=on=>{box.classList.toggle('is-open',on);mb.setAttribute('aria-expanded',String(on));};
+{const mb=$('menuBtn'),box=$('tools'),set=on=>{box.classList.toggle('is-open',on);mb.setAttribute('aria-expanded',String(on));mb.setAttribute('aria-label',on?'關閉選單':'開啟選單');};
 mb.addEventListener('click',e=>{e.stopPropagation();set(!box.classList.contains('is-open'));});
 document.addEventListener('click',e=>{if(!box.contains(e.target)||e.target.closest('#tourBtn,#concedeBtn'))set(false);});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false);});}

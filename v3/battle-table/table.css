@@ -890,7 +890,7 @@ body.is-hand-lit .bt-preview{z-index:29}
 /* ---------- phone table: everything on one screen, no page scroll ----------
  * Order: status · rival (deck, eddies, Legends) · rival field · both gig rows · my field ·
  * Legends + eddies · fixer dice + deck · hand · primary button. Same components, new places. */
-.bt-menu{display:none}
+.bt-menu,.bt-tools-brand{display:none}
 @media (max-width:760px){
   :root{--cw:40px;--ch:56px;--die:40px}
   .bt-app{height:100dvh;min-height:0;overflow:hidden;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));
@@ -905,9 +905,6 @@ body.is-hand-lit .bt-preview{z-index:29}
   .bt-hint{flex:1;text-align:left;font-size:var(--t-caption);line-height:1.35}
   .bt-actions .bt-chip,.bt-actions .bt-primary{height:44px;padding:0 10px}
   .bt-menu{grid-area:mn;display:flex;align-items:center;justify-content:center;padding:0}
-  .bt-tools{position:fixed;z-index:40;top:58px;right:10px;width:180px;display:none;flex-direction:column;gap:6px;padding:10px;background:var(--c-surface);border:1px solid var(--c-line)}
-  .bt-tools.is-open{display:flex}
-  .bt-tools .bt-chip{flex:none;width:100%}
   /* rival, one strip */
   .bt-plate-rival{grid-area:rp;justify-self:stretch;align-items:center;gap:0;padding:4px 8px;border-top-width:2px}
   .bt-plate-rival .bt-mini-hand,#rivalDeckName,.bt-tag-rival{display:none}
@@ -1021,3 +1018,28 @@ body.is-hand-lit .bt-preview{z-index:29}
   .bt-row-me .bt-z-deck{--cw:23px;--ch:32px;padding:2px 6px}
   .bt-hcard{width:58px;height:81px}
 }
+/* phone menu: the same full-screen menu as the site (see .site-header nav in site-presentation.css) */
+@media (max-width:760px){
+  .bt-menu.bt-chip{flex-direction:column;gap:5px;justify-self:end;width:44px;height:44px;padding:0;border:0;background:none;box-shadow:none}
+  .bt-menu span{display:block;width:22px;height:2px;background:var(--ink);transition:transform .2s,opacity .2s}
+  .bt-menu[aria-expanded="true"]{position:relative;z-index:61}
+  .bt-menu[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .bt-menu[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .bt-menu[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .bt-tools{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:center;gap:4px;padding:84px 0 72px;counter-reset:navi;visibility:hidden;opacity:0;transform:translateY(-14px);transition:opacity .2s ease,transform .24s ease,visibility 0s .24s;
+    background:radial-gradient(110% 60% at 0% 100%,rgba(255,74,61,.32),transparent 62%),radial-gradient(80% 40% at 100% 0%,rgba(255,74,61,.12),transparent 70%),linear-gradient(180deg,var(--c-bg) 0%,#140607 100%)}
+  .bt-tools.is-open{visibility:visible;opacity:1;transform:none;transition:opacity .2s ease,transform .26s cubic-bezier(.2,.7,.2,1),visibility 0s}
+  .bt-tools::after{content:"CYBERPUNK TCG · 非官方繁中學習站";position:absolute;left:24px;right:24px;bottom:calc(28px + env(safe-area-inset-bottom));padding-top:16px;border-top:1px solid rgba(255,255,255,.1);font:600 var(--t-caption)/1.2 "Chakra Petch","Noto Sans TC",sans-serif;letter-spacing:var(--ls-eyebrow);color:rgba(245,243,240,.4)}
+  .bt-tools-brand{position:absolute;top:8px;left:20px;height:44px;display:flex;align-items:center;gap:10px;font-size:19px;color:var(--red)}
+  .bt-tools-brand svg{width:1.4em;height:auto}
+  .bt-tools-brand span{display:flex;flex-direction:column;gap:.18em}
+  .bt-tools-brand b:first-child{font:900 1em/.9 Arial,sans-serif;letter-spacing:-.05em;color:var(--ink)}
+  .bt-tools-brand b:last-child{font:700 .5em/1 "Chakra Petch",Arial,sans-serif;letter-spacing:var(--ls-eyebrow)}
+  .bt-tools .bt-chip,.bt-tools .bt-chip[aria-pressed]{counter-increment:navi;flex:none;display:flex;align-items:center;justify-content:flex-start;gap:16px;width:100%;height:auto;min-height:58px;padding:0 24px;border:0;background:none;box-shadow:none;clip-path:none;color:var(--ink);font:800 22px/1.2 "PingFang TC","Noto Sans TC",sans-serif;letter-spacing:var(--ls-label);text-align:left;text-decoration:none}
+  .bt-tools .bt-chip::before{content:counter(navi,decimal-leading-zero);width:24px;font:400 var(--t-small)/1.2 Anton,sans-serif;letter-spacing:var(--ls-label);color:var(--red)}
+  .bt-tools .bt-chip::after{content:attr(data-en);margin-left:auto;font:600 var(--t-caption)/1.2 "Chakra Petch",sans-serif;letter-spacing:var(--ls-eyebrow);color:rgba(245,243,240,.38)}
+  .bt-tools .bt-chip:active{background:rgba(255,74,61,.12)}
+}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){.bt-tools,.bt-tools.is-open,.bt-menu span{transition:none}}
+/* smallest phones: a tall dialog leaves the menu button reachable and scrolls inside */
+@media (max-width:760px) and (max-height:610px){.bt-dialog{max-height:calc(100dvh - 108px);padding:10px 16px}#dialogKicker{display:none}}
