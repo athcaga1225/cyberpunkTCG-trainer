@@ -120,6 +120,8 @@ function enter(items,dir,flying,keptPhase){
  const lg=q('.die.is-lg svg');if(lg.length)tl.from(lg,{rotation:-360,duration:.5,ease:'power2.out',clearProps:DONE},c);
  const foot=q('.field-foot');if(foot.length)tl.from(foot,{autoAlpha:0,duration:.25,clearProps:DONE},c+(parts.length?parts.length*step+.1:.05));
  const spots=q('.v-card .spot');if(spots.length)tl.from(spots,{scale:1.5,autoAlpha:0,duration:.25,ease:'power2.out',clearProps:DONE},t+.2);
+ /* RAM magnifiers: the cards are seen whole first, then each mark grows out of its card (1/2.9 = its size on the card). */
+ const lens=q('.lens');if(lens.length)tl.from(lens,{scale:1/2.9,duration:.5,stagger:.15,ease:E,clearProps:'transform'},c+.95).from(lens,{autoAlpha:0,duration:.15,stagger:.15,clearProps:'opacity,visibility'},c+.95);
  const sc=q('.scene')[0],play=sc&&DEMO[sc.dataset.demo];
  if(play)play(k=>[...sc.querySelectorAll(`[data-k="${k}"]`)],t+.25,sc.offsetWidth/326);
 }
