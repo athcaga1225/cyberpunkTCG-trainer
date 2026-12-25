@@ -13,7 +13,7 @@ function customOpponent(s,deck,retail){
  const legends=[P.legendSpecs.viktor,P.legendSpecs.v,P.legendSpecs.jackie,...EP.legends,...[...extra.values()].filter(c=>c.isLegend)];
  const spec=name=>H.byName.get(name)||EP.byName.get(name)||(!extra.get(name)?.isLegend&&extra.get(name));
  if(!Array.isArray(deck.legends)||deck.legends.length!==3||deck.legends.some(n=>typeof n!=='string')||
-    new Set(deck.legends.map(n=>n.split(':')[0])).size!==3||!deck.cards)throw Error('AI 需要三張不同名傳奇及主牌組');
+    new Set(deck.legends.map(n=>n.split(':')[0])).size!==3||!deck.cards)throw Error('AI 需要三張不同角色的傳奇卡及主牌組');
  const cap=new Map();
  function stats(c){
   const data=extra.get(c.name)||retail?.[c.name],ram=data?.ram??data?.retailRam;

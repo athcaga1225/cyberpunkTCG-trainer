@@ -6,7 +6,7 @@ const C=require('../v3/mirror-combat');
 const {deck,pool}=require('./v3-custom-ai-deck.cjs');
 const fresh=(d=deck)=>SM.fresh('theHeist',{opponentDeck:d});
 const first=Object.keys(deck.cards)[0];
-assert.throws(()=>fresh({...deck,legends:deck.legends.map(()=>deck.legends[0])}),/不同名/);
+assert.throws(()=>fresh({...deck,legends:deck.legends.map(()=>deck.legends[0])}),/不同角色/);
 for(const n of [2,4,2.5])assert.throws(()=>fresh({...deck,cards:{...deck.cards,[first]:n}}),/數量|不完整/);
 assert.throws(()=>fresh({...deck,cards:{...deck.cards,[pool.get('103').name]:1}}),/RAM/);
 assert.throws(()=>fresh({...deck,cards:{...deck.cards,unknown:1}}),/未知/);
