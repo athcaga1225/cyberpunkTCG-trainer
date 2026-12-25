@@ -125,7 +125,8 @@ prog.innerHTML=CH.map(c=>`<li title="${c}"><span></span></li>`).join('');
 let guide=ORDER.includes(store.get())?store.get():null;
 /* i = -2 chooser, -1 guide's hello, 0.. steps */
 const h0=parseInt(location.hash.slice(1),10);
-let i=guide?(h0>0?Math.min(S.length-1,h0-1):-1):-2;
+/* A remembered guide only counts when coming back to a step (#n); a fresh start always chooses first. */
+let i=guide&&h0>0?Math.min(S.length-1,h0-1):-2;
 const bubbles=lines=>lines.map(l=>`<p class="bubble">${l}</p>`).join('');
 /* Message thread: earlier lines of the chapter stay above (dimmed); new lines
  * arrive one by one after a short typing indicator, like a chat. */
