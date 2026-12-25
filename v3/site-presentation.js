@@ -393,9 +393,9 @@ document.body.dataset.loadingScreen=window.NCT_FEATURES?.loadingScreen?'on':'off
  mount('#preGameChecklist .ref-fig-dice','rf-dice',DN.map(([n,zh])=>`<div class="rf-die">${die(n,'')}<strong>d${n}</strong><small>${zh}</small></div>`).join(''));
  const steps=document.querySelectorAll('#preGameChecklist .pregame-setup-flow>div');
  const stepFigs=[
+  `<span class="rf-order-dice">${die(20,'')+die(20,'')}</span>`,
   `<span class="rf-cards is-step">${rep(3,()=>cardDown())}</span>`,
   `<span class="rf-dice-mini">${DN.map(([n])=>die(n,'')).join('')}</span>`,
-  `<span class="rf-order-dice">${die(20,'')+die(20,'')}</span>`,
   `<span class="rf-opening-hand">${rep(6,()=>cardDown())}</span>`];
  steps.forEach((st,i)=>{if(st.querySelector('.rf-step-visual')||!stepFigs[i])return;const v=document.createElement('div');v.className='rf-step-visual';v.setAttribute('aria-hidden','true');v.innerHTML=stepFigs[i];(st.querySelector('.pregame-step-title')||st.querySelector('.pregame-mini-label'))?.after(v)});
  const T=[['M24 5L41 12V24Q41 36 24 44Q7 36 7 24V12Z','傳奇卡','LEGEND','決定 RAM'],['M24 9a6 6 0 1 1 0 12a6 6 0 1 1 0-12 M12 39c0-7 5-12 12-12s12 5 12 12','單位卡','UNIT','負責戰鬥'],['M24 16a8 8 0 1 1 0 16a8 8 0 1 1 0-16 M24 5V11M24 37V43M5 24H11M37 24H43M10 10L14 14M34 34L38 38M38 10L34 14M14 34L10 38','裝備卡','GEAR','強化角色'],['M18 16L10 24L18 32M30 16L38 24L30 32M26 13L22 35','程式卡','PROGRAM','一次性效果']];

@@ -695,3 +695,11 @@ button.tour-skip {background:none;border:0;cursor:pointer}
 /* Room for a closing mark that hangs into the margin. */
 .tour-text:not(.is-chat) {margin-right:-12px;padding-right:12px}
 .tour-text .bubble.is-now,.tour-text:not(.is-chat) .bubble.is-now {transition:opacity .2s ease}
+/* Card camera: see view() in tour-motion.js. --k undoes the zoom for lines, so they keep their width. */
+.cam {position:relative;width:100%;height:100%;transform-origin:0 0;--k:1}
+.tour-stage.is-clip {overflow:hidden}
+.is-zoom {box-shadow:none}
+.is-zoom .spot {border-width:calc(2px*var(--k));box-shadow:0 0 0 calc(2px*var(--k)) rgba(247,224,23,.25),0 0 calc(18px*var(--k)) rgba(247,224,23,.35)}
+.is-zoom .spot::after {inset:calc(-2px*var(--k));border-width:calc(2px*var(--k))}
+/* The stage reaches the frame's edges, so a zoomed card runs off the side instead of stopping short of it. */
+.tour-stage {margin-inline:calc(-1*var(--sp-6));padding-inline:var(--sp-6)}

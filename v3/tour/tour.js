@@ -19,7 +19,7 @@ const dice=(cls='')=>[4,6,8,10,12,20].map(s=>die(s,'',cls)).join('');
 const backs=(n,cls='')=>Array.from({length:n},()=>`<span class="cb ${cls}"></span>`).join('');
 const group=(inner,label)=>`<div class="v-group"><div class="v-set">${inner}</div>${label?`<small>${label}</small>`:''}</div>`;
 const grow=b=>b&&[b[0]-2,b[1]-1.4,b[2]+4,b[3]+2.8];
-const card=(no,sp,cls='',spot=grow(sp))=>`<div class="v-card ${cls}"><img src="${ART}${no}.webp" alt="" width="733" height="1024">${spot?`<span class="spot" style="left:${spot[0]}%;top:${spot[1]}%;width:${spot[2]}%;height:${spot[3]}%"></span>`:''}</div>`;
+const card=(no,sp,cls='',spot=grow(sp))=>`<div class="v-card ${cls}"><div class="cam"><img src="${ART}${no}.webp" alt="" width="733" height="1024">${spot?`<span class="spot" style="left:${spot[0]}%;top:${spot[1]}%;width:${spot[2]}%;height:${spot[3]}%"></span>`:''}</div></div>`;
 /* Scene: a small table drawn on a 326-wide grid; every piece is placed by its centre.
  * What is written here is the end state; tour-motion.js plays the way there. */
 const SW=326,CR=1024/733;
@@ -64,15 +64,15 @@ const S=[
  {c:1,t:'開局擺放',v:`<div class="stack">${field('傳奇區',backs(3,'is-legend'))}${field('合事佬區',`<div class="row">${[4,6,8,10,12,20].map(n=>die(n,'','is-gig is-mini')).join('')}</div>`)}</div>`,x:'洗勻主牌組，3 張傳奇卡隨機蓋放；六顆委託骰放進合事佬區。'},
  {c:1,t:'先手限制、起始手牌',v:field('先手的傳奇區',`${backs(2,'is-legend is-spent')}${backs(1,'is-legend')}`,'第一回合不重置・各抽 <b>6</b> 張'),x:'先手最左 2 張傳奇開局已使用。各抽 6 張，先手先決定是否調度。'},
  // 讀卡面
- {c:2,t:'費用',v:card('043',A.cost),x:'以單位卡「義體強化談判員」為例。左上角是<b>費用</b>：打出這張卡要付的 <i>€$</i>。'},
- {c:2,t:'類型',v:card('043',A.type),x:'右上角標示<b>類型</b>：單位、裝備、程式或傳奇。'},
- {c:2,t:'RAM',v:card('043',A.ram),x:'<b>RAM</b> 是組牌門檻：不能超過傳奇卡提供的同色上限。出牌時不消耗 RAM。'},
- {c:2,t:'卡名',v:card('043',A.name),x:'同名同副標題的卡，主牌組<b>最多 3 張</b>。'},
- {c:2,t:'標籤',v:card('043',A.tags),x:'<b>標籤</b>是陣營與身分；有些能力只對特定標籤生效。'},
- {c:2,t:'關鍵字',v:card('043',A.kw),x:'<b>關鍵字</b>，例如攔截（Blocker），後面「攻擊」章節會講。'},
- {c:2,t:'能力',v:card('043',A.effect),x:'<b>能力</b>就是卡牌效果。卡面文字和教學說明不同時，以卡面為準。'},
- {c:2,t:'戰力',v:card('043',A.power),x:'<b>戰力</b>是交戰時比較的數值，也決定攻擊委託區能搶幾顆骰子。'},
- {c:2,t:'卡號',v:card('043',A.no),x:'<b>卡號</b>是系列與編號，查卡或比對版本時用。'},
+ {c:2,t:'費用',v:card('043',A.cost,'is-zoom'),x:'以單位卡「義體強化談判員」為例。左上角是<b>費用</b>：打出這張卡要付的 <i>€$</i>。'},
+ {c:2,t:'類型',v:card('043',A.type,'is-zoom'),x:'右上角標示<b>類型</b>：單位、裝備、程式或傳奇。'},
+ {c:2,t:'RAM',v:card('043',A.ram,'is-zoom'),x:'<b>RAM</b> 是組牌門檻：不能超過傳奇卡提供的同色上限。出牌時不消耗 RAM。'},
+ {c:2,t:'卡名',v:card('043',A.name,'is-zoom'),x:'同名同副標題的卡，主牌組<b>最多 3 張</b>。'},
+ {c:2,t:'標籤',v:card('043',A.tags,'is-zoom'),x:'<b>標籤</b>是陣營與身分；有些能力只對特定標籤生效。'},
+ {c:2,t:'關鍵字',v:card('043',A.kw,'is-zoom'),x:'<b>關鍵字</b>，例如攔截（Blocker），後面「攻擊」章節會講。'},
+ {c:2,t:'能力',v:card('043',A.effect,'is-zoom'),x:'<b>能力</b>就是卡牌效果。卡面文字和教學說明不同時，以卡面為準。'},
+ {c:2,t:'戰力',v:card('043',A.power,'is-zoom'),x:'<b>戰力</b>是交戰時比較的數值，也決定攻擊委託區能搶幾顆骰子。'},
+ {c:2,t:'卡號',v:card('043',A.no,'is-zoom'),x:'<b>卡號</b>是系列與編號，查卡或比對版本時用。'},
  // 卡牌類型
  {c:3,t:'傳奇卡 LEGEND',v:card('001',A.legendType),x:'每副牌 3 張，開局蓋著放。決定 <b>RAM</b>；可以<b>呼叫</b>翻開，也能橫置來付錢。'},
  {c:3,t:'單位卡 UNIT',v:card('043',A.type),x:'出牌後<b>留在場上</b>，可以交戰，也能攻擊對手委託區搶骰子。'},

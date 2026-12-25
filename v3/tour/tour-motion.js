@@ -14,20 +14,36 @@ function settle(){
  ghosts.forEach(g=>g.remove());ghosts=[];
 }
 /* The ring grows by the same number of pixels on every side. */
-function ring(s,to){const grow=s.closest('.v-card')?28:14,w=(to?to.w:s.offsetWidth)+4,h=(to?to.h:s.offsetHeight)+4;s.style.setProperty('--rx',(w+grow)/w);s.style.setProperty('--ry',(h+grow)/h)}
+function ring(s,to){const grow=s.closest('.is-zoom')?14:s.closest('.v-card')?28:14,w=(to?to.w:s.offsetWidth)+4,h=(to?to.h:s.offsetHeight)+4;s.style.setProperty('--rx',(w+grow)/w);s.style.setProperty('--ry',(h+grow)/h)}
 const parse=html=>{const t=document.createElement('template');t.innerHTML=html;return t.content};
 const one=(root,sel)=>root.children.length===1&&root.firstElementChild.matches(sel)?root.firstElementChild:null;
 const BOX=['left','top','width','height'];
 const DONE='transform,opacity,visibility';
 
+/* Card camera (.is-zoom): the whole card grows until the part being explained fills the
+ * stage, and never leaves a gap at the card's edge. Works on .cam, so the page change can move the card itself. */
+const pad=10;
+function view(stage,cam,s){
+ const c=cam.parentElement,W=stage.clientWidth,H=stage.clientHeight,w=c.offsetWidth,h=c.offsetHeight;
+ const [l,t,sw,sh]=BOX.map(k=>parseFloat(s.style[k])/100),z=Math.max(1,Math.min(w<300?2.2:1.7,(W-4*pad)/(sw*w),(H-4*pad)/(sh*h)));
+ const place=(o,size,room,at)=>(z*size>room-2*pad?Math.min(pad,Math.max(room-pad-z*size,room/2-z*at)):(room-z*size)/2)-o;
+ return {x:place(c.offsetLeft,w,W,(l+sw/2)*w),y:place(c.offsetTop,h,H,(t+sh/2)*h),scale:z};
+}
+const zoomed=root=>root.querySelector(':scope>.is-zoom:not([aria-hidden])>.cam');
+function still(stage){
+ const cam=zoomed(stage),s=cam&&cam.querySelector('.spot');stage.classList.toggle('is-clip',!!cam);if(!s)return;
+ const v=view(stage,cam,s);cam.style.setProperty('--k',1/v.scale);
+ if(window.gsap)gsap.set(cam,v);else cam.style.transform=`translate(${v.x}px,${v.y}px) scale(${v.scale})`;
+}
 function sameCard(stage,frag){
  const a=one(stage,'.v-card'),b=one(frag,'.v-card');
  if(!a||!b||a.className!==b.className)return false;
  const ia=a.querySelector('img'),ib=b.querySelector('img');
  if(!ia||!ib||ia.getAttribute('src')!==ib.getAttribute('src'))return false;
  const sa=a.querySelector('.spot'),sb=b.querySelector('.spot');
- if(sa&&sb){sa.classList.add('no-ring');tl=gsap.timeline().to(sa,{...Object.fromEntries(BOX.map(k=>[k,sb.style[k]])),duration:.32,ease:'power2.inOut',onComplete:()=>{ring(sa);void sa.offsetWidth;sa.classList.remove('no-ring')}});}
- else if(sb){a.append(sb);ring(sb);tl=gsap.timeline().from(sb,{autoAlpha:0,duration:.2})}
+ if(sa&&sb){sa.classList.add('no-ring');const cam=zoomed(stage),d=cam?.6:.32;tl=gsap.timeline();if(cam){const v=view(stage,cam,sb);tl.to(cam,{...v,'--k':1/v.scale,duration:d,ease:'power2.inOut'},0)}
+  tl.to(sa,{...Object.fromEntries(BOX.map(k=>[k,sb.style[k]])),duration:d,ease:'power2.inOut',onComplete:()=>{ring(sa);void sa.offsetWidth;sa.classList.remove('no-ring')}},0);}
+ else if(sb){a.firstElementChild.append(sb);ring(sb);tl=gsap.timeline().from(sb,{autoAlpha:0,duration:.2})}
  else if(sa)sa.remove();
  return true;
 }
@@ -119,7 +135,10 @@ function enter(items,dir,flying,keptPhase){
  if(flat.length)tl.from(flat,{autoAlpha:0,duration:.25,stagger:step,clearProps:'opacity,visibility'},c).from(flat,{rotation:0,duration:.45,stagger:.12,ease:E,clearProps:'transform'},c+.35);
  const lg=q('.die.is-lg svg');if(lg.length)tl.from(lg,{rotation:-360,duration:.5,ease:'power2.out',clearProps:DONE},c);
  const foot=q('.field-foot');if(foot.length)tl.from(foot,{autoAlpha:0,duration:.25,clearProps:DONE},c+(parts.length?parts.length*step+.1:.05));
- const spots=q('.v-card .spot');if(spots.length)tl.from(spots,{scale:1.5,autoAlpha:0,duration:.25,ease:'power2.out',clearProps:DONE},t+.2);
+ const spots=q('.v-card .spot');const cam=items[0]&&items[0].matches('.is-zoom')&&items[0].firstElementChild;
+ if(spots.length)tl.from(spots,{scale:1.5,autoAlpha:0,duration:.25,ease:'power2.out',clearProps:DONE},t+(cam?.5:.2));
+ /* The whole card first, then the mark, then closer. */
+ if(cam&&spots[0]){const v=view(items[0].parentElement,cam,spots[0]);tl.to(cam,{...v,'--k':1/v.scale,duration:.7,ease:E},t+.85)}
  /* RAM magnifiers: the cards are seen whole first, then each mark grows out of its card (1/2.9 = its size on the card). */
  const lens=q('.lens');if(lens.length)tl.from(lens,{scale:1/2.9,duration:.5,stagger:.15,ease:E,clearProps:'transform'},c+.95).from(lens,{autoAlpha:0,duration:.15,stagger:.15,clearProps:'opacity,visibility'},c+.95);
  const sc=q('.scene')[0],play=sc&&DEMO[sc.dataset.demo];
@@ -139,10 +158,10 @@ function fit(stage){
  const cs=getComputedStyle(stage),room=stage.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),need=el.offsetHeight;
  if(need>room+.5){const z=Math.max(.6,room/need);el.style.zoom=z;el.style.width=z*100+'%'}
 }
-addEventListener('resize',()=>{const stage=document.getElementById('tourStage');if(stage&&!ghosts.length)fit(stage)});
+addEventListener('resize',()=>{const stage=document.getElementById('tourStage');if(stage&&!ghosts.length){if(zoomed(stage))settle();fit(stage);if(zoomed(stage))still(stage)}});
 function swap(stage,html,apply,dir,o={}){
  settle();
- if(!on()||!stage.children.length){stage.innerHTML=html;apply();fit(stage);stage.querySelectorAll('.spot').forEach(s=>ring(s));return}
+ if(!on()||!stage.children.length){stage.innerHTML=html;apply();fit(stage);still(stage);stage.querySelectorAll('.spot').forEach(s=>ring(s));return}
  stage.classList.add('has-motion');
  const frag=parse(html);
  if(sameCard(stage,frag)){apply();return}
@@ -154,6 +173,7 @@ function swap(stage,html,apply,dir,o={}){
  stage.append(frag);apply();fit(stage);stage.querySelectorAll('.spot').forEach(s=>ring(s));
  const target=o.from&&o.to?o.to():null;
  enter(items,dir,!!target,!!phase);
+ if(zoomed(stage))stage.classList.add('is-clip');else tl.call(()=>{if(!zoomed(stage))stage.classList.remove('is-clip')},null,.3);
  if(target)fly(o.from,target);
 }
 /* Words change together with the picture. */
