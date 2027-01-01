@@ -255,6 +255,26 @@ function scheduleOpponent(){
   oppTimer=setTimeout(()=>{const d=s.ai.fixer.find(x=>x!==20)??s.ai.fixer[0];logWho='ai';run(()=>P.opponentTurn(s,d?rnd(d):null));logWho='me';},Math.max({fast:450,normal:900,slow:1800}[SET.speed]||900,fxBusyUntil-performance.now()));
 }
 
+/* ---------- who is about to win ----------
+ * 7 gigs win at the start of their owner's own turn (at once in overtime), so the side that moves next comes first. */
+function winWatch(){
+  if(!s||s.finished||s.phase==='pregame')return null;
+  const has=k=>s[k].gigs.length>=7,mine=s.turn==='player';
+  if(s.overtime)return {who:'',text:'加時賽：先有 7 顆委託骰就贏'};
+  if(mine&&has('ai'))return {who:'ai',text:'對手滿 7 顆，這回合要搶回來'};
+  if(!mine&&has('player'))return {who:'player',text:'守住這回合，你就贏了'};
+  if(mine&&has('player'))return {who:'player',text:'撐過對手下一回合，你就贏了'};
+  if(!mine&&has('ai'))return {who:'ai',text:'對手滿 7 顆，你下回合要搶回來'};
+  return null;
+}
+function renderWin(){
+  const w=winWatch(),n=$('winWatch');
+  if(w)n.textContent=w.text;n.classList.toggle('is-on',!!w);n.classList.toggle('is-rival',w?.who==='ai');
+  [['player','myGig','我的委託','守住就贏'],['ai','rivalGig','對手委託','搶回骰子']].forEach(([k,id,name,alert])=>{
+    const box=$(id),l=box.querySelector('.bt-gig-lbl'),on=w?.who===k;l.textContent=on?alert:name;l.classList.toggle('is-alert',on);
+    box.querySelectorAll('.bt-bar i').forEach((c,i)=>c.classList.toggle('is-on',i<s[k].gigs.length));});
+}
+
 /* ---------- guidance line ---------- */
 function guide(){
   if(!s)return '載入中…';
@@ -264,7 +284,8 @@ function guide(){
   if(E.pending(s))return E.pending(s).who==='player'?'先在中間的視窗完成待結算能力，才能繼續。':'對手正在處理能力…';
   if(defending()){const p=s.pendingAttack,a=s.ai.units.find(u=>u.id===p.attackerId);const tgt=p.target.kind==='gig'?'你的委託區':(zh(s.player.units.find(u=>u.id===p.target.defenderId)?.name||'你的單位'));
     return '對手攻擊：'+zh(a?.name||'')+'（'+C.power(a)+' PWR）→ '+tgt+'。可以攔截、用亮起的 Quick，或按「不反應」。';}
-  if(s.turn==='ai')return '對手行動中…';
+  const win=winWatch();
+  if(s.turn==='ai')return win?'對手行動中。'+win.text+'。':'對手行動中…';
   if(s.phase==='start'){if(s.step==='ready')return '先重置資源：橫置的傳奇、Eddies 和單位轉回就緒。';if(s.step==='draw')return '從牌庫抽 1 張牌。';if(s.step==='roll')return '點合事佬區（左邊那排骰子）的一顆骰子擲出；d20 要留到最後。';}
   if(UI.attacker)return '選攻擊目標：點亮起的對手委託區，或點亮起的對手單位（必須是橫置的）。';
   if(UI.legend){const l=s.player.legends.find(x=>x.id===UI.legend);return l?.faceUp?'已翻開的傳奇：'+zh(l.name):'呼叫這張傳奇要付 1 €$，每回合一次。';}
@@ -273,6 +294,7 @@ function guide(){
     if(!playable(c))return why||'這張牌現在不能出';
     const verb=c.type==='Gear'?'點自己的單位裝備':c.name==='Floor It'&&s.ai.units.length?'點一張對手單位當目標':'點場地打出';
     return verb+'「'+zh(c.name)+'」（'+playCost(c)+' €$）'+(sellable(c)?'，或點資源區變賣':'');}}
+  if(win&&win.who)return win.text+'。';
   return '點兩下手牌出牌（或點卡再點目標）；點自己的單位再點目標攻擊；點蓋著的傳奇呼叫。';
 }
 function renderHint(){const h=$('hint');h.textContent=flash||guide();h.classList.toggle('is-error',!!flash);h.classList.toggle('is-select',!flash&&!!(UI.sel||UI.attacker||UI.legend));}
@@ -300,8 +322,10 @@ function unitNode(u,mine){
   const showLag=C.lagBlocks(s,mine?'player':'ai',u);
   if(showLag)c.append(el('i','bt-lag','LAG'));
   previewOn(c,u);w.append(c);
+  const tag=!u.ready?'橫置':!showLag&&(u.cannotAttack||u.attackLockedBy)?'不能攻擊':'';
+  if(tag){const n=el('i','bt-state'+(u.ready?' is-no':''),tag);n.setAttribute('aria-hidden','true');w.append(n);}
   (u.gear||[]).forEach((g,gi)=>{const t=el('button','bt-gear',facts(g).zh);t.type='button';t.style.setProperty('--gi',-gi);previewOn(t,g);w.append(t);});
-  if(mine){w.dataset.drop='myUnit';c.setAttribute('role','button');c.setAttribute('aria-label',f.zh+'，戰力 '+C.power(u)+(u.ready?'，就緒':'，已橫置')+(showLag?'，Lag':''));
+  if(mine){w.dataset.drop='myUnit';c.setAttribute('role','button');c.setAttribute('aria-label',f.zh+'，戰力 '+C.power(u)+(u.ready?'，就緒':'，已橫置')+(showLag?'，Lag':tag&&u.ready?'，不能攻擊':''));
     w.addEventListener('click',()=>clickMyUnit(u));/* a gear label can cover most of the card: clicking it picks its unit; hover still previews the gear */c.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clickMyUnit(u);}});}
   else{w.dataset.drop='rivalUnit';w.addEventListener('click',()=>actOnTarget('rivalUnit',u.id));}
   return w;
@@ -426,6 +450,7 @@ function render(){
   $('rivalDice').replaceChildren(...[4,6,8,10,12,20].map(side=>die(side,null,a.fixer.includes(side)?'':'is-used')));
   $('myGigDice').replaceChildren(...p.gigs.map(g=>die(g.sides,g.value,'is-mine')));
   $('rivalGigDice').replaceChildren(...a.gigs.map(g=>die(g.sides,g.value,'is-rival')));
+  renderWin();
   $('myScore').firstChild.textContent=p.gigs.length;$('rivalScore').firstChild.textContent=a.gigs.length;
   $('myCred').textContent=p.gigs.reduce((t,g)=>t+g.value,0);$('rivalCred').textContent=a.gigs.reduce((t,g)=>t+g.value,0);
   // eddies

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Chakra+Petch:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="../tokens.css?v=4">
-<link rel="stylesheet" href="table.css?v=75">
+<link rel="stylesheet" href="table.css?v=76">
 <link rel="preload" href="../retail-starters.json?v=1" as="fetch" crossorigin>
 </head>
 <body>
@@ -71,10 +71,13 @@
         <span id="rivalGigDice" class="bt-gig-dice"></span>
         <span class="bt-cred">街頭聲望 <b id="rivalCred">0</b></span>
         <span class="bt-score" id="rivalScore">0<small>/7</small></span>
+        <span class="bt-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
       </div>
       <button class="bt-primary" type="button" id="primary">開局</button>
+      <p class="bt-win" id="winWatch" role="status"></p>
       <div class="bt-gig bt-gig-me" id="myGig">
         <span class="bt-score" id="myScore">0<small>/7</small></span>
+        <span class="bt-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
         <span class="bt-cred">街頭聲望 <b id="myCred">0</b></span>
         <span id="myGigDice" class="bt-gig-dice"></span>
         <span class="bt-gig-lbl">我的委託</span>
@@ -205,6 +208,6 @@
 <script src="../embracing-reference.js?v=2"></script>
 <script src="extra-cards.js?v=13"></script>
 <script src="report-core.js?v=2"></script>
-<script src="table.js?v=74"></script>
+<script src="table.js?v=75"></script>
 </body>
 </html>

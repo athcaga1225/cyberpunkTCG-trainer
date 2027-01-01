@@ -1043,3 +1043,36 @@ body.is-hand-lit .bt-preview{z-index:29}
 @media (max-width:760px) and (prefers-reduced-motion:reduce){.bt-tools,.bt-tools.is-open,.bt-menu span{transition:none}}
 /* smallest phones: a tall dialog leaves the menu button reachable and scrolls inside */
 @media (max-width:760px) and (max-height:610px){.bt-dialog{max-height:calc(100dvh - 108px);padding:10px 16px}#dialogKicker{display:none}}
+/* state on a unit: sits on the field slot, not on the card, so it stays upright when the card turns */
+.bt-state{position:absolute;z-index:2;right:var(--sp-2);top:16%;padding:0 var(--sp-2);background:var(--c-bg);border:1px solid var(--c-line-strong);color:var(--c-text);font:600 var(--t-caption)/18px "PingFang TC","Noto Sans TC",sans-serif;white-space:nowrap;pointer-events:none}
+.bt-state.is-no{right:auto;left:50%;top:6px;transform:translateX(-50%);border-color:var(--red);color:var(--red-soft)}
+.bt-unit.is-spent .bt-power{transform:rotate(-90deg)}
+/* gigs out of 7, one cell each */
+.bt-bar{position:absolute;bottom:-2px;display:grid;grid-template-columns:repeat(7,1fr);gap:var(--sp-1);width:112px;height:4px;pointer-events:none}
+.bt-bar i{background:var(--c-line-strong)}
+.bt-gig-rival,.bt-gig-me{position:relative}
+.bt-gig-rival .bt-bar{right:0}
+.bt-gig-me .bt-bar{left:0}
+.bt-gig-rival .bt-bar i.is-on{background:var(--red)}
+.bt-gig-me .bt-bar i.is-on{background:var(--y)}
+/* who is about to win: in the gap under the main button, over nothing else */
+.bt-band{position:relative}
+.bt-win{position:absolute;z-index:3;left:50%;top:100%;transform:translate(-50%,-4px);margin:0;padding:0 var(--sp-5);background:var(--c-bg);border:1px solid var(--y);color:var(--y);font:600 var(--t-small)/22px "PingFang TC","Noto Sans TC",sans-serif;white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .25s ease}
+.bt-win.is-on{opacity:1;visibility:visible}
+.bt-win.is-rival{border-color:var(--red);color:var(--red-soft)}
+.bt-gig-lbl.is-alert{font-weight:600}
+@media (max-width:760px){
+  /* no free gap on phones: the row's own label and the guidance line say it instead */
+  .bt-win{display:none}
+  .bt-gig .bt-bar{left:0;right:0;bottom:-1px;width:auto;height:3px}
+  .bt-gig-rival .bt-bar{bottom:1px}
+  .bt-gig-me .bt-gig-lbl.is-alert{color:var(--y)}
+}
+/* laptop widths: the guidance line wraps now and then; keep room for two lines so the table never moves */
+@media (min-width:1250px) and (max-width:1400px){
+  .bt-hint{min-height:calc(2em*var(--lh-ui))}
+  .bt-actions{position:absolute;right:0;top:var(--sp-1)}
+  /* several buttons (a Legend is picked): the finished steps make room */
+  .bt-phase:has(.bt-actions>:nth-child(2)) .bt-steps .is-done{display:none}
+  .bt-phase:has(.bt-actions>:nth-child(3)) .bt-steps{visibility:hidden}
+}
