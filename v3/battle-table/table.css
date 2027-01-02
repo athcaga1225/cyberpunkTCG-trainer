@@ -1055,11 +1055,12 @@ body.is-hand-lit .bt-preview{z-index:29}
 .bt-gig-me .bt-bar{left:0}
 .bt-gig-rival .bt-bar i.is-on{background:var(--red)}
 .bt-gig-me .bt-bar i.is-on{background:var(--y)}
-/* who is about to win: in the gap under the main button, over nothing else */
+/* who is about to win: a second line inside the main button, dead centre, covering nothing */
 .bt-band{position:relative}
-.bt-win{position:absolute;z-index:3;left:50%;top:100%;transform:translate(-50%,-4px);margin:0;padding:0 var(--sp-5);background:var(--c-bg);border:1px solid var(--y);color:var(--y);font:600 var(--t-small)/22px "PingFang TC","Noto Sans TC",sans-serif;white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .25s ease}
+.bt-win{position:absolute;z-index:1;left:50%;bottom:calc(50% - 19px);transform:translateX(-50%);margin:0;color:#3a3200;font:700 var(--t-caption)/16px "PingFang TC","Noto Sans TC",sans-serif;white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .25s ease}
 .bt-win.is-on{opacity:1;visibility:visible}
-.bt-win.is-rival{border-color:var(--red);color:var(--red-soft)}
+.bt-primary:disabled+.bt-win{color:var(--y)}
+.bt-primary:disabled+.bt-win.is-rival{color:var(--red-soft)}
 .bt-gig-lbl.is-alert{font-weight:600}
 @media (max-width:760px){
   /* no free gap on phones: the row's own label and the guidance line say it instead */
@@ -1068,11 +1069,65 @@ body.is-hand-lit .bt-preview{z-index:29}
   .bt-gig-rival .bt-bar{bottom:1px}
   .bt-gig-me .bt-gig-lbl.is-alert{color:var(--y)}
 }
-/* laptop widths: the guidance line wraps now and then; keep room for two lines so the table never moves */
-@media (min-width:1250px) and (max-width:1400px){
-  .bt-hint{min-height:calc(2em*var(--lh-ui))}
-  .bt-actions{position:absolute;right:0;top:var(--sp-1)}
-  /* several buttons (a Legend is picked): the finished steps make room */
-  .bt-phase:has(.bt-actions>:nth-child(2)) .bt-steps .is-done{display:none}
-  .bt-phase:has(.bt-actions>:nth-child(3)) .bt-steps{visibility:hidden}
+/* ---------- flat table (tablet and desktop): no tilt or heavy frame, so the height goes to the cards on the fields ---------- */
+@media (min-width:761px){
+  .bt-mat{--chr:clamp(44px,6.6dvh,84px);--chm:clamp(54px,8.8dvh,110px);
+    transform:none;box-shadow:none;padding:var(--sp-4);gap:var(--sp-3);
+    grid-template-columns:44px minmax(0,1fr);grid-template-rows:calc(var(--chr) + 14px) minmax(0,1fr) 54px minmax(0,1fr) calc(var(--chm) + 20px)}
+  .bt-stage{perspective:none;padding:var(--sp-4) 52px var(--sp-3) var(--sp-6)}
+  .bt-top{padding-top:var(--sp-4)}
+  .bt-plate-rival{padding-top:var(--sp-2);padding-bottom:var(--sp-2)}
+  /* deck and Legends zones: caption plus their cards, even with all three Legends sideways */
+  .bt-row-rival{--ch:var(--chr);--cw:calc(var(--chr)*.715);grid-template-columns:calc(var(--chr)*1.43 + 166px) minmax(0,1fr) calc(var(--chr)*3 + 148px)}
+  .bt-row-me{--ch:var(--chm);--cw:calc(var(--chm)*.715);grid-template-columns:calc(var(--chm)*3 + 148px) minmax(0,1fr) calc(var(--chm)*1.43 + 166px)}
+  /* captions sit beside the cards, not above them */
+  .bt-row .bt-z-deck,.bt-row .bt-z-legends{justify-content:flex-end;padding:0 var(--sp-6) 0 104px}
+  .bt-row .bt-z-eddies{padding:var(--sp-6) 0 0 var(--sp-5)}
+  .bt-row .bt-z-eddies{--ch:calc(var(--chx)*.95);--cw:calc(var(--chx)*.68)}
+  .bt-row-rival .bt-z-eddies{--chx:var(--chr)}
+  .bt-row-me .bt-z-eddies{--chx:var(--chm)}
+  .bt-row .bt-pile .bt-count{bottom:-2px}
+  .bt-dice .bt-die{--die:30px}
+  .bt-band{gap:var(--sp-5)}
+  .bt-band .bt-primary{min-width:148px;height:46px;padding-top:0;padding-bottom:0}
+  .bt-band .bt-primary:has(+.bt-win.is-on){padding-bottom:17px}
+  .bt-gig-rival{padding-left:var(--sp-5)}
+  .bt-gig-me{padding-right:var(--sp-5)}
+  .bt-score{font-size:30px}
+  /* fields: cards in the middle, as tall as the field; --fit shrinks them only when a row would overflow (see fitUnits) */
+  .bt-field:has(.bt-unit) .bt-lbl{opacity:0}
+  .bt-units{inset:var(--sp-2) var(--sp-5);align-items:center;justify-content:safe center}
+  .bt-unit{flex:none;height:calc(100%*var(--fit,1));max-height:264px}
+  .bt-hand{bottom:10px}
 }
+@media (min-width:1101px){
+  /* one header row: round, current step, guidance, buttons */
+  .bt-phase{flex-direction:row;align-items:center;gap:var(--sp-5);padding-left:var(--sp-4);height:44px}
+  .bt-hint{flex:1 1 0}
+  .bt-actions{flex:none;flex-wrap:nowrap}
+  .bt-phase:has(.bt-actions>:nth-child(2)) .bt-steps .is-done,.bt-phase:has(.bt-actions>:nth-child(3)) :is(.bt-steps,.bt-hint){display:none}
+}
+@media (min-width:761px) and (max-width:1399px){.bt-steps li:not(.bt-round,.is-current){display:none}}
+@media (min-width:761px) and (max-width:1100px){
+  /* tablets: gig dice take their own line */
+  .bt-mat{grid-template-rows:calc(var(--chr) + 14px) minmax(0,1fr) 84px minmax(0,1fr) calc(var(--chm) + 20px)}
+  .bt-row-rival{grid-template-columns:210px minmax(0,1fr) 240px}
+  .bt-row-me{grid-template-columns:270px minmax(0,1fr) 220px}
+  .bt-row .bt-z-deck,.bt-row .bt-z-legends{align-items:flex-end;padding:0 var(--sp-5) var(--sp-2)}
+  .bt-row .bt-z-legends{justify-content:center}
+  .bt-gig{flex-wrap:wrap;align-content:center;row-gap:var(--sp-3)}
+  .bt-gig-dice{order:3;width:100%;--die:26px}
+  .bt-gig-rival .bt-gig-dice{justify-content:flex-end}
+  .bt-band .bt-primary{min-width:128px}
+  .bt-hint{min-height:calc(2em*var(--lh-ui))}
+  .bt-gig{padding-bottom:var(--sp-4)}
+  .bt-phase{min-height:80px;justify-content:center}
+  .bt-plate-rival .bt-mini-hand{width:0;overflow:hidden;margin-right:-14px}
+  .bt-gig .bt-bar{bottom:0}
+  .bt-row :is(.bt-z-deck,.bt-z-legends) .bt-lbl{z-index:2;padding:0 var(--sp-1);background:#0e0e10}
+}
+/* gear names never cover the power number */
+.bt-unit .bt-power{z-index:2}
+.bt-unit .bt-gear{right:30px}
+.bt-unit.is-spent .bt-gear{left:34px;right:3px}
+@media (max-width:760px){.bt-unit:not(.is-spent) .bt-gear{right:3px;padding-right:24px}.bt-unit.is-spent .bt-gear{left:28px}}

@@ -260,19 +260,32 @@ function scheduleOpponent(){
 function winWatch(){
   if(!s||s.finished||s.phase==='pregame')return null;
   const has=k=>s[k].gigs.length>=7,mine=s.turn==='player';
-  if(s.overtime)return {who:'',text:'加時賽：先有 7 顆委託骰就贏'};
-  if(mine&&has('ai'))return {who:'ai',text:'對手滿 7 顆，這回合要搶回來'};
-  if(!mine&&has('player'))return {who:'player',text:'守住這回合，你就贏了'};
-  if(mine&&has('player'))return {who:'player',text:'撐過對手下一回合，你就贏了'};
-  if(!mine&&has('ai'))return {who:'ai',text:'對手滿 7 顆，你下回合要搶回來'};
+  if(s.overtime)return {who:'',text:'加時賽：先有 7 顆委託骰就贏',short:'先到 7 顆就贏'};
+  if(mine&&has('ai'))return {who:'ai',text:'對手滿 7 顆，這回合要搶回來',short:'這回合要搶回來'};
+  if(!mine&&has('player'))return {who:'player',text:'守住這回合，你就贏了',short:'守住這回合就贏'};
+  if(mine&&has('player'))return {who:'player',text:'撐過對手下一回合，你就贏了',short:'撐過對手就贏'};
+  if(!mine&&has('ai'))return {who:'ai',text:'對手滿 7 顆，你下回合要搶回來',short:'下回合要搶回來'};
   return null;
 }
 function renderWin(){
   const w=winWatch(),n=$('winWatch');
-  if(w)n.textContent=w.text;n.classList.toggle('is-on',!!w);n.classList.toggle('is-rival',w?.who==='ai');
+  if(w)n.textContent=w.short;n.classList.toggle('is-on',!!w);n.classList.toggle('is-rival',w?.who==='ai');
   [['player','myGig','我的委託','守住就贏'],['ai','rivalGig','對手委託','搶回骰子']].forEach(([k,id,name,alert])=>{
     const box=$(id),l=box.querySelector('.bt-gig-lbl'),on=w?.who===k;l.textContent=on?alert:name;l.classList.toggle('is-alert',on);
     box.querySelectorAll('.bt-bar i').forEach((c,i)=>c.classList.toggle('is-on',i<s[k].gigs.length));});
+}
+
+/* desktop fields: units are as tall as the field until the row is full, then the whole row shrinks together.
+ * A ready unit is about 5/7 as wide as it is tall, a spent one is square. */
+function fitUnits(){
+  for(const id of ['myUnits','rivalUnits']){
+    const box=$(id),n=box.children.length;box.style.removeProperty('--fit');
+    if(!n||innerWidth<=760)continue;
+    const h=Math.min(box.clientHeight,264),pad=8,gap=parseFloat(getComputedStyle(box).columnGap)||0;
+    let w=0;for(const u of box.children)w+=u.classList.contains('is-spent')?h:(h-pad)*5/7+pad;
+    const room=box.clientWidth-gap*(n-1);
+    if(w>room)box.style.setProperty('--fit',(Math.max(84,room/w*h-2)/box.clientHeight).toFixed(3));
+  }
 }
 
 /* ---------- guidance line ---------- */
@@ -465,6 +478,7 @@ function render(){
   // units
   $('myUnits').replaceChildren(...p.units.map(u=>unitNode(u,true)));$('fieldEmpty').hidden=p.units.length>0;
   $('rivalUnits').replaceChildren(...a.units.map(u=>unitNode(u,false)));
+  fitUnits();
   // log
   {const items=[];let lastRound=null;const WHO={me:'你',ai:'對手',sys:'系統'};
    const bare=e=>e.who==='ai'?e.text.replace(/^對手[：:\s]*/,''):e.who==='me'?e.text.replace(/^(你|我方)[：:\s]*/,''):e.text;
@@ -1315,7 +1329,7 @@ tab.onclick=()=>{if(!$('dialog').hidden)return;setLog(!log.classList.contains('i
 $('logClose').onclick=()=>setLog(false);
 $('logMask').onclick=()=>setLog(false,true);
 
-/* ---------- fit the tilted mat between the top bar and the hand ---------- */
+/* ---------- fit the mat between the top bar and the hand ---------- */
 const stage=document.querySelector('.bt-stage');
 function fit(){
   mat.style.removeProperty('height');mat.style.setProperty('--lift','0px');
@@ -1324,7 +1338,7 @@ function fit(){
   const T=sr.top+parseFloat(cs.paddingTop),B=sr.bottom-parseFloat(cs.paddingBottom);
   let h=B-T,lift=0;
   for(let i=0;i<5;i++){mat.style.height=h+'px';mat.style.setProperty('--lift',lift+'px');const r=mat.getBoundingClientRect();h=h*(B-T)/r.height;lift+=T-r.top;}
-  mat.style.height=h+'px';mat.style.setProperty('--lift',lift+'px');
+  mat.style.height=h+'px';mat.style.setProperty('--lift',lift+'px');fitUnits();
 }
 addEventListener('resize',()=>{fit();placeSpot();});
 
