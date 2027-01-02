@@ -1122,7 +1122,7 @@ body.is-hand-lit .bt-preview{z-index:29}
   .bt-hint{min-height:calc(2em*var(--lh-ui))}
   .bt-gig{padding-bottom:var(--sp-4)}
   .bt-phase{min-height:80px;justify-content:center}
-  .bt-plate-rival .bt-mini-hand{width:0;overflow:hidden;margin-right:-14px}
+  .bt-plate-rival .bt-mini-hand{width:1px;height:36px;overflow:hidden;opacity:0;margin-right:-15px}
   .bt-gig .bt-bar{bottom:0}
   .bt-row :is(.bt-z-deck,.bt-z-legends) .bt-lbl{z-index:2;padding:0 var(--sp-1);background:#0e0e10}
 }
