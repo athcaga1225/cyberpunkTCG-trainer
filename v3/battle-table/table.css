@@ -212,7 +212,6 @@ button.bt-die{cursor:default}
 .bt-primary.bt-sm{clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,0 100%)}
 .bt-hint.is-error{color:var(--red-soft)}
 .bt-turn.is-rival{background:var(--red);color:#fff}
-.bt-lag{position:absolute;left:4px;top:4px;padding:1px var(--sp-2);background:var(--c-bg);border:1px solid var(--mute);color:var(--mute);font:600 var(--t-caption) "Chakra Petch",sans-serif;font-style:normal;letter-spacing:var(--ls-label)}
 .bt-unit.is-spent{aspect-ratio:1 / 1;justify-content:center;align-items:center}
 .bt-unit.is-spent .bt-card{transform:rotate(90deg);opacity:.75}
 .bt-unit.is-selected{outline:2px solid var(--y);outline-offset:0;background:rgba(247,224,23,.1)}
@@ -1045,7 +1044,9 @@ body.is-hand-lit .bt-preview{z-index:29}
 @media (max-width:760px) and (max-height:610px){.bt-dialog{max-height:calc(100dvh - 108px);padding:10px 16px}#dialogKicker{display:none}}
 /* state on a unit: sits on the field slot, not on the card, so it stays upright when the card turns */
 .bt-state{position:absolute;z-index:2;right:var(--sp-2);top:16%;padding:0 var(--sp-2);background:var(--c-bg);border:1px solid var(--c-line-strong);color:var(--c-text);font:600 var(--t-caption)/18px "PingFang TC","Noto Sans TC",sans-serif;white-space:nowrap;pointer-events:none}
-.bt-state.is-no{right:auto;left:50%;top:6px;transform:translateX(-50%);border-color:var(--red);color:var(--red-soft)}
+.bt-state:is(.is-no,.is-new-in){right:auto;left:50%;top:6px;transform:translateX(-50%)}
+.bt-state.is-new-in{color:var(--c-body-strong)}
+.bt-state.is-no{border-color:var(--red);color:var(--red-soft)}
 .bt-unit.is-spent .bt-power{transform:rotate(-90deg)}
 /* gigs out of 7, one cell each */
 .bt-bar{position:absolute;bottom:-2px;display:grid;grid-template-columns:repeat(7,1fr);gap:var(--sp-1);width:112px;height:4px;pointer-events:none}
@@ -1125,6 +1126,21 @@ body.is-hand-lit .bt-preview{z-index:29}
   .bt-plate-rival .bt-mini-hand{width:1px;height:36px;overflow:hidden;opacity:0;margin-right:-15px}
   .bt-gig .bt-bar{bottom:0}
   .bt-row :is(.bt-z-deck,.bt-z-legends) .bt-lbl{z-index:2;padding:0 var(--sp-1);background:#0e0e10}
+}
+@media (min-width:1250px){
+  /* eddies: caption beside the cards as well; the selling hint stays in the top corner, clear of the hand */
+  .bt-row .bt-z-eddies{padding:0 0 0 168px}
+  .bt-row .bt-drop-hint{align-self:flex-start;margin-top:var(--sp-4)}
+  .bt-z-eddies:has(.bt-eddie:nth-child(4)) .bt-drop-hint{display:none}
+}
+@media (min-width:761px) and (max-width:1249px){
+  /* no room beside the caption: it stays readable on top, and the cards overlap only as much as they must (--n: how many) */
+  .bt-row .bt-z-eddies .bt-lbl{z-index:2;padding:0 var(--sp-1);background:#121113}
+  .bt-row .bt-eddies{flex:1 1 0;container-type:inline-size;padding-right:0}
+  .bt-row .bt-z-eddies{padding-right:var(--sp-4)}
+  .bt-row .bt-eddies .bt-eddie+.bt-eddie,.bt-row .bt-eddies.is-crowded .bt-eddie+.bt-eddie{margin-left:min(4px,calc((100cqw - var(--n,1)*var(--ch))/(var(--n,2) - 1)))}
+  .bt-row .bt-drop-hint{align-self:flex-start;margin:0 var(--sp-3) 0 auto;max-width:200px}
+  .bt-row .bt-eddies:not(:empty)+.bt-drop-hint{display:none}
 }
 /* gear names never cover the power number */
 .bt-unit .bt-power{z-index:2}

@@ -333,12 +333,11 @@ function unitNode(u,mine){
   const c=el('figure','bt-card');c.tabIndex=0;c.append(el('figcaption',null,f.zh),cardImg(f));
   c.append(el('i','bt-power',String(C.power(u))));
   const showLag=C.lagBlocks(s,mine?'player':'ai',u);
-  if(showLag)c.append(el('i','bt-lag','LAG'));
   previewOn(c,u);w.append(c);
-  const tag=!u.ready?'橫置':!showLag&&(u.cannotAttack||u.attackLockedBy)?'不能攻擊':'';
-  if(tag){const n=el('i','bt-state'+(u.ready?' is-no':''),tag);n.setAttribute('aria-hidden','true');w.append(n);}
+  const tag=!u.ready?'橫置':showLag?'剛進場':u.cannotAttack||u.attackLockedBy?'不能攻擊':'';
+  if(tag){const n=el('i','bt-state'+(!u.ready?'':showLag?' is-new-in':' is-no'),tag);n.setAttribute('aria-hidden','true');w.append(n);}
   (u.gear||[]).forEach((g,gi)=>{const t=el('button','bt-gear',facts(g).zh);t.type='button';t.style.setProperty('--gi',-gi);previewOn(t,g);w.append(t);});
-  if(mine){w.dataset.drop='myUnit';c.setAttribute('role','button');c.setAttribute('aria-label',f.zh+'，戰力 '+C.power(u)+(u.ready?'，就緒':'，已橫置')+(showLag?'，Lag':tag&&u.ready?'，不能攻擊':''));
+  if(mine){w.dataset.drop='myUnit';c.setAttribute('role','button');c.setAttribute('aria-label',f.zh+'，戰力 '+C.power(u)+(u.ready?'，就緒':'，已橫置')+(showLag?'，剛進場，不能攻擊':tag&&u.ready?'，不能攻擊':''));
     w.addEventListener('click',()=>clickMyUnit(u));/* a gear label can cover most of the card: clicking it picks its unit; hover still previews the gear */c.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clickMyUnit(u);}});}
   else{w.dataset.drop='rivalUnit';w.addEventListener('click',()=>actOnTarget('rivalUnit',u.id));}
   return w;
